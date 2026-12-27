@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "concept.schema.json",
+  "description": "YAML front matter of a file in concepts/.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "status",
+    "revision"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/title"
+    },
+    "status": {
+      "$ref": "common.schema.json#/$defs/status"
+    },
+    "revision": {
+      "$ref": "common.schema.json#/$defs/revision"
+    },
+    "references": {
+      "$ref": "common.schema.json#/$defs/references"
+    },
+    "learning": {
+      "$ref": "common.schema.json#/$defs/learning"
+    }
+  },
+  "additionalProperties": false
+}

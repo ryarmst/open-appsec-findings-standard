@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "modifier.schema.json",
+  "description": "A file in modifiers/.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "condition",
+    "direction",
+    "affects",
+    "strength",
+    "reason"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/title"
+    },
+    "condition": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "direction": {
+      "enum": [
+        "raises",
+        "lowers"
+      ]
+    },
+    "affects": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "likelihood",
+          "impact"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "strength": {
+      "enum": [
+        "minor",
+        "major"
+      ]
+    },
+    "reason": {
+      "$ref": "common.schema.json#/$defs/text"
+    }
+  },
+  "additionalProperties": false
+}

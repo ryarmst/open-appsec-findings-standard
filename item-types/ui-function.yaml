@@ -1,0 +1,15 @@
+id: ui-function
+title: UI Function
+description: Something a user does in the interface.
+columns:
+  - key: page
+    label: Page
+    description: Page or screen
+    required: true
+  - key: action
+    label: Action
+    description: What the user does there
+    required: true
+  - key: role
+    label: Role
+    description: Role used

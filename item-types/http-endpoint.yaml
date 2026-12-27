@@ -1,0 +1,18 @@
+id: http-endpoint
+title: HTTP Endpoint
+description: A request to a web page or web API.
+columns:
+  - key: method
+    label: Method
+    description: HTTP method
+    required: true
+  - key: path
+    label: Path
+    description: Path without the host, with variables in braces
+    required: true
+  - key: parameter
+    label: Parameter
+    description: Affected parameter, header, or body field
+  - key: role
+    label: Role
+    description: Role used to send the request

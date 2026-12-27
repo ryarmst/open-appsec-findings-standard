@@ -1,0 +1,20 @@
+id: principal
+title: Principal
+description: An account, role, or service identity.
+columns:
+  - key: name
+    label: Name
+    description: Account, role, or identity name
+    required: true
+  - key: system
+    label: System
+    description: System that grants the privileges
+    required: true
+  - key: privileges_held
+    label: Privileges Held
+    description: Privileges the principal has
+    required: true
+  - key: privileges_needed
+    label: Privileges Needed
+    description: Privileges its purpose requires
+    required: true

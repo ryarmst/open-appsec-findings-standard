@@ -1,0 +1,15 @@
+id: component
+title: Component
+description: A library, framework, or other software component.
+columns:
+  - key: name
+    label: Name
+    description: Component name
+    required: true
+  - key: version
+    label: Version
+    description: Version in use
+    required: true
+  - key: location
+    label: Location
+    description: Where the component is used

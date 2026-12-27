@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "item-type.schema.json",
+  "description": "A file in item-types/.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "description",
+    "columns"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/title"
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "description": "One column of the affected items table.",
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "description"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z]+(_[a-z]+)*$"
+          },
+          "label": {
+            "$ref": "common.schema.json#/$defs/title"
+          },
+          "description": {
+            "$ref": "common.schema.json#/$defs/text"
+          },
+          "required": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false
+}

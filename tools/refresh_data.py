@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Refresh the pinned identifier data that the validator uses.
+
+Writes data/opencre.json (CRE names and their CWE links) and data/asvs-5.0.json
+(requirement IDs only; ASVS text is share-alike and must not be copied here).
+Review the diff before committing it.
+"""
+
+import datetime
+import json
+import pathlib
+import re
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+OPENCRE = "https://opencre.org/rest/v1"
+ASVS = (
+    "https://raw.githubusercontent.com/OWASP/ASVS/v5.0.0/5.0/docs_en/"
+    "OWASP_Application_Security_Verification_Standard_5.0.0_en.flat.json"
+)
+DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
+
+
+def fetch(url):
+    # OpenCRE refuses Python's default client name.
+    request = urllib.request.Request(url, headers={"User-Agent": "data-refresh/1.0"})
+    with urllib.request.urlopen(request, timeout=60) as response:
+        return json.load(response)
+
+
+def fetch_pages(url, key):
+    first = fetch(f"{url}page=1")
+    with ThreadPoolExecutor(6) as pool:
+        rest = pool.map(
+            lambda n: fetch(f"{url}page={n}"), range(2, first["total_pages"] + 1)
+        )
+        return [item for page in [first, *rest] for item in page[key]]
+
+
+def cwe_number(document):
+    match = re.search(r"/definitions/(\d+)\.html", document.get("hyperlink") or "")
+    return int(match.group(1)) if match else int(document["sectionID"])
+
+
+def opencre():
+    cres = {}
+    for cre in fetch_pages(f"{OPENCRE}/all_cres?per_page=100&", "data"):
+        links = {}
+        for link in cre.get("links", []):
+            document = link["document"]
+            if document["doctype"] == "Standard" and document["name"] == "CWE":
+                manual = link["ltype"] == "Linked To"
+                number = cwe_number(document)
+                links[number] = links.get(number, False) or manual
+        cres[cre["id"]] = {
+            "name": cre["name"],
+            "cwe": sorted(n for n, manual in links.items() if manual),
+            "cwe_automatic": sorted(n for n, manual in links.items() if not manual),
+        }
+    cwes = {cwe_number(d) for d in fetch_pages(f"{OPENCRE}/standard/CWE?", "standards")}
+    if len(cres) < 100 or len(cwes) < 100:
+        raise SystemExit("OpenCRE returned too little data; nothing was written")
+    return {
+        "source": OPENCRE,
+        "retrieved": datetime.date.today().isoformat(),
+        "cwes": sorted(cwes),
+        "cres": dict(sorted(cres.items())),
+    }
+
+
+def asvs():
+    ids = [r["req_id"].removeprefix("V") for r in fetch(ASVS)["requirements"]]
+    return {"source": ASVS, "ids": ids}
+
+
+def write(name, data):
+    text = json.dumps(data, indent=1, ensure_ascii=False)
+    # Keep lists of numbers on one line so diffs stay readable.
+    text = re.sub(r"\[[\d,\s]*\]", lambda m: re.sub(r"\s+", " ", m.group()), text)
+    (DATA / name).write_text(text + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    new_opencre, new_asvs = opencre(), asvs()
+    write("opencre.json", new_opencre)
+    write("asvs-5.0.json", new_asvs)
+    print(
+        f"{len(new_opencre['cres'])} CREs, {len(new_opencre['cwes'])} CWEs, "
+        f"{len(new_asvs['ids'])} ASVS requirements"
+    )

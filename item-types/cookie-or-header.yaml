@@ -1,0 +1,16 @@
+id: cookie-or-header
+title: Cookie or Header
+description: A cookie or an HTTP response header.
+columns:
+  - key: name
+    label: Name
+    description: Cookie or header name
+    required: true
+  - key: where_set
+    label: Where Set
+    description: Response or component that sets it
+    required: true
+  - key: current_value
+    label: Current Value
+    description: Value or attributes observed, or 'not set'
+    required: true

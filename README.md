@@ -5,6 +5,24 @@ A shared, open set of application security findings for consultants and internal
 - **A standard:** unique finding names, descriptions, and mappings.
 - **Templates:** report-ready text and structures to complete for each engagement.
 
-The project is at the **design stage**. Read the [design plan](docs/design-plan.md); nothing in it is final yet.
+The project is at an **early stage**: the schemas and validator exist, but no findings have been written. The [design plan](docs/design-plan.md) explains how it fits together.
 
 Content must stay generic. Never submit client data, engagement evidence, or text that belongs to an employer or client.
+
+## Validate the catalog
+
+Tested with Python 3.13.
+
+```bash
+pip install -r requirements.txt
+```
+
+```bash
+python tools/validate.py
+```
+
+A new finding uses `OAFS-XXXX` until a maintainer assigns its number. Add `--allow-placeholder-ids` to accept that while you work.
+
+Errors must be fixed. Warnings need a decision: for example, a CWE that OpenCRE does not link to the chosen CRE is either a mapping mistake or a gap to report to OpenCRE.
+
+`python tools/refresh_data.py` updates the pinned OpenCRE and ASVS identifiers. Review the changes before committing them.

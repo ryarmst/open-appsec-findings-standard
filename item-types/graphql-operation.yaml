@@ -1,0 +1,14 @@
+id: graphql-operation
+title: GraphQL Operation
+description: A GraphQL query, mutation, or subscription.
+columns:
+  - key: operation
+    label: Operation
+    description: Operation type and name
+    required: true
+  - key: field
+    label: Field
+    description: Affected field or argument
+  - key: role
+    label: Role
+    description: Role used to send the operation

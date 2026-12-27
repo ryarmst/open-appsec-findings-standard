@@ -1,0 +1,17 @@
+id: code-location
+title: Code Location
+description: A place in source code.
+columns:
+  - key: repository
+    label: Repository
+    description: Repository name
+  - key: file
+    label: File
+    description: Path of the file
+    required: true
+  - key: line
+    label: Line
+    description: Line or line range
+  - key: commit
+    label: Commit
+    description: Commit that was reviewed

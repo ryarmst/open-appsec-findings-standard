@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "example.schema.json",
+  "description": "YAML front matter of a file in examples/: a fictional completed finding. Overall risk is always that of the highest group, so it is not stored.",
+  "type": "object",
+  "required": [
+    "finding",
+    "finding_revision",
+    "fictional",
+    "groups"
+  ],
+  "properties": {
+    "finding": {
+      "$ref": "common.schema.json#/$defs/finding_id"
+    },
+    "finding_revision": {
+      "$ref": "common.schema.json#/$defs/revision"
+    },
+    "fictional": {
+      "const": true
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "description": "Items that share a rating.",
+        "type": "object",
+        "required": [
+          "name",
+          "risk",
+          "rationale",
+          "arrangement",
+          "items"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "common.schema.json#/$defs/title"
+          },
+          "risk": {
+            "$ref": "common.schema.json#/$defs/risk"
+          },
+          "rationale": {
+            "$ref": "common.schema.json#/$defs/text"
+          },
+          "modifiers": {
+            "type": "array",
+            "items": {
+              "description": "A modifier of the finding, or any shared one.",
+              "type": "object",
+              "required": [
+                "id"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/slug"
+                },
+                "note": {
+                  "$ref": "common.schema.json#/$defs/text"
+                }
+              },
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "arrangement": {
+            "enum": [
+              "single",
+              "set",
+              "workflow"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "description": "One affected item.",
+              "type": "object",
+              "required": [
+                "type",
+                "values"
+              ],
+              "properties": {
+                "type": {
+                  "$ref": "common.schema.json#/$defs/slug"
+                },
+                "values": {
+                  "description": "Keys are the columns of the item type.",
+                  "type": "object",
+                  "additionalProperties": {
+                    "$ref": "common.schema.json#/$defs/text"
+                  }
+                },
+                "notes": {
+                  "$ref": "common.schema.json#/$defs/text"
+                },
+                "control_fails": {
+                  "description": "Marks the workflow step where the control fails.",
+                  "const": true
+                }
+              },
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "arrangement": {
+                  "const": "single"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "items": {
+                  "maxItems": 1
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "items": {
+                  "minItems": 2
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "arrangement": {
+                  "const": "workflow"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "items": {
+                  "contains": {
+                    "required": [
+                      "control_fails"
+                    ]
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "items": {
+                  "items": {
+                    "properties": {
+                      "control_fails": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false
+}

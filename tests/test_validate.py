@@ -1,0 +1,316 @@
+"""Each case breaks one rule in a valid catalog and expects the matching message."""
+
+import pathlib
+import shutil
+import sys
+
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+
+from validate import Catalog  # noqa: E402
+
+SQLI = "findings/OAFS-0001-sql-injection.md"
+CHILD = "findings/OAFS-0002-second-order-injection.md"
+CONCEPT = "concepts/sql.md"
+MODIFIER = "modifiers/affects-admin-users.yaml"
+EXAMPLE = "examples/OAFS-0001-sql-injection.md"
+
+FILES = {
+    SQLI: """---
+id: OAFS-0001
+title: SQL Injection
+aliases: [SQLi]
+kind: vulnerability
+applies_to: [web-page, server]
+status: draft
+revision: 1
+concepts: [sql]
+item_types: [http-endpoint, code-location]
+baseline_risk:
+  rating: high
+  assumptions: An authenticated user can read data they should not see.
+modifiers:
+  - id: affects-admin-users
+  - id: database-runs-commands
+    condition: The database account can run operating system commands.
+    direction: raises
+    affects: [impact]
+    strength: major
+    reason: Injection can lead to control of the database host.
+mappings:
+  cre: ["732-873"]
+  cwe: {id: 89, fit: exact}
+  asvs_5_0: ["1.2.4"]
+  owasp_top10_2025: [A05]
+references:
+  - title: Query Parameterization Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/
+---
+
+## Scope
+
+**Includes:** untrusted input that changes a SQL query.
+
+**Excludes:** NoSQL injection.
+
+## Summary
+
+Untrusted input changes the structure of a SQL query.
+
+## Background
+
+The payload `<script>{{7*7}}</script>` is safe in code.
+
+| A | B |
+| --- | --- |
+| *x* | [y](https://example.com) |
+
+## Technical Details
+
+The `{{parameter}}` parameter of {{affected_endpoint}} was not parameterized.
+
+## Recommendation
+
+Use parameterized queries.
+
+```python
+db.execute("SELECT 1 WHERE id = ?", [value])
+```
+""",
+    CHILD: """---
+id: OAFS-0002
+title: Second-Order Injection
+kind: vulnerability
+applies_to: [server]
+status: draft
+revision: 2
+parent: OAFS-0001
+item_types: [code-location]
+baseline_risk: {rating: high, assumptions: None beyond the parent.}
+modifiers: [{id: affects-admin-users}]
+mappings:
+  cre: {none: Placeholder reason.}
+  cwe: {id: 89, fit: broader, note: Covers every SQL injection.}
+---
+## Scope
+
+**Includes:** stored input.
+
+**Excludes:** direct input.
+
+## Summary
+
+Stored input changes a query.
+
+## Background
+
+Text.
+
+## Technical Details
+
+Seen in `{{file}}`.
+
+## Recommendation
+
+Use parameterized queries.
+
+## Reporting Guidance
+
+Text.
+""",
+    CONCEPT: """---
+id: sql
+title: Structured Query Language
+status: draft
+revision: 1
+---
+## What It Is
+
+Text.
+
+## How It Works
+
+Text.
+
+## What Can Go Wrong
+
+Text.
+
+## Security Implications
+
+Text.
+""",
+    MODIFIER: """id: affects-admin-users
+title: Affects Administrators
+condition: The issue affects administrative users.
+direction: raises
+affects: [impact]
+strength: major
+reason: Administrative access exposes more functions.
+""",
+    EXAMPLE: """---
+finding: OAFS-0001
+finding_revision: 1
+fictional: true
+groups:
+  - name: Account search
+    risk: critical
+    rationale: Any user can read all accounts.
+    modifiers: [{id: affects-admin-users}, {id: database-runs-commands}]
+    arrangement: single
+    items:
+      - type: http-endpoint
+        values: {method: GET, path: "/accounts"}
+  - name: Export
+    risk: medium
+    rationale: Limited data.
+    arrangement: workflow
+    items:
+      - type: http-endpoint
+        values: {method: POST, path: "/exports"}
+      - type: http-endpoint
+        values: {method: GET, path: "/exports/{id}"}
+        control_fails: true
+---
+## Technical Details
+
+The `q` parameter was not parameterized.
+""",
+}
+
+
+@pytest.fixture
+def root(tmp_path):
+    for name, text in FILES.items():
+        path = tmp_path / name
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    shutil.copytree(ROOT / "item-types", tmp_path / "item-types")
+    return tmp_path
+
+
+def run(root, **options):
+    catalog = Catalog(root, **options)
+    catalog.check()
+    return catalog
+
+
+def edit(root, name, old, new):
+    path = root / name
+    text = path.read_text(encoding="utf-8")
+    assert text.count(old) >= 1, old
+    path.write_text(text.replace(old, new, 1), encoding="utf-8")
+
+
+def test_valid_catalog(root):
+    catalog = run(root)
+    assert catalog.errors == []
+    assert catalog.warnings == []
+
+
+def test_repository_catalog():
+    assert run(ROOT).errors == []
+
+
+ERRORS = [
+    # Structure
+    (SQLI, "kind: vulnerability", "kind: bug", "'bug' is not one of"),
+    (SQLI, "status: draft\n", "", "'status' is a required property"),
+    (SQLI, "revision: 1", "revision: 1\nseverity: high", "'severity' was unexpected"),
+    (SQLI, "revision: 1", "revision: 1\nrevision: 2", "duplicate key"),
+    (SQLI, "aliases: [SQLi]", "aliases: &a [SQLi]\nrelated: *a", "aliases are not"),
+    (SQLI, "---\nid", "id", "missing YAML front matter"),
+    (SQLI, "OAFS-0001", "OAFS-1", "does not match"),
+    (SQLI, "revision: 1", "revision: 1\nreplaced_by: OAFS-0002", "'deprecated' was"),
+    (SQLI, "    strength: major\n", "", "'strength' is a required property"),
+    # Prose
+    (SQLI, "## Summary", "## Overview", "headings must be"),
+    (SQLI, "## Summary", "### Summary", "must use ##"),
+    (SQLI, "NoSQL injection.", "<b>NoSQL</b>", "raw HTML"),
+    (SQLI, "NoSQL injection.", "![x](https://example.com/x.png)", "image is not"),
+    (SQLI, "NoSQL injection.", "~~NoSQL~~", "s is not allowed"),
+    (SQLI, "https://example.com", "/local", "must be http or https"),
+    (SQLI, "Untrusted input changes", "**Untrusted** input changes", "plain text"),
+    (SQLI, "Untrusted input changes", "x" * 500, "limit is 400"),
+    (SQLI, "**Excludes:**", "Excludes:", "**Excludes:**"),
+    (SQLI, "Use parameterized", "Use {{fix}} parameterized", "placeholders look"),
+    (SQLI, "{{affected_endpoint}}", "{{Affected Endpoint}}", "placeholders look"),
+    (EXAMPLE, "The `q`", "The {{parameter}}", "placeholders look"),
+    (SQLI, "NoSQL injection.", "AKIAABCDEFGHIJKLMNOP", "possible AWS access key"),
+    # Links between files
+    (CHILD, "title: Second-Order Injection", "title: sqli", "already used"),
+    (CHILD, "id: OAFS-0002", "id: OAFS-0003", "file name must be"),
+    (CHILD, "parent: OAFS-0001", "parent: OAFS-0009", "OAFS-0009 does not exist"),
+    (CHILD, "parent: OAFS-0001", "parent: OAFS-0002", "links to itself"),
+    (SQLI, "revision: 1", "revision: 1\nparent: OAFS-0002", "parent loop"),
+    (SQLI, "revision: 1", "revision: 1\nrelated: [OAFS-0002]", "is a child"),
+    (SQLI, "concepts: [sql]", "concepts: [cors]", "cors does not exist"),
+    (SQLI, "code-location]", "teapot]", "teapot does not exist"),
+    (SQLI, "- id: affects-admin-users", "- id: missing", "missing does not exist"),
+    (SQLI, "- id: database-runs-commands", "- id: affects-admin-users", "twice"),
+    # Mappings
+    (SQLI, "732-873", "999-999", "CRE: 999-999 does not exist"),
+    (SQLI, "id: 89", "id: 99999", "CWE: 99999 does not exist"),
+    (SQLI, "1.2.4", "1.2.99", "ASVS 5.0: 1.2.99 does not exist"),
+    (SQLI, "[A05]", "[A11]", "'A11' is not one of"),
+    (SQLI, "fit: exact", "fit: broader", "'note' is a required property"),
+    # Examples
+    (EXAMPLE, "fictional: true", "fictional: false", "True was expected"),
+    (EXAMPLE, "finding_revision: 1", "finding_revision: 3", "must be 1"),
+    (EXAMPLE, "arrangement: single", "arrangement: set", "too short"),
+    (EXAMPLE, "        control_fails: true\n", "", "does not contain items"),
+    (EXAMPLE, "type: http-endpoint", "type: principal", "does not allow principal"),
+    (EXAMPLE, "method: GET, ", "", "needs 'method'"),
+    (EXAMPLE, "method: GET, ", "method: GET, port: '1', ", "no column 'port'"),
+]
+
+
+@pytest.mark.parametrize("name,old,new,message", ERRORS)
+def test_error(root, name, old, new, message):
+    edit(root, name, old, new)
+    errors = run(root).errors
+    assert any(message in e and e.startswith(name) for e in errors), errors
+
+
+def test_related_link_stored_twice(root):
+    edit(root, CHILD, "parent: OAFS-0001", "related: [OAFS-0001]")
+    edit(root, SQLI, "revision: 1", "revision: 1\nrelated: [OAFS-0002]")
+    assert any("already lists" in e for e in run(root).errors)
+
+
+def test_duplicate_id(root):
+    text = (root / SQLI).read_text().replace("SQL Injection", "Other").replace("SQLi", "X")
+    (root / "findings/OAFS-0001-other.md").write_text(text)
+    assert any("OAFS-0001 is already used" in e for e in run(root).errors)
+
+
+def test_unexpected_file(root):
+    (root / "findings/notes.txt").write_text("x")
+    assert any("expected findings/<name>.md" in e for e in run(root).errors)
+
+
+def test_placeholder_ids(root):
+    (root / EXAMPLE).unlink()
+    (root / SQLI).rename(root / "findings/OAFS-XXXX-sql-injection.md")
+    edit(root, "findings/OAFS-XXXX-sql-injection.md", "OAFS-0001", "OAFS-XXXX")
+    edit(root, CHILD, "parent: OAFS-0001\n", "")
+    assert any("needs a permanent number" in e for e in run(root).errors)
+    assert run(root, allow_placeholder_ids=True).errors == []
+
+
+WARNINGS = [
+    (SQLI, "id: 89", "id: 79", "does not link CWE-79"),
+    (SQLI, "id: 89", "id: 564", "only automatically links CWE-564"),
+    (CHILD, "`{{file}}`", "a file", "no placeholders"),
+    (SQLI, "status: draft", "status: deprecated", "parent OAFS-0001 is deprecated"),
+]
+
+
+@pytest.mark.parametrize("name,old,new,message", WARNINGS)
+def test_warning(root, name, old, new, message):
+    edit(root, name, old, new)
+    catalog = run(root)
+    assert catalog.errors == []
+    assert any(message in w for w in catalog.warnings), catalog.warnings

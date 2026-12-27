@@ -1,0 +1,5 @@
+jsonschema==4.26.0
+markdown-it-py==4.4.0
+pytest==9.1.1
+PyYAML==6.0.3
+referencing==0.37.0

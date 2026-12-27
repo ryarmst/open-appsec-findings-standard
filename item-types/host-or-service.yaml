@@ -1,0 +1,14 @@
+id: host-or-service
+title: Host or Service
+description: A network host or listening service.
+columns:
+  - key: host
+    label: Host
+    description: Host name or address
+    required: true
+  - key: port
+    label: Port
+    description: Port number
+  - key: protocol
+    label: Protocol
+    description: Protocol in use

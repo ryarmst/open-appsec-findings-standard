@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.schema.json",
+  "$defs": {
+    "text": {
+      "description": "Plain text on one or more lines.",
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "title": {
+      "type": "string",
+      "pattern": "^\\S(.*\\S)?$",
+      "maxLength": 100
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "finding_id": {
+      "description": "Permanent number, or OAFS-XXXX until a maintainer assigns one.",
+      "type": "string",
+      "pattern": "^OAFS-([0-9]{4}|XXXX)$"
+    },
+    "linked_finding_id": {
+      "type": "string",
+      "pattern": "^OAFS-[0-9]{4}$"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "published",
+        "deprecated"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "risk": {
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "informational"
+      ]
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "description": "Further reading.",
+        "type": "object",
+        "required": [
+          "title",
+          "url"
+        ],
+        "properties": {
+          "title": {
+            "$ref": "common.schema.json#/$defs/text"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://[^\\s]+$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "learning": {
+      "description": "Permanent IDs of curriculum modules.",
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/slug"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "modifier_effect": {
+      "properties": {
+        "direction": {
+          "enum": [
+            "raises",
+            "lowers"
+          ]
+        },
+        "affects": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "likelihood",
+              "impact"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "strength": {
+          "enum": [
+            "minor",
+            "major"
+          ]
+        },
+        "reason": {
+          "$ref": "common.schema.json#/$defs/text"
+        }
+      }
+    },
+    "no_mapping": {
+      "description": "Used when nothing fits a required mapping.",
+      "type": "object",
+      "required": [
+        "none"
+      ],
+      "properties": {
+        "none": {
+          "description": "Why nothing fits.",
+          "$ref": "common.schema.json#/$defs/text"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

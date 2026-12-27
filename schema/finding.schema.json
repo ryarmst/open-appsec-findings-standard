@@ -1,0 +1,344 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "finding.schema.json",
+  "description": "YAML front matter of a file in findings/.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "kind",
+    "applies_to",
+    "status",
+    "revision",
+    "item_types",
+    "baseline_risk",
+    "modifiers",
+    "mappings"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/finding_id"
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/title"
+    },
+    "aliases": {
+      "description": "True synonyms only.",
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/title"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "kind": {
+      "enum": [
+        "vulnerability",
+        "weakness",
+        "missing-defense",
+        "exposure",
+        "observation"
+      ]
+    },
+    "applies_to": {
+      "description": "What the affected item is, not what the whole application is.",
+      "type": "array",
+      "items": {
+        "enum": [
+          "web-page",
+          "web-api",
+          "server"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "status": {
+      "$ref": "common.schema.json#/$defs/status"
+    },
+    "revision": {
+      "$ref": "common.schema.json#/$defs/revision"
+    },
+    "replaced_by": {
+      "description": "Finding to use instead of a deprecated one.",
+      "$ref": "common.schema.json#/$defs/linked_finding_id"
+    },
+    "parent": {
+      "$ref": "common.schema.json#/$defs/linked_finding_id"
+    },
+    "related": {
+      "description": "Store each link on one side only.",
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/linked_finding_id"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/slug"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "item_types": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/slug"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "baseline_risk": {
+      "description": "Starting rating, not a verdict.",
+      "type": "object",
+      "required": [
+        "rating",
+        "assumptions"
+      ],
+      "properties": {
+        "rating": {
+          "$ref": "common.schema.json#/$defs/risk"
+        },
+        "assumptions": {
+          "$ref": "common.schema.json#/$defs/text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "modifiers": {
+      "type": "array",
+      "items": {
+        "if": {
+          "required": [
+            "condition"
+          ]
+        },
+        "then": {
+          "description": "A modifier specific to this finding.",
+          "type": "object",
+          "required": [
+            "id",
+            "condition",
+            "direction",
+            "affects",
+            "strength",
+            "reason"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "common.schema.json#/$defs/slug"
+            },
+            "condition": {
+              "$ref": "common.schema.json#/$defs/text"
+            },
+            "direction": {
+              "enum": [
+                "raises",
+                "lowers"
+              ]
+            },
+            "affects": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "likelihood",
+                  "impact"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "strength": {
+              "enum": [
+                "minor",
+                "major"
+              ]
+            },
+            "reason": {
+              "$ref": "common.schema.json#/$defs/text"
+            }
+          },
+          "additionalProperties": false
+        },
+        "else": {
+          "description": "A modifier from modifiers/.",
+          "type": "object",
+          "required": [
+            "id"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "common.schema.json#/$defs/slug"
+            },
+            "note": {
+              "description": "Where the usual effect does not hold.",
+              "$ref": "common.schema.json#/$defs/text"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "mappings": {
+      "description": "Hand-chosen mappings. The rest are derived from OpenCRE.",
+      "type": "object",
+      "required": [
+        "cre",
+        "cwe"
+      ],
+      "properties": {
+        "cre": {
+          "if": {
+            "type": "array"
+          },
+          "then": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9]{3}-[0-9]{3}$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "else": {
+            "$ref": "common.schema.json#/$defs/no_mapping"
+          }
+        },
+        "cwe": {
+          "if": {
+            "required": [
+              "none"
+            ]
+          },
+          "then": {
+            "$ref": "common.schema.json#/$defs/no_mapping"
+          },
+          "else": {
+            "description": "The one weakness that fits best. 'broader' means the CWE covers more than the finding.",
+            "type": "object",
+            "required": [
+              "id",
+              "fit"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "fit": {
+                "enum": [
+                  "exact",
+                  "broader",
+                  "narrower"
+                ]
+              },
+              "note": {
+                "description": "Required unless the fit is exact.",
+                "$ref": "common.schema.json#/$defs/text"
+              }
+            },
+            "additionalProperties": false,
+            "if": {
+              "properties": {
+                "fit": {
+                  "enum": [
+                    "broader",
+                    "narrower"
+                  ]
+                }
+              },
+              "required": [
+                "fit"
+              ]
+            },
+            "then": {
+              "required": [
+                "note"
+              ]
+            }
+          }
+        },
+        "asvs_5_0": {
+          "description": "Temporary, until OpenCRE links ASVS 5.0.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "wstg": {
+          "description": "Only to pin an exact test when the derived set is too broad.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^WSTG-[A-Z]{4}-[0-9]{2}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "owasp_top10_2025": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "A01",
+              "A02",
+              "A03",
+              "A04",
+              "A05",
+              "A06",
+              "A07",
+              "A08",
+              "A09",
+              "A10"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "owasp_api_top10_2023": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "API1",
+              "API2",
+              "API3",
+              "API4",
+              "API5",
+              "API6",
+              "API7",
+              "API8",
+              "API9",
+              "API10"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "references": {
+      "$ref": "common.schema.json#/$defs/references"
+    },
+    "learning": {
+      "$ref": "common.schema.json#/$defs/learning"
+    }
+  },
+  "additionalProperties": false,
+  "dependentSchemas": {
+    "replaced_by": {
+      "properties": {
+        "status": {
+          "const": "deprecated"
+        }
+      }
+    }
+  }
+}

@@ -23,6 +23,8 @@ The project does not explain how to test (the OWASP WSTG does that), track remed
 | `item-types/` | Structures for describing affected functionality |
 | `examples/` | Fictional completed findings |
 | `schema/` | JSON Schemas for all of the above |
+| `data/` | Pinned CRE, CWE, and ASVS identifiers |
+| `tools/` | The validator and the script that refreshes the pinned data |
 
 ## Identifiers
 
@@ -143,7 +145,7 @@ A shared modifier records its condition, direction, what it affects (likelihood 
 | `internal-network-only` | Lowers | Likelihood | Minor |
 
 - A finding references shared modifiers by ID and may add a note where the usual effect does not hold. For example, `requires-admin-privileges` matters less when a tenant administrator can reach other tenants.
-- A finding may define its own modifiers. Move one to the library once three findings need it.
+- A finding may define its own modifiers, each with an ID that completed examples can refer to. Move one to the library once three findings need it.
 - Modifiers are judged, not added up. A condition already in the baseline assumptions must not be counted again.
 
 ## Affected functionality
@@ -188,7 +190,7 @@ OpenCRE is the hub. A finding stores a small number of hand-chosen mappings, and
 | Standard | How it is mapped | Meaning |
 | --- | --- | --- |
 | OpenCRE | Direct, required | Requirement the finding violates |
-| CWE | Direct, one primary entry | The weakness; marked exact, broader, or narrower |
+| CWE | Direct, one primary entry | The weakness; marked exact, broader, or narrower, with a note unless exact |
 | ASVS 5.0 | Direct for now; derived once available in OpenCRE | Requirement the finding violates |
 | WSTG | Derived | How to test for it |
 | OWASP Top 10 2025, API Top 10 2023 | Direct until available in OpenCRE | Category |
@@ -239,9 +241,10 @@ baseline_risk:
 modifiers:
   - id: reachable-without-authentication
   - id: requires-admin-privileges
-  - condition: The database account can run operating system commands.
+  - id: database-runs-commands
+    condition: The database account can run operating system commands.
     direction: raises
-    affects: impact
+    affects: [impact]
     strength: major
     reason: Injection can lead to control of the database host.
 mappings:
@@ -294,7 +297,7 @@ Client and organization names need human review. A public blocklist would reveal
 
 ## Site
 
-A static GitHub Pages site will offer search, filters, and a page for each finding, with buttons to copy each section. Drafts carry a visible badge. A custom editor is deferred because JSON Schema already provides validation in common editors.
+A static GitHub Pages site will offer search, filters, and a page for each finding, with buttons to copy each section. Drafts carry a visible badge. A custom editor is deferred. Common editors can apply the JSON Schemas to the YAML files, and the validator checks the Markdown files from the command line.
 
 ## Pilot
 
