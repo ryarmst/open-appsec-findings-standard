@@ -1,0 +1,7 @@
+id: exposes-sensitive-data
+title: Exposes Sensitive Data
+condition: The issue exposes credentials, regulated data, or other data that would cause serious harm if disclosed.
+direction: raises
+affects: [impact]
+strength: major
+reason: Disclosure can cause direct harm and cannot be undone.

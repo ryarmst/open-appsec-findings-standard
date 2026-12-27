@@ -1,0 +1,7 @@
+id: affects-admin-users
+title: Affects Administrators
+condition: The issue affects administrative users or administrative functions.
+direction: raises
+affects: [impact]
+strength: major
+reason: Administrators can reach more data and more powerful functions than other users.

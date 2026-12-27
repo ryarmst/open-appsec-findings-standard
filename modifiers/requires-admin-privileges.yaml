@@ -1,0 +1,7 @@
+id: requires-admin-privileges
+title: Requires Administrative Privileges
+condition: An attacker must already hold administrative privileges.
+direction: lowers
+affects: [likelihood]
+strength: major
+reason: Few people hold these privileges, and they can often cause the same harm by permitted means.

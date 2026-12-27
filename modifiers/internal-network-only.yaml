@@ -1,0 +1,7 @@
+id: internal-network-only
+title: Reachable Only From an Internal Network
+condition: The affected item can be reached only from a restricted internal network.
+direction: lowers
+affects: [likelihood]
+strength: minor
+reason: An attacker first needs a position on that network.

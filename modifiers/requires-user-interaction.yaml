@@ -1,0 +1,7 @@
+id: requires-user-interaction
+title: Requires User Interaction
+condition: A victim must take an action, such as opening a link.
+direction: lowers
+affects: [likelihood]
+strength: minor
+reason: The attack fails if the victim does not act.
