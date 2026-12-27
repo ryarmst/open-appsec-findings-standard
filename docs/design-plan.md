@@ -1,6 +1,6 @@
 # Open AppSec Findings Standard: design plan
 
-Status: **revision 2, proposed for owner review**. No schema, finding, or site has been built yet.
+Status: **revision 3, with owner decisions included**. No schema, finding, or site has been built yet.
 
 ## Purpose
 
@@ -50,7 +50,7 @@ Structured fields are YAML at the top of the file. Prose fields are Markdown sec
 | Modifiers | YAML | Yes | No | Conditions that change the rating |
 | Mappings | YAML | Yes | Optional | CRE, CWE, and others |
 | References | YAML | No | Yes | Further reading |
-| Learning | YAML | No | Optional | Curriculum modules with examples and exercises |
+| Learning | YAML | No | Optional | Permanent IDs of curriculum modules with examples and exercises |
 | Scope | Prose | Yes | No | What belongs here and what belongs elsewhere |
 | Summary | Prose | Yes | Yes | One or two plain-text sentences |
 | Background | Prose | Yes | Yes | The issue, why it matters, and its potential impact |
@@ -189,10 +189,12 @@ OpenCRE is the hub. A finding stores a small number of hand-chosen mappings, and
 | --- | --- | --- |
 | OpenCRE | Direct, required | Requirement the finding violates |
 | CWE | Direct, one primary entry | The weakness; marked exact, broader, or narrower |
-| ASVS 5.0 | Derived once available in OpenCRE | Requirement the finding violates |
+| ASVS 5.0 | Direct for now; derived once available in OpenCRE | Requirement the finding violates |
 | WSTG | Derived | How to test for it |
 | OWASP Top 10 2025, API Top 10 2023 | Direct until available in OpenCRE | Category |
 | Older editions and other standards | Derived | Shown for reference |
+
+Direct ASVS 5.0 mappings are temporary. When OpenCRE publishes its own, compare the two, resolve any differences, and remove the direct entries that are no longer needed.
 
 If a derived set is too broad, a finding can pin the exact item. If nothing fits a required mapping, the finding says so and gives a reason.
 
@@ -245,6 +247,7 @@ modifiers:
 mappings:
   cre: ["732-873"]
   cwe: {id: 89, fit: exact}
+  asvs_5_0: ["1.2.4"]
   owasp_top10_2025: [A05]
 ---
 
@@ -275,7 +278,7 @@ Every pull request is checked for:
 - duplicate IDs, titles, and aliases
 - links to findings, concepts, modifiers, or item types that do not exist
 - parent loops
-- unknown CRE and CWE identifiers, and CRE/CWE pairs that OpenCRE does not link (warning)
+- unknown CRE, CWE, and ASVS 5.0 identifiers, and CRE/CWE pairs that OpenCRE does not link (warning)
 - likely secrets
 - broken reference links (reported separately; does not block a merge)
 
@@ -310,16 +313,8 @@ Eight draft findings, each with a fictional completed example:
 
 ## Sequence
 
-1. Approve this plan.
-2. Write the schemas and validator.
-3. Write the pilot findings with the concepts and modifiers they need, then correct the schemas.
-4. Agree the list of the first 100 findings, then write them in batches.
-5. Build the exports and site.
-6. Review, publish, and tag the first release.
-
-## Open questions
-
-1. Is Exposure the right name for the new kind?
-2. Should a finding's overall risk always equal its highest group?
-3. How will curriculum modules be identified? Learning links need IDs that do not change.
-4. Will OpenCRE publish ASVS 5.0 mappings before the first release, or is a temporary direct mapping needed?
+1. Write the schemas and validator.
+2. Write the pilot findings with the concepts and modifiers they need, then correct the schemas.
+3. Agree the list of the first 100 findings, then write them in batches.
+4. Build the exports and site.
+5. Review, publish, and tag the first release.
