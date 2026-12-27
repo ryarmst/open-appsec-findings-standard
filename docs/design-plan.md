@@ -1,111 +1,325 @@
-# Open AppSec Findings Standard — design plan
+# Open AppSec Findings Standard: design plan
 
-Status: **proposed for owner review**. This document is the first deliverable. Schemas, definitions, the editor, and the public site follow after the design is reviewed.
+Status: **revision 2, proposed for owner review**. No schema, finding, or site has been built yet.
 
-## Purpose and boundaries
+## Purpose
 
-The catalog defines reusable application security findings for test reports. A **definition** describes an issue in general terms. An **instance** records what happened in a particular application and may contain sensitive evidence. The public catalog and site contain definitions only. Instance examples must be synthetic.
+This project gives consultants and internal testers a shared set of application security findings for their reports. It has two parts:
 
-Prefer one root cause per definition. Use parent and child relationships when a broader report title and more precise failures are both useful. A root may have no parent and a leaf may have no child. Parent entries may be reportable.
+- **The standard:** unique finding names, descriptions, and mappings.
+- **The templates:** report-ready text and structures that a tester completes for an engagement.
 
-The first taxonomy example is Broken Object Property Level Authorization (BOPLA). Its working children are **Improper Authorization to Read Object Properties** and **Improper Authorization to Modify Object Properties**. An assessor may report the two children separately or one parent finding that describes both behaviors. The same evidence should not be counted three times. These titles are working choices; final wording is an editorial decision.
+The first release covers web pages, web APIs, and the server-side components behind them. The target is 100 or more findings, including findings that carry risk without being vulnerabilities.
 
-## Decisions already made
+The project does not explain how to test (the OWASP WSTG does that), track remediation, or store engagement data. Every completed example is fictional.
 
-| Decision | Initial rule |
+## Repository contents
+
+| Folder | Contents |
 | --- | --- |
-| Catalog IDs | Opaque sequential IDs such as OAFS-0001; never encode category in the ID or reuse an ID. |
-| Authoring format | One JSON file per finding, named by stable ID. JSON Schema validates each file. |
-| Draft visibility | The reference site lists drafts with a prominent Draft badge. |
-| Web editing | Save validates and writes a local draft JSON file. Commit and publication are separate steps. |
-| Hierarchy | BOPLA has a reportable parent and separate read and write child definitions. |
+| `findings/` | One Markdown file per finding |
+| `concepts/` | Reusable explanations of technologies such as CORS or CSP |
+| `modifiers/` | Reusable conditions that raise or lower risk |
+| `item-types/` | Structures for describing affected functionality |
+| `examples/` | Fictional completed findings |
+| `schema/` | JSON Schemas for all of the above |
 
-The existing local schema draft is exploratory. This plan does not approve its exact fields or mappings.
+## Identifiers
 
-## Definition contract
+- IDs are opaque and permanent: `OAFS-0001`. They carry no category or year because both can become wrong. An ID is never reused.
+- File names add a readable slug: `findings/OAFS-0001-sql-injection.md`. Only the ID is authoritative, so a title change does not break links.
+- Contributors submit files as `OAFS-XXXX`. The number is assigned at merge, which prevents collisions between open pull requests.
+- Concepts, modifiers, and item types use slugs as IDs, such as `requires-admin-privileges`.
 
-Proposed canonical file: findings/OAFS-0001.json. File name and ID must match. The definition contains:
+## Finding fields
 
-1. Schema version, immutable ID, definition version, and status (draft, published, deprecated, or withdrawn).
-2. Title, true synonym aliases, and a concise root-cause statement.
-3. Background: what the issue is, why it matters, and potential impact. General claims belong here; application-specific claims belong in instances.
-4. Recommendations: durable controls expressed independently of one product or engagement.
-5. Reciprocal parents and children, referencing stable catalog IDs.
-6. Mappings: standard, edition/version, identifier, relationship to this definition, rationale, and canonical URL. Supported systems initially include CWE, OpenCRE, OWASP ASVS, OWASP WSTG, OWASP Top 10, and OWASP API Security Top 10. Mappings are reviewed assertions, not keyword matches.
-7. References: title, live URL, check date, archive status, and exact Wayback URL when available. Curriculum links use stable module or lesson identifiers when approved.
-8. Risk escalators and deescalators: each has a stable local key, an observable condition, why it changes risk, and whether it affects likelihood, impact, or both. Definitions do not impose a universal severity.
-9. Optional lifecycle links such as replacements for deprecated or withdrawn entries.
+Structured fields are YAML at the top of the file. Prose fields are Markdown sections with fixed headings.
 
-Mapping relationship labels must make direction explicit. Proposed values are exact, external_broader, external_narrower, and related: “broader” means the external standard covers more than this finding. A WSTG test or ASVS requirement may be related without being equivalent to a root cause. For example, [OWASP API3:2023](https://api-security.owasp.org/editions/2023/en/0xa3-broken-object-property-level-authorization/) covers read and write property authorization, while [CWE-915](https://cwe.mitre.org/data/definitions/915.html) describes dynamically controlled attribute modification. The precise relationship of each sample mapping will be reviewed before publication.
+| Field | Form | Required | In report | Purpose |
+| --- | --- | --- | --- | --- |
+| ID | YAML | Yes | Optional | Permanent identifier |
+| Title | YAML | Yes | Yes | Unique standard name |
+| Aliases | YAML | No | No | True synonyms only; unique across all titles and aliases |
+| Kind | YAML | Yes | Optional | What sort of finding this is |
+| Applies to | YAML | Yes | No | Where the finding occurs |
+| Status, revision | YAML | Yes | No | Draft, published, or deprecated; whole-number revision |
+| Parent, related | YAML | No | No | At most one parent; any number of related findings |
+| Concepts | YAML | No | Optional | Shared explanations to include |
+| Item types | YAML | Yes | Yes | Structures suited to this finding |
+| Baseline risk | YAML | Yes | No | Starting rating and its assumptions |
+| Modifiers | YAML | Yes | No | Conditions that change the rating |
+| Mappings | YAML | Yes | Optional | CRE, CWE, and others |
+| References | YAML | No | Yes | Further reading |
+| Learning | YAML | No | Optional | Curriculum modules with examples and exercises |
+| Scope | Prose | Yes | No | What belongs here and what belongs elsewhere |
+| Summary | Prose | Yes | Yes | One or two plain-text sentences |
+| Background | Prose | Yes | Yes | The issue, why it matters, and its potential impact |
+| Technical Details | Prose | Yes | Yes | Fill-in text for what the tester observed |
+| Recommendation | Prose | Yes | Yes | Generic fix; the first sentence must stand alone |
+| Reporting Guidance | Prose | No | No | Notes on rating, false positives, and wording |
 
-An alias must have substantially the same meaning as the title. A mechanism such as “mass assignment” is not automatically an alias for every property modification authorization failure.
+Potential impact sits in Background and stays general. Impact on the tested application belongs in Technical Details and in the risk rationale.
 
-## Instance contract
+### Scope
 
-Proposed instance files are report data, not public catalog data. The instance schema requires:
+Scope tells a tester whether they have the right finding. For SQL Injection:
 
-- Instance ID and status, plus the exact definition ID **and definition version** used.
-- Affected functionality, observed and expected behavior, technical details, reproduction steps, and evidence references.
-- A contextual recommendation and a risk assessment with rating, methodology, rationale, and the IDs of applicable escalators or deescalators.
-- Optional verification or remediation state and dates.
+> **Includes:** untrusted input that changes the structure of a SQL query, including through an ORM or stored procedure.
+>
+> **Excludes:** NoSQL injection; database errors shown to users with no injection; excess database privileges (see Overprivileged Database Principal).
 
-The definition schema remains independent of a particular risk methodology. Instances can use an engagement’s methodology but must explain how observed context supports the rating. Sensitive payloads, credentials, internal URLs, and screenshots stay outside the public catalog.
+### Kind
 
-## Validation and release gates
+Use the first description that fits.
 
-Use JSON Schema Draft 2020-12 for definition and instance shape, plus catalog-wide checks that JSON Schema alone cannot express:
+| Kind | Meaning | Example |
+| --- | --- | --- |
+| Vulnerability | Can be exploited as it stands | SQL injection |
+| Weakness | A flaw that could become a vulnerability if conditions change | End-of-life component with no known exploitable issue |
+| Missing defense | No flaw, but an expected protective layer is absent | No CSP |
+| Exposure | Works as configured, but grants more access, data, or attack surface than needed | Overprivileged database principal |
+| Observation | Worth reporting, with little or no direct risk | Outdated security contact details |
 
-- Reject duplicate JSON keys, duplicate or mismatched IDs, malformed versions, invalid status transitions, and unknown relationship targets.
-- Require reciprocal parent/child links; reject self-links and cycles.
-- Reject duplicate titles or aliases after case folding, except explicitly documented overlap.
-- Ensure modifier keys are unique within a definition and instance references point to existing keys.
-- Require mapping edition/version, rationale, and a valid identifier shape for each supported standard. Verify selected identifiers against pinned source data or primary pages before calling a mapping reviewed.
-- Require an archive URL when archive status is available; keep failures visible rather than inventing snapshots.
-- Validate every instance fixture against its pinned definition ID and version.
-- Build the public site only after validation and a scan for organization names, secrets, and engagement-specific data.
+Kind never sets the risk. An exposure can rate higher than a vulnerability.
 
-Schema changes and definition changes are versioned separately. Published IDs remain resolvable after deprecation or withdrawal. A changed root-cause boundary requires a new definition version and may require a new ID if it becomes a different concept.
+### Applies to
 
-## Editing workflow
+The value describes **the affected item, not the whole application**. One application often has several.
 
-The repository is the source of truth. Both people and language models edit the same JSON files and run the same validator.
+| Value | Test |
+| --- | --- |
+| `web-page` | A browser is meant to render the response as a document |
+| `web-api` | A program is meant to consume the response as data |
+| `server` | The issue is in backend code, configuration, data stores, or components |
 
-The local web editor will show one finding at a time, with field-specific controls for background, recommendations, mappings, references, relationships, and risk modifiers. It will show validation errors next to the relevant field, offer a diff preview, and save atomically to the working tree. It will not commit, push, or publish when Save is clicked. Local history and Git review provide a recovery path.
+Mobile, desktop, and other areas can be added later. A finding may list several values.
 
-A command-line validator and site builder will support model-authored changes and CI. Model-proposed mappings and reference claims remain unapproved until a person reviews them. The editor should distinguish a saved draft from a published definition.
+When the fix changes with the context, write separate findings. CSP is the model case:
 
-## First sample set
+| Finding | Applies to | Recommendation | ASVS 5.0 |
+| --- | --- | --- | --- |
+| Web Page Missing Content Security Policy | `web-page` | A policy that restricts scripts and other content | 3.4.3 |
+| API Response Missing Browser Rendering Protection | `web-api` | CSP `sandbox`, attachment disposition, or request context checks | 3.2.1 |
 
-Build four **draft** definitions after this plan is reviewed:
+## When to split a finding
 
-1. Reportable BOPLA parent.
-2. Improper Authorization to Read Object Properties.
-3. Improper Authorization to Modify Object Properties.
-4. SQL Injection, to test that the schema and site work beyond one hierarchy.
+Split when at least two of these differ: **fix, test method, typical risk**.
 
-The BOPLA samples exercise reciprocal relationships and a choice between parent and child reporting. SQL Injection exercises a separate root cause and mappings such as CWE-89 and [OWASP Top 10 A05:2025 Injection](https://top10.owasp.org/2025/A05_2025-Injection/). These are proposed mapping candidates, not approved equivalences. Sample report instances will be fictional and kept out of the public site.
+| Case | Result |
+| --- | --- |
+| SQL injection in login and in search | One finding, two affected items |
+| SQL injection on MySQL and on SQL Server | One finding |
+| Reading and modifying unauthorized object properties | Split; fix and test differ |
+| Reflected and stored XSS | Split; test and risk differ |
+| Missing CSP on a page and on an API | Split; fix and risk differ |
 
-## Public reference site
+A finding has at most one parent, which names the flaw. Delivery routes, themes, and consequences are related links. Stored XSS through an SVG upload has an XSS parent and a related link to file upload. Links are stored on one side only and the reverse links are generated.
 
-Build a static site from validated definitions for GitHub Pages. It will provide a short project description, searchable list, and a page per definition. Search covers ID, title, aliases, and mapped identifiers. Filters cover status and standard. Each page shows definition version, status, background, recommendations, relationships, mappings, references, risk modifiers, and curriculum links. Drafts show a clear Draft badge.
+A tester reports either the parent or its children for the same evidence, never both.
 
-The generated catalog JSON is downloadable. The build escapes all definition text and verifies link schemes so a definition cannot inject site markup or script. No instance files or private source documents are copied into the site.
+## Concepts
 
-The proposed publication flow is: edit JSON → validate catalog → build static site → review diff → commit → deploy GitHub Pages from the repository. GitHub Pages settings require repository administration. The current repository and Pages URL were not publicly visible during planning; deployment will be verified after the site is built. [GitHub documents branch publishing and custom workflow options](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+A concept explains a technology once: what it is, how it works, what can go wrong, and the security implications. A CORS concept can then serve every CORS finding. The finding's own Background covers only the specific issue.
+
+Exports can place concept text before Background, link to it, or omit it.
+
+## Risk
+
+### Baseline
+
+Each finding has one baseline rating (Critical, High, Medium, Low, or Informational) and the assumptions behind it. It is a starting point, not a verdict. Testers may use any risk methodology for the final rating.
+
+### Modifier library
+
+A shared modifier records its condition, direction, what it affects (likelihood or impact), its strength (minor or major), and the reason.
+
+| Modifier | Direction | Affects | Strength |
+| --- | --- | --- | --- |
+| `affects-admin-users` | Raises | Impact | Major |
+| `requires-admin-privileges` | Lowers | Likelihood | Major |
+| `reachable-without-authentication` | Raises | Likelihood | Major |
+| `requires-user-interaction` | Lowers | Likelihood | Minor |
+| `crosses-tenant-boundary` | Raises | Impact | Major |
+| `internal-network-only` | Lowers | Likelihood | Minor |
+
+- A finding references shared modifiers by ID and may add a note where the usual effect does not hold. For example, `requires-admin-privileges` matters less when a tenant administrator can reach other tenants.
+- A finding may define its own modifiers. Move one to the library once three findings need it.
+- Modifiers are judged, not added up. A condition already in the baseline assumptions must not be counted again.
+
+## Affected functionality
+
+### Item types
+
+| Type | Columns |
+| --- | --- |
+| HTTP endpoint | Method, path, parameter, role |
+| GraphQL operation | Operation, field, role |
+| UI function | Page, action, role |
+| Cookie or header | Name, where set, current value |
+| Component | Name, version, location |
+| Principal | Name, system, privileges held, privileges needed |
+| Host or service | Host, port, protocol |
+| Code location | Repository, file, line, commit |
+
+### Arrangements
+
+- **Single item:** one affected location.
+- **Set:** many items with the same problem, such as every endpoint missing an access check. Show evidence for a representative few and list the rest in a table.
+- **Workflow:** ordered steps, with the step where the control fails marked. Use this when no single request shows the problem.
+
+### Items with different risk
+
+Use **one finding with risk groups**. Each group holds items that share a rating, and has its own rationale and modifiers. The finding's overall risk is that of its highest group. Example for missing function-level authorization:
+
+| Group | Risk | Items | Rationale |
+| --- | --- | --- | --- |
+| A | High | `POST /admin/users`, `DELETE /admin/users/{id}` | Any user can create or delete accounts |
+| B | Medium | `GET /reports/{id}` | Exposes internal business data |
+| C | Low | `GET /admin/theme` | Reveals display settings only |
+
+This keeps one cause and one recommendation together, avoids repeating text, and stops low-risk items from inheriting a high rating.
+
+Report separate findings instead when the fixes differ, or when different teams must track them separately. Exports can produce one ticket per group for trackers that allow only one rating. As groups are fixed, the overall risk falls to the highest group still open.
+
+## Mappings
+
+OpenCRE is the hub. A finding stores a small number of hand-chosen mappings, and the build derives the rest from a pinned copy of OpenCRE data.
+
+| Standard | How it is mapped | Meaning |
+| --- | --- | --- |
+| OpenCRE | Direct, required | Requirement the finding violates |
+| CWE | Direct, one primary entry | The weakness; marked exact, broader, or narrower |
+| ASVS 5.0 | Derived once available in OpenCRE | Requirement the finding violates |
+| WSTG | Derived | How to test for it |
+| OWASP Top 10 2025, API Top 10 2023 | Direct until available in OpenCRE | Category |
+| Older editions and other standards | Derived | Shown for reference |
+
+If a derived set is too broad, a finding can pin the exact item. If nothing fits a required mapping, the finding says so and gives a reason.
+
+### Why CWE stays direct
+
+OpenCRE links to CWE well enough to check a mapping but not to replace it. A check on 2026-12-27 looked up 56 CWE identifiers common in application security reports:
+
+- 52 had at least one CRE. Eight of those had exactly one; the rest had between two and 20.
+- CWE-693 and CWE-1395 (vulnerable third-party component) had none. CWE-16 and CWE-840 were not found.
+- Automatic links add noise. CRE `042-550` (mass assignment) links to CWE-915, but also to CWE-1321 (prototype pollution).
+
+One CWE per finding costs little and gives report readers and trackers an exact answer. The validator warns when a finding's CWE and CRE are not linked in OpenCRE. Each warning is either a mapping mistake or a gap to report to OpenCRE.
+
+## Formatting
+
+Markdown is the source and HTML is the output.
+
+- **Allowed:** paragraphs, lists, links, code, simple tables, bold, and italic.
+- **Not allowed:** raw HTML. Payloads always appear as text.
+- **Plain text only:** title and summary.
+- **Placeholders:** `{{affected_endpoint}}`. HTML output highlights them so they are not missed.
+- **Exports:** JSON, clean HTML, and HTML with inline styles for editors that remove CSS classes.
+
+## Example source file
+
+Prose is shortened and mappings are not yet reviewed.
+
+```markdown
+---
+id: OAFS-0004
+title: SQL Injection
+aliases: [SQLi]
+kind: vulnerability
+applies_to: [web-page, web-api, server]
+status: draft
+revision: 1
+related: [OAFS-0005]
+item_types: [http-endpoint, code-location]
+baseline_risk:
+  rating: high
+  assumptions: An authenticated, non-administrative user can read data they should not see.
+modifiers:
+  - id: reachable-without-authentication
+  - id: requires-admin-privileges
+  - condition: The database account can run operating system commands.
+    direction: raises
+    affects: impact
+    strength: major
+    reason: Injection can lead to control of the database host.
+mappings:
+  cre: ["732-873"]
+  cwe: {id: 89, fit: exact}
+  owasp_top10_2025: [A05]
+---
+
+## Scope
+## Summary
+## Background
+
+## Technical Details
+
+The `{{parameter}}` parameter of `{{affected_endpoint}}` was included in a SQL query without parameterization.
+
+## Recommendation
+
+Use parameterized queries for all database access.
+
+## Reporting Guidance
+```
+
+## Versions
+
+Each finding has a whole-number revision that increases when its published meaning or text changes. The catalog has dated releases, so earlier text stays available. If a finding's scope changes enough that old reports would be misread, deprecate it and create a new ID.
+
+## Validation
+
+Every pull request is checked for:
+
+- schema errors, missing headings, and disallowed formatting
+- duplicate IDs, titles, and aliases
+- links to findings, concepts, modifiers, or item types that do not exist
+- parent loops
+- unknown CRE and CWE identifiers, and CRE/CWE pairs that OpenCRE does not link (warning)
+- likely secrets
+- broken reference links (reported separately; does not block a merge)
+
+Client and organization names need human review. A public blocklist would reveal the names it is meant to protect.
+
+## Contributions and license
+
+- Content is CC0 and code is MIT-0. Neither requires attribution.
+- All text must be new. Contributors confirm that it is their own and does not come from an employer or client.
+- Link to standards by ID and do not copy their text. ASVS, for example, is share-alike.
+- Text and mappings written by a language model stay in draft until a person reviews them.
+- The project owner approves every published finding.
+
+## Site
+
+A static GitHub Pages site will offer search, filters, and a page for each finding, with buttons to copy each section. Drafts carry a visible badge. A custom editor is deferred because JSON Schema already provides validation in common editors.
+
+## Pilot
+
+Eight draft findings, each with a fictional completed example:
+
+| Finding | What it tests |
+| --- | --- |
+| Broken Object Property Level Authorization (parent) | Hierarchy and risk groups |
+| Improper Authorization to Read Object Properties | Child finding |
+| Improper Authorization to Modify Object Properties | Child finding and workflow |
+| SQL Injection | Common vulnerability |
+| Overprivileged Database Principal | Exposure and principal item type |
+| Session Cookie Missing HttpOnly Attribute | Cookie item type and shared concept |
+| Web Page Missing Content Security Policy | Missing defense and context split |
+| API Response Missing Browser Rendering Protection | Context split |
 
 ## Sequence
 
-1. **Plan:** push this document and a minimal repository description to GitHub. Review open design choices before code implementation.
-2. **Contracts:** finalize both schemas, identifier registry, editorial policy, and cross-document validator.
-3. **Samples:** write and validate the four draft definitions and synthetic instance fixtures.
-4. **Editor:** implement local JSON editing with validation, atomic save, and diff preview.
-5. **Site:** generate and test the searchable static reference; configure and verify GitHub Pages.
-6. **Release:** approve initial definitions, mappings, license, and public presentation; then mark selected definitions Published.
+1. Approve this plan.
+2. Write the schemas and validator.
+3. Write the pilot findings with the concepts and modifiers they need, then correct the schemas.
+4. Agree the list of the first 100 findings, then write them in batches.
+5. Build the exports and site.
+6. Review, publish, and tag the first release.
 
-## Open choices for owner review
+## Open questions
 
-1. Confirm the proposed mapping relationship direction and whether a separate overlaps relationship is needed.
-2. Decide whether a definition’s version uses semantic versioning and which changes require a major increment.
-3. Decide whether the instance schema should prescribe a default risk rating vocabulary or remain methodology-neutral.
-4. Decide whether the four sample boundaries and working titles are suitable, and whether the parent BOPLA instance needs explicit read/write observation fields.
-5. Choose the repository and site license before the first public release.
+1. Is Exposure the right name for the new kind?
+2. Should a finding's overall risk always equal its highest group?
+3. How will curriculum modules be identified? Learning links need IDs that do not change.
+4. Will OpenCRE publish ASVS 5.0 mappings before the first release, or is a temporary direct mapping needed?
