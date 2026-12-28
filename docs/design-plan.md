@@ -80,15 +80,17 @@ Scope tells a tester whether they have the right finding. For SQL Injection:
 
 ### Kind
 
-Use the first description that fits.
+Ask these questions in order and use the first that fits.
 
-| Kind | Meaning | Example |
+| Kind | Question | Examples |
 | --- | --- | --- |
-| Vulnerability | Can be exploited as it stands | SQL injection |
-| Weakness | A flaw that could become a vulnerability if conditions change | CORS policy that trusts any subdomain |
-| Missing defense | No flaw, but an expected protective layer is absent | No CSP |
-| Exposure | Works as configured, but grants more access, data, or attack surface than needed | Overprivileged database account |
-| Advisory | Worth reporting, with little or no direct risk | Outdated security contact details |
+| Vulnerability | Can it be exploited as it stands? This includes a missing primary control. | SQL injection; no authentication on a sensitive function; no protection against request forgery |
+| Exposure | Does it work as configured, but grant more access, data, or attack surface than needed? | Overprivileged database account; sensitive data in a URL |
+| Missing defense | Is a layer that limits harm or supports another control absent? | No CSP; no session inactivity timeout; no HttpOnly attribute |
+| Weakness | Is a function or control present, but flawed, incomplete, or outdated? | A CSP that allows inline scripts; a token with too little entropy; sign-out that does not revoke the session |
+| Advisory | Is it worth reporting, with little or no direct risk? | Outdated security contact details |
+
+To tell a missing defense from a weakness, ask whether the control exists at all. A page without a CSP has a missing defense. A CSP without `base-uri` is a weakness, because the policy exists and is incomplete. The word "Missing" in a title does not decide the kind.
 
 Kind never sets the risk. An exposure can rate higher than a vulnerability.
 

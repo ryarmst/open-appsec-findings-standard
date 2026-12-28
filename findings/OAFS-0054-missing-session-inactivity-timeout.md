@@ -1,7 +1,7 @@
 ---
 id: OAFS-0054
 title: Missing Session Inactivity Timeout
-kind: weakness
+kind: missing-defense
 type: session-management
 targets: [authScheme, interaction]
 status: draft

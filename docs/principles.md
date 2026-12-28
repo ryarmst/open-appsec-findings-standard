@@ -14,7 +14,7 @@ These are the goals and rules behind the project's decisions. When a new case is
 1. **Testing never finds every flaw.** A defense that seems unnecessary today may be the only thing that limits a flaw nobody has found. Report missing and overly broad defenses even when no way to exploit them is known.
 2. **Conditions change the risk, not whether to report.** Public data, a protective cookie setting, or a sound origin check lowers the rating. It does not remove the finding.
 3. **Broad by purpose is not a finding.** A wildcard origin on public fonts is correct.
-4. **Not every finding is a vulnerability.** Weaknesses, missing defenses, excess access, and advisories belong here too.
+4. **Not every finding is a vulnerability.** Weaknesses, missing defenses, excess access, and advisories belong here too. A control that is absent is a missing defense, or a vulnerability if its absence can be exploited directly. A control that is present but flawed is a weakness.
 5. **Each missing layer counts.** A second layer that would limit a failed control is its own finding when it is absent. For example, a shared database account for all tenants is reportable even if every access check works. So is a code with too little entropy, even if guessing it is not practical.
 
 ## How findings are organized

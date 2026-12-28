@@ -1,7 +1,7 @@
 ---
 id: OAFS-0055
 title: Missing Absolute Session Lifetime
-kind: weakness
+kind: missing-defense
 type: session-management
 targets: [authScheme, interaction]
 status: draft

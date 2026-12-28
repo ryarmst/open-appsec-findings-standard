@@ -32,12 +32,12 @@ These findings are about separation and least privilege, which limit harm when a
   - **Encryption Key Shared Across Tenants** (planned, missing defense, ASVS 8.4): One key protects the data of every tenant, so a leaked key exposes all of them.
   - **Cached Data Not Separated by Tenant** (planned, vulnerability, ASVS 8.4): The cache key does not include the tenant, so one tenant can receive data cached for another.
   - **Missing Resource Limits per Tenant** (planned, missing defense, ASVS 8.4): No limit applies to each tenant, so one can make the service unavailable to the others.
-- **Separate Applications or Tenants Share an Origin** (planned, weakness, ASVS 3.5): Content that should be separate is served from one origin, so the same-origin policy does not keep it apart.
-- **Separate Applications or Tenants Share a Site** (planned, weakness, ASVS 3.5): Origins differ, but share a registrable domain. Browsers treat them as the same site, so SameSite cookies give no protection between them.
+- **Separate Applications or Tenants Share an Origin** (planned, missing defense, ASVS 3.5): Content that should be separate is served from one origin, so the same-origin policy does not keep it apart.
+- **Separate Applications or Tenants Share a Site** (planned, missing defense, ASVS 3.5): Origins differ, but share a registrable domain. Browsers treat them as the same site, so SameSite cookies give no protection between them.
 - **Missing Egress Controls** (planned, missing defense, ASVS 13.2): Outgoing connections are not limited to the systems the application needs.
 - **Application Service Has Unnecessary Privileges** (planned, exposure, ASVS 13.2): The application process runs with more operating system or cloud privileges than it needs.
 - **Overprivileged Database Account** (OAFS-0005, v1.0, exposure, ASVS 13.2): The account that the application uses can do more than its purpose needs.
-- **Uploads Stored in Executable Location** (planned, vulnerability, ASVS 5.3): Uploaded files are stored where the server treats them as code.
+- **Uploads Stored in Executable Location** (planned, weakness, ASVS 5.3): Uploaded files are stored where the server treats them as code.
 
 ## Authentication
 
@@ -51,7 +51,7 @@ These findings are about separation and least privilege, which limit harm when a
 - **Multi-Factor Authentication Not Required** (planned, v1.0, missing defense, ASVS 6.3): A password alone gives access where the risk calls for a second factor.
 - **Multi-Factor Authentication Not Enforced on Server** (planned, v1.0, vulnerability, ASVS 6.3): The server does not check that the second factor was completed.
 - **One-Time Code Has Insufficient Entropy** (OAFS-0037, v1.0, weakness, ASVS 6.5): The code is short or generated predictably. Codes have their own minimum, because attempts can be limited.
-- **One-Time Code Attempts Not Limited** (planned, v1.0, weakness, ASVS 6.5, 6.6): The number of guesses for one code is not limited.
+- **One-Time Code Attempts Not Limited** (planned, v1.0, vulnerability, ASVS 6.5, 6.6): The number of guesses for one code is not limited.
 - **One-Time Code Not Revoked After Use** (OAFS-0040, v1.0, weakness, ASVS 6.5): A second-factor code is accepted again during its validity period.
 - **Authentication Factor Cannot Be Revoked** (planned, missing defense, ASVS 6.5): A lost or stolen factor, such as a security key, cannot be removed.
 - **Insufficient Identity Verification in Account Recovery** (planned, vulnerability, ASVS 6.4): Recovery accepts weak evidence of identity that no child describes, such as support staff accepting a date of birth.
@@ -62,7 +62,7 @@ These findings are about separation and least privilege, which limit harm when a
 - **Sensitive Account Change Without Reauthentication** (planned, v1.0, missing defense, ASVS 7.5): A session alone is enough to change the password, email address, or second factor.
 - **User Not Notified of Sensitive Account Change** (planned, missing defense, ASVS 6.3): The user is not told when sign-in details change, so a takeover goes unnoticed.
 - **OAuth Redirect URI Not Strictly Validated** (planned, v1.0, vulnerability, ASVS 10.4): The server accepts more destinations for codes or tokens than the client registered.
-- **OAuth Client Missing Request Forgery Protection** (planned, missing defense, ASVS 10.2): The client does not check that a sign-in response belongs to a request it started.
+- **OAuth Client Missing Request Forgery Protection** (planned, vulnerability, ASVS 10.2): The client does not check that a sign-in response belongs to a request it started.
 - **OAuth Client Granted Unnecessary Scopes** (planned, exposure, ASVS 10.2, 10.4): A client receives more access than its purpose needs.
 - **Deprecated OAuth Flow Enabled** (planned, weakness, ASVS 10.4): The server still offers a flow that exposes tokens or passwords by design.
 - **Federated Account Matched on Unverified Attribute** (planned, vulnerability, ASVS 6.8): Accounts are matched on a value that another identity provider can also claim.
@@ -91,8 +91,8 @@ These findings are about separation and least privilege, which limit harm when a
 - **Session Not Revoked on Logout** (OAFS-0032, v1.0, weakness, ASVS 7.4): The server does not revoke the session when the user signs out.
 - **Other Sessions Not Revoked After Credential Change** (OAFS-0053, v1.0, weakness, ASVS 7.4): Existing sessions continue after the password or second factor changes.
 - **Sessions Not Revoked When Account Is Disabled** (planned, weakness, ASVS 7.4): A disabled or deleted account can still be used until its sessions expire.
-- **Missing Session Inactivity Timeout** (OAFS-0054, v1.0, weakness, ASVS 7.3): An unused session does not end.
-- **Missing Absolute Session Lifetime** (OAFS-0055, v1.0, weakness, ASVS 7.3): A session that stays in use never ends.
+- **Missing Session Inactivity Timeout** (OAFS-0054, v1.0, missing defense, ASVS 7.3): An unused session does not end.
+- **Missing Absolute Session Lifetime** (OAFS-0055, v1.0, missing defense, ASVS 7.3): A session that stays in use never ends.
 - **Users Cannot View or Revoke Active Sessions** (OAFS-0056, v1.0, missing defense, ASVS 7.5): A user who suspects misuse has no way to see or stop other sessions.
 - **Administrators Cannot Revoke User Sessions** (planned, missing defense, ASVS 7.4): There is no way to end the sessions of one user or of all users during an incident.
 
@@ -126,14 +126,14 @@ These findings are about separation and least privilege, which limit harm when a
 
 These findings are reported even if no injection flaw is known. Strict validation limits flaws that have not been found.
 
-- **Input Not Validated Against Expected Format** (planned, weakness, ASVS 2.2): Data with a defined format, such as an email address, is accepted when it does not follow it or when it uses risky parts of the standard.
-- **Markup Accepted in Plain Text Field** (planned, weakness, ASVS 2.2): A field such as a username accepts scripts or markup, even if no page currently runs it.
+- **Input Not Validated Against Expected Format** (planned, missing defense, ASVS 2.2): Data with a defined format, such as an email address, is accepted when it does not follow it or when it uses risky parts of the standard.
+- **Markup Accepted in Plain Text Field** (planned, missing defense, ASVS 2.2): A field such as a username accepts scripts or markup, even if no page currently runs it.
 - **Input Validated Only in Browser** (planned, v1.0, weakness, ASVS 2.2): The server does not repeat the checks that the page performs.
 - **Input Changed After Validation** (planned, weakness, ASVS 1.1): A later step decodes, normalizes, or converts the input, so the checked value is not the one used. A conversion to similar characters, for example, can create a quote or path separator. *Also known as: Unicode best-fit mapping.*
 - **Validation Relies on Blocked Patterns** (planned, weakness, ASVS 2.2): The check looks for known bad input instead of allowing known good input, so variations pass.
 - **Parsers Interpret Input Differently** (planned, weakness, ASVS 1.5): Two components read the same URL, JSON, or XML in different ways, so a check in one does not hold in the other.
 - **Duplicate Parameters Handled Inconsistently** (planned, weakness, ASVS 15.3): Components pick different values when a parameter appears twice. *Also known as: HTTP parameter pollution.*
-- **Unexpected Data Type Accepted** (planned, weakness, ASVS 15.3): A value of another type, such as an array instead of text, changes the result of a comparison. *Also known as: type juggling.*
+- **Unexpected Data Type Accepted** (planned, missing defense, ASVS 15.3): A value of another type, such as an array instead of text, changes the result of a comparison. *Also known as: type juggling.*
 - **Redirection to Untrusted Target Allowed** (OAFS-0028, v1.0, vulnerability, ASVS 3.7): The application redirects the user to a destination from untrusted input without checking that it is trusted. *Also known as: open redirect.*
 - **Redirect Target Allow-List Bypass** (OAFS-0029, v1.0, vulnerability, ASVS 3.7): A check on the target exists, but it matches only part of the URL.
 - **Server Request Destination Not Restricted** (planned, v1.0, vulnerability, ASVS 1.3): The server connects to a URL from untrusted input without checking that it is allowed. *Also known as: server-side request forgery, SSRF.*
@@ -161,7 +161,7 @@ These findings are reported even if no injection flaw is known. Strict validatio
 - **JSONP Endpoint Enabled** (planned, weakness, ASVS 3.5): The endpoint returns data as a script, which avoids the same-origin policy, whatever the data is.
 - **User-Specific Data Included in Script Response** (planned, vulnerability, ASVS 3.5): A script file contains data for the signed-in user, and any origin can include it. *Also known as: cross-site script inclusion, XSSI.*
 - **Missing Cross-Origin Opener Policy** (planned, missing defense, ASVS 3.4): Another origin that opens the page keeps a reference to its window.
-- **Authenticated Resource Loadable by Other Origins** (planned, weakness, ASVS 3.5): Another origin can load a resource with the user's session and learn from the result. *Also known as: cross-site leaks.*
+- **Authenticated Resource Loadable by Other Origins** (planned, missing defense, ASVS 3.5): Another origin can load a resource with the user's session and learn from the result. *Also known as: cross-site leaks.*
 - **CORS Misconfiguration** (OAFS-0014, v1.0, vulnerability, ASVS 3.4): The policy is wrong in a way that no child describes, such as still trusting a former supplier.
   - **CORS Policy Reflects Any Origin** (OAFS-0015, v1.0, vulnerability, ASVS 3.4): The response trusts whatever origin sent the request.
   - **CORS Policy Allows Wildcard Origin** (OAFS-0016, v1.0, exposure, ASVS 3.4): Every origin may read responses that were not meant for everyone.
@@ -177,11 +177,11 @@ These findings are reported even if no injection flaw is known. Strict validatio
 
 - **Internal Details in Error Messages** (OAFS-0034, v1.0, exposure, ASVS 16.5): Errors show technical detail, such as stack traces, to the user.
 - **Software Version Disclosed** (planned, v1.0, advisory, ASVS 13.4): Responses name the exact version of a component.
-- **Sensitive Response Missing Cache Restrictions** (OAFS-0033, v1.0, weakness, ASVS 14.3): The response does not tell caches not to store it.
+- **Sensitive Response Missing Cache Restrictions** (OAFS-0033, v1.0, missing defense, ASVS 14.3): The response does not tell caches not to store it.
 - **CORS Response Missing Vary Header** (OAFS-0023, v1.0, weakness, no ASVS section): Caches are not told that the response depends on the origin.
 - **Cached Response Depends on Input Missing from Cache Key** (planned, vulnerability, no ASVS section): The response changes with a header or parameter that the cache ignores, so one request can change what others receive. *Also known as: web cache poisoning.*
 - **Cache Stores Private Response as Static File** (planned, vulnerability, ASVS 14.2): The cache decides by the address alone, and the application answers a made-up file name with a private page. *Also known as: web cache deception.*
-- **Sensitive Information in URL** (planned, v1.0, weakness, ASVS 14.2): Addresses contain secrets, and addresses are logged and shared.
+- **Sensitive Information in URL** (planned, v1.0, exposure, ASVS 14.2): Addresses contain secrets, and addresses are logged and shared.
 - **Missing Referrer Policy** (planned, missing defense, ASVS 3.4): The application does not state how much of its addresses the browser may send to other origins.
 - **Referrer Policy Shares Full URL with Other Origins** (planned, weakness, ASVS 3.4): A policy exists, but it sends the complete address.
 - **Sensitive Data in Browser Storage** (planned, exposure, ASVS 14.3): Sensitive data is kept in browser storage that no child describes, such as IndexedDB or the Cache API.
@@ -191,7 +191,7 @@ These findings are reported even if no injection flaw is known. Strict validatio
 - **Sensitive Data Shown Without Masking** (planned, exposure, ASVS 14.2): Full values are shown where a part would be enough.
 - **Sensitive Data Shared with Third Parties** (planned, exposure, ASVS 14.2): Data is sent to an outside service that does not need it, such as analytics.
 - **Sensitive Data in Logs** (planned, exposure, ASVS 16.2): Logs contain secrets or personal data.
-- **User File Metadata Not Removed** (planned, weakness, ASVS 14.2): Files shared with others still contain details such as the place a photo was taken.
+- **User File Metadata Not Removed** (planned, exposure, ASVS 14.2): Files shared with others still contain details such as the place a photo was taken.
 - **Secret Included in Client-Side Code** (planned, v1.0, vulnerability, ASVS 13.3): A key or password is sent to every visitor.
 - **Secret Stored in Source Code** (planned, v1.0, weakness, ASVS 13.3): Everyone with access to the code also has the secret.
 - **Internal Files Publicly Accessible** (planned, v1.0, vulnerability, ASVS 13.4): Files that no child describes are deployed with the application, such as logs or internal documents.
@@ -208,7 +208,7 @@ These findings are reported even if no injection flaw is known. Strict validatio
 - **Weak TLS Cipher Suite Supported** (planned, weakness, ASVS 12.1): The server still accepts weak encryption settings.
 - **Untrusted TLS Certificate** (planned, weakness, ASVS 12.2): Browsers cannot verify the certificate, for example because it has expired.
 - **TLS Certificate Not Verified by Application** (planned, vulnerability, ASVS 12.3): The application accepts any certificate when it connects to another service.
-- **Unencrypted Connection Between Internal Services** (planned, weakness, ASVS 12.3): Traffic inside the network can be read or changed.
+- **Unencrypted Connection Between Internal Services** (planned, missing defense, ASVS 12.3): Traffic inside the network can be read or changed.
 - **Weak Password Hashing** (planned, v1.0, weakness, ASVS 11.4): Passwords are stored with a fast or unsalted hash, or in a form that can be reversed.
 - **Sensitive Data Stored Without Encryption** (planned, missing defense, ASVS 14.2): Stored data can be read by anyone who obtains the files.
 - **Weak Encryption Algorithm or Mode** (planned, weakness, ASVS 11.3): Data is encrypted in a way that can be broken.
@@ -249,7 +249,7 @@ These findings are reported even if no injection flaw is known. Strict validatio
 
 - **Workflow Step Order Not Enforced** (OAFS-0012, v1.0, vulnerability, ASVS 2.3): The server does not check that earlier steps were completed.
 - **Race Condition in Business Operation** (OAFS-0013, v1.0, vulnerability, ASVS 2.3, 15.4): Two requests at the same moment both pass a check that only one should.
-- **Missing Concurrency Control on Data Updates** (planned, weakness, ASVS 2.3, 15.4): Two users who edit the same record are not told of each other, so the later change silently replaces the earlier one. *Also known as: lost update.*
+- **Missing Concurrency Control on Data Updates** (planned, missing defense, ASVS 2.3, 15.4): Two users who edit the same record are not told of each other, so the later change silently replaces the earlier one. *Also known as: lost update.*
 - **Business Limits Not Enforced** (planned, vulnerability, ASVS 2.3): A documented limit on amount, quantity, or frequency is not checked.
 - **Client-Supplied Value Trusted for Business Decision** (planned, vulnerability, ASVS 2.2): The server believes a value, such as a price, that it should work out itself.
 - **Business Function Missing Protection Against Automation** (planned, missing defense, ASVS 2.4): Nothing separates scripts from people where that matters, such as limited sales.
