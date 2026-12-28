@@ -9,7 +9,7 @@ This project gives consultants and internal testers a shared set of application 
 - **The standard:** unique finding names, descriptions, and mappings.
 - **The templates:** report-ready text and structures that a tester completes for an engagement.
 
-The first release covers web pages, web APIs, and the server-side components behind them. The target is 100 or more findings, including findings that carry risk without being vulnerabilities.
+The first release covers web pages, web APIs, and the server-side components behind them. Version 1.0 contains 100 findings, which are marked in the [findings list](findings-list.md). They include findings that carry risk without being vulnerabilities. The rest of the list follows in later releases.
 
 The project does not explain how to test (the OWASP WSTG does that), track remediation, or store engagement data. Every completed example is fictional.
 
@@ -164,6 +164,12 @@ Each finding should have **one specific root cause**. If it is unclear whether t
 | Reflected and stored XSS | Split; test and risk differ |
 | Missing CSP on a page and on an API | Split; fix and risk differ |
 | Missing HttpOnly and missing Secure on a session cookie | Split; each allows a different attack |
+| `unsafe-inline` and a missing `base-uri` in one CSP | One finding; fix, test, and typical risk are the same |
+| CSP nonce that is reused | Split; the fix is in the code that creates the nonce, and the test compares responses |
+| CORS origins and CORS methods | Split; each limits something different, and the risk differs |
+| Inactivity timeout and absolute session lifetime | Split; they are separate controls with separate fixes and tests |
+
+Settings of one control that share fix, test, and typical risk are one finding. List each setting as an affected item, and use risk groups where the ratings differ.
 
 A finding has at most one parent, which names the flaw. Delivery routes, themes, and consequences are related links. Stored XSS through an SVG upload is a stored XSS finding with a related link to file upload.
 
@@ -451,4 +457,5 @@ The second batch (OAFS-0036 to OAFS-0056) completes security tokens and session 
 2. Write the pilot findings with the concepts and modifiers they need, then correct the schemas.
 3. Agree the [findings list](findings-list.md) line by line in its pull request, then write the findings in batches.
 4. Build the exports and site.
-5. Review, publish, and tag the first release.
+5. Review and publish the findings marked v1.0, and tag the first release once all of them are published. Exports and the site do not wait for this. They can use drafts, which carry a badge.
+6. Write, review, and publish the remaining findings in later releases.
