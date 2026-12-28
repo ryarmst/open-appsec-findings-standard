@@ -54,7 +54,7 @@ references:
 
 - injection into other query languages, such as those of document databases
 - database error messages shown to users when no injection is possible
-- excess database privileges; use Overprivileged Database Principal
+- excess database privileges; use Overprivileged Database Account
 
 ## Summary
 

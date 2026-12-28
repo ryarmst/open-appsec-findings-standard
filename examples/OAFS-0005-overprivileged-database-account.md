@@ -35,7 +35,7 @@ groups:
 
 ## Technical Details
 
-The `booking_web` principal is used by the booking website to read and update reservations. Review of the `pg_roles` catalog view showed that it held the following privileges:
+The `booking_web` account is used by the booking website to read and update reservations. Review of the `pg_roles` catalog view showed that it held the following privileges:
 
 ```text
  rolname     | rolsuper | rolcreaterole | rolcreatedb
@@ -43,6 +43,6 @@ The `booking_web` principal is used by the booking website to read and update re
  booking_web | t        | t             | t
 ```
 
-Based on its purpose, the principal needed only `SELECT`, `INSERT`, `UPDATE`, and `DELETE` on the booking tables.
+Based on its purpose, the account needed only `SELECT`, `INSERT`, `UPDATE`, and `DELETE` on the booking tables.
 
-The `booking_reports` principal could also read timetable tables that its reports did not use.
+The `booking_reports` account could also read timetable tables that its reports did not use.
