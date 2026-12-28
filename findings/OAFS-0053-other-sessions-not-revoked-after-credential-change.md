@@ -46,7 +46,7 @@ references:
 **Excludes:**
 
 - the current session, which may continue after the user has authenticated again
-- a session that remains valid after sign-out; use Session Not Revoked on Logout
+- a session that remains valid after sign-out; use Session Not Revoked on Sign-Out
 - sessions of an account that was disabled or deleted
 - a missing overview of sessions; use Users Cannot View or Revoke Active Sessions
 

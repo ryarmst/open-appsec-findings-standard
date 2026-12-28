@@ -64,7 +64,7 @@ references:
 
 - applications that are themselves available without encryption
 - a policy that accepts every origin; use CORS Policy Reflects Any Origin
-- unencrypted addresses used only in development environments
+- unencrypted origins used only in development environments
 
 ## Summary
 

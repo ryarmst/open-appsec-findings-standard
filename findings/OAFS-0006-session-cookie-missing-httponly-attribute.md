@@ -46,7 +46,7 @@ references:
 
 **Excludes:**
 
-- cookies that scripts must read by design, such as some anti-forgery tokens and display preferences
+- cookies that scripts must read by design, such as some request forgery tokens and display preferences
 - session tokens kept in browser storage
 - other missing cookie attributes, such as `Secure` and `SameSite`
 

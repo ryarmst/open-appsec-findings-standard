@@ -41,7 +41,7 @@ references:
 **Excludes:**
 
 - a session that can continue without limit while it is used; use Missing Absolute Session Lifetime
-- a session that remains valid after sign-out; use Session Not Revoked on Logout
+- a session that remains valid after sign-out; use Session Not Revoked on Sign-Out
 - tokens that are not sessions; use Excessive Token Expiration Time
 
 ## Summary

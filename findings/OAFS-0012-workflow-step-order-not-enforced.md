@@ -46,7 +46,7 @@ references:
 
 - actions that the user's role does not permit; use Broken Function Level Authorization
 - setting a status or approval property directly; use Improper Authorization to Modify Object Properties
-- results that depend on sending requests at the same time; use Race Condition in Business Operation
+- results that depend on sending requests at the same time; use Business Operation Not Protected Against Concurrent Requests
 
 ## Summary
 

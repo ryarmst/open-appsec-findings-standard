@@ -1,6 +1,6 @@
 # Open AppSec Findings Standard: design plan
 
-Status: **revision 6, with rules for relationships**. The schemas and validator exist and the pilot findings are in draft. The site has not been built.
+Status: **revision 7, with fewer types, clearer kinds, and a v1.0 subset**. The schemas and validator exist and the pilot findings are in draft. The site has not been built.
 
 ## Purpose
 
@@ -445,7 +445,7 @@ Twelve draft findings, each with a fictional completed example. Five were added 
 | Web Page Missing Content Security Policy | Missing defense and context split |
 | API Response Missing Browser Rendering Protection | Context split |
 | Workflow Step Order Not Enforced | Workflow arrangement |
-| Race Condition in Business Operation | Issue that depends on timing |
+| Business Operation Not Protected Against Concurrent Requests | Issue that depends on timing |
 
 Eleven CORS findings (OAFS-0014 to OAFS-0024) followed. They are the first group written together with the behaviors that suggest them.
 

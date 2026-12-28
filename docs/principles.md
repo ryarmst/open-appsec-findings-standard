@@ -19,7 +19,7 @@ These are the goals and rules behind the project's decisions. When a new case is
 
 ## How findings are organized
 
-6. **One specific root cause.** This is the key goal for every finding. The title states that cause, and not the attack or its effect: "Session Token Not Renewed After Authentication", not "Session Fixation". Common attack names become aliases. A few may need to be broader, but never only to make reporting shorter.
+6. **One specific root cause.** This is the key goal for every finding. The title states that cause, and not the attack or its effect: "Session Token Not Renewed After Authentication", not "Session Fixation". Common attack names become aliases, with the exceptions in the [title style](terminology.md#title-style). A few may need to be broader, but never only to make reporting shorter.
 7. **Purpose before mechanism.** Name and group findings by what a control protects, and not by where it is set. This applies to types as well, and tags carry the technology. "Missing Security Headers" says nothing about security, because headers serve unrelated purposes.
 8. **A parent covers what its children do not.** Create one only if real cases would fit no child, and name such a case in it. It needs at least two children. If the children cover everything, there is no parent. Session cookie attributes are an example: all of them are known, so each has its own finding. A missing check and a flawed check are siblings, never parent and child.
 9. **Split by substance.** If it is unclear whether two cases share a root cause, split them when at least two of these differ: fix, test method, typical risk. Several weak settings of one control, such as the directives of one Content Security Policy, are then one finding with an item for each.

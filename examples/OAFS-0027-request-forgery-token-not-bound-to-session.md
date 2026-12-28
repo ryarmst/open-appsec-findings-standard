@@ -18,7 +18,7 @@ groups:
 
 ## Technical Details
 
-Requests to `POST /bookings/{id}/cancel` contained an anti-forgery token in the `X-CSRF-Token` header. The server accepted a token that did not belong to the session: a token issued to a second test account.
+Requests to `POST /bookings/{id}/cancel` contained a request forgery token in the `X-CSRF-Token` header. The server accepted a token that did not belong to the session: a token issued to a second test account.
 
 ```http
 POST /bookings/1182/cancel HTTP/1.1

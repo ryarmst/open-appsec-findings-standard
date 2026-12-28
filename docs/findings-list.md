@@ -62,7 +62,7 @@ These findings are about separation and least privilege, which limit harm when a
 - **Sensitive Account Change Without Reauthentication** (planned, v1.0, missing defense, ASVS 7.5): A session alone is enough to change the password, email address, or second factor.
 - **User Not Notified of Sensitive Account Change** (planned, missing defense, ASVS 6.3): The user is not told when sign-in details change, so a takeover goes unnoticed.
 - **OAuth Redirect URI Not Strictly Validated** (planned, v1.0, vulnerability, ASVS 10.4): The server accepts more destinations for codes or tokens than the client registered.
-- **OAuth Client Missing Request Forgery Protection** (planned, vulnerability, ASVS 10.2): The client does not check that a sign-in response belongs to a request it started.
+- **OAuth Client Missing Browser-Based Request Forgery Protection** (planned, vulnerability, ASVS 10.2): The client does not check that a sign-in response belongs to a request it started.
 - **OAuth Client Granted Unnecessary Scopes** (planned, exposure, ASVS 10.2, 10.4): A client receives more access than its purpose needs.
 - **Deprecated OAuth Flow Enabled** (planned, weakness, ASVS 10.4): The server still offers a flow that exposes tokens or passwords by design.
 - **Federated Account Matched on Unverified Attribute** (planned, vulnerability, ASVS 6.8): Accounts are matched on a value that another identity provider can also claim.
@@ -88,7 +88,7 @@ These findings are about separation and least privilege, which limit harm when a
 - **Session Cookie SameSite Attribute Set to None** (OAFS-0050, v1.0, weakness, ASVS 3.3): The application allows every site to cause the cookie to be sent, without needing this.
 - **Session Cookie Scope Too Broad** (OAFS-0051, v1.0, exposure, ASVS 3.3): The cookie is sent to other hosts that do not need it.
 - **Session Token Not Renewed After Authentication** (OAFS-0052, v1.0, vulnerability, ASVS 7.2): The session token from before sign-in stays valid after it. *Also known as: session fixation.*
-- **Session Not Revoked on Logout** (OAFS-0032, v1.0, weakness, ASVS 7.4): The server does not revoke the session when the user signs out.
+- **Session Not Revoked on Sign-Out** (OAFS-0032, v1.0, weakness, ASVS 7.4): The server does not revoke the session when the user signs out.
 - **Other Sessions Not Revoked After Credential Change** (OAFS-0053, v1.0, weakness, ASVS 7.4): Existing sessions continue after the password or second factor changes.
 - **Sessions Not Revoked When Account Is Disabled** (planned, weakness, ASVS 7.4): A disabled or deleted account can still be used until its sessions expire.
 - **Missing Session Inactivity Timeout** (OAFS-0054, v1.0, missing defense, ASVS 7.3): An unused session does not end.
@@ -105,7 +105,7 @@ These findings are about separation and least privilege, which limit harm when a
 - **Operating System Command Argument Injection** (planned, vulnerability, ASVS 1.2): Untrusted input adds options to a fixed command, without a shell.
 - **Untrusted Input Evaluated as Application Code** (planned, v1.0, vulnerability, ASVS 1.3): Input reaches a function that runs code in the application's own language, such as `eval`. The finding names the language. *Also known as: code injection.*
 - **Server-Side Template Injection** (planned, v1.0, vulnerability, ASVS 1.3): Untrusted input becomes part of a template instead of its data.
-- **XML Parser Resolves External Entities** (OAFS-0030, v1.0, vulnerability, ASVS 1.5): The parser loads files or addresses that the sender of the XML names. *Also known as: XML external entity injection, XXE.*
+- **XML Parser Resolves External Entities** (OAFS-0030, v1.0, vulnerability, ASVS 1.5): The parser loads files or URLs that the sender of the XML names. *Also known as: XML external entity injection, XXE.*
 - **Deserialization of Untrusted Data** (planned, v1.0, vulnerability, ASVS 1.5): Untrusted data decides which objects the application creates.
 - **Reflected Cross-Site Scripting** (planned, v1.0, vulnerability, ASVS 1.2): Input from the request is placed in the page without encoding for its context.
 - **Stored Cross-Site Scripting** (planned, v1.0, vulnerability, ASVS 1.2, 1.3): Saved input is placed in a page without encoding or sanitizing.
@@ -134,11 +134,11 @@ These findings are reported even if no injection flaw is known. Strict validatio
 - **Parsers Interpret Input Differently** (planned, weakness, ASVS 1.5): Two components read the same URL, JSON, or XML in different ways, so a check in one does not hold in the other.
 - **Duplicate Parameters Handled Inconsistently** (planned, weakness, ASVS 15.3): Components pick different values when a parameter appears twice. *Also known as: HTTP parameter pollution.*
 - **Unexpected Data Type Accepted** (planned, missing defense, ASVS 15.3): A value of another type, such as an array instead of text, changes the result of a comparison. *Also known as: type juggling.*
-- **Redirection to Untrusted Target Allowed** (OAFS-0028, v1.0, vulnerability, ASVS 3.7): The application redirects the user to a destination from untrusted input without checking that it is trusted. *Also known as: open redirect.*
+- **Redirect Accepts Untrusted Target** (OAFS-0028, v1.0, vulnerability, ASVS 3.7): The application redirects the user to a destination from untrusted input without checking that it is trusted. *Also known as: open redirect.*
 - **Redirect Target Allow-List Bypass** (OAFS-0029, v1.0, vulnerability, ASVS 3.7): A check on the target exists, but it matches only part of the URL.
 - **Server Request Destination Not Restricted** (planned, v1.0, vulnerability, ASVS 1.3): The server connects to a URL from untrusted input without checking that it is allowed. *Also known as: server-side request forgery, SSRF.*
 - **Server Request Destination Allow-List Bypass** (planned, v1.0, vulnerability, ASVS 1.3): A check on the destination exists, but a redirect, name lookup, or unusual address avoids it.
-- **Client Address Taken from Untrusted Header** (planned, weakness, ASVS 4.1, 15.3): The application believes a header about the user's address that the user can set.
+- **Client IP Address Taken from Untrusted Header** (planned, weakness, ASVS 4.1, 15.3): The application takes the user's IP address from a header that the user can set.
 - **Inconsistent HTTP Message Boundaries** (planned, vulnerability, ASVS 4.2): Two systems disagree about where a message ends, in a way that no child describes, such as a response left over from an earlier request. *Also known as: HTTP desync.*
   - **Conflicting Request Length Headers Accepted** (planned, vulnerability, ASVS 4.2): Servers accept a request with contradictory length information, and each believes a different one. *Also known as: HTTP request smuggling.*
   - **Request Length Not Checked in Protocol Conversion** (planned, vulnerability, ASVS 4.2): A front-end server converts HTTP/2 to HTTP/1.1 without checking the length or line breaks. *Also known as: HTTP/2 downgrade smuggling.*
@@ -153,7 +153,7 @@ These findings are reported even if no injection flaw is known. Strict validatio
 - **Missing Browser-Based Request Forgery Protection** (OAFS-0025, v1.0, vulnerability, ASVS 3.5): The application does not verify that a request originated from a trusted or intended workflow. *Also known as: cross-site request forgery, CSRF.*
 - **Request Forgery Token Not Validated** (OAFS-0026, v1.0, vulnerability, ASVS 3.5): A token is sent, but a missing or made-up value is accepted.
 - **Request Forgery Token Not Bound to Session** (OAFS-0027, v1.0, weakness, ASVS 3.5): A token from another session is accepted, or the token only has to match a cookie.
-- **State Change Allowed Through GET Request** (planned, weakness, ASVS 3.5): A request type meant only for reading changes data, which avoids protections such as SameSite=Lax.
+- **GET Request Changes State** (planned, weakness, ASVS 3.5): A request type meant only for reading changes data, which avoids protections such as SameSite=Lax.
 - **WebSocket Connection Origin Not Validated** (planned, v1.0, vulnerability, ASVS 4.4): The server accepts a connection from any origin with the user's session cookie. *Also known as: cross-site WebSocket hijacking.*
 - **Missing Protection Against Framing by Untrusted Origins** (planned, v1.0, missing defense, ASVS 3.4): The application does not limit which origins may show its pages in a frame. *Also known as: clickjacking.*
 - **Cross-Window Message Origin Not Validated** (planned, vulnerability, ASVS 3.5): The page acts on messages without checking which origin sent them.
@@ -180,14 +180,14 @@ These findings are reported even if no injection flaw is known. Strict validatio
 - **Sensitive Response Missing Cache Restrictions** (OAFS-0033, v1.0, missing defense, ASVS 14.3): The response does not tell caches not to store it.
 - **CORS Response Missing Vary Header** (OAFS-0023, v1.0, weakness, no ASVS section): Caches are not told that the response depends on the origin.
 - **Cached Response Depends on Input Missing from Cache Key** (planned, vulnerability, no ASVS section): The response changes with a header or parameter that the cache ignores, so one request can change what others receive. *Also known as: web cache poisoning.*
-- **Cache Stores Private Response as Static File** (planned, vulnerability, ASVS 14.2): The cache decides by the address alone, and the application answers a made-up file name with a private page. *Also known as: web cache deception.*
-- **Sensitive Information in URL** (planned, v1.0, exposure, ASVS 14.2): Addresses contain secrets, and addresses are logged and shared.
-- **Missing Referrer Policy** (planned, missing defense, ASVS 3.4): The application does not state how much of its addresses the browser may send to other origins.
-- **Referrer Policy Shares Full URL with Other Origins** (planned, weakness, ASVS 3.4): A policy exists, but it sends the complete address.
+- **Cache Stores Private Response as Static File** (planned, vulnerability, ASVS 14.2): The cache decides by the URL alone, and the application answers a made-up file name with a private page. *Also known as: web cache deception.*
+- **Sensitive Data in URL** (planned, v1.0, exposure, ASVS 14.2): URLs contain secrets or personal data, and URLs are logged and shared.
+- **Missing Referrer Policy** (planned, missing defense, ASVS 3.4): The application does not state how much of its URLs the browser may send to other origins.
+- **Referrer Policy Shares Full URL with Other Origins** (planned, weakness, ASVS 3.4): A policy exists, but it sends the complete URL.
 - **Sensitive Data in Browser Storage** (planned, exposure, ASVS 14.3): Sensitive data is kept in browser storage that no child describes, such as IndexedDB or the Cache API.
   - **Sensitive Data in Local Storage** (planned, exposure, ASVS 14.3): The data stays after the browser closes, and any script of the origin can read it.
   - **Sensitive Data in Session Storage** (planned, exposure, ASVS 14.3): Any script of the origin can read the data while the tab is open.
-- **Sensitive Data Not Cleared on Logout** (planned, weakness, ASVS 14.3): Data stays in the browser when the session ends.
+- **Sensitive Data Not Cleared on Sign-Out** (planned, weakness, ASVS 14.3): Data stays in the browser when the session ends.
 - **Sensitive Data Shown Without Masking** (planned, exposure, ASVS 14.2): Full values are shown where a part would be enough.
 - **Sensitive Data Shared with Third Parties** (planned, exposure, ASVS 14.2): Data is sent to an outside service that does not need it, such as analytics.
 - **Sensitive Data in Logs** (planned, exposure, ASVS 16.2): Logs contain secrets or personal data.
@@ -248,12 +248,12 @@ These findings are reported even if no injection flaw is known. Strict validatio
 ## Business logic
 
 - **Workflow Step Order Not Enforced** (OAFS-0012, v1.0, vulnerability, ASVS 2.3): The server does not check that earlier steps were completed.
-- **Race Condition in Business Operation** (OAFS-0013, v1.0, vulnerability, ASVS 2.3, 15.4): Two requests at the same moment both pass a check that only one should.
+- **Business Operation Not Protected Against Concurrent Requests** (OAFS-0013, v1.0, vulnerability, ASVS 2.3, 15.4): Two requests at the same moment both pass a check that only one should. *Also known as: race condition.*
 - **Missing Concurrency Control on Data Updates** (planned, missing defense, ASVS 2.3, 15.4): Two users who edit the same record are not told of each other, so the later change silently replaces the earlier one. *Also known as: lost update.*
 - **Business Limits Not Enforced** (planned, vulnerability, ASVS 2.3): A documented limit on amount, quantity, or frequency is not checked.
 - **Client-Supplied Value Trusted for Business Decision** (planned, vulnerability, ASVS 2.2): The server believes a value, such as a price, that it should work out itself.
 - **Business Function Missing Protection Against Automation** (planned, missing defense, ASVS 2.4): Nothing separates scripts from people where that matters, such as limited sales.
-- **High-Value Action Lacks Second Approval** (planned, missing defense, ASVS 2.3): One person can complete an action that should need two.
+- **High-Value Action Missing Second Approval** (planned, missing defense, ASVS 2.3): One person can complete an action that should need two.
 - **Failed Operation Leaves Inconsistent State** (planned, weakness, ASVS 2.3): Completed steps are not undone when a later step fails.
 - **Security Check Fails Open** (planned, vulnerability, ASVS 16.5): An error during a check lets the action continue.
 
@@ -266,7 +266,7 @@ These findings are reported even if no injection flaw is known. Strict validatio
 
 ## Notes on structure
 
-- **Injection names stay.** Names such as SQL Injection already state the root cause: untrusted input reaches a specific interpreter.
+- **Injection names stay.** Names such as SQL Injection already state the root cause: untrusted input reaches a specific interpreter. The [title style](terminology.md#title-style) gives the rule.
 - **Response splitting is not request smuggling.** Splitting happens when line breaks in input are written to a header, so it is an alias of HTTP Response Header Injection. Smuggling and desync happen when two systems measure a message differently, so they share the parent Inconsistent HTTP Message Boundaries. The two groups are linked as related.
 - **Protections moved to their purpose.** Content Security Policy and content type protections limit injected scripts, so they are under injection. Strict Transport Security is under cryptography. Third-party scripts are under components.
 - **Untrusted destinations are input validation.** Redirects, server requests, and file paths all use a location from untrusted input without checking it.

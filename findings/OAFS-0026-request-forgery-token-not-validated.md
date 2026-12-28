@@ -44,7 +44,7 @@ references:
 
 ## Scope
 
-**Includes:** requests that carry an anti-forgery token, when the server also accepts them with the token missing, empty, or replaced by a made-up value.
+**Includes:** requests that carry a request forgery token, when the server also accepts them with the token missing, empty, or replaced by a made-up value.
 
 **Excludes:**
 
@@ -57,13 +57,13 @@ The application sent a token to protect requests against forgery, but did not va
 
 ## Background
 
-An anti-forgery token is a random value that the application places in its own pages and expects in each request that changes data. A page from another origin cannot read the token, so it cannot build a valid request.
+A request forgery token is a random value that the application places in its own pages and expects in each request that changes data. A page from another origin cannot read the token, so it cannot build a valid request.
 
 The protection exists only if the server refuses requests without the correct value. If it does not, an attacker can forge requests as if there were no token. This is browser-based request forgery, commonly known as cross-site request forgery (CSRF). Genuine requests still contain a token, so the missing validation is not visible in normal use.
 
 ## Technical Details
 
-Requests to `{{affected_endpoint}}` contained an anti-forgery token in `{{token_location}}`. The server handled changed tokens as follows:
+Requests to `{{affected_endpoint}}` contained a request forgery token in `{{token_location}}`. The server handled changed tokens as follows:
 
 | Token in the request | Result |
 | --- | --- |

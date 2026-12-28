@@ -59,7 +59,7 @@ references:
 
 **Excludes:**
 
-- a destination that is not checked at all; use Redirection to Untrusted Target Allowed
+- a destination that is not checked at all; use Redirect Accepts Untrusted Target
 - a listed destination that is itself no longer trustworthy
 - the same kind of flaw in a Cross-Origin Resource Sharing (CORS) policy; use CORS Origin Allow-List Bypass
 

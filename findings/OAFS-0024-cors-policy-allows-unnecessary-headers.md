@@ -71,7 +71,7 @@ references:
 - headers that browsers let scripts send or read without permission, such as `Accept`, or `Content-Type` with a value that HTML forms can also send
 - unnecessary methods; use CORS Policy Allows Unnecessary Methods
 - an application that trusts a header it should verify, which is a separate finding
-- sensitive information in headers that should not be sent to any client
+- sensitive data in headers that should not be sent to any client
 
 ## Summary
 

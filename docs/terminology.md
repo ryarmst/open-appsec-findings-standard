@@ -30,6 +30,7 @@ Findings use precise terms so that readers and tools understand them in the same
 | **Reference token** | A random security token that the server looks up in stored data. |
 | **Self-contained token** | A security token that carries its own data and a signature, such as a JSON Web Token (JWT). |
 | **Entropy** | How unpredictable a value is, in bits. It depends on how the value is generated, not only on its length. |
+| **Request forgery token** | A random value that shows that a request came from a trusted or intended workflow. It is also called a CSRF token or anti-forgery token. |
 | **Session token** | The security token that identifies a signed-in session. |
 | **Revoke** | Make a token or session unusable on the server before it expires. |
 | **Expire** | Become unusable because a set time has passed. |
@@ -45,4 +46,31 @@ Findings use precise terms so that readers and tools understand them in the same
 | Domain, for an origin | Origin or host | A domain has no scheme or port. |
 | Bypass, as the only description | The check that is missing or incomplete | It describes the result. "Allow-list bypass" is fine, because it names the check. |
 | Attack names in titles, such as clickjacking | The missing or faulty control, with the attack name as an alias | The title should state the root cause. |
+| Anti-forgery token, CSRF token | Request forgery token | One term for one thing. The finding for a missing defense uses the full name, browser-based request forgery, to separate it from server-side request forgery. |
+| Logout, log out | Sign-out, sign out | The text already uses signed-in user. A URL such as `/logout` keeps its name. |
+| Sensitive information | Sensitive data | One term for one thing. |
+| Lacks, in titles | Missing | One term for one thing. |
 | Principal, for a software account | Account or system identity | WASMS uses principal for a test user. |
+
+## Title style
+
+A title states the root cause in title case, without a verdict such as "vulnerability". Use one of these forms where it fits:
+
+| Form | Example |
+| --- | --- |
+| Missing + control, or subject + Missing + control | Missing Rate Limiting; Session Cookie Missing Secure Attribute |
+| Subject + Not + past participle | Token Signature Not Verified |
+| Subject + active verb + object | Redirect Accepts Untrusted Target |
+| Adjective + subject, for something that exists but is unsuitable | Insufficient Token Entropy; Overprivileged Database Account |
+| Checked value + Allow-List Bypass | CORS Origin Allow-List Bypass; Redirect Target Allow-List Bypass |
+
+Subject + state, such as "Directory Listing Enabled", is fine when the state itself is the issue. Do not turn a verb into a noun and add "Allowed": write "Redirect Accepts Untrusted Target", not "Redirection to Untrusted Target Allowed".
+
+### Established names
+
+An established name stays as the title only if it names one of these:
+
+- **the interpreter that receives untrusted input:** SQL Injection, Server-Side Template Injection, and Cross-Site Scripting, where the browser runs the script
+- **the check that failed:** Broken Object Level Authorization and Broken Function Level Authorization
+
+All other names for an attack or its effect become aliases. Examples are open redirect, XXE, clickjacking, race condition, and session fixation. "Code Injection" is not used because it does not say which interpreter is meant.

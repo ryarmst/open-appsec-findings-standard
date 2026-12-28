@@ -1,6 +1,7 @@
 ---
 id: OAFS-0013
-title: Race Condition in Business Operation
+title: Business Operation Not Protected Against Concurrent Requests
+aliases: [Race Condition in Business Operation]
 kind: vulnerability
 type: business-logic
 related:

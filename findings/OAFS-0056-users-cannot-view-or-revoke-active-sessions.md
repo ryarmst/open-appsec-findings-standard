@@ -40,7 +40,7 @@ references:
 
 **Excludes:**
 
-- a function that exists but does not revoke the session on the server; use Session Not Revoked on Logout
+- a function that exists but does not revoke the session on the server; use Session Not Revoked on Sign-Out
 - sessions that continue after a credential change; use Other Sessions Not Revoked After Credential Change
 - administrators who cannot revoke the sessions of users
 

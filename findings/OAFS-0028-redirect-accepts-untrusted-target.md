@@ -1,6 +1,6 @@
 ---
 id: OAFS-0028
-title: Redirection to Untrusted Target Allowed
+title: Redirect Accepts Untrusted Target
 aliases: [Open Redirect, Unvalidated Redirect]
 kind: vulnerability
 type: input-validation
