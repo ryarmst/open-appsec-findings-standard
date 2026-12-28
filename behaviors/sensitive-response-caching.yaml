@@ -8,10 +8,14 @@ status: draft
 revision: 1
 values:
   - id: no-directive
-    meaning: The response gives no instruction, so caches may apply their own rules.
+    meaning: >-
+      The response gives no instruction, so caches may apply their own rules. Shared
+      caches must still not store it if the request had an Authorization header.
     evidence: The response had no Cache-Control header.
   - id: shared-cache-allowed
-    meaning: Caches that serve several users may store the response.
+    meaning: >-
+      Caches that serve several users may store the response. This includes no-cache,
+      which allows storing but requires a check before each reuse.
     evidence: >-
       Cache-Control had neither no-store nor private. If the request had an
       Authorization header, Cache-Control also had public, s-maxage, or must-revalidate.

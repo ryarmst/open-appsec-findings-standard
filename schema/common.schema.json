@@ -202,6 +202,14 @@
           "description": {
             "$ref": "common.schema.json#/$defs/text"
           },
+          "type": {
+            "description": "A string or a list of strings.",
+            "enum": [
+              "string",
+              "list"
+            ],
+            "default": "string"
+          },
           "required": {
             "type": "boolean",
             "default": false
@@ -211,6 +219,21 @@
       },
       "minItems": 1,
       "uniqueItems": true
+    },
+    "conditions": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/slug"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/slug"
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
     }
   }
 }

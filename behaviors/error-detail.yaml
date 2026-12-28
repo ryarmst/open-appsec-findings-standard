@@ -24,7 +24,7 @@ details:
     label: Revealed
     description: What the errors showed
 mappings:
-  cre: ["513-183"]
+  cre: ["743-110"]
   asvs_5_0: ["16.5.1"]
   wasms: information-disclosure
 references:

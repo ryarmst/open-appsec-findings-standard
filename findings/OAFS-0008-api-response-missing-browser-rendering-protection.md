@@ -8,7 +8,7 @@ targets: [interface, interaction]
 status: draft
 revision: 1
 concepts: [content-security-policy]
-item_types: [http-endpoint, cookie-or-header]
+item_types: [http-endpoint, graphql-operation, soap-operation, cookie-or-header]
 baseline_risk:
   rating: low
   assumptions: >-

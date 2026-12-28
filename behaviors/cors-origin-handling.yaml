@@ -42,6 +42,7 @@ details:
   - key: origins
     label: Origins
     description: Origins that were allowed
+    type: list
   - key: bypass_method
     label: Bypass Method
     description: How the check was bypassed, if it was

@@ -20,6 +20,8 @@ BEHAVIOR = "behaviors/error-detail.yaml"
 
 LINK = "related: [{id: OAFS-%04d, reason: Text.}]"
 
+UNLESS = "    unless: {%s: [%s]}\n    confirm: The"
+
 FILES = {
     SQLI: """---
 id: OAFS-0001
@@ -281,6 +283,8 @@ ERRORS = [
     (SQLI, "- id: affects-admin-users", "- id: missing", "missing does not exist"),
     (SQLI, "- id: database-runs-commands", "- id: affects-admin-users", "twice"),
     (CHILD, "type: injection", "type: logging", "the parent's type"),
+    (SQLI, "targets: [interaction]", "targets: [shape]", "needs target interaction"),
+    (SQLI, "[http-endpoint, code", "[soap-operation, code", "none of the protocols"),
     # Mappings
     (SQLI, "type: injection", "type: sqli", "'sqli' is not one of"),
     (SQLI, "[document, rest]", "[gopher]", "WASMS protocol: gopher does not"),
@@ -296,6 +300,10 @@ ERRORS = [
     (SQLI, "[query, stack-trace]", "[sql]", "error-detail=sql does not exist"),
     (SQLI, "    confirm: The input changed the query.\n", "", "'confirm' is a required"),
     (SQLI, "{error-detail: [query, stack-trace]}", "{}", "non-empty"),
+    (SQLI, "    confirm: The", UNLESS % ("xss", "a"), "xss does not exist"),
+    (SQLI, "    confirm: The", UNLESS % ("error-detail", "a"), "error-detail=a does"),
+    (SQLI, "    confirm: The", UNLESS % ("error-detail", "generic"), "both all and unless"),
+    (BEHAVIOR, "key: product,", "key: product, type: map,", "'map' is not one of"),
     (BEHAVIOR, "id: error-detail", "id: errors", "file name must match id"),
     (BEHAVIOR, "id: generic", "id: undetermined", "should not be valid"),
     (BEHAVIOR, "id: generic", "id: query", "values: query is listed twice"),

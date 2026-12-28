@@ -304,6 +304,20 @@ class Catalog:
         self.check_known(path, "WASMS object", objects, self.wasms["object_types"])
         self.check_known(path, "WASMS protocol", protocols, self.wasms["protocols"])
 
+    def check_item_types(self, path, finding, item_types):
+        """Each item type must describe something the finding can tag."""
+        for identifier in finding["item_types"]:
+            if identifier not in item_types:
+                continue
+            item_type = item_types[identifier][1]
+            wasms_object = item_type.get("wasms_object")
+            if wasms_object and wasms_object not in finding["targets"]:
+                self.error(path, f"item type {identifier} needs target {wasms_object}")
+            allowed = set(finding.get("protocols", []))
+            used = set(item_type.get("protocols", []))
+            if allowed and used and not allowed & used:
+                self.error(path, f"item type {identifier} fits none of the protocols")
+
     def check_finding(self, path, finding, by_id):
         related = [link["id"] for link in finding.get("related", [])]
         links = related + [
@@ -321,6 +335,7 @@ class Catalog:
         if parent and parent[1]["type"] != finding["type"]:
             self.error(path, f"type must be {parent[1]['type']!r}, the parent's type")
         self.check_wasms(path, finding["targets"], finding.get("protocols", []))
+        self.check_item_types(path, finding, by_id["item-types"])
         self.check_known(path, "concepts", finding.get("concepts", []), by_id["concepts"])
         self.check_known(
             path, "item_types", finding["item_types"], by_id["item-types"]
@@ -336,7 +351,11 @@ class Catalog:
             elif modifier["id"] in by_id["modifiers"]:
                 self.error(path, f"modifiers: {modifier['id']} is a shared modifier")
         for suggestion in finding.get("suggested_by", []):
-            self.check_suggestion(path, suggestion["all"], by_id["behaviors"])
+            for part in ("all", "unless"):
+                conditions = suggestion.get(part, {})
+                self.check_suggestion(path, conditions, by_id["behaviors"])
+            for identifier in suggestion["all"].keys() & suggestion.get("unless", {}):
+                self.error(path, f"suggested_by: {identifier} is in both all and unless")
         self.check_requirements(path, finding["mappings"])
         self.check_cwe(path, finding["mappings"])
 
@@ -349,7 +368,9 @@ class Catalog:
                 name = f"{identifier}={value}"
                 if value not in values:
                     self.error(path, f"suggested_by: {name} does not exist")
-                elif "deprecated" in (behavior["status"], *values[value]):
+                elif behavior["status"] == "deprecated" or values[value].get(
+                    "deprecated"
+                ):
                     self.warn(path, f"suggested_by: {name} is deprecated")
 
     def check_behavior(self, path, behavior, by_id):

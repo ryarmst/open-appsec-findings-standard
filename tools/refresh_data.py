@@ -19,9 +19,11 @@ ASVS = (
     "https://raw.githubusercontent.com/OWASP/ASVS/v5.0.0/5.0/docs_en/"
     "OWASP_Application_Security_Verification_Standard_5.0.0_en.flat.json"
 )
+# WASMS has no release tags yet, so this names a commit. Change it on purpose.
 WASMS = (
     "https://raw.githubusercontent.com/ryarmst/"
-    "Web-Application-Surface-Area-Specification/main"
+    "Web-Application-Surface-Area-Specification/"
+    "d7ecb0795ea43c93415e68ecb60fca90b6bd09ba"
 )
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
 

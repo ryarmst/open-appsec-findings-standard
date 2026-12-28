@@ -20,6 +20,7 @@ details:
   - key: roles
     label: Roles
     description: Roles that were tested
+    type: list
 mappings:
   asvs_5_0: ["4.3.2"]
   wasms: graphql-introspection

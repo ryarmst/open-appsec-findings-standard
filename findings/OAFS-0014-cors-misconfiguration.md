@@ -5,7 +5,7 @@ aliases: [Overly Permissive CORS Policy]
 kind: vulnerability
 type: browser-protections
 protocols: [document, rest, graphql, soap]
-targets: [interface, interaction]
+targets: [targetScope, interface, interaction]
 status: draft
 revision: 1
 concepts: [cors, cookies]

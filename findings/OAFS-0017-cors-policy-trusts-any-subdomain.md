@@ -5,7 +5,7 @@ aliases: [Arbitrary Subdomain Reflection]
 kind: weakness
 type: browser-protections
 protocols: [document, rest, graphql, soap]
-targets: [interface, interaction]
+targets: [targetScope, interface, interaction]
 status: draft
 revision: 1
 parent: OAFS-0014

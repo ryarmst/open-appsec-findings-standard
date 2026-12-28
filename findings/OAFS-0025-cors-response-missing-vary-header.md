@@ -4,7 +4,7 @@ title: CORS Response Missing Vary Header
 kind: weakness
 type: configuration
 protocols: [document, rest, graphql, soap]
-targets: [interface, interaction]
+targets: [targetScope, interface, interaction]
 status: draft
 revision: 1
 related:
