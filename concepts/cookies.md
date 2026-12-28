@@ -12,7 +12,7 @@ references:
 
 ## What It Is
 
-A cookie is a small named value that a website asks the browser to store. The browser returns it with later requests to that site. Many applications use a cookie to hold the token that identifies a signed-in session.
+A cookie is a small named value that a server asks the browser to store. The browser returns it with later requests to that server. Many applications use a cookie to hold the token that identifies a signed-in session.
 
 ## How It Works
 

@@ -1,7 +1,7 @@
 id: redirect-target-handling
 title: Redirect Target Handling
 question: Which destinations can a value in the request make the application redirect to?
-type: browser-protections
+type: input-validation
 targets: [interaction]
 protocols: [document, rest]
 status: draft
@@ -20,8 +20,8 @@ values:
   - id: allow-list
     meaning: Only destinations on a list are accepted.
     evidence: >-
-      A listed host was accepted. Unrelated hosts, and hosts that resemble the listed
-      one, were not.
+      A listed host was accepted. Unrelated hosts, and hosts made to pass a
+      partial check, were not.
   - id: flawed-check
     meaning: The destination is checked, but some untrusted destinations pass.
     evidence: >-

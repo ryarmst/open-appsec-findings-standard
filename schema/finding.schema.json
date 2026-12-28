@@ -65,10 +65,24 @@
       "$ref": "common.schema.json#/$defs/linked_finding_id"
     },
     "related": {
-      "description": "Store each link on one side only.",
+      "description": "Findings outside the parent and child hierarchy that are worth checking together. Store each link on one side only.",
       "type": "array",
       "items": {
-        "$ref": "common.schema.json#/$defs/linked_finding_id"
+        "type": "object",
+        "required": [
+          "id",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/linked_finding_id"
+          },
+          "reason": {
+            "description": "Why they belong together. Must make sense from both sides.",
+            "$ref": "common.schema.json#/$defs/text"
+          }
+        },
+        "additionalProperties": false
       },
       "minItems": 1,
       "uniqueItems": true
@@ -183,7 +197,7 @@
       "uniqueItems": true
     },
     "suggested_by": {
-      "description": "Combinations of behaviors that make this finding a candidate. Any one is enough.",
+      "description": "Combinations of behaviors that make this finding a candidate or worth a review. Any one is enough.",
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
@@ -194,6 +208,14 @@
           "confirm"
         ],
         "properties": {
+          "result": {
+            "description": "Use review for normal settings that a person should still question. They do not make the finding a candidate.",
+            "enum": [
+              "candidate",
+              "review"
+            ],
+            "default": "candidate"
+          },
           "all": {
             "description": "Every behavior must have one of its listed values.",
             "$ref": "common.schema.json#/$defs/conditions"

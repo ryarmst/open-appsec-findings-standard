@@ -1,6 +1,6 @@
 # Behavior catalog
 
-Status: **draft**. The schema, the validator checks, and 15 starter behaviors exist. Their text and mappings have not been reviewed.
+Status: **draft**. The schema, the validator checks, and 20 starter behaviors exist. Their text and mappings have not been reviewed.
 
 ## Purpose
 
@@ -18,7 +18,7 @@ WASMS can already store behaviors, but it records the result as free text. This 
 
 Each behavior is **one question with a fixed set of values**.
 
-- **One answer:** for one target, exactly one value applies. If two values can be true together, split the question. CORS therefore needs three behaviors.
+- **One answer:** for one target, exactly one value applies. If two values can be true together, split the question. CORS therefore needs eight behaviors.
 - **Neutral:** a behavior never says whether a value is good or bad. That judgment belongs to findings.
 - **Details:** specifics, such as the allowed origins, go in separate fields so that the value stays comparable.
 - **Undetermined:** every behavior also accepts `undetermined`, for a check that ran without a clear result. If nothing was checked, record nothing.
@@ -73,7 +73,7 @@ IDs and value IDs are permanent and never change meaning. A value that proves to
 id: cors-origin-handling
 title: CORS Origin Handling
 question: Which origins does the response allow to read it?
-type: browser-protections
+type: cross-application-attack-protection
 targets: [interface, interaction, observation]
 protocols: [document, rest, graphql, soap]
 status: draft
@@ -93,13 +93,20 @@ values:
   - id: allow-list
     meaning: Only origins on a list are allowed.
     evidence: >-
-      A listed origin was returned. Unrelated origins, and origins that resemble the
-      listed one, were not.
-  - id: flawed-allow-list
-    meaning: Untrusted origins are allowed if they resemble a trusted one.
+      A listed origin was returned. Unrelated origins, made-up subdomains, and origins
+      made to pass a partial check were not.
+  - id: any-subdomain
+    meaning: Every subdomain of a trusted domain is allowed.
     evidence: >-
-      An unrelated origin was refused, but an untrusted origin that resembles a trusted
-      one was returned.
+      A made-up subdomain of the trusted domain was returned. Origins outside that domain,
+      including ones made to pass a partial check, were not.
+  - id: bypassable-allow-list
+    meaning: >-
+      Most origins are refused, but an attacker could register a domain that passes the
+      check.
+    evidence: >-
+      An unrelated origin was refused, but one outside the trusted domain was returned
+      because it contained the trusted name, such as at its start or end.
   - id: reflects-any-origin
     meaning: Whatever origin the request contains is allowed.
     evidence: An unrelated origin was returned.
@@ -108,6 +115,9 @@ details:
     label: Origins
     description: Origins that were allowed
     type: list
+  - key: bypass_method
+    label: Bypass Method
+    description: How the check was bypassed, if it was
 concepts: [cors]
 mappings:
   cre: ["316-272"]
@@ -118,12 +128,17 @@ references:
     url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
 ```
 
-Two related questions are separate behaviors because their answers vary independently:
+Seven related questions are separate behaviors because their answers vary independently:
 
 | Behavior | Question | Values |
 | --- | --- | --- |
-| `cors-credentials` | Does the response allow credentials? | `allowed`, `not-allowed` |
-| `cors-null-origin` | Is the origin `null` allowed? | `allowed`, `not-allowed` |
+| `cors-credentials` | Does the response allow cross-origin requests with credentials? | `allowed`, `sent-without-effect`, `not-allowed` |
+| `cors-null-origin` | Does the response allow the origin null? | `allowed`, `not-allowed` |
+| `cors-unencrypted-origin` | Does an HTTPS response allow an origin that uses plain HTTP? | `allowed`, `not-allowed` |
+| `cors-allowed-methods` | Which methods does a preflight response allow other origins to use? | `none-added`, `fixed-list`, `wildcard`, `reflects-request` |
+| `cors-allowed-headers` | Which request headers does a preflight response allow other origins to send? | `none-added`, `fixed-list`, `wildcard`, `reflects-request` |
+| `cors-exposed-headers` | Which response headers can other origins read? | `none-added`, `fixed-list`, `wildcard` |
+| `cors-vary-origin` | Do responses that depend on the origin tell caches so? | `always`, `only-for-allowed-origins`, `never` |
 
 The application in the first section would be recorded as:
 
@@ -132,36 +147,70 @@ The application in the first section would be recorded as:
 | `cors-origin-handling` | `allow-list` | `https://www.site.com` |
 | `cors-credentials` | `allowed` | |
 | `cors-null-origin` | `not-allowed` | |
+| `cors-unencrypted-origin` | `not-allowed` | |
+| `cors-allowed-methods` | `none-added` | |
+| `cors-allowed-headers` | `fixed-list` | `Content-Type` |
+| `cors-exposed-headers` | `none-added` | |
+| `cors-vary-origin` | `always` | |
 
 ## Links to findings
 
-A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. Three pilot findings use it so far.
+A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. So far, 25 findings use it.
 
-This is how a future CORS finding could use the optional `suggested_by` field:
+For example, CORS Response Missing Vary Header (OAFS-0023) needs two behaviors:
 
 ```yaml
 suggested_by:
   - all:
-      cors-origin-handling: [flawed-allow-list, reflects-any-origin]
-      cors-credentials: [allowed]
-      session-cookie-samesite: [none, absent]
-    confirm: The response contains data that is specific to the signed-in user.
-  - all:
-      cors-null-origin: [allowed]
-      cors-credentials: [allowed]
-      session-cookie-samesite: [none, absent]
-    confirm: The response contains data that is specific to the signed-in user.
+      cors-origin-handling: [allow-list, any-subdomain, bypassable-allow-list, reflects-any-origin]
+      cors-vary-origin: [never, only-for-allowed-origins]
+    confirm: Whether caches may store the response, which decides the risk.
 ```
 
-- Every behavior under `all` must match. Any one entry in the list is enough.
+- Every behavior under `all` must match. If a finding lists several entries, any one is enough.
 - `unless` is optional. The entry does not apply if any behavior under it is known to have a listed value. An unknown behavior does not block the entry.
 - `confirm` states what a person or a further check must still establish.
 - A match creates a **candidate**, never a reported finding.
-- If only some behaviors are known, the missing ones show what to check next.
+- `result: review` is optional. A match then creates a **review prompt** instead of a candidate.
 
-Reflecting any origin does not match on its own. A browser also has to send the session with the cross-site request, which is why the cookie's `SameSite` value is part of the condition. `absent` is included because browsers treat a missing attribute differently. An application that takes its session from an `Authorization` header set by its own script would not match either.
+### Candidates and review prompts
 
-These conditions cover the common case, not every case. A tester can still report the finding when none of them match, such as when the attacker controls another subdomain of the same site.
+Some values suggest a problem, and others are normal but may still allow too much:
+
+| Result | Use it when | Example |
+| --- | --- | --- |
+| Candidate (default) | The value itself suggests a problem | Any request header is accepted |
+| Review prompt | The value is normal, and only a person can judge whether it is needed | Request headers come from a fixed list |
+
+```yaml
+suggested_by:
+  - all:
+      cors-allowed-headers: [wildcard, reflects-request]
+    confirm: Trusted origins do not need every request header that the application uses.
+  - result: review
+    all:
+      cors-allowed-headers: [fixed-list]
+    confirm: At least one listed request header is not needed by any trusted origin.
+```
+
+A correctly configured application should produce no candidates. Tools should show review prompts separately, for example as one checklist for each application, and never count them as findings. If a finding matches both ways, it is a candidate.
+
+Conditions decide only whether a finding is worth considering. Anything that changes how serious it is belongs in a modifier. Allowing credentials is an example. It raises the harm from a reflected origin, but reflection is worth reporting without it.
+
+Conditions cover the common cases. A tester can still report a finding when none of them match.
+
+### What to check next
+
+The same conditions show what is still to be checked. Compare each entry with the behaviors recorded for a target:
+
+| Recorded behaviors | Result |
+| --- | --- |
+| All of them match | Candidate finding or review prompt |
+| Some match, or a behavior under `unless` is recorded without an excluded value, and the rest are unknown | Check the unknown behaviors next |
+| Any of them is known not to match, or an excluded value is recorded | Not suggested by this entry |
+| None are recorded | Not checked yet |
+
+Suppose an application is recorded with `cors-origin-handling: allow-list` and nothing else. OAFS-0023 then calls for `cors-vary-origin`, OAFS-0018 calls for `cors-null-origin`, and OAFS-0014 prompts a review of the listed origins.
 
 ## Recording behaviors in WASMS
 
@@ -211,25 +260,30 @@ A scan check names the behaviors it can determine and records a value for each. 
 
 | Behavior | Values | Finding it can suggest |
 | --- | --- | --- |
-| [`cors-origin-handling`](../behaviors/cors-origin-handling.yaml) | `no-cors-headers`, `wildcard`, `fixed-origin`, `allow-list`, `flawed-allow-list`, `reflects-any-origin` | None yet |
-| [`cors-credentials`](../behaviors/cors-credentials.yaml) | `allowed`, `not-allowed` | None yet |
-| [`cors-null-origin`](../behaviors/cors-null-origin.yaml) | `allowed`, `not-allowed` | None yet |
-| [`csrf-token-check`](../behaviors/csrf-token-check.yaml) | `no-token`, `not-checked`, `checked-if-present`, `any-value-accepted`, `matches-cookie-only`, `accepts-any-valid-token`, `bound-to-session` | None yet |
-| [`session-cookie-samesite`](../behaviors/session-cookie-samesite.yaml) | `absent`, `none`, `lax`, `strict` | None yet |
+| [`cors-origin-handling`](../behaviors/cors-origin-handling.yaml) | `no-cors-headers`, `wildcard`, `fixed-origin`, `allow-list`, `any-subdomain`, `bypassable-allow-list`, `reflects-any-origin` | OAFS-0014, OAFS-0015, OAFS-0016, OAFS-0017, OAFS-0019, OAFS-0023 |
+| [`cors-credentials`](../behaviors/cors-credentials.yaml) | `allowed`, `sent-without-effect`, `not-allowed` | OAFS-0021 |
+| [`cors-null-origin`](../behaviors/cors-null-origin.yaml) | `allowed`, `not-allowed` | OAFS-0018 |
+| [`cors-unencrypted-origin`](../behaviors/cors-unencrypted-origin.yaml) | `allowed`, `not-allowed` | OAFS-0020 |
+| [`cors-allowed-methods`](../behaviors/cors-allowed-methods.yaml) | `none-added`, `fixed-list`, `wildcard`, `reflects-request` | OAFS-0022 |
+| [`cors-allowed-headers`](../behaviors/cors-allowed-headers.yaml) | `none-added`, `fixed-list`, `wildcard`, `reflects-request` | OAFS-0024 |
+| [`cors-exposed-headers`](../behaviors/cors-exposed-headers.yaml) | `none-added`, `fixed-list`, `wildcard` | OAFS-0024 |
+| [`cors-vary-origin`](../behaviors/cors-vary-origin.yaml) | `always`, `only-for-allowed-origins`, `never` | OAFS-0023 |
+| [`csrf-token-check`](../behaviors/csrf-token-check.yaml) | `no-token`, `not-checked`, `checked-if-present`, `any-value-accepted`, `matches-cookie-only`, `accepts-any-valid-token`, `bound-to-session` | OAFS-0025, OAFS-0026, OAFS-0027 |
+| [`session-cookie-samesite`](../behaviors/session-cookie-samesite.yaml) | `absent`, `none`, `lax`, `strict` | OAFS-0025 |
 | [`session-cookie-httponly`](../behaviors/session-cookie-httponly.yaml) | `present`, `absent` | OAFS-0006 |
 | [`content-security-policy`](../behaviors/content-security-policy.yaml) | `absent`, `report-only`, `enforced` | OAFS-0007 |
-| [`sensitive-response-caching`](../behaviors/sensitive-response-caching.yaml) | `no-directive`, `shared-cache-allowed`, `browser-cache-allowed`, `not-stored` | None yet |
-| [`logout-session-handling`](../behaviors/logout-session-handling.yaml) | `ended-on-server`, `cleared-in-browser-only`, `unchanged` | None yet |
-| [`login-failure-response`](../behaviors/login-failure-response.yaml) | `same-for-all`, `reveals-valid-accounts` | None yet |
+| [`sensitive-response-caching`](../behaviors/sensitive-response-caching.yaml) | `no-directive`, `shared-cache-allowed`, `browser-cache-allowed`, `not-stored` | OAFS-0033 |
+| [`logout-session-handling`](../behaviors/logout-session-handling.yaml) | `ended-on-server`, `cleared-in-browser-only`, `unchanged` | OAFS-0032 |
+| [`login-failure-response`](../behaviors/login-failure-response.yaml) | `same-for-all`, `reveals-valid-accounts` | OAFS-0031 |
 | [`other-users-object-response`](../behaviors/other-users-object-response.yaml) | `same-as-missing`, `refused-but-reveals-existence`, `access-allowed` | OAFS-0011 |
-| [`graphql-introspection`](../behaviors/graphql-introspection.yaml) | `disabled`, `signed-in-only`, `public` | None yet |
-| [`xml-doctype-handling`](../behaviors/xml-doctype-handling.yaml) | `rejected`, `ignored`, `internal-entities-only`, `external-entities-resolved` | None yet |
-| [`redirect-target-handling`](../behaviors/redirect-target-handling.yaml) | `fixed`, `same-origin-only`, `allow-list`, `flawed-check`, `any-target` | None yet |
-| [`error-detail`](../behaviors/error-detail.yaml) | `generic`, `names-technology`, `internal-details` | None yet |
+| [`graphql-introspection`](../behaviors/graphql-introspection.yaml) | `disabled`, `signed-in-only`, `public` | OAFS-0035 |
+| [`xml-doctype-handling`](../behaviors/xml-doctype-handling.yaml) | `rejected`, `ignored`, `internal-entities-only`, `external-entities-resolved` | OAFS-0030 |
+| [`redirect-target-handling`](../behaviors/redirect-target-handling.yaml) | `fixed`, `same-origin-only`, `allow-list`, `flawed-check`, `any-target` | OAFS-0028, OAFS-0029 |
+| [`error-detail`](../behaviors/error-detail.yaml) | `generic`, `names-technology`, `internal-details` | OAFS-0034 |
 
 Together these cover 12 of the 20 WASMS finding codes. TLS needs several questions of its own and can follow later.
 
-OpenCRE has no entry for account enumeration or GraphQL introspection, so `login-failure-response` and `graphql-introspection` map only to ASVS.
+OpenCRE has no entry for account enumeration or GraphQL introspection, so `login-failure-response` and `graphql-introspection` map only to ASVS. The behaviors for CORS methods, headers, and `Vary` have no ASVS mapping, because requirement 3.4.2 covers only the allowed origin.
 
 ## Decisions
 

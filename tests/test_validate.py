@@ -18,6 +18,8 @@ MODIFIER = "modifiers/affects-admin-users.yaml"
 EXAMPLE = "examples/OAFS-0001-sql-injection.md"
 BEHAVIOR = "behaviors/error-detail.yaml"
 
+LINK = "related: [{id: OAFS-%04d, reason: Text.}]"
+
 UNLESS = "    unless: {%s: [%s]}\n    confirm: The"
 
 FILES = {
@@ -191,7 +193,7 @@ The `q` parameter was not parameterized.
     BEHAVIOR: """id: error-detail
 title: Error Detail
 question: What do errors reveal?
-type: data-exposure
+type: data-handling-and-exposure
 protocols: [rest]
 targets: [interaction]
 status: draft
@@ -280,7 +282,9 @@ ERRORS = [
     (CHILD, "parent: OAFS-0001", "parent: OAFS-0009", "OAFS-0009 does not exist"),
     (CHILD, "parent: OAFS-0001", "parent: OAFS-0002", "links to itself"),
     (SQLI, "revision: 1", "revision: 1\nparent: OAFS-0002", "parent loop"),
-    (SQLI, "revision: 1", "revision: 1\nrelated: [OAFS-0002]", "is a child"),
+    (SQLI, "revision: 1", "revision: 1\n" + LINK % 2, "is a child"),
+    (SQLI, "revision: 1", "revision: 1\n" + LINK % 9, "OAFS-0009 does not exist"),
+    (SQLI, "revision: 1", "revision: 1\nrelated: [{id: OAFS-0002}]", "'reason' is a"),
     (SQLI, "concepts: [sql]", "concepts: [cors]", "cors does not exist"),
     (SQLI, "code-location]", "teapot]", "teapot does not exist"),
     (SQLI, "- id: affects-admin-users", "- id: missing", "missing does not exist"),
@@ -311,6 +315,7 @@ ERRORS = [
     (SQLI, "[query, stack-trace]", "[sql]", "error-detail=sql does not exist"),
     (SQLI, "    confirm: The input changed the query.\n", "", "'confirm' is a required"),
     (SQLI, "{error-detail: [query, stack-trace]}", "{}", "non-empty"),
+    (SQLI, "    confirm: The", "    result: maybe\n    confirm: The", "'maybe' is not one"),
     (SQLI, "    confirm: The", UNLESS % ("xss", "a"), "xss does not exist"),
     (SQLI, "    confirm: The", UNLESS % ("error-detail", "a"), "error-detail=a does"),
     (SQLI, "    confirm: The", UNLESS % ("error-detail", "generic"), "both all and unless"),
@@ -360,9 +365,15 @@ def test_error(root, name, old, new, message):
 
 
 def test_related_link_stored_twice(root):
-    edit(root, CHILD, "parent: OAFS-0001", "related: [OAFS-0001]")
-    edit(root, SQLI, "revision: 1", "revision: 1\nrelated: [OAFS-0002]")
+    edit(root, CHILD, "parent: OAFS-0001", LINK % 1)
+    edit(root, SQLI, "revision: 1", "revision: 1\n" + LINK % 2)
     assert any("already lists" in e for e in run(root).errors)
+
+
+def test_related_link_listed_twice(root):
+    links = "related:\n  - {id: OAFS-0001, reason: A.}\n  - {id: OAFS-0001, reason: B.}"
+    edit(root, CHILD, "parent: OAFS-0001", links)
+    assert any("related: OAFS-0001 is listed twice" in e for e in run(root).errors)
 
 
 def test_related_link_to_grandparent(root):
@@ -371,7 +382,7 @@ def test_related_link_to_grandparent(root):
         .read_text()
         .replace("OAFS-0002", "OAFS-0003")
         .replace("Second-Order Injection", "Third-Order Injection")
-        .replace("parent: OAFS-0001", "parent: OAFS-0002\nrelated: [OAFS-0001]")
+        .replace("parent: OAFS-0001", "parent: OAFS-0002\n" + LINK % 1)
     )
     (root / "findings/OAFS-0003-third-order.md").write_text(grandchild)
     assert any("same hierarchy" in e for e in run(root).errors)
@@ -441,6 +452,16 @@ def test_unknown_wasms_object_in_item_type(root):
 def test_unexpected_file(root):
     (root / "findings/notes.txt").write_text("x")
     assert any("expected findings/<name>.md" in e for e in run(root).errors)
+
+
+def test_placeholder_related_twice(root):
+    link = "{id: OAFS-0001, reason: Text.}"
+    text = (root / CHILD).read_text().replace("OAFS-0002", "OAFS-XXXX")
+    text = text.replace("parent: OAFS-0001", f"related: [{link}, {link[:-2]} Two.}}]")
+    (root / CHILD).unlink()
+    (root / "findings/OAFS-XXXX-second-order-injection.md").write_text(text)
+    errors = run(root, allow_placeholder_ids=True).errors
+    assert any("related: OAFS-0001 is listed twice" in e for e in errors), errors
 
 
 def test_placeholder_ids(root):

@@ -1,7 +1,7 @@
 id: error-detail
 title: Error Detail
 question: How much do error responses reveal about the application?
-type: data-exposure
+type: data-handling-and-exposure
 targets: [interface, interaction, observation]
 status: draft
 revision: 1

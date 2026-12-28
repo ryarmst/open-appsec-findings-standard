@@ -1,7 +1,7 @@
 id: cors-origin-handling
 title: CORS Origin Handling
 question: Which origins does the response allow to read it?
-type: browser-protections
+type: cross-application-attack-protection
 targets: [interface, interaction, observation]
 protocols: [document, rest, graphql, soap]
 status: draft
@@ -21,13 +21,20 @@ values:
   - id: allow-list
     meaning: Only origins on a list are allowed.
     evidence: >-
-      A listed origin was returned. Unrelated origins, and origins that resemble the
-      listed one, were not.
-  - id: flawed-allow-list
-    meaning: Untrusted origins are allowed if they resemble a trusted one.
+      A listed origin was returned. Unrelated origins, made-up subdomains, and origins
+      made to pass a partial check were not.
+  - id: any-subdomain
+    meaning: Every subdomain of a trusted domain is allowed.
     evidence: >-
-      An unrelated origin was refused, but an untrusted origin that resembles a trusted
-      one was returned.
+      A made-up subdomain of the trusted domain was returned. Origins outside that domain,
+      including ones made to pass a partial check, were not.
+  - id: bypassable-allow-list
+    meaning: >-
+      Most origins are refused, but an attacker could register a domain that passes the
+      check.
+    evidence: >-
+      An unrelated origin was refused, but one outside the trusted domain was returned
+      because it contained the trusted name, such as at its start or end.
   - id: reflects-any-origin
     meaning: Whatever origin the request contains is allowed.
     evidence: An unrelated origin was returned.
@@ -36,6 +43,9 @@ details:
     label: Origins
     description: Origins that were allowed
     type: list
+  - key: bypass_method
+    label: Bypass Method
+    description: How the check was bypassed, if it was
 concepts: [cors]
 mappings:
   cre: ["316-272"]

@@ -340,14 +340,16 @@ class Catalog:
                 self.error(path, f"{field}: {value} is listed twice")
 
     def check_finding(self, path, finding, by_id):
-        links = finding.get("related", []) + [
+        related = [link["id"] for link in finding.get("related", [])]
+        self.check_unique(path, "related", related)
+        links = related + [
             finding[key] for key in ("parent", "replaced_by") if key in finding
         ]
         self.check_known(path, "finding link", links, by_id["findings"])
         for identifier in links:
             if identifier == finding["id"]:
                 self.error(path, "finding links to itself")
-        if finding.get("parent") in finding.get("related", []):
+        if finding.get("parent") in related:
             self.error(path, "the parent must not also be listed as related")
         parent = by_id["findings"].get(finding.get("parent"))
         if parent and parent[1]["status"] == "deprecated" != finding["status"]:
@@ -452,12 +454,16 @@ class Catalog:
         return seen
 
     def check_related_pairs(self, findings):
+        related = {
+            identifier: [link["id"] for link in finding.get("related", [])]
+            for identifier, (_, finding) in findings.items()
+        }
         ancestors = {i: self.ancestors(findings, i) for i in findings}
         for identifier, (path, finding) in findings.items():
-            for other in finding.get("related", []):
+            for other in dict.fromkeys(related[identifier]):
                 if other not in findings:
                     continue
-                if identifier < other and identifier in findings[other][1].get("related", []):
+                if identifier < other and identifier in related[other]:
                     self.error(path, f"{other} already lists this related link")
                 if findings[other][1].get("parent") == identifier:
                     self.error(path, f"{other} is a child, so do not list it as related")
