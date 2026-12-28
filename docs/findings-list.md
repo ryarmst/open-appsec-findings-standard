@@ -1,6 +1,6 @@
 # Findings list
 
-This is the planned structure of the catalog: 212 findings, of which 23 are drafted. Titles, root causes, and parents are settled here before a finding is written.
+This is the planned structure of the catalog: 212 findings, of which 34 are drafted. Titles, root causes, and parents are settled here before a finding is written.
 
 **To comment on a finding, comment on its line in a pull request.** Each finding is one line. A finding indented under another is its child. A line gives the title, the ID or "planned", the kind, the ASVS 5.0 section it relates to, and **one root cause**. Common names that describe the attack, such as clickjacking, become aliases so that people can still find them.
 
@@ -45,7 +45,7 @@ These findings are about layers that limit harm when an access check fails, so t
 
 - **Missing Authentication for Sensitive Function** (planned, vulnerability, ASVS 8.2): A function that needs a signed-in user can be used without one.
 - **Backend Service Accepts Unauthenticated Requests** (planned, missing defense, ASVS 13.2, 12.3): An internal service trusts any caller that can reach it on the network.
-- **Response Reveals Whether Account Exists** (planned, weakness, ASVS 6.3): Responses differ between accounts that exist and accounts that do not. *Also known as: account enumeration.*
+- **Response Reveals Whether Account Exists** (OAFS-0031, weakness, ASVS 6.3): Responses differ between accounts that exist and accounts that do not. *Also known as: account enumeration.*
 - **Missing Protection Against Password Guessing** (planned, missing defense, ASVS 6.3): Nothing slows or stops repeated sign-in attempts. *Also known as: brute force, credential stuffing.*
 - **Weak Passwords Accepted** (planned, weakness, ASVS 6.2): Short, common, or known breached passwords can be set.
 - **Password Rules Discourage Strong Passwords** (planned, advisory, ASVS 6.2): Rules such as a low maximum length or blocked pasting work against strong passwords and password managers.
@@ -87,7 +87,7 @@ These findings are about layers that limit harm when an access check fails, so t
 - **Session Cookie SameSite Attribute Set to None** (planned, weakness, ASVS 3.3): The application allows every site to cause the cookie to be sent, without needing this.
 - **Session Cookie Scope Too Broad** (planned, exposure, ASVS 3.3): The cookie is sent to other hosts that do not need it.
 - **Session Token Not Renewed After Authentication** (planned, vulnerability, ASVS 7.2): The session token from before sign-in stays valid after it. *Also known as: session fixation.*
-- **Session Not Revoked on Logout** (planned, weakness, ASVS 7.4): The server still accepts the session after the user signs out.
+- **Session Not Revoked on Logout** (OAFS-0032, weakness, ASVS 7.4): The server still accepts the session after the user signs out.
 - **Other Sessions Not Revoked After Credential Change** (planned, weakness, ASVS 7.4): Existing sessions continue after the password or second factor changes.
 - **Missing Session Inactivity Timeout** (planned, weakness, ASVS 7.3): An unused session does not end.
 - **Missing Absolute Session Lifetime** (planned, weakness, ASVS 7.3): A session that stays in use never ends.
@@ -102,7 +102,7 @@ These findings are about layers that limit harm when an access check fails, so t
 - **Operating System Command Argument Injection** (planned, vulnerability, ASVS 1.2): Untrusted input adds options to a fixed command, without a shell.
 - **Untrusted Input Evaluated as Application Code** (planned, vulnerability, ASVS 1.3): Input reaches a function that runs code in the application's own language, such as `eval`. The finding names the language. *Also known as: code injection.*
 - **Server-Side Template Injection** (planned, vulnerability, ASVS 1.3): Untrusted input becomes part of a template instead of its data.
-- **XML Parser Resolves External Entities** (planned, vulnerability, ASVS 1.5): The parser loads files or addresses that the sender of the XML names. *Also known as: XML external entity injection, XXE.*
+- **XML Parser Resolves External Entities** (OAFS-0030, vulnerability, ASVS 1.5): The parser loads files or addresses that the sender of the XML names. *Also known as: XML external entity injection, XXE.*
 - **Deserialization of Untrusted Data** (planned, vulnerability, ASVS 1.5): Untrusted data decides which objects the application creates.
 - **Reflected Cross-Site Scripting** (planned, vulnerability, ASVS 1.2): Input from the request is placed in the page without encoding for its context.
 - **Stored Cross-Site Scripting** (planned, vulnerability, ASVS 1.2, 1.3): Saved input is placed in a page without encoding or sanitizing.
@@ -139,16 +139,16 @@ These findings are reported even if no injection flaw is known. Strict validatio
 - **Parsers Interpret Input Differently** (planned, weakness, ASVS 1.5): Two components read the same URL, JSON, or XML in different ways, so a check in one does not hold in the other.
 - **Duplicate Parameters Handled Inconsistently** (planned, weakness, ASVS 15.3): Components pick different values when a parameter appears twice. *Also known as: HTTP parameter pollution.*
 - **Unexpected Data Type Accepted** (planned, weakness, ASVS 15.3): A value of another type, such as an array instead of text, changes the result of a comparison. *Also known as: type juggling.*
-- **Redirection to Untrusted Target Allowed** (planned, vulnerability, ASVS 3.7): The application redirects the user to an address from the request without checking that it is trusted. *Also known as: open redirect.*
-  - **Redirect Target Allow-List Bypass** (planned, vulnerability, ASVS 3.7): A check on the target exists, but it matches only part of the address.
+- **Redirection to Untrusted Target Allowed** (OAFS-0028, vulnerability, ASVS 3.7): The application redirects the user to an address from the request without checking that it is trusted. *Also known as: open redirect.*
+  - **Redirect Target Allow-List Bypass** (OAFS-0029, vulnerability, ASVS 3.7): A check on the target exists, but it matches only part of the address.
 - **Server Request Destination Not Restricted** (planned, vulnerability, ASVS 1.3): The server connects to an address from the request without checking that it is allowed. *Also known as: server-side request forgery, SSRF.*
   - **Server Request Destination Allow-List Bypass** (planned, vulnerability, ASVS 1.3): A check on the destination exists, but a redirect, name lookup, or unusual address avoids it.
 
 ## Cross-application attack protection
 
-- **Missing Browser-Based Request Forgery Protection** (planned, vulnerability, ASVS 3.5): The application does not check that a state-changing request came from its own pages, with a token or in any other way. *Also known as: cross-site request forgery, CSRF.*
-- **Request Forgery Token Not Validated** (planned, vulnerability, ASVS 3.5): A token is sent, but a missing or made-up value is accepted.
-- **Request Forgery Token Not Bound to Session** (planned, weakness, ASVS 3.5): A token from another session is accepted, or the token only has to match a cookie.
+- **Missing Browser-Based Request Forgery Protection** (OAFS-0025, vulnerability, ASVS 3.5): The application does not check that a state-changing request came from its own pages, with a token or in any other way. *Also known as: cross-site request forgery, CSRF.*
+- **Request Forgery Token Not Validated** (OAFS-0026, vulnerability, ASVS 3.5): A token is sent, but a missing or made-up value is accepted.
+- **Request Forgery Token Not Bound to Session** (OAFS-0027, weakness, ASVS 3.5): A token from another session is accepted, or the token only has to match a cookie.
 - **State Change Allowed Through GET Request** (planned, weakness, ASVS 3.5): A request type meant only for reading changes data, which avoids protections such as SameSite=Lax.
 - **WebSocket Connection Origin Not Validated** (planned, vulnerability, ASVS 4.4): The server accepts a connection from any origin with the user's session cookie. *Also known as: cross-site WebSocket hijacking.*
 - **Missing Protection Against Framing by Untrusted Origins** (planned, missing defense, ASVS 3.4): The application does not limit which origins may show its pages in a frame. *Also known as: clickjacking.*
@@ -171,9 +171,9 @@ These findings are reported even if no injection flaw is known. Strict validatio
 
 ## Data handling and exposure
 
-- **Internal Details in Error Messages** (planned, exposure, ASVS 16.5): Errors show technical detail, such as stack traces, to the user.
+- **Internal Details in Error Messages** (OAFS-0034, exposure, ASVS 16.5): Errors show technical detail, such as stack traces, to the user.
 - **Software Version Disclosed** (planned, advisory, ASVS 13.4): Responses name the exact version of a component.
-- **Sensitive Response Missing Cache Restrictions** (planned, weakness, ASVS 14.3): The response does not tell caches not to store it.
+- **Sensitive Response Missing Cache Restrictions** (OAFS-0033, weakness, ASVS 14.3): The response does not tell caches not to store it.
 - **Sensitive Information in URL** (planned, weakness, ASVS 14.2): Addresses contain secrets, and addresses are logged and shared.
 - **Missing Referrer Policy** (planned, missing defense, ASVS 3.4): The application does not state how much of its addresses the browser may send to other origins.
 - **Referrer Policy Shares Full URL with Other Origins** (planned, weakness, ASVS 3.4): A policy exists, but it sends the complete address.
@@ -208,7 +208,7 @@ These findings are reported even if no injection flaw is known. Strict validatio
 ## Configuration
 
 - **Overprivileged Database Account** (OAFS-0005, exposure, ASVS 13.2): The account that the application uses can do more than its purpose needs.
-- **GraphQL Introspection Enabled** (planned, exposure, ASVS 4.3): Anyone can read the complete description of the API.
+- **GraphQL Introspection Enabled** (OAFS-0035, exposure, ASVS 4.3): Anyone can read the complete description of the API.
 - **API Documentation Publicly Accessible** (planned, advisory, ASVS 13.4): Documentation meant for internal use can be read by anyone.
 - **Outdated API Version Still Available** (planned, exposure, ASVS 15.2): An old version stays reachable without the protections of the current one.
 - **Unnecessary HTTP Methods Enabled** (planned, advisory, ASVS 4.1, 13.4): The server answers methods that the application does not use.
