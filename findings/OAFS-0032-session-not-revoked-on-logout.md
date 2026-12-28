@@ -6,6 +6,7 @@ type: session-management
 targets: [authScheme, interaction]
 status: draft
 revision: 1
+concepts: [security-tokens]
 item_types: [http-endpoint, graphql-operation, soap-operation]
 baseline_risk:
   rating: low
@@ -14,11 +15,6 @@ baseline_risk:
 modifiers:
   - id: affects-admin-users
   - id: shared-devices-are-common
-    condition: Users often sign in on shared or public computers.
-    direction: raises
-    affects: [likelihood]
-    strength: minor
-    reason: Other people are more likely to obtain a token that was left behind.
   - id: remaining-lifetime-is-long
     condition: The token stays valid for days or longer.
     direction: raises

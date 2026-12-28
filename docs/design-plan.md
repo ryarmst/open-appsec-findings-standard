@@ -233,6 +233,7 @@ A shared modifier records its condition, direction, what it affects (likelihood 
 | WebSocket message | Path, message, field, role | Interaction |
 | UI function | Page, action, role | Interface |
 | Cookie or header | Name, where set, current value | Interaction |
+| Security token | Token, format, issued by, accepted by | Auth Scheme |
 | Component | Name, version, location | Technology |
 | System identity | Name, system, privileges held, privileges needed | None |
 | Host or service | Host, port, protocol | Target Scope |
@@ -418,6 +419,8 @@ Twelve draft findings, each with a fictional completed example. Five were added 
 Eleven CORS findings (OAFS-0014 to OAFS-0024) followed. They are the first group written together with the behaviors that suggest them.
 
 The first batch from the agreed findings list (OAFS-0025 to OAFS-0035) covers request forgery, redirects, XML parsing, account enumeration, sign-out, caching, error messages, and GraphQL introspection. Every behavior now has at least one finding that uses it.
+
+The second batch (OAFS-0036 to OAFS-0056) completes security tokens and session management. It adds the Security Tokens concept and the `security-token` item type.
 
 ## Sequence
 

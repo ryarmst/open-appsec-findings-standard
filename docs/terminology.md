@@ -27,6 +27,9 @@ Findings use precise terms so that readers and tools understand them in the same
 | **Tenant** | A customer organization whose data must stay separate from that of others. |
 | **Untrusted input** | Any data that someone outside the application can influence, including stored data and headers. |
 | **Security token** | A secret or signed value that grants something to whoever holds it, such as a session token, a reset link, or a one-time code. |
+| **Reference token** | A random security token that the server looks up in stored data. |
+| **Self-contained token** | A security token that carries its own data and a signature, such as a JSON Web Token (JWT). |
+| **Entropy** | How unpredictable a value is, in bits. It depends on how the value is generated, not only on its length. |
 | **Session token** | The security token that identifies a signed-in session. |
 | **Revoke** | Make a token or session unusable on the server before it expires. |
 | **Expire** | Become unusable because a set time has passed. |

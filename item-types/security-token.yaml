@@ -1,0 +1,18 @@
+id: security-token
+title: Security Token
+description: A token or code that grants something to whoever holds it.
+wasms_object: authScheme
+columns:
+  - key: token
+    label: Token
+    description: What the token is for, such as password reset or API access
+    required: true
+  - key: format
+    label: Format
+    description: Form of the token, such as JWT, random string, or 6 digits
+  - key: issued_by
+    label: Issued By
+    description: Component or endpoint that issues the token
+  - key: accepted_by
+    label: Accepted By
+    description: Component or endpoint that accepts the token
