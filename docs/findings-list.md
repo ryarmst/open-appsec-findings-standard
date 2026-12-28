@@ -1,6 +1,6 @@
 # Findings list
 
-This is the planned structure of the catalog: 213 findings, of which 55 are drafted. Titles, root causes, and parents are settled here before a finding is written.
+This is the planned structure of the catalog: 212 findings, of which 55 are drafted. Titles, root causes, and parents are settled here before a finding is written.
 
 **To comment on a finding, comment on its line in a pull request.** Each finding is one line. A finding indented under another is its child. A line gives the title, the ID or "planned", the kind, the ASVS 5.0 section it relates to, and **one root cause**. Common names that describe the attack, such as clickjacking, become aliases so that people can still find them.
 
@@ -10,12 +10,12 @@ IDs are assigned when a finding is merged. The ASVS section shows coverage only;
 
 ## Authorization
 
-- **Improper Authorization** (OAFS-0009, vulnerability, ASVS 8.2): An access rule is missing or wrong in a way that no child describes, such as a rule that depends on time or location.
-  - **Broken Function Level Authorization** (OAFS-0010, vulnerability, ASVS 8.2): A function does not check whether the user may use it.
-  - **Broken Object Level Authorization** (OAFS-0011, vulnerability, ASVS 8.2): A record is returned or changed without checking whether the user may reach it. A modifier raises the impact for records of another tenant.
-  - **Improper Authorization to Read Object Properties** (OAFS-0002, vulnerability, ASVS 8.2, 15.3): A response includes properties that the user may not see. *Also known as: BOPLA.*
-  - **Improper Authorization to Modify Object Properties** (OAFS-0003, vulnerability, ASVS 8.2, 15.3): A request can change properties that the user may not change. *Also known as: BOPLA; often miscategorized as mass assignment.*
-  - **Tenant Identifier Trusted from Request** (planned, vulnerability, ASVS 8.4): The application uses a tenant identifier from the request instead of the one tied to the session.
+- **Broken Function Level Authorization** (OAFS-0010, vulnerability, ASVS 8.2): A function does not check whether the user may use it.
+- **Broken Object Level Authorization** (OAFS-0011, vulnerability, ASVS 8.2): A record is returned or changed without checking whether the user may reach it. A modifier raises the impact for records of another tenant.
+- **Improper Authorization to Read Object Properties** (OAFS-0002, vulnerability, ASVS 8.2, 15.3): A response includes properties that the user may not see. *Also known as: BOPLA.*
+- **Improper Authorization to Modify Object Properties** (OAFS-0003, vulnerability, ASVS 8.2, 15.3): A request can change properties that the user may not change. *Also known as: BOPLA; often miscategorized as mass assignment.*
+- **Contextual Access Rule Not Enforced** (OAFS-0009, vulnerability, ASVS 8.2): The server does not enforce a rule that depends on circumstances, such as the time, the location, or the state of a record.
+- **Tenant Identifier Trusted from Request** (planned, vulnerability, ASVS 8.4): The application uses a tenant identifier from the request instead of the one tied to the session.
 - **Permission Changes Not Applied Immediately** (planned, weakness, ASVS 8.3): Access decisions use an old copy of the user's permissions.
 - **Cloud Storage Permissions Allow Public Access** (planned, vulnerability, no ASVS section): Storage permissions let anyone read or change files.
 
@@ -134,16 +134,15 @@ These findings are reported even if no injection flaw is known. Strict validatio
 - **Input Not Validated Against Expected Format** (planned, weakness, ASVS 2.2): Data with a defined format, such as an email address, is accepted when it does not follow it or when it uses risky parts of the standard.
 - **Markup Accepted in Plain Text Field** (planned, weakness, ASVS 2.2): A field such as a username accepts scripts or markup, even if no page currently runs it.
 - **Input Validated Only in Browser** (planned, weakness, ASVS 2.2): The server does not repeat the checks that the page performs.
-- **Input Changed After Validation** (planned, weakness, ASVS 1.1): A later step decodes or normalizes the input, so the checked value is not the one used.
-  - **Unicode Best-Fit Conversion After Validation** (planned, weakness, ASVS 1.1): A conversion replaces unusual characters with similar ones, and can create a quote or path separator after the check.
+- **Input Changed After Validation** (planned, weakness, ASVS 1.1): A later step decodes, normalizes, or converts the input, so the checked value is not the one used. A conversion to similar characters, for example, can create a quote or path separator. *Also known as: Unicode best-fit mapping.*
 - **Validation Relies on Blocked Patterns** (planned, weakness, ASVS 2.2): The check looks for known bad input instead of allowing known good input, so variations pass.
 - **Parsers Interpret Input Differently** (planned, weakness, ASVS 1.5): Two components read the same URL, JSON, or XML in different ways, so a check in one does not hold in the other.
 - **Duplicate Parameters Handled Inconsistently** (planned, weakness, ASVS 15.3): Components pick different values when a parameter appears twice. *Also known as: HTTP parameter pollution.*
 - **Unexpected Data Type Accepted** (planned, weakness, ASVS 15.3): A value of another type, such as an array instead of text, changes the result of a comparison. *Also known as: type juggling.*
 - **Redirection to Untrusted Target Allowed** (OAFS-0028, vulnerability, ASVS 3.7): The application redirects the user to a destination from untrusted input without checking that it is trusted. *Also known as: open redirect.*
-  - **Redirect Target Allow-List Bypass** (OAFS-0029, vulnerability, ASVS 3.7): A check on the target exists, but it matches only part of the URL.
+- **Redirect Target Allow-List Bypass** (OAFS-0029, vulnerability, ASVS 3.7): A check on the target exists, but it matches only part of the URL.
 - **Server Request Destination Not Restricted** (planned, vulnerability, ASVS 1.3): The server connects to a URL from untrusted input without checking that it is allowed. *Also known as: server-side request forgery, SSRF.*
-  - **Server Request Destination Allow-List Bypass** (planned, vulnerability, ASVS 1.3): A check on the destination exists, but a redirect, name lookup, or unusual address avoids it.
+- **Server Request Destination Allow-List Bypass** (planned, vulnerability, ASVS 1.3): A check on the destination exists, but a redirect, name lookup, or unusual address avoids it.
 - **Client Address Taken from Untrusted Header** (planned, weakness, ASVS 4.1, 15.3): The application believes a header about the user's address that the user can set.
 - **Inconsistent HTTP Message Boundaries** (planned, vulnerability, ASVS 4.2): Two systems disagree about where a message ends, in a way that no child describes, such as a response left over from an earlier request. *Also known as: HTTP desync.*
   - **Conflicting Request Length Headers Accepted** (planned, vulnerability, ASVS 4.2): Servers accept a request with contradictory length information, and each believes a different one. *Also known as: HTTP request smuggling.*
@@ -151,8 +150,8 @@ These findings are reported even if no injection flaw is known. Strict validatio
   - **Request Body Ignored on Reused Connection** (planned, vulnerability, ASVS 4.2): The server answers without reading the body, and then treats the body as the next request. *Also known as: client-side desync.*
 - **Uploaded File Type Not Restricted** (planned, vulnerability, ASVS 5.2): The type and content of a file are not limited to what the function needs.
 - **Uploaded Files Not Scanned for Malware** (planned, missing defense, ASVS 5.4): Harmful files can be passed on to other users.
-- **Untrusted Input Used in File Path** (planned, vulnerability, ASVS 5.3): Input decides which file is opened, in any way that the child does not describe. *Also known as: path traversal.*
-  - **Archive Entry Path Not Validated** (planned, vulnerability, ASVS 5.3): File names inside an archive are trusted when it is unpacked. *Also known as: zip slip.*
+- **Untrusted Input Used in File Path** (planned, vulnerability, ASVS 5.3): A path or file name from untrusted input decides which file is opened. *Also known as: path traversal.*
+- **Archive Entry Path Not Validated** (planned, vulnerability, ASVS 5.3): File names inside an archive are trusted when it is unpacked. *Also known as: zip slip.*
 
 ## Cross-application attacks
 
@@ -281,6 +280,7 @@ These findings are reported even if no injection flaw is known. Strict validatio
 
 ## Considered and left out
 
+- **Improper Authorization, as a parent:** functions, records, properties, and circumstances each have a finding. OAFS-0009 now covers circumstances and is named for them.
 - **Missing Security Headers:** it names where a control sits and not what it protects.
 - **Session Cookie Missing Security Attributes:** every attribute is known and has its own finding.
 - **Broken Object Property Level Authorization (BOPLA):** its two children covered every case. Both still carry the name so that a search finds them. The ID of its draft, OAFS-0001, stays unused.

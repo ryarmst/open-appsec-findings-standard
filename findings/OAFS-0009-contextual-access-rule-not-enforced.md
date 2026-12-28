@@ -1,6 +1,6 @@
 ---
 id: OAFS-0009
-title: Improper Authorization
+title: Contextual Access Rule Not Enforced
 kind: vulnerability
 type: authorization
 targets: [application, interface, interaction]
@@ -37,7 +37,7 @@ mappings:
       The matching entry, CWE-285, is one that MITRE discourages for mapping. Its more
       specific entries separate missing checks (CWE-862) from incorrect ones (CWE-863),
       and this finding covers both.
-  asvs_5_0: ["8.2.1", "8.2.2"]
+  asvs_5_0: ["8.2.1", "8.2.2", "8.2.4"]
   owasp_top10_2025: [A01]
 references:
   - title: OWASP Authorization Cheat Sheet
@@ -46,7 +46,7 @@ references:
 
 ## Scope
 
-**Includes:** an access rule that is missing or wrong in a way that no finding below this one describes. Examples are a rule that depends on the time, the user's location, the state of a record, or a relationship such as line manager.
+**Includes:** a missing or incorrect access rule that depends on circumstances. Examples are the time, the user's location, the state of a record, or a relationship such as line manager.
 
 **Excludes:**
 
@@ -86,6 +86,6 @@ Write down the conditions together with the roles they apply to, and check them 
 
 ## Reporting Guidance
 
-Use this finding only for a case that no specific finding describes. If several levels of authorization failed, report the specific finding for each, because their fixes differ.
+If checks on functions, records, or properties failed as well, report the specific finding for each, because their fixes differ.
 
 Confirm the intended rule with the client, because it is often not visible in the application.

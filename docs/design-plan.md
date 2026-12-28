@@ -173,21 +173,21 @@ A parent is itself a finding, not a category. It exists for real cases that none
 
 | Proposed parent | Result |
 | --- | --- |
-| Improper Authorization | Keep. An access rule based on time or location fits no child. |
+| CORS Misconfiguration | Keep. Trusting a named origin that nobody needs fits no child. |
+| Improper Authorization | No parent. Functions, records, properties, and circumstances each have a finding, and together they cover every case. |
 | Broken Object Property Level Authorization | No parent. Reading and modifying cover every case. |
 | Session Cookie Missing Security Attributes | No parent. Every attribute is known and has its own finding. |
 | Missing Security Headers | No parent. It names where controls are set, and they serve unrelated purposes. |
 | Injection | No parent. It covers unrelated root causes, so it is a type. |
 
-For authorization:
+Before adding a parent, check two more things:
 
-- Improper Authorization
-  - Broken Function Level Authorization
-  - Broken Object Level Authorization
-  - Improper Authorization to Read Object Properties
-  - Improper Authorization to Modify Object Properties
+- **It has at least two children.** With one child, the two are usually siblings, or the child is a variant that belongs in the finding itself.
+- **It does not exclude what its children cover.** A missing check and a check that can be bypassed are siblings. The first says that there is no check, so it cannot contain the second.
 
-CORS follows the same pattern. Each child has its own fix, its own test, and usually its own risk:
+Siblings without a parent use related links where a reader needs the other finding.
+
+CORS is the model case. Each child has its own fix, its own test, and usually its own risk:
 
 - CORS Misconfiguration
   - CORS Policy Reflects Any Origin
@@ -426,11 +426,11 @@ Twelve draft findings, each with a fictional completed example. Five were added 
 
 | Finding | What it tests |
 | --- | --- |
-| Improper Authorization | Top-level parent |
+| Contextual Access Rule Not Enforced | A rule that must be confirmed with the client |
 | Broken Function Level Authorization | Large differences in risk between items |
 | Broken Object Level Authorization | Comparison between two users |
-| Improper Authorization to Read Object Properties | Child finding |
-| Improper Authorization to Modify Object Properties | Child finding and workflow |
+| Improper Authorization to Read Object Properties | Related findings |
+| Improper Authorization to Modify Object Properties | Workflow |
 | SQL Injection | Common vulnerability |
 | Overprivileged Database Account | Exposure and system identity item type |
 | Session Cookie Missing HttpOnly Attribute | Cookie item type and shared concept |

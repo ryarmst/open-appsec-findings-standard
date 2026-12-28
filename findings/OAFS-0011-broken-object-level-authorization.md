@@ -7,7 +7,9 @@ type: authorization
 targets: [interaction, observation]
 status: draft
 revision: 1
-parent: OAFS-0009
+related:
+  - id: OAFS-0010
+    reason: Both are missing or incorrect access checks. One concerns the function and the other the record.
 concepts: [access-control-levels]
 item_types: [http-endpoint, graphql-operation, soap-operation, websocket-message]
 baseline_risk:
