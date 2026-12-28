@@ -99,6 +99,7 @@ class Catalog:
             )
             for name, schema in schemas.items()
         }
+        self.placeholders = {}
         self.opencre = json.loads((ROOT / "data/opencre.json").read_text("utf-8"))
         self.asvs = json.loads((ROOT / "data/asvs-5.0.json").read_text("utf-8"))
 
@@ -190,12 +191,12 @@ class Catalog:
             if not content:
                 self.error(path, f"{title}: section is empty")
             fill_in = folder == "findings" and title == "Technical Details"
-            self.check_tokens(path, title, content, fill_in)
+            self.check_tokens(path, folder, title, content, fill_in)
         if folder == "findings":
             self.check_summary(path, sections.get("Summary", []))
             self.check_scope(path, sections.get("Scope", []))
 
-    def check_tokens(self, path, title, tokens, fill_in):
+    def check_tokens(self, path, folder, title, tokens, fill_in):
         found_placeholder = False
         for token in walk(tokens):
             kind = re.sub(r"_(open|close)$", "", token.type)
@@ -210,7 +211,10 @@ class Catalog:
                 if not re.match(r"https?://", url):
                     self.error(path, f"{title}: link {url!r} must be http or https")
             if token.type in ("text", "code_inline", "code_block", "fence"):
-                found_placeholder |= bool(PLACEHOLDER.search(token.content))
+                placeholders = PLACEHOLDER.findall(token.content)
+                found_placeholder |= bool(placeholders)
+                if fill_in or folder == "examples":
+                    self.placeholders.setdefault(path, set()).update(placeholders)
             if token.type == "text":
                 rest = PLACEHOLDER.sub("", token.content) if fill_in else token.content
                 if "{{" in rest or "}}" in rest:
@@ -252,12 +256,24 @@ class Catalog:
         for folder in ("findings", "concepts", "modifiers", "item-types"):
             by_id[folder] = self.index(folder)
         self.check_titles()
+        for path, item_type in self.entries["item-types"]:
+            self.check_unique(path, "columns", [c["key"] for c in item_type["columns"]])
+        for path, concept in self.entries["concepts"]:
+            self.check_unique(
+                path, "references", [r["url"] for r in concept.get("references", [])]
+            )
         for path, finding in self.entries["findings"]:
             self.check_finding(path, finding, by_id)
-        self.check_parent_loops(by_id["findings"])
+        self.check_loops(by_id["findings"], "parent")
+        self.check_loops(by_id["findings"], "replaced_by")
         self.check_related_pairs(by_id["findings"])
+        placeholders = {
+            path.stem: (path, data)
+            for path, data in self.entries["findings"]
+            if data["id"] == PLACEHOLDER_ID
+        }
         for path, example in self.entries["examples"]:
-            self.check_example(path, example, by_id)
+            self.check_example(path, example, by_id, placeholders)
         return not self.errors
 
     def index(self, folder):
@@ -293,6 +309,11 @@ class Catalog:
             if identifier not in known:
                 self.error(path, f"{field}: {identifier} does not exist")
 
+    def check_unique(self, path, field, values):
+        for value, count in Counter(values).items():
+            if count > 1:
+                self.error(path, f"{field}: {value} is listed twice")
+
     def check_finding(self, path, finding, by_id):
         links = finding.get("related", []) + [
             finding[key] for key in ("parent", "replaced_by") if key in finding
@@ -306,13 +327,17 @@ class Catalog:
         parent = by_id["findings"].get(finding.get("parent"))
         if parent and parent[1]["status"] == "deprecated" != finding["status"]:
             self.warn(path, f"parent {finding['parent']} is deprecated")
+        replacement = by_id["findings"].get(finding.get("replaced_by"))
+        if replacement and replacement[1]["status"] == "deprecated":
+            self.warn(path, f"replaced_by {finding['replaced_by']} is deprecated")
         self.check_known(path, "concepts", finding.get("concepts", []), by_id["concepts"])
         self.check_known(
             path, "item_types", finding["item_types"], by_id["item-types"]
         )
-        for identifier, count in Counter(m["id"] for m in finding["modifiers"]).items():
-            if count > 1:
-                self.error(path, f"modifiers: {identifier} is listed twice")
+        self.check_unique(path, "modifiers", [m["id"] for m in finding["modifiers"]])
+        self.check_unique(
+            path, "references", [r["url"] for r in finding.get("references", [])]
+        )
         for modifier in finding["modifiers"]:
             if "condition" not in modifier:
                 self.check_known(
@@ -337,58 +362,95 @@ class Catalog:
             how = "only automatically links" if automatic else "does not link"
             self.warn(path, f"OpenCRE {how} CWE-{cwe} to CRE {', '.join(cres)}")
 
-    def check_parent_loops(self, findings):
+    def check_loops(self, findings, field):
         reported = set()
         for start in findings:
             trail = []
             current = start
             while current in findings and current not in trail:
                 trail.append(current)
-                current = findings[current][1].get("parent")
+                current = findings[current][1].get(field)
             if current in trail:
                 loop = trail[trail.index(current) :]
                 if len(loop) > 1 and not reported & set(loop):
                     reported |= set(loop)
                     path = findings[min(loop)][0]
-                    self.error(path, f"parent loop: {' > '.join([*loop, current])}")
+                    self.error(path, f"{field} loop: {' > '.join([*loop, current])}")
+
+    def ancestors(self, findings, identifier):
+        seen = set()
+        current = findings[identifier][1].get("parent")
+        while current in findings and current not in seen:
+            seen.add(current)
+            current = findings[current][1].get("parent")
+        return seen
 
     def check_related_pairs(self, findings):
+        ancestors = {i: self.ancestors(findings, i) for i in findings}
         for identifier, (path, finding) in findings.items():
             for other in finding.get("related", []):
-                if other in findings and identifier < other:
-                    if identifier in findings[other][1].get("related", []):
-                        self.error(path, f"{other} already lists this related link")
-                if other in findings and findings[other][1].get("parent") == identifier:
+                if other not in findings:
+                    continue
+                if identifier < other and identifier in findings[other][1].get("related", []):
+                    self.error(path, f"{other} already lists this related link")
+                if findings[other][1].get("parent") == identifier:
                     self.error(path, f"{other} is a child, so do not list it as related")
+                elif other in ancestors[identifier] and other != finding.get("parent"):
+                    self.error(
+                        path, f"{other} is in the same hierarchy, so do not list it as related"
+                    )
+                elif identifier in ancestors[other]:
+                    self.error(
+                        path, f"{other} is in the same hierarchy, so do not list it as related"
+                    )
 
-    def check_example(self, path, example, by_id):
+    def check_example(self, path, example, by_id, placeholders):
         identifier = example["finding"]
         if not re.fullmatch(identifier + r"(-[a-z0-9]+)+", path.stem):
             self.error(path, f"file name must be {identifier}-<slug>.md")
+        finding = None
         if identifier == PLACEHOLDER_ID:
             if not self.allow_placeholder_ids:
                 self.error(path, f"{PLACEHOLDER_ID} needs a permanent number")
-            return
-        self.check_known(path, "finding", [identifier], by_id["findings"])
-        if identifier not in by_id["findings"]:
-            return
-        finding = by_id["findings"][identifier][1]
-        if example["finding_revision"] != finding["revision"]:
-            self.error(
-                path, f"finding_revision must be {finding['revision']}, the current one"
+                return
+            finding_path, finding = placeholders.get(path.stem, (None, None))
+        else:
+            self.check_known(path, "finding", [identifier], by_id["findings"])
+            if identifier not in by_id["findings"]:
+                return
+            finding_path, finding = by_id["findings"][identifier]
+
+        if finding is not None:
+            # Other text in double braces may be a template injection payload.
+            left_over = self.placeholders.get(path, set()) & self.placeholders.get(
+                finding_path, set()
             )
-        modifiers = {m["id"] for m in finding["modifiers"]} | set(by_id["modifiers"])
+            for placeholder in sorted(left_over):
+                self.error(path, f"placeholder {placeholder} was not replaced")
+            if example["finding_revision"] != finding["revision"]:
+                self.error(
+                    path, f"finding_revision must be {finding['revision']}, the current one"
+                )
+            modifiers = {m["id"] for m in finding["modifiers"]} | set(by_id["modifiers"])
+        else:
+            modifiers = None
+
+        self.check_unique(path, "groups", [g["name"] for g in example["groups"]])
         for group in example["groups"]:
             where = f"group {group['name']!r}"
             used = [m["id"] for m in group.get("modifiers", [])]
-            self.check_known(path, f"{where} modifiers", used, modifiers)
+            self.check_unique(path, f"{where} modifiers", used)
+            if modifiers is not None:
+                self.check_known(path, f"{where} modifiers", used, modifiers)
             for item in group["items"]:
                 self.check_item(path, where, item, finding, by_id["item-types"])
 
     def check_item(self, path, where, item, finding, item_types):
-        if item["type"] not in finding["item_types"]:
+        if finding is not None and item["type"] not in finding["item_types"]:
             self.error(path, f"{where}: the finding does not allow {item['type']}")
         if item["type"] not in item_types:
+            if finding is None:
+                self.error(path, f"{where}: item type {item['type']} does not exist")
             return
         columns = item_types[item["type"]][1]["columns"]
         for key in item["values"].keys() - {c["key"] for c in columns}:
