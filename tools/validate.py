@@ -99,6 +99,7 @@ class Catalog:
             )
             for name, schema in schemas.items()
         }
+        self.placeholders = {}
         self.opencre = json.loads((ROOT / "data/opencre.json").read_text("utf-8"))
         self.asvs = json.loads((ROOT / "data/asvs-5.0.json").read_text("utf-8"))
 
@@ -210,14 +211,10 @@ class Catalog:
                 if not re.match(r"https?://", url):
                     self.error(path, f"{title}: link {url!r} must be http or https")
             if token.type in ("text", "code_inline", "code_block", "fence"):
-                has_placeholder = bool(PLACEHOLDER.search(token.content))
-                found_placeholder |= has_placeholder
-                if folder == "examples" and token.type != "text" and has_placeholder:
-                    self.error(
-                        path,
-                        f"{title}: placeholders look like {{{{lower_case}}}} and "
-                        "belong only in a finding's Technical Details",
-                    )
+                placeholders = PLACEHOLDER.findall(token.content)
+                found_placeholder |= bool(placeholders)
+                if fill_in or folder == "examples":
+                    self.placeholders.setdefault(path, set()).update(placeholders)
             if token.type == "text":
                 rest = PLACEHOLDER.sub("", token.content) if fill_in else token.content
                 if "{{" in rest or "}}" in rest:
@@ -271,7 +268,7 @@ class Catalog:
         self.check_loops(by_id["findings"], "replaced_by")
         self.check_related_pairs(by_id["findings"])
         placeholders = {
-            path.stem: data
+            path.stem: (path, data)
             for path, data in self.entries["findings"]
             if data["id"] == PLACEHOLDER_ID
         }
@@ -416,14 +413,20 @@ class Catalog:
             if not self.allow_placeholder_ids:
                 self.error(path, f"{PLACEHOLDER_ID} needs a permanent number")
                 return
-            finding = placeholders.get(path.stem)
+            finding_path, finding = placeholders.get(path.stem, (None, None))
         else:
             self.check_known(path, "finding", [identifier], by_id["findings"])
             if identifier not in by_id["findings"]:
                 return
-            finding = by_id["findings"][identifier][1]
+            finding_path, finding = by_id["findings"][identifier]
 
         if finding is not None:
+            # Other text in double braces may be a template injection payload.
+            left_over = self.placeholders.get(path, set()) & self.placeholders.get(
+                finding_path, set()
+            )
+            for placeholder in sorted(left_over):
+                self.error(path, f"placeholder {placeholder} was not replaced")
             if example["finding_revision"] != finding["revision"]:
                 self.error(
                     path, f"finding_revision must be {finding['revision']}, the current one"

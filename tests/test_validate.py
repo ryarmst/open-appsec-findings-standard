@@ -238,8 +238,13 @@ ERRORS = [
     (SQLI, "Use parameterized", "Use {{fix}} parameterized", "placeholders look"),
     (SQLI, "{{affected_endpoint}}", "{{Affected Endpoint}}", "placeholders look"),
     (EXAMPLE, "The `q`", "The {{parameter}}", "placeholders look"),
-    (EXAMPLE, "The `q`", "The `{{parameter}}`", "placeholders look"),
-    (EXAMPLE, "The `q`", "```http\n{{request}}\n```", "placeholders look"),
+    (EXAMPLE, "The `q`", "The `{{parameter}}`", "{{parameter}} was not replaced"),
+    (
+        EXAMPLE,
+        "The `q`",
+        "```http\n{{affected_endpoint}}\n```",
+        "{{affected_endpoint}} was not replaced",
+    ),
     (SQLI, "NoSQL injection.", "AKIAABCDEFGHIJKLMNOP", "possible AWS access key"),
     # Links between files
     (CHILD, "title: Second-Order Injection", "title: sqli", "already used"),
@@ -332,6 +337,11 @@ def test_duplicate_item_type_column_key(root):
 
 def test_example_json_braces_in_code_allowed(root):
     edit(root, EXAMPLE, "The `q`", '```json\n{"a": {"b": 1}}\n```\n\nThe `q`')
+    assert run(root).errors == []
+
+
+def test_example_template_payload_in_code_allowed(root):
+    edit(root, EXAMPLE, "The `q`", "```http\nname={{config}}\n```\n\nThe `{{self}}`")
     assert run(root).errors == []
 
 
