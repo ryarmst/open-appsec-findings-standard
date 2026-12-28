@@ -1,7 +1,7 @@
 id: affects-admin-users
-title: Affects Administrators
-condition: The issue affects administrative users or administrative functions.
+title: Exposes Administrators to Attack
+condition: The issue makes administrative users more exposed to attack.
 direction: raises
 affects: [impact]
 strength: major
-reason: Administrators can reach more data and more powerful functions than other users.
+reason: An attacker who succeeds against an administrator can reach more data and more powerful functions.

@@ -2,7 +2,9 @@
 id: OAFS-0007
 title: Web Page Missing Content Security Policy
 kind: missing-defense
-applies_to: [web-page]
+type: browser-protections
+protocols: [document]
+targets: [interface, interaction]
 status: draft
 revision: 1
 related: [OAFS-0008]
@@ -30,6 +32,7 @@ mappings:
       CWE-1021 covers only framing.
   asvs_5_0: ["3.4.3"]
   owasp_top10_2025: [A02]
+  wasms: security-headers
 references:
   - title: Content Security Policy guide (MDN)
     url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP

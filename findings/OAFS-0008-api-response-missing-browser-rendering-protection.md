@@ -2,7 +2,9 @@
 id: OAFS-0008
 title: API Response Missing Browser Rendering Protection
 kind: missing-defense
-applies_to: [web-api]
+type: browser-protections
+protocols: [rest, graphql, soap]
+targets: [interface, interaction]
 status: draft
 revision: 1
 concepts: [content-security-policy]
@@ -36,6 +38,7 @@ mappings:
   asvs_5_0: ["3.2.1"]
   owasp_top10_2025: [A02]
   owasp_api_top10_2023: [API8]
+  wasms: security-headers
 references:
   - title: OWASP REST Security Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html

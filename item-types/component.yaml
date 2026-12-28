@@ -1,6 +1,7 @@
 id: component
 title: Component
 description: A library, framework, or other software component.
+wasms_object: technology
 columns:
   - key: name
     label: Name

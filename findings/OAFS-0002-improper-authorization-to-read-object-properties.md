@@ -3,7 +3,8 @@ id: OAFS-0002
 title: Improper Authorization to Read Object Properties
 aliases: [Excessive Data Exposure]
 kind: vulnerability
-applies_to: [web-page, web-api]
+type: authorization
+targets: [interaction, observation, shape]
 status: draft
 revision: 1
 parent: OAFS-0001
@@ -35,6 +36,7 @@ mappings:
   asvs_5_0: ["8.2.3", "15.3.1"]
   owasp_top10_2025: [A01]
   owasp_api_top10_2023: [API3]
+  wasms: bopla
 references:
   - title: "OWASP API3:2023 Broken Object Property Level Authorization"
     url: https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/
@@ -46,7 +48,7 @@ references:
 
 **Excludes:**
 
-- access to whole records that belong to someone else (object level authorization)
+- access to whole records that belong to someone else; use Broken Object Level Authorization
 - technical details in errors or headers, such as stack traces and version numbers
 - unauthorized changes to properties; use Improper Authorization to Modify Object Properties
 

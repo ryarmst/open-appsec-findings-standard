@@ -1,6 +1,8 @@
 id: http-endpoint
 title: HTTP Endpoint
 description: A request to a web page or web API.
+wasms_object: interaction
+protocols: [document, rest]
 columns:
   - key: method
     label: Method

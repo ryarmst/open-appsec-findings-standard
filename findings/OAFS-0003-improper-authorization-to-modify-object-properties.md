@@ -2,7 +2,8 @@
 id: OAFS-0003
 title: Improper Authorization to Modify Object Properties
 kind: vulnerability
-applies_to: [web-page, web-api]
+type: authorization
+targets: [interaction, observation, shape]
 status: draft
 revision: 1
 parent: OAFS-0001
@@ -39,6 +40,7 @@ mappings:
   asvs_5_0: ["8.2.3", "15.3.3"]
   owasp_top10_2025: [A01]
   owasp_api_top10_2023: [API3]
+  wasms: bopla
 references:
   - title: OWASP Mass Assignment Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html
@@ -52,7 +54,7 @@ references:
 
 **Excludes:**
 
-- changes to records that belong to someone else (object level authorization)
+- changes to records that belong to someone else; use Broken Object Level Authorization
 - permitted properties that accept invalid values, such as a negative quantity
 - unauthorized reading of properties; use Improper Authorization to Read Object Properties
 

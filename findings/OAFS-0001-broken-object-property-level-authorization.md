@@ -3,9 +3,11 @@ id: OAFS-0001
 title: Broken Object Property Level Authorization
 aliases: [BOPLA]
 kind: vulnerability
-applies_to: [web-page, web-api]
+type: authorization
+targets: [interaction, observation, shape]
 status: draft
 revision: 1
+parent: OAFS-0009
 concepts: [access-control-levels]
 item_types: [http-endpoint, graphql-operation]
 baseline_risk:
@@ -34,6 +36,7 @@ mappings:
   asvs_5_0: ["8.2.3"]
   owasp_top10_2025: [A01]
   owasp_api_top10_2023: [API3]
+  wasms: bopla
 references:
   - title: "OWASP API3:2023 Broken Object Property Level Authorization"
     url: https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/
@@ -45,8 +48,8 @@ references:
 
 **Excludes:**
 
-- access to records that belong to someone else (object level authorization)
-- access to an action the user should not have (function level authorization)
+- access to records that belong to someone else; use Broken Object Level Authorization
+- access to an action the user should not have; use Broken Function Level Authorization
 - cases where only reading or only modification is affected; use the matching child finding
 
 ## Summary
@@ -80,6 +83,6 @@ Return only the permitted properties, and copy only the permitted properties fro
 
 ## Reporting Guidance
 
-Report this finding or its child findings for the same evidence, never both. Prefer the child findings when different teams or fixes are involved.
+Report this finding, its parent, or its child findings for the same evidence, never more than one. Prefer the child findings when different teams or fixes are involved.
 
 Confirm with the client which properties are restricted. A property that looks internal may be intentionally visible.

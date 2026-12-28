@@ -101,6 +101,7 @@ class Catalog:
         }
         self.opencre = json.loads((ROOT / "data/opencre.json").read_text("utf-8"))
         self.asvs = json.loads((ROOT / "data/asvs-5.0.json").read_text("utf-8"))
+        self.wasms = json.loads((ROOT / "data/wasms.json").read_text("utf-8"))
 
     def error(self, path, message):
         self.errors.append(f"{path.relative_to(self.root)}: error: {message}")
@@ -252,6 +253,9 @@ class Catalog:
         for folder in ("findings", "concepts", "modifiers", "item-types"):
             by_id[folder] = self.index(folder)
         self.check_titles()
+        for path, item_type in self.entries["item-types"]:
+            objects = [item_type["wasms_object"]] if "wasms_object" in item_type else []
+            self.check_wasms(path, objects, item_type.get("protocols", []))
         for path, finding in self.entries["findings"]:
             self.check_finding(path, finding, by_id)
         self.check_parent_loops(by_id["findings"])
@@ -293,6 +297,10 @@ class Catalog:
             if identifier not in known:
                 self.error(path, f"{field}: {identifier} does not exist")
 
+    def check_wasms(self, path, objects, protocols):
+        self.check_known(path, "WASMS object", objects, self.wasms["object_types"])
+        self.check_known(path, "WASMS protocol", protocols, self.wasms["protocols"])
+
     def check_finding(self, path, finding, by_id):
         links = finding.get("related", []) + [
             finding[key] for key in ("parent", "replaced_by") if key in finding
@@ -306,6 +314,9 @@ class Catalog:
         parent = by_id["findings"].get(finding.get("parent"))
         if parent and parent[1]["status"] == "deprecated" != finding["status"]:
             self.warn(path, f"parent {finding['parent']} is deprecated")
+        if parent and parent[1]["type"] != finding["type"]:
+            self.error(path, f"type must be {parent[1]['type']!r}, the parent's type")
+        self.check_wasms(path, finding["targets"], finding.get("protocols", []))
         self.check_known(path, "concepts", finding.get("concepts", []), by_id["concepts"])
         self.check_known(
             path, "item_types", finding["item_types"], by_id["item-types"]
@@ -328,6 +339,8 @@ class Catalog:
         known = self.opencre["cres"]
         self.check_known(path, "CRE", cres, known)
         self.check_known(path, "ASVS 5.0", mappings.get("asvs_5_0", []), self.asvs["ids"])
+        codes = [mappings["wasms"]] if "wasms" in mappings else []
+        self.check_known(path, "WASMS code", codes, self.wasms["finding_codes"])
         if cwe is None:
             return
         self.check_known(path, "CWE", [cwe], self.opencre["cwes"])

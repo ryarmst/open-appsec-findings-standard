@@ -2,10 +2,11 @@
 id: OAFS-0005
 title: Overprivileged Database Principal
 kind: exposure
-applies_to: [server]
+type: configuration
+targets: [technology, application]
 status: draft
 revision: 1
-item_types: [principal]
+item_types: [system-identity]
 baseline_risk:
   rating: medium
   assumptions: >-
@@ -52,7 +53,7 @@ references:
 
 **Excludes:**
 
-- application users who can perform actions they should not (function level authorization)
+- application users who can perform actions they should not; use Broken Function Level Authorization
 - shared, default, or weak database credentials
 - excess privileges in the operating system or cloud platform
 

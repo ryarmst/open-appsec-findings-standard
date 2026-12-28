@@ -42,7 +42,7 @@
         "high",
         "medium",
         "low",
-        "informational"
+        "info"
       ]
     },
     "references": {
@@ -120,6 +120,34 @@
         }
       },
       "additionalProperties": false
+    },
+    "type": {
+      "description": "What went wrong. A child has the same type as its parent.",
+      "enum": [
+        "authorization",
+        "authentication",
+        "session-management",
+        "injection",
+        "request-forgery",
+        "browser-protections",
+        "data-exposure",
+        "cryptography",
+        "configuration",
+        "components",
+        "file-handling",
+        "resource-limits",
+        "business-logic",
+        "logging"
+      ]
+    },
+    "protocols": {
+      "description": "WASMS protocols, from data/wasms.json.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
     }
   }
 }

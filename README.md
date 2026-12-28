@@ -5,7 +5,7 @@ A shared, open set of application security findings for consultants and internal
 - **A standard:** unique finding names, descriptions, and mappings.
 - **Templates:** report-ready text and structures to complete for each engagement.
 
-The project is at an **early stage**: eight pilot findings are in draft, and their text and mappings have not been reviewed. The [design plan](docs/design-plan.md) explains how it fits together.
+The project is at an **early stage**: thirteen pilot findings are in draft, and their text and mappings have not been reviewed. The [design plan](docs/design-plan.md) explains how it fits together.
 
 Content must stay generic. Never submit client data, engagement evidence, or text that belongs to an employer or client.
 
@@ -25,4 +25,4 @@ A new finding uses `OAFS-XXXX` until a maintainer assigns its number. Add `--all
 
 Errors must be fixed. Warnings need a decision: for example, a CWE that OpenCRE does not link to the chosen CRE is either a mapping mistake or a gap to report to OpenCRE.
 
-`python tools/refresh_data.py` updates the pinned OpenCRE and ASVS identifiers. Review the changes before committing them.
+`python tools/refresh_data.py` updates the pinned OpenCRE, ASVS, and WASMS terms. Review the changes before committing them.

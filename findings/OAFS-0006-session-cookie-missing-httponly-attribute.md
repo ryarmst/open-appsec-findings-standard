@@ -2,7 +2,8 @@
 id: OAFS-0006
 title: Session Cookie Missing HttpOnly Attribute
 kind: missing-defense
-applies_to: [web-page, web-api]
+type: session-management
+targets: [authScheme, interaction]
 status: draft
 revision: 1
 related: [OAFS-0007]
@@ -27,6 +28,7 @@ mappings:
   cwe: {id: 1004, fit: exact}
   asvs_5_0: ["3.3.4"]
   owasp_top10_2025: [A02]
+  wasms: cookie-attributes
 references:
   - title: OWASP Session Management Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html

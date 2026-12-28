@@ -6,8 +6,8 @@ groups:
   - name: Administration pages
     risk: medium
     rationale: >-
-      Script that runs in these pages could manage user accounts. No script injection issue
-      was found.
+      Administrators work in these pages without this protection. Injected script could use
+      their session to manage user accounts. No script injection issue was found.
     modifiers:
       - id: affects-admin-users
     arrangement: set

@@ -1,0 +1,52 @@
+{
+ "source": "https://raw.githubusercontent.com/ryarmst/Web-Application-Surface-Area-Specification/main",
+ "version": "0.6",
+ "protocols": [
+  "rest",
+  "graphql",
+  "soap",
+  "document",
+  "websocket"
+ ],
+ "object_types": [
+  "application",
+  "targetScope",
+  "interface",
+  "interaction",
+  "observation",
+  "shape",
+  "entity",
+  "state",
+  "context",
+  "role",
+  "principal",
+  "authScheme",
+  "workflow",
+  "control",
+  "technology",
+  "finding",
+  "engagement"
+ ],
+ "finding_codes": [
+  "cors",
+  "csrf-protection",
+  "cache-control",
+  "security-headers",
+  "cookie-attributes",
+  "tls",
+  "idor",
+  "bfla",
+  "bopla",
+  "authentication",
+  "session-management",
+  "injection",
+  "xss",
+  "ssrf",
+  "open-redirect",
+  "rate-limiting",
+  "information-disclosure",
+  "business-logic",
+  "graphql-introspection",
+  "xxe"
+ ]
+}

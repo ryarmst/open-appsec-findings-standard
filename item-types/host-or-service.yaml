@@ -1,6 +1,7 @@
 id: host-or-service
 title: Host or Service
 description: A network host or listening service.
+wasms_object: targetScope
 columns:
   - key: host
     label: Host

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Refresh the pinned identifier data that the validator uses.
 
-Writes data/opencre.json (CRE names and their CWE links) and data/asvs-5.0.json
-(requirement IDs only; ASVS text is share-alike and must not be copied here).
+Writes data/opencre.json (CRE names and their CWE links), data/asvs-5.0.json
+(requirement IDs only; ASVS text is share-alike and must not be copied here), and
+data/wasms.json (protocols, object types, and finding codes).
 Review the diff before committing it.
 """
 
@@ -17,6 +18,10 @@ OPENCRE = "https://opencre.org/rest/v1"
 ASVS = (
     "https://raw.githubusercontent.com/OWASP/ASVS/v5.0.0/5.0/docs_en/"
     "OWASP_Application_Security_Verification_Standard_5.0.0_en.flat.json"
+)
+WASMS = (
+    "https://raw.githubusercontent.com/ryarmst/"
+    "Web-Application-Surface-Area-Specification/main"
 )
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
 
@@ -73,6 +78,19 @@ def asvs():
     return {"source": ASVS, "ids": ids}
 
 
+def wasms():
+    protocol = fetch(f"{WASMS}/schemas/protocols/protocol.json")
+    objects = fetch(f"{WASMS}/registry/object-types.json")
+    codes = fetch(f"{WASMS}/registry/finding-codes.json")
+    return {
+        "source": WASMS,
+        "version": re.search(r"/schemas/([\d.]+)/", protocol["$id"]).group(1),
+        "protocols": next(o["enum"] for o in protocol["anyOf"] if "enum" in o),
+        "object_types": [e["type"] for e in objects["entries"]],
+        "finding_codes": [e["term"] for e in codes["entries"]],
+    }
+
+
 def write(name, data):
     text = json.dumps(data, indent=1, ensure_ascii=False)
     # Keep lists of numbers on one line so diffs stay readable.
@@ -81,9 +99,10 @@ def write(name, data):
 
 
 if __name__ == "__main__":
-    new_opencre, new_asvs = opencre(), asvs()
+    new_opencre, new_asvs, new_wasms = opencre(), asvs(), wasms()
     write("opencre.json", new_opencre)
     write("asvs-5.0.json", new_asvs)
+    write("wasms.json", new_wasms)
     print(
         f"{len(new_opencre['cres'])} CREs, {len(new_opencre['cwes'])} CWEs, "
         f"{len(new_asvs['ids'])} ASVS requirements"

@@ -7,7 +7,8 @@
     "id",
     "title",
     "kind",
-    "applies_to",
+    "type",
+    "targets",
     "status",
     "revision",
     "item_types",
@@ -40,15 +41,18 @@
         "observation"
       ]
     },
-    "applies_to": {
-      "description": "What the affected item is, not what the whole application is.",
+    "type": {
+      "$ref": "common.schema.json#/$defs/type"
+    },
+    "protocols": {
+      "description": "WASMS protocols the finding is limited to. Omit if it does not depend on one.",
+      "$ref": "common.schema.json#/$defs/protocols"
+    },
+    "targets": {
+      "description": "WASMS object types that the finding can tag, from data/wasms.json.",
       "type": "array",
       "items": {
-        "enum": [
-          "web-page",
-          "web-api",
-          "server"
-        ]
+        "type": "string"
       },
       "minItems": 1,
       "uniqueItems": true
@@ -320,6 +324,10 @@
           },
           "minItems": 1,
           "uniqueItems": true
+        },
+        "wasms": {
+          "description": "WASMS finding code, from data/wasms.json.",
+          "type": "string"
         }
       },
       "additionalProperties": false

@@ -23,7 +23,9 @@ id: OAFS-0001
 title: SQL Injection
 aliases: [SQLi]
 kind: vulnerability
-applies_to: [web-page, server]
+type: injection
+protocols: [document, rest]
+targets: [interaction]
 status: draft
 revision: 1
 concepts: [sql]
@@ -44,6 +46,7 @@ mappings:
   cwe: {id: 89, fit: exact}
   asvs_5_0: ["1.2.4"]
   owasp_top10_2025: [A05]
+  wasms: injection
 references:
   - title: Query Parameterization Cheat Sheet
     url: https://cheatsheetseries.owasp.org/
@@ -83,7 +86,8 @@ db.execute("SELECT 1 WHERE id = ?", [value])
 id: OAFS-0002
 title: Second-Order Injection
 kind: vulnerability
-applies_to: [server]
+type: injection
+targets: [application]
 status: draft
 revision: 2
 parent: OAFS-0001
@@ -250,7 +254,12 @@ ERRORS = [
     (SQLI, "code-location]", "teapot]", "teapot does not exist"),
     (SQLI, "- id: affects-admin-users", "- id: missing", "missing does not exist"),
     (SQLI, "- id: database-runs-commands", "- id: affects-admin-users", "twice"),
+    (CHILD, "type: injection", "type: logging", "the parent's type"),
     # Mappings
+    (SQLI, "type: injection", "type: sqli", "'sqli' is not one of"),
+    (SQLI, "[document, rest]", "[gopher]", "WASMS protocol: gopher does not"),
+    (SQLI, "[interaction]", "[database]", "WASMS object: database does not"),
+    (SQLI, "wasms: injection", "wasms: sqli", "WASMS code: sqli does not"),
     (SQLI, "732-873", "999-999", "CRE: 999-999 does not exist"),
     (SQLI, "id: 89", "id: 99999", "CWE: 99999 does not exist"),
     (SQLI, "1.2.4", "1.2.99", "ASVS 5.0: 1.2.99 does not exist"),
@@ -261,7 +270,7 @@ ERRORS = [
     (EXAMPLE, "finding_revision: 1", "finding_revision: 3", "must be 1"),
     (EXAMPLE, "arrangement: single", "arrangement: set", "too short"),
     (EXAMPLE, "        control_fails: true\n", "", "does not contain items"),
-    (EXAMPLE, "type: http-endpoint", "type: principal", "does not allow principal"),
+    (EXAMPLE, "type: http-endpoint", "type: component", "does not allow component"),
     (EXAMPLE, "method: GET, ", "", "needs 'method'"),
     (EXAMPLE, "method: GET, ", "method: GET, port: '1', ", "no column 'port'"),
 ]
@@ -284,6 +293,12 @@ def test_duplicate_id(root):
     text = (root / SQLI).read_text().replace("SQL Injection", "Other").replace("SQLi", "X")
     (root / "findings/OAFS-0001-other.md").write_text(text)
     assert any("OAFS-0001 is already used" in e for e in run(root).errors)
+
+
+def test_unknown_wasms_object_in_item_type(root):
+    name = "item-types/component.yaml"
+    edit(root, name, "wasms_object: technology", "wasms_object: library")
+    assert any("library does not exist" in e for e in run(root).errors)
 
 
 def test_unexpected_file(root):

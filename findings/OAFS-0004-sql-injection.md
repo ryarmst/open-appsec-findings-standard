@@ -3,7 +3,8 @@ id: OAFS-0004
 title: SQL Injection
 aliases: [SQLi]
 kind: vulnerability
-applies_to: [web-page, web-api, server]
+type: injection
+targets: [interaction]
 status: draft
 revision: 1
 related: [OAFS-0005]
@@ -35,6 +36,7 @@ mappings:
   cwe: {id: 89, fit: exact}
   asvs_5_0: ["1.2.4"]
   owasp_top10_2025: [A05]
+  wasms: injection
 references:
   - title: OWASP SQL Injection Prevention Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html

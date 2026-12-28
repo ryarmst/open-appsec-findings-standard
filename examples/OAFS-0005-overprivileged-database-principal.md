@@ -12,7 +12,7 @@ groups:
       - id: controls-database-server
     arrangement: single
     items:
-      - type: principal
+      - type: system-identity
         values:
           name: booking_web
           system: PostgreSQL server db-01.example.com
@@ -25,7 +25,7 @@ groups:
       - id: excess-is-minor
     arrangement: single
     items:
-      - type: principal
+      - type: system-identity
         values:
           name: booking_reports
           system: PostgreSQL server db-01.example.com

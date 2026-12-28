@@ -19,6 +19,13 @@
     "description": {
       "$ref": "common.schema.json#/$defs/text"
     },
+    "wasms_object": {
+      "description": "WASMS object type that this item describes, if there is one.",
+      "type": "string"
+    },
+    "protocols": {
+      "$ref": "common.schema.json#/$defs/protocols"
+    },
     "columns": {
       "type": "array",
       "items": {
