@@ -196,19 +196,11 @@
         "properties": {
           "all": {
             "description": "Every behavior must have one of its listed values.",
-            "type": "object",
-            "minProperties": 1,
-            "propertyNames": {
-              "$ref": "common.schema.json#/$defs/slug"
-            },
-            "additionalProperties": {
-              "type": "array",
-              "items": {
-                "$ref": "common.schema.json#/$defs/slug"
-              },
-              "minItems": 1,
-              "uniqueItems": true
-            }
+            "$ref": "common.schema.json#/$defs/conditions"
+          },
+          "unless": {
+            "description": "The entry does not apply if any of these behaviors is known to have a listed value.",
+            "$ref": "common.schema.json#/$defs/conditions"
           },
           "confirm": {
             "description": "What must still be established before reporting.",

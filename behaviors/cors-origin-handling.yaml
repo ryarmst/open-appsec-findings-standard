@@ -35,6 +35,7 @@ details:
   - key: origins
     label: Origins
     description: Origins that were allowed
+    type: list
 concepts: [cors]
 mappings:
   cre: ["316-272"]

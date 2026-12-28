@@ -11,10 +11,10 @@ values:
     evidence: >-
       The Set-Cookie header had no SameSite attribute, or its value was not recognized.
   - id: none
-    meaning: The cookie may be sent with cross-site requests.
-    evidence: >-
-      The Set-Cookie header had SameSite=None and Secure. Browsers may reject the cookie
-      without Secure.
+    meaning: >-
+      The cookie may be sent with cross-site requests. Browsers may reject it if the
+      Secure attribute is missing.
+    evidence: The Set-Cookie header had SameSite=None, with or without Secure.
   - id: lax
     meaning: >-
       The cookie is sent with cross-site requests only for top-level navigation that

@@ -37,6 +37,7 @@ details:
   - key: destinations
     label: Destinations
     description: Destinations that were accepted
+    type: list
 mappings:
   cre: ["232-217"]
   asvs_5_0: ["3.7.2"]

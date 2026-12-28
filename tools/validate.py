@@ -350,7 +350,11 @@ class Catalog:
             elif modifier["id"] in by_id["modifiers"]:
                 self.error(path, f"modifiers: {modifier['id']} is a shared modifier")
         for suggestion in finding.get("suggested_by", []):
-            self.check_suggestion(path, suggestion["all"], by_id["behaviors"])
+            for part in ("all", "unless"):
+                conditions = suggestion.get(part, {})
+                self.check_suggestion(path, conditions, by_id["behaviors"])
+            for identifier in suggestion["all"].keys() & suggestion.get("unless", {}):
+                self.error(path, f"suggested_by: {identifier} is in both all and unless")
         self.check_requirements(path, finding["mappings"])
         self.check_cwe(path, finding["mappings"])
 
@@ -363,7 +367,9 @@ class Catalog:
                 name = f"{identifier}={value}"
                 if value not in values:
                     self.error(path, f"suggested_by: {name} does not exist")
-                elif "deprecated" in (behavior["status"], *values[value]):
+                elif behavior["status"] == "deprecated" or values[value].get(
+                    "deprecated"
+                ):
                     self.warn(path, f"suggested_by: {name} is deprecated")
 
     def check_behavior(self, path, behavior, by_id):

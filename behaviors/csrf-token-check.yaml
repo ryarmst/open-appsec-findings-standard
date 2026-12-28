@@ -20,16 +20,24 @@ values:
   - id: any-value-accepted
     meaning: The token must be present, but its value does not matter.
     evidence: The request failed without the token and succeeded with a made-up value.
+  - id: matches-cookie-only
+    meaning: >-
+      The token only has to match a cookie, so anyone who can set that cookie can choose
+      both.
+    evidence: >-
+      The request failed with a made-up value alone, and succeeded when the same made-up
+      value was also placed in the cookie.
   - id: accepts-any-valid-token
     meaning: The token must be real, but it can come from another session.
     evidence: >-
       The request failed with a made-up value and succeeded with a token issued to
-      another session.
+      another session, together with its cookie if there is one.
   - id: bound-to-session
     meaning: Only a token issued to the same session is accepted.
     evidence: >-
       The request failed without the token, with a made-up value, and with a token
-      issued to another session.
+      issued to another session. If the token has a matching cookie, the cookie was
+      replaced as well.
 details:
   - key: location
     label: Location

@@ -18,6 +18,8 @@ MODIFIER = "modifiers/affects-admin-users.yaml"
 EXAMPLE = "examples/OAFS-0001-sql-injection.md"
 BEHAVIOR = "behaviors/error-detail.yaml"
 
+UNLESS = "    unless: {%s: [%s]}\n    confirm: The"
+
 FILES = {
     SQLI: """---
 id: OAFS-0001
@@ -294,6 +296,10 @@ ERRORS = [
     (SQLI, "[query, stack-trace]", "[sql]", "error-detail=sql does not exist"),
     (SQLI, "    confirm: The input changed the query.\n", "", "'confirm' is a required"),
     (SQLI, "{error-detail: [query, stack-trace]}", "{}", "non-empty"),
+    (SQLI, "    confirm: The", UNLESS % ("xss", "a"), "xss does not exist"),
+    (SQLI, "    confirm: The", UNLESS % ("error-detail", "a"), "error-detail=a does"),
+    (SQLI, "    confirm: The", UNLESS % ("error-detail", "generic"), "both all and unless"),
+    (BEHAVIOR, "key: product,", "key: product, type: map,", "'map' is not one of"),
     (BEHAVIOR, "id: error-detail", "id: errors", "file name must match id"),
     (BEHAVIOR, "id: generic", "id: undetermined", "should not be valid"),
     (BEHAVIOR, "id: generic", "id: query", "values: query is listed twice"),
