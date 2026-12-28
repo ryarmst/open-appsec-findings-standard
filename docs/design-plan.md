@@ -413,6 +413,6 @@ Ten CORS findings (OAFS-0014 to OAFS-0023) followed. They are the first group wr
 
 1. Write the schemas and validator.
 2. Write the pilot findings with the concepts and modifiers they need, then correct the schemas.
-3. Agree the list of the first 100 findings, then write them in batches.
+3. Agree the [list of the first 100 findings](findings-list.md), then write them in batches.
 4. Build the exports and site.
 5. Review, publish, and tag the first release.
