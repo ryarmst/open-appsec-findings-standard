@@ -11,7 +11,8 @@ item_types: [http-endpoint, graphql-operation, soap-operation]
 baseline_risk:
   rating: low
   assumptions: >-
-    Anyone can test names, but the existence of an account is not private, and sign-in attempts are limited.
+    Anyone can test names, but the existence of an account is not private, and sign-in
+    attempts are limited.
 modifiers:
   - id: account-existence-is-private
     condition: Having an account reveals something private, such as a health condition or membership.
@@ -53,7 +54,7 @@ references:
 
 ## Scope
 
-**Includes:** any difference between responses for accounts that exist and accounts that do not, in sign-in, registration, password reset, or similar functions. The difference can be in the text, the status code, or the response time.
+**Includes:** any difference between responses for accounts that exist and accounts that do not, in sign-in, registration, password reset, or similar functions. The difference can be, for example, in the text, the status code, the headers, or the response time.
 
 **Excludes:**
 
@@ -63,11 +64,11 @@ references:
 
 ## Summary
 
-The application's responses showed whether an account existed for a given name or email address.
+The application's responses showed whether an account existed for a given account identifier.
 
 ## Background
 
-Functions that accept a username or email address often behave differently when the account is unknown. A sign-in page may say that the user does not exist, or may answer faster because it did not check a password. Anyone can use the difference to test a list of names. This is commonly called account enumeration.
+Functions that accept an account identifier, such as a username, email address, or phone number, often behave differently when the account is unknown. A sign-in page may say that the user does not exist, or may answer faster because it did not check a password. An attacker can use the difference to test a list of identifiers. This is commonly called account enumeration.
 
 A list of valid accounts makes password guessing and targeted phishing more effective. In some applications, the existence of an account is itself private, for example in a health service.
 
@@ -86,7 +87,7 @@ The difference was confirmed with `{{number_of_attempts}}` attempts for each cas
 
 Return the same response whether or not the account exists. Use the same message, status code, and amount of work in sign-in, registration, and password reset.
 
-For sign-in, verify a password hash even if the account is unknown, so that the response time does not differ. For registration and password reset, confirm the request on the page in neutral terms, and send the details to the email address.
+For sign-in, verify a password hash even if the account is unknown, so that the response time does not differ. For registration and password reset, confirm the request on the page in neutral terms, and send the details through a channel that only the account owner can read, such as email.
 
 Limit the number of attempts from one source, so that any remaining difference is slow to use.
 

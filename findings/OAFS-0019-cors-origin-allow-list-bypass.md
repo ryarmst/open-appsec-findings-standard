@@ -15,8 +15,9 @@ baseline_risk:
   rating: high
   assumptions: >-
     The response allows credentials and contains a signed-in user's non-public data. An
-    attacker can register a domain that passes the check. The user must visit it while
-    signed in, and the browser must send the session.
+    attacker can control an origin that passes the check, for example by registering a
+    domain. The user's browser must load a page from it while the user is signed in, and
+    the browser must send the session.
 modifiers:
   - id: exposes-sensitive-data
   - id: affects-admin-users
@@ -46,7 +47,7 @@ references:
 
 ## Scope
 
-**Includes:** an origin check that an attacker can pass with a domain they could register, usually because the check looks at only part of the origin.
+**Includes:** an origin check that an attacker can pass with an origin that they could control, usually because the check looks at only part of the origin.
 
 **Excludes:**
 
@@ -55,11 +56,11 @@ references:
 
 ## Summary
 
-The application's check for trusted origins could be bypassed by a domain that an attacker could register.
+The application's check for trusted origins could be bypassed by an origin that an attacker could control.
 
 ## Background
 
-An application that supports several trusted origins compares the `Origin` request header with the ones it trusts. The check can be bypassed when it matches only part of the value. An attacker then registers a domain that contains the expected part in the expected place.
+An application that supports several trusted origins compares the `Origin` request header with the ones it trusts. The check can be bypassed when it matches only part of the value. An attacker then uses an origin that contains the expected part in the expected place, for example on a newly registered domain or under a shared hosting service.
 
 These mistakes are common when the trusted origin is `https://shop.example`:
 
@@ -71,11 +72,11 @@ These mistakes are common when the trusted origin is `https://shop.example`:
 | Regular expression with no end marker | `https://shop.example.attacker.example` |
 | Regular expression `www.shop.example` with unescaped dots | `https://wwwxshop.example` |
 
-If the response also allows credentials, the attacker's origin may be able to read the data of any signed-in user who visits it. The policy appears restrictive, so the flaw can remain unnoticed.
+If the response also allows credentials, the attacker's origin may be able to read the data of any signed-in user whose browser loads a page from it. Data that the server protects only by network location, such as an internal network or an IP address allow-list, can be read even without credentials. The policy appears restrictive, so the flaw can remain unnoticed.
 
 ## Technical Details
 
-The `{{affected_endpoint}}` endpoint was meant to trust `{{intended_origin}}`. The check could be bypassed by `{{bypass_method}}`. For example, it accepted `{{bypass_origin}}`, which an attacker could register:
+The `{{affected_endpoint}}` endpoint was meant to trust `{{intended_origin}}`. The check could be bypassed by `{{bypass_method}}`. For example, it accepted `{{bypass_origin}}`, which an attacker could control:
 
 ```http
 {{request}}
@@ -97,4 +98,4 @@ Avoid regular expressions for this check. If one is unavoidable, escape every do
 
 Name the way the check was bypassed, because it points to the cause. Show an origin that an attacker could obtain, but do not register a domain only to prove the point.
 
-A check for the end of the value without a leading dot accepts both an attacker's domain and any subdomain. Report this finding for both, because the same change corrects them.
+A check for the end of the value without a leading dot accepts both an attacker's origin and any subdomain. Report this finding for both, because the same change corrects them.

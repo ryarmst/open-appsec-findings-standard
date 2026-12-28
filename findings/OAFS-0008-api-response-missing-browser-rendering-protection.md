@@ -12,9 +12,9 @@ item_types: [http-endpoint, graphql-operation, soap-operation, cookie-or-header]
 baseline_risk:
   rating: low
   assumptions: >-
-    Responses include some content from users, share an origin with an application
-    that has signed-in users, and declare a data type such as JSON. A victim must open
-    a link.
+    Responses include some content from users, share an origin with an application that
+    has signed-in users, and declare a data type such as JSON. A victim's browser must
+    open the response directly, for example through a link.
 modifiers:
   - id: affects-admin-users
   - id: response-renders-as-page
@@ -62,9 +62,9 @@ API responses did not include controls that prevent a browser from displaying th
 
 ## Background
 
-An Application Programming Interface (API) returns data for a program to process. A browser can still open the same address directly, by following a link for example. It then decides how to display the response from its headers and, in some cases, its content.
+An Application Programming Interface (API) returns data for a program to process. A browser can still open the same URL directly, for example through a link, a redirect, or a frame. It then decides how to display the response from its headers and, in some cases, its content.
 
-If the response contains untrusted content and the browser treats it as a document, that content may run as script in the API's origin. A correct content type is the main protection. Additional headers keep the response harmless if the content type is missing or wrong. Policies written for web pages are a poor fit, because an API response has no scripts or styles to permit.
+If the response contains untrusted content and the browser treats it as a document, that content may run as script in the API's origin. A correct content type is the main protection. Additional headers prevent script from running if the content type is missing or wrong. Policies written for web pages are a poor fit, because an API response has no scripts or styles to permit.
 
 ## Technical Details
 
@@ -92,6 +92,6 @@ These headers do not affect programs that read the response as data, including s
 
 ## Reporting Guidance
 
-Confirm that a browser can reach the endpoint directly. An endpoint that needs a custom header, such as a bearer token, cannot be opened by following a link, so the finding usually does not apply.
+Confirm that a browser can reach the endpoint directly. An endpoint that needs a custom header, such as a bearer token, cannot be opened directly by a browser, so the finding usually does not apply.
 
 If untrusted content does run, report script injection and reference this finding.

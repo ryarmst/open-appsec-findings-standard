@@ -52,7 +52,7 @@ references:
 
 ## Scope
 
-**Includes:** a session that the server still accepts after the user signs out. This covers sessions stored on the server and self-contained tokens, such as a JSON Web Token (JWT).
+**Includes:** a session that the server does not revoke when the user signs out. This covers sessions stored on the server and self-contained tokens, such as a JSON Web Token (JWT).
 
 **Excludes:**
 
@@ -63,17 +63,17 @@ references:
 
 ## Summary
 
-The application continued to accept a session after the user had signed out.
+The application did not revoke the session when the user signed out.
 
 ## Background
 
-Users sign out to end access, for example on a shared computer or when they suspect misuse. Removing the session token from the browser is not enough, because a copy of the token still works. The server must stop accepting it.
+Users sign out to end access, for example on a shared computer or when they suspect misuse. Removing the session token from the browser is not enough, because a copy of the token remains valid. The server must revoke the token.
 
-If it does not, anyone who obtained the token can keep using the account until the token expires. The user has no way to stop this and believes that the session has ended. The problem is common with self-contained tokens, because the server checks only their signature and expiry time.
+Otherwise, anyone who has obtained the token can use the session until the token expires or is revoked in another way. The user may assume that the session has ended. The issue can affect any type of session. Self-contained tokens need particular care, because a server that validates them without consulting any stored state cannot tell that one was revoked.
 
 ## Technical Details
 
-The session token was still accepted after signing out through `{{logout_endpoint}}`.
+The server did not revoke the session token after sign-out through `{{logout_endpoint}}`.
 
 A request to `{{test_endpoint}}` was sent before and after sign-out with the same token. Both requests succeeded:
 
@@ -93,4 +93,4 @@ For self-contained tokens, keep a list of revoked tokens until they expire, or s
 
 Use a request that needs a signed-in user, and confirm that it fails without the token. Otherwise, the result shows nothing about the session.
 
-Check refresh tokens as well as access tokens. A short-lived access token that works for a few more minutes matters much less than a refresh token that works for weeks.
+Check refresh tokens as well as access tokens. A short-lived access token that remains valid for a few more minutes carries much less risk than a refresh token that remains valid for weeks.

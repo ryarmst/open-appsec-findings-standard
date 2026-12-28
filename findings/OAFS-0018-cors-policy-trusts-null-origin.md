@@ -14,8 +14,8 @@ baseline_risk:
   rating: high
   assumptions: >-
     The response allows credentials and contains a signed-in user's non-public data. The
-    user must visit a page on a malicious origin while signed in, and the browser must send the
-    session.
+    user's browser must load a page from a malicious origin while the user is signed in,
+    and the browser must send the session.
 modifiers:
   - id: exposes-sensitive-data
   - id: affects-admin-users
@@ -61,9 +61,9 @@ The application trusted a null origin, which a page from any origin can use.
 
 ## Background
 
-Browsers normally state the origin that a request comes from. Some pages have none that can be named, such as a page in a sandboxed frame or a file opened from disk. The browser then sends the word `null`.
+Browsers normally state the origin that a request comes from. Some pages have none that can be named, such as a page in a sandboxed frame or a file opened from disk. The browser then sends the value `null`.
 
-Developers sometimes trust `null` to support local testing or a mobile application. It does not identify anyone, because a page from any origin can place its script in a sandboxed frame and send the same value. If the response also allows credentials, a page on a malicious origin may be able to read a visitor's data from the application.
+Developers sometimes trust `null` to support local testing or a mobile application. It does not identify anyone, because a page from any origin can place its script in a sandboxed frame and send the same value. If the response also allows credentials, a page on a malicious origin may be able to read a visitor's data from the application. Data that the server protects only by network location, such as an internal network or an IP address allow-list, can be read even without credentials.
 
 ## Technical Details
 

@@ -16,7 +16,7 @@ Browsers normally prevent a script from one origin from reading responses from a
 
 ## How It Works
 
-The browser adds an `Origin` header that names the origin of the page making the request. The server answers with headers that state what is allowed:
+The browser adds an `Origin` header to cross-origin requests. It names the origin that caused the request. The server answers with headers that state what is allowed:
 
 | Header | Purpose |
 | --- | --- |

@@ -13,8 +13,8 @@ item_types: [http-endpoint, graphql-operation, soap-operation, websocket-message
 baseline_risk:
   rating: medium
   assumptions: >-
-    An authenticated, non-administrative user can change properties that affect
-    business data, but not privileges, ownership, or payments.
+    An authenticated, non-administrative user can change properties that affect business
+    data, but not privileges, ownership, or payments.
 modifiers:
   - id: reachable-without-authentication
   - id: crosses-tenant-boundary
@@ -67,7 +67,7 @@ The application accepted changes to record properties that the user was not auth
 
 This is the modifying half of Broken Object Property Level Authorization (BOPLA). The user may change the record, but the application does not check whether they may change each property of it.
 
-The missing check can take several forms. An operation may be written to change one specific property without checking who may use it. A framework may also copy every field of a request into an object, so that a user can add a property that the interface never offers. Users may be able to bypass approval steps, alter values that the business relies on, or gain additional privileges.
+The missing check can take several forms. An operation may be written to change one specific property without checking who may use it. A framework may also copy every field of a request into an object, so that a user can add a property that the interface never offers. Users may be able to bypass approval steps, change controlled values such as prices, or gain additional privileges.
 
 ## Technical Details
 

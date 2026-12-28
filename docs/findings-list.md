@@ -87,7 +87,7 @@ These findings are about layers that limit harm when an access check fails, so t
 - **Session Cookie SameSite Attribute Set to None** (planned, weakness, ASVS 3.3): The application allows every site to cause the cookie to be sent, without needing this.
 - **Session Cookie Scope Too Broad** (planned, exposure, ASVS 3.3): The cookie is sent to other hosts that do not need it.
 - **Session Token Not Renewed After Authentication** (planned, vulnerability, ASVS 7.2): The session token from before sign-in stays valid after it. *Also known as: session fixation.*
-- **Session Not Revoked on Logout** (OAFS-0032, weakness, ASVS 7.4): The server still accepts the session after the user signs out.
+- **Session Not Revoked on Logout** (OAFS-0032, weakness, ASVS 7.4): The server does not revoke the session when the user signs out.
 - **Other Sessions Not Revoked After Credential Change** (planned, weakness, ASVS 7.4): Existing sessions continue after the password or second factor changes.
 - **Missing Session Inactivity Timeout** (planned, weakness, ASVS 7.3): An unused session does not end.
 - **Missing Absolute Session Lifetime** (planned, weakness, ASVS 7.3): A session that stays in use never ends.
@@ -139,14 +139,14 @@ These findings are reported even if no injection flaw is known. Strict validatio
 - **Parsers Interpret Input Differently** (planned, weakness, ASVS 1.5): Two components read the same URL, JSON, or XML in different ways, so a check in one does not hold in the other.
 - **Duplicate Parameters Handled Inconsistently** (planned, weakness, ASVS 15.3): Components pick different values when a parameter appears twice. *Also known as: HTTP parameter pollution.*
 - **Unexpected Data Type Accepted** (planned, weakness, ASVS 15.3): A value of another type, such as an array instead of text, changes the result of a comparison. *Also known as: type juggling.*
-- **Redirection to Untrusted Target Allowed** (OAFS-0028, vulnerability, ASVS 3.7): The application redirects the user to an address from the request without checking that it is trusted. *Also known as: open redirect.*
-  - **Redirect Target Allow-List Bypass** (OAFS-0029, vulnerability, ASVS 3.7): A check on the target exists, but it matches only part of the address.
-- **Server Request Destination Not Restricted** (planned, vulnerability, ASVS 1.3): The server connects to an address from the request without checking that it is allowed. *Also known as: server-side request forgery, SSRF.*
+- **Redirection to Untrusted Target Allowed** (OAFS-0028, vulnerability, ASVS 3.7): The application redirects the user to a destination from untrusted input without checking that it is trusted. *Also known as: open redirect.*
+  - **Redirect Target Allow-List Bypass** (OAFS-0029, vulnerability, ASVS 3.7): A check on the target exists, but it matches only part of the URL.
+- **Server Request Destination Not Restricted** (planned, vulnerability, ASVS 1.3): The server connects to a URL from untrusted input without checking that it is allowed. *Also known as: server-side request forgery, SSRF.*
   - **Server Request Destination Allow-List Bypass** (planned, vulnerability, ASVS 1.3): A check on the destination exists, but a redirect, name lookup, or unusual address avoids it.
 
 ## Cross-application attack protection
 
-- **Missing Browser-Based Request Forgery Protection** (OAFS-0025, vulnerability, ASVS 3.5): The application does not check that a state-changing request came from its own pages, with a token or in any other way. *Also known as: cross-site request forgery, CSRF.*
+- **Missing Browser-Based Request Forgery Protection** (OAFS-0025, vulnerability, ASVS 3.5): The application does not verify that a request originated from a trusted or intended workflow. *Also known as: cross-site request forgery, CSRF.*
 - **Request Forgery Token Not Validated** (OAFS-0026, vulnerability, ASVS 3.5): A token is sent, but a missing or made-up value is accepted.
 - **Request Forgery Token Not Bound to Session** (OAFS-0027, weakness, ASVS 3.5): A token from another session is accepted, or the token only has to match a cookie.
 - **State Change Allowed Through GET Request** (planned, weakness, ASVS 3.5): A request type meant only for reading changes data, which avoids protections such as SameSite=Lax.
@@ -280,13 +280,13 @@ These findings are reported even if no injection flaw is known. Strict validatio
 - **Injection names stay.** Names such as SQL Injection already state the root cause: untrusted input reaches a specific interpreter.
 - **Response splitting is not request smuggling.** Splitting happens when line breaks in input are written to a header, so it is an alias of HTTP Response Header Injection. Smuggling and desync happen when two systems measure a message differently, so they share the parent Inconsistent HTTP Message Boundaries. The two groups are linked as related.
 - **Protections moved to their purpose.** Content Security Policy and content type protections limit injected scripts, so they are under injection. Strict Transport Security is under cryptography. Third-party scripts are under components.
-- **Untrusted destinations are input validation.** Redirects and server requests both use an address from the request without checking it.
+- **Untrusted destinations are input validation.** Redirects and server requests both use a URL from untrusted input without checking it.
 
 ## Considered and left out
 
 - **Missing Security Headers:** it names where a control sits and not what it protects.
 - **Session Cookie Missing Security Attributes:** every attribute is known and has its own finding.
-- **Broken Object Property Level Authorization (BOPLA):** its two children covered every case. Both still carry the name so that a search finds them.
+- **Broken Object Property Level Authorization (BOPLA):** its two children covered every case. Both still carry the name so that a search finds them. The ID of its draft, OAFS-0001, stays unused.
 - **Cross-Site Scripting, as a parent:** reflected, stored, and DOM-based cover every case with a script. HTML Injection covers markup without one.
 - **Variants with the same root cause:** blind SQL injection, and server requests without a visible response. They use the main finding, with a modifier where the risk differs.
 

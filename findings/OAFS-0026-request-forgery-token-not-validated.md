@@ -12,16 +12,18 @@ item_types: [http-endpoint, graphql-operation, soap-operation, ui-function]
 baseline_risk:
   rating: medium
   assumptions: >-
-    The forged request changes data that matters to the user, but does not give the attacker control of the account. The browser sends the session with cross-site requests.
+    The forged request changes data, but does not give the attacker control of the
+    account. The server relies on a cookie that the browser sends with cross-site
+    requests.
 modifiers:
   - id: session-not-sent-cross-site
   - id: affects-admin-users
   - id: forged-action-has-little-effect
-    condition: The forged request changes nothing important, such as a display setting.
+    condition: The forged request has no security effect and little or no business effect, such as a changed display setting.
     direction: lowers
     affects: [impact]
     strength: major
-    reason: The user can easily notice and reverse the change.
+    reason: The attacker gains little from the action.
 suggested_by:
   - all:
       csrf-token-check: [not-checked, checked-if-present, any-value-accepted]
@@ -51,13 +53,13 @@ references:
 
 ## Summary
 
-The application sent a token to protect requests against forgery, but did not check it properly.
+The application sent a token to protect requests against forgery, but did not validate it correctly.
 
 ## Background
 
 An anti-forgery token is a random value that the application places in its own pages and expects in each request that changes data. A page from another origin cannot read the token, so it cannot build a valid request.
 
-The protection exists only if the server refuses requests without the correct value. If it does not, an attacker's page can send requests in the name of a signed-in user as if there were no token. This is known as cross-site request forgery (CSRF). Because the token is visible in every request, the flaw is easy to overlook in reviews.
+The protection exists only if the server refuses requests without the correct value. If it does not, an attacker can forge requests as if there were no token. This is browser-based request forgery, commonly known as cross-site request forgery (CSRF). Genuine requests still contain a token, so the missing validation is not visible in normal use.
 
 ## Technical Details
 

@@ -18,8 +18,7 @@ baseline_risk:
 modifiers:
   - id: access-limited-only-by-network
     condition: >-
-      The network is the only limit on who can reach the response, as with an internal
-      service that has no sign-in.
+      The network is the only limit on who can reach the response, as with an internal service or an IP address allow-list, and no sign-in is needed.
     direction: raises
     affects: [impact]
     strength: major
@@ -54,7 +53,7 @@ references:
 
 - public content, such as fonts, scripts, and open data, for which a wildcard is correct
 - responses that name the requesting origin; use CORS Policy Reflects Any Origin
-- missing authentication on the endpoint itself, which is a separate and usually more important finding
+- missing authentication on the endpoint itself, which is a separate finding
 
 ## Summary
 
@@ -64,7 +63,7 @@ The application allowed every origin to read responses that were not meant to be
 
 Cross-Origin Resource Sharing (CORS) lets an application choose which origins may read its responses in a browser. The value `*` allows all of them. It is a normal choice for public content.
 
-Browsers refuse a wildcard when a request carries cookies or other credentials, so a wildcard does not expose a signed-in user's data. The risk lies in responses that need no credentials but are still not public. The main example is an internal service that relies on the network for protection. A malicious origin may be able to read it through the browser of someone inside that network.
+Browsers refuse a wildcard when a request carries cookies or other credentials, so a wildcard does not expose responses that depend on those credentials. The risk lies in responses that need no credentials but are still not public. Examples are an internal service and a service that accepts requests only from certain IP addresses. A malicious origin may be able to read these through the browser of someone whose network location is permitted.
 
 ## Technical Details
 
@@ -90,4 +89,4 @@ Require authentication for internal services and do not rely on the network alon
 
 Do not report a wildcard on public content. Do not claim that it exposes signed-in sessions, even if the response also has `Access-Control-Allow-Credentials: true`, because browsers refuse that combination.
 
-Some browsers ask for permission before a page from a public origin can reach an internal address. This varies by browser and version, so do not treat it as a fix.
+Some browsers ask for permission before a page from a public origin can reach an internal IP address. This varies by browser and version, so do not treat it as a fix.

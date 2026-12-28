@@ -67,7 +67,7 @@ references:
 
 **Excludes:**
 
-- simple headers such as `Accept` and `Content-Type`, which browsers allow for other origins without being told
+- headers that browsers let scripts send or read without permission, such as `Accept`, or `Content-Type` with a value that HTML forms can also send
 - unnecessary methods; use CORS Policy Allows Unnecessary Methods
 - an application that trusts a header it should verify, which is a separate finding
 - sensitive information in headers that should not be sent to any client
@@ -99,7 +99,7 @@ The policy of `{{affected_endpoint}}` allowed more headers than trusted origins 
 {{response}}
 ```
 
-The `{{excess_header}}` header mattered because `{{reason}}`.
+The `{{excess_header}}` header had an effect because `{{reason}}`.
 
 ## Recommendation
 
@@ -111,7 +111,7 @@ Do not treat the presence of a custom header as the only defense against forged 
 
 Delete the table row that does not apply.
 
-Look for headers that change how the application works, such as `X-HTTP-Method-Override`. They matter more than a long list of ordinary ones.
+Look for headers that change how the application works, such as `X-HTTP-Method-Override`. These raise the risk more than the number of headers does.
 
 Browsers treat a wildcard as a literal name when a request carries credentials, so it has less effect there. The Fetch standard also says that a wildcard does not cover the `Authorization` request header, which must be listed by name. Not every browser enforces this, so do not rely on it.
 

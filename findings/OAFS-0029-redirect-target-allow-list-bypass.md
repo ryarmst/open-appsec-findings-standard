@@ -12,16 +12,17 @@ item_types: [http-endpoint, ui-function, code-location]
 baseline_risk:
   rating: low
   assumptions: >-
-    A user must follow a link, and the redirect passes on no secret. The attacker gains only the trust that the user places in the address of the application.
+    A user must follow a link, and the redirect passes on no secret. The attacker gains
+    only a link that starts with the genuine URL of the application.
 modifiers:
   - id: redirect-exposes-token
-    condition: The redirect passes on a secret, such as an authorization code or session token, to the chosen address.
+    condition: The redirect passes on a secret, such as an authorization code or session token, to the chosen destination.
     direction: raises
     affects: [impact]
     strength: major
     reason: The attacker obtains access and not only the attention of the user.
   - id: target-can-run-script
-    condition: The redirect is performed by script and accepts an address that runs code, such as one with the javascript scheme.
+    condition: The redirect is performed by script and accepts a URL that runs code, such as one with the javascript scheme.
     direction: raises
     affects: [impact]
     strength: major
@@ -31,7 +32,7 @@ modifiers:
     direction: lowers
     affects: [likelihood]
     strength: major
-    reason: The user has a clear chance to notice the untrusted address.
+    reason: The user can see the untrusted destination before the browser opens it.
 suggested_by:
   - all:
       redirect-target-handling: [flawed-check]
@@ -52,7 +53,7 @@ references:
 
 ## Scope
 
-**Includes:** a redirect whose destination is checked, when the check accepts some untrusted destinations. The check may match only part of the address or read it differently from the browser.
+**Includes:** a redirect whose destination is checked, when the check accepts some untrusted destinations. The check may match only part of the URL or parse it differently from the browser.
 
 **Excludes:**
 
@@ -62,13 +63,13 @@ references:
 
 ## Summary
 
-The application's check on redirect destinations could be bypassed, so users could be sent to an untrusted address.
+The application's check on redirect destinations could be bypassed, so users could be sent to an untrusted destination.
 
 ## Background
 
-An application that takes a redirect destination from the request should check it. Checks often look at the text of the address, for example whether it begins with a slash or contains the expected host name. Browsers read addresses by more complex rules. A value can therefore look like a local path or a trusted host and still lead elsewhere.
+An application that takes a redirect destination from untrusted input should check it. Checks often look at the text of the URL, for example whether it begins with a slash or contains the expected host name. Browsers parse URLs by more complex rules. A value can therefore look like a local path or a trusted host and still lead elsewhere.
 
-An attacker can then create a link that starts with the genuine address of the application and ends on a page they control. This can be used for a copy of the sign-in page, or as one step in a larger attack. The check makes the redirect appear safe, so the flaw can remain unnoticed.
+An attacker can then create a link that starts with the genuine URL of the application and ends at a destination they control. This can be used, for example, for a copy of the sign-in page or as one step in a larger attack. The check makes the redirect appear safe, so the flaw can remain unnoticed.
 
 ## Technical Details
 
@@ -86,9 +87,9 @@ The browser opened `{{final_address}}`. The check failed because `{{reason}}`.
 
 ## Recommendation
 
-Compare the complete origin of the destination with a list of exact values. Parse the address with a standard URL library first, and redirect to the parsed result instead of the original text.
+Compare the complete origin of the destination with a list of exact values. Parse the URL with a standard URL library first, and redirect to the parsed result instead of the original text.
 
-Do not search for expected text at the start, end, or middle of the address, and do not try to remove dangerous characters. Where possible, accept a short name and look up the address on the server.
+Do not search for expected text at the start, end, or middle of the URL, and do not try to remove dangerous characters. Where possible, accept an identifier and look up the URL on the server.
 
 ## Reporting Guidance
 

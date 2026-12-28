@@ -6,30 +6,32 @@ groups:
   - name: Account changes
     risk: high
     rationale: >-
-      A malicious page could change the email address of a signed-in customer, which then
-      allowed a password reset.
+      A page on a malicious origin could change the email address of a signed-in customer,
+      which then allowed a password reset.
     modifiers:
       - id: grants-account-control
     arrangement: single
     items:
       - type: http-endpoint
         values: {method: POST, path: /account/email, role: Customer}
-  - name: Newsletter settings
+  - name: Internal cache tool
     risk: low
-    rationale: A malicious page could only subscribe a customer to the newsletter.
+    rationale: >-
+      The tool had no sign-in and accepted requests only from the office network. A link
+      opened by an employee cleared the cache, which slowed the shop for a few minutes.
     modifiers:
       - id: forged-action-has-little-effect
     arrangement: single
     items:
       - type: http-endpoint
-        values: {method: POST, path: /account/newsletter, role: Customer}
+        values: {method: GET, path: /tools/cache/clear}
 ---
 
 ## Technical Details
 
-The request to `POST /account/email` performed the following action: change of the account's email address. It contained no value that a page from another origin could not know or send, and the application did not check where it came from.
+The request to `POST /account/email` performed the following action: change of the account's email address. The server accepted it based on the session cookie and did not verify where it originated.
 
-The following request was sent by a page on `https://attacker.example` while a user was signed in:
+A browser sent the following request, which was caused by a form on `https://attacker.example` and not by the application's own workflow:
 
 ```http
 POST /account/email HTTP/1.1
@@ -43,4 +45,13 @@ email=changed%40attacker.example
 
 The application stored the new address without asking for the password.
 
-The `SameSite` attribute of the session cookie was `None`.
+The relevant cookie had the `SameSite` value `None`.
+
+The request to `GET /tools/cache/clear` performed the following action: removal of all cached pages. The server accepted it based on the IP address of the office network. A browser in that network sent the request when a link in an email was opened:
+
+```http
+GET /tools/cache/clear HTTP/1.1
+Host: tools.shop.example.com
+```
+
+The application cleared the cache. It did not use a cookie.

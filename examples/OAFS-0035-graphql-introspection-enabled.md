@@ -28,4 +28,4 @@ Content-Type: application/json
 {"query": "{ __schema { queryType { name } mutationType { name } types { name fields { name } } } }"}
 ```
 
-The schema described 74 operations. The interface did not use some of them, such as `recalculateCommission` and `impersonatePartner`.
+The schema described 74 operations, including `recalculateCommission` and `impersonatePartner`, which were meant only for staff.

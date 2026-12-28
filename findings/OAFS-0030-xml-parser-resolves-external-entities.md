@@ -11,7 +11,8 @@ item_types: [http-endpoint, soap-operation, code-location]
 baseline_risk:
   rating: high
   assumptions: >-
-    An authenticated, non-administrative user can read files that the application can read, but no credentials for other systems have been found in them.
+    An authenticated, non-administrative user can read files that the application can
+    read, but no credentials for other systems have been found in them.
 modifiers:
   - id: exposes-sensitive-data
   - id: reachable-without-authentication
@@ -23,7 +24,7 @@ modifiers:
     strength: minor
     reason: The server can be used to explore or misuse systems that trust it.
   - id: no-content-returned
-    condition: The parser contacts the address, but no content could be obtained in the response or in any other way.
+    condition: The parser contacts the named host, but no content could be obtained in the response or in any other way.
     direction: lowers
     affects: [impact]
     strength: major
@@ -45,23 +46,23 @@ references:
 
 ## Scope
 
-**Includes:** an XML parser that loads content from a file or address named in untrusted XML. This covers entities, external document type definitions, and similar features such as XInclude.
+**Includes:** an XML parser that loads content from a file or URL named in untrusted XML. This covers entities, external document type definitions, and similar features such as XInclude.
 
 **Excludes:**
 
 - entities defined inside the document that expand to an extreme size, which exhausts resources but loads nothing
 - untrusted input placed into XML that the application creates
-- requests to an address taken from an ordinary field and not from the XML syntax
+- requests to a URL taken from an ordinary field and not from the XML syntax
 
 ## Summary
 
-The application's XML parser loaded files or network addresses named in the XML it received.
+The application's XML parser loaded files or URLs named in the XML it received.
 
 ## Background
 
-XML documents can define entities, which are names that stand for other content. An external entity refers to a file or address, and some parsers load it automatically. Few applications need this, but some parsers support it by default.
+XML documents can define entities, which are names that stand for other content. An external entity refers to a file or URL, and some parsers load it automatically. Few applications need this, but some parsers support it by default.
 
-If the parser handles untrusted XML, the sender decides what the server loads. An attacker may be able to read files from the server, including configuration and keys. They may also reach internal systems that trust the server. The content does not have to appear in the response, because it can be sent to an address that the attacker controls. The flaw is commonly called XML external entity injection (XXE).
+If the parser handles untrusted XML, the sender decides what the server loads. An attacker may be able to read files from the server, including configuration and keys. They may also send requests to internal systems, or exhaust the resources of the server. The content does not have to appear in the response, because it can be sent to a host that the attacker controls. The flaw is commonly called XML external entity injection (XXE).
 
 XML can arrive in less obvious places, such as office documents, SVG images, and SAML sign-in messages.
 
@@ -87,6 +88,6 @@ Limit the files the application can read and the systems it can connect to, so t
 
 ## Reporting Guidance
 
-Use a harmless file or an address under the tester's control as evidence. Remove any secrets from the output before including it.
+Use a file without sensitive content or a host under the tester's control as evidence. Remove any secrets from the output before including it.
 
 Check every feature that accepts XML, because one application often uses several parsers with different settings.

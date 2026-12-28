@@ -11,7 +11,8 @@ item_types: [host-or-service]
 baseline_risk:
   rating: low
   assumptions: >-
-    Anyone can read the schema of an API that is not meant for outside parties, but every operation checks authorization correctly.
+    Anyone can read the schema of an API that is not meant for outside parties, but every
+    operation checks authorization correctly.
 modifiers:
   - id: schema-reveals-internal-operations
     condition: The schema names operations or fields that are meant only for staff.
@@ -79,7 +80,7 @@ The GraphQL API at `{{graphql_endpoint}}` answered introspection queries sent by
 {{request}}
 ```
 
-The schema described `{{number_of_operations}}` operations. The interface did not use some of them, such as `{{example_operations}}`.
+The schema described `{{number_of_operations}}` operations, including `{{example_operations}}`, which `{{why_not_public}}`.
 
 ## Recommendation
 
@@ -93,4 +94,4 @@ Do not rely on a hidden schema for protection. Every operation must check author
 
 Ask the client whether the schema is meant to be public before reporting this finding.
 
-Use the schema to find operations that lack authorization, and report those separately. They usually matter far more than the schema itself.
+Use the schema to find operations that lack authorization, and report those separately. They usually carry a much higher risk than the schema itself.

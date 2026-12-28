@@ -11,7 +11,8 @@ item_types: [http-endpoint, graphql-operation, soap-operation]
 baseline_risk:
   rating: low
   assumptions: >-
-    The response can be stored only in the browser of the user, and an attacker needs access to that device.
+    The response can be stored only in the browser of the user, and an attacker needs
+    access to that device.
 modifiers:
   - id: stored-by-shared-cache
     condition: A cache that serves several users has been shown to store the response.
@@ -68,7 +69,7 @@ The application did not tell caches that responses with sensitive data must not 
 
 Caches keep copies of responses so that they can be reused. Every browser has one, and shared caches, such as those in content delivery networks, serve many users. The `Cache-Control` response header tells them what they may store. If it is missing, a cache may apply its own rules.
 
-A copy in the browser can be read later by someone else who uses the same device. A copy in a shared cache is more serious, because the cache may give one user's response to another user. The value `no-store` tells all caches not to keep the response. The value `no-cache` does not do this, despite its name. It allows a cache to store the response, but requires a check before each reuse.
+A copy in the browser can be read later by anyone with access to the device. A copy in a shared cache is more serious, because the cache may give one user's response to another user. The value `no-store` tells all caches not to keep the response. The value `no-cache` does not do this, despite its name. It allows a cache to store the response, but requires a check before each reuse.
 
 ## Technical Details
 

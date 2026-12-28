@@ -37,6 +37,8 @@ Findings use precise terms so that readers and tools understand them in the same
 | Avoid | Use instead | Why |
 | --- | --- | --- |
 | Website | Origin, site, page, or application | It can mean any of the four, and they have different security rules. |
+| Address, for a URL | URL | An address can also be an IP, email, or postal address. |
+| Stop accepting, for a token | Revoke | It is the established term for the action the server must take. |
 | Domain, for an origin | Origin or host | A domain has no scheme or port. |
 | Bypass, as the only description | The check that is missing or incomplete | It describes the result. "Allow-list bypass" is fine, because it names the check. |
 | Attack names in titles, such as clickjacking | The missing or faulty control, with the attack name as an alias | The title should state the root cause. |

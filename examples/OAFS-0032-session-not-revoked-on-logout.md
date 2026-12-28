@@ -18,7 +18,7 @@ groups:
 
 ## Technical Details
 
-The session token was still accepted after signing out through `POST /api/logout`.
+The server did not revoke the session token after sign-out through `POST /api/logout`.
 
 A request to `GET /api/profile` was sent before and after sign-out with the same token. Both requests succeeded:
 

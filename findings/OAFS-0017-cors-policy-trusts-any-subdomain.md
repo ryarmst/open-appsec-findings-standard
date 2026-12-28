@@ -71,7 +71,7 @@ The application trusted every subdomain of its domain to read its responses, inc
 
 Organizations often host many systems under one domain, such as marketing sites, support portals, and test environments. Cross-Origin Resource Sharing (CORS) lets an application choose which of them may read its responses. A policy that accepts any subdomain makes the application only as secure as the weakest one.
 
-An attacker who can run script on any subdomain may be able to read a signed-in user's data. Script injection in a minor site can be enough, as can an abandoned DNS record that lets the attacker claim the name. Cookie settings do not prevent this. Browsers treat subdomains as part of the same site, so they send cookies marked `SameSite=Lax` or `SameSite=Strict`.
+An attacker who can run script on any subdomain may be able to read a signed-in user's data. Script injection in a minor site can be enough, as can an abandoned DNS record that lets the attacker claim the name. If the application is under the same registrable domain, the `SameSite` cookie attribute does not prevent this, because the requests are same-site.
 
 ## Technical Details
 

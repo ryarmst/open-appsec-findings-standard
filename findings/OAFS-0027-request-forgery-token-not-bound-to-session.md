@@ -15,7 +15,8 @@ item_types: [http-endpoint, graphql-operation, soap-operation, ui-function]
 baseline_risk:
   rating: low
   assumptions: >-
-    The attacker must be able to set a cookie for the application before the forged request is sent.
+    The attacker must be able to set a cookie for the application before the forged
+    request is sent.
 modifiers:
   - id: token-from-any-account-accepted
     condition: A token issued to any other account is accepted, without control over the cookies of the victim.
@@ -26,11 +27,11 @@ modifiers:
   - id: session-not-sent-cross-site
   - id: affects-admin-users
   - id: forged-action-has-little-effect
-    condition: The forged request changes nothing important, such as a display setting.
+    condition: The forged request has no security effect and little or no business effect, such as a changed display setting.
     direction: lowers
     affects: [impact]
     strength: major
-    reason: The user can easily notice and reverse the change.
+    reason: The attacker gains little from the action.
 suggested_by:
   - all:
       csrf-token-check: [matches-cookie-only, accepts-any-valid-token]
@@ -66,7 +67,7 @@ The application accepted anti-forgery tokens that did not belong to the user's s
 
 An anti-forgery token shows that a request came from the application's own pages. It can do this only if an attacker cannot obtain a token that works for the victim. If any genuine token is accepted, an attacker can sign in with their own account and use the token they receive.
 
-Some applications compare the token with a cookie instead of the session. An attacker who can set cookies for the application, for example from a compromised subdomain or over an unencrypted connection, can then choose both values. In either case, the attacker's page can again send requests in the user's name.
+Some applications compare the token with a cookie instead of the session. An attacker who can set cookies for the application, for example from a compromised subdomain or over an unencrypted connection, can then choose both values. In either case, a forged request passes the validation.
 
 ## Technical Details
 
