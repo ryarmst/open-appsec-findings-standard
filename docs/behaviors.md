@@ -155,9 +155,9 @@ The application in the first section would be recorded as:
 
 ## Links to findings
 
-A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. So far, 15 findings use it.
+A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. So far, 13 findings use it.
 
-For example, CORS Response Missing Vary Header (OAFS-0025) needs two behaviors:
+For example, CORS Response Missing Vary Header (OAFS-0023) needs two behaviors:
 
 ```yaml
 suggested_by:
@@ -171,6 +171,29 @@ suggested_by:
 - `unless` is optional. The entry does not apply if any behavior under it is known to have a listed value. An unknown behavior does not block the entry.
 - `confirm` states what a person or a further check must still establish.
 - A match creates a **candidate**, never a reported finding.
+- `result: review` is optional. A match then creates a **review prompt** instead of a candidate.
+
+### Candidates and review prompts
+
+Some values suggest a problem, and others are normal but may still allow too much:
+
+| Result | Use it when | Example |
+| --- | --- | --- |
+| Candidate (default) | The value itself suggests a problem | Any request header is accepted |
+| Review prompt | The value is normal, and only a person can judge whether it is needed | Request headers come from a fixed list |
+
+```yaml
+suggested_by:
+  - all:
+      cors-allowed-headers: [wildcard, reflects-request]
+    confirm: Trusted origins do not need every request header that the application uses.
+  - result: review
+    all:
+      cors-allowed-headers: [fixed-list]
+    confirm: At least one listed request header is not needed by any trusted origin.
+```
+
+A correctly configured application should produce no candidates. Tools should show review prompts separately, for example as one checklist for each application, and never count them as findings. If a finding matches both ways, it is a candidate.
 
 Conditions decide only whether a finding is worth considering. Anything that changes how serious it is belongs in a modifier. Allowing credentials is an example. It raises the harm from a reflected origin, but reflection is worth reporting without it.
 
@@ -182,12 +205,12 @@ The same conditions show what is still to be checked. Compare each entry with th
 
 | Recorded behaviors | Result |
 | --- | --- |
-| All of them match | Candidate finding |
+| All of them match | Candidate finding or review prompt |
 | Some match, or a behavior under `unless` is recorded without an excluded value, and the rest are unknown | Check the unknown behaviors next |
 | Any of them is known not to match, or an excluded value is recorded | Not suggested by this entry |
 | None are recorded | Not checked yet |
 
-Suppose an application is recorded with `cors-origin-handling: allow-list` and nothing else. OAFS-0025 then calls for `cors-vary-origin`, and OAFS-0018 calls for `cors-null-origin`.
+Suppose an application is recorded with `cors-origin-handling: allow-list` and nothing else. OAFS-0023 then calls for `cors-vary-origin`, OAFS-0018 calls for `cors-null-origin`, and OAFS-0014 prompts a review of the listed origins.
 
 ## Recording behaviors in WASMS
 
@@ -237,14 +260,14 @@ A scan check names the behaviors it can determine and records a value for each. 
 
 | Behavior | Values | Finding it can suggest |
 | --- | --- | --- |
-| [`cors-origin-handling`](../behaviors/cors-origin-handling.yaml) | `no-cors-headers`, `wildcard`, `fixed-origin`, `allow-list`, `any-subdomain`, `bypassable-allow-list`, `reflects-any-origin` | OAFS-0014, OAFS-0015, OAFS-0016, OAFS-0017, OAFS-0019, OAFS-0025 |
+| [`cors-origin-handling`](../behaviors/cors-origin-handling.yaml) | `no-cors-headers`, `wildcard`, `fixed-origin`, `allow-list`, `any-subdomain`, `bypassable-allow-list`, `reflects-any-origin` | OAFS-0014, OAFS-0015, OAFS-0016, OAFS-0017, OAFS-0019, OAFS-0023 |
 | [`cors-credentials`](../behaviors/cors-credentials.yaml) | `allowed`, `sent-without-effect`, `not-allowed` | OAFS-0021 |
 | [`cors-null-origin`](../behaviors/cors-null-origin.yaml) | `allowed`, `not-allowed` | OAFS-0018 |
 | [`cors-unencrypted-origin`](../behaviors/cors-unencrypted-origin.yaml) | `allowed`, `not-allowed` | OAFS-0020 |
 | [`cors-allowed-methods`](../behaviors/cors-allowed-methods.yaml) | `none-added`, `fixed-list`, `wildcard`, `reflects-request` | OAFS-0022 |
-| [`cors-allowed-headers`](../behaviors/cors-allowed-headers.yaml) | `none-added`, `fixed-list`, `wildcard`, `reflects-request` | OAFS-0023 |
-| [`cors-exposed-headers`](../behaviors/cors-exposed-headers.yaml) | `none-added`, `fixed-list`, `wildcard` | OAFS-0024 |
-| [`cors-vary-origin`](../behaviors/cors-vary-origin.yaml) | `always`, `only-for-allowed-origins`, `never` | OAFS-0025 |
+| [`cors-allowed-headers`](../behaviors/cors-allowed-headers.yaml) | `none-added`, `fixed-list`, `wildcard`, `reflects-request` | OAFS-0022 |
+| [`cors-exposed-headers`](../behaviors/cors-exposed-headers.yaml) | `none-added`, `fixed-list`, `wildcard` | OAFS-0022 |
+| [`cors-vary-origin`](../behaviors/cors-vary-origin.yaml) | `always`, `only-for-allowed-origins`, `never` | OAFS-0023 |
 | [`csrf-token-check`](../behaviors/csrf-token-check.yaml) | `no-token`, `not-checked`, `checked-if-present`, `any-value-accepted`, `matches-cookie-only`, `accepts-any-valid-token`, `bound-to-session` | None yet |
 | [`session-cookie-samesite`](../behaviors/session-cookie-samesite.yaml) | `absent`, `none`, `lax`, `strict` | Changes the risk of CORS findings |
 | [`session-cookie-httponly`](../behaviors/session-cookie-httponly.yaml) | `present`, `absent` | OAFS-0006 |

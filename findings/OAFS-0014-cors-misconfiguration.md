@@ -23,7 +23,8 @@ modifiers:
   - id: cors-credentials-not-allowed
   - id: public-data-only
 suggested_by:
-  - all:
+  - result: review
+    all:
       cors-origin-handling: [fixed-origin, allow-list]
     confirm: >-
       An allowed origin is not one that the application needs to trust, such as a former

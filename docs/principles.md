@@ -25,7 +25,7 @@ These are the rules behind the project's decisions. When a new case is unclear, 
 ## Behaviors
 
 12. **Behaviors are neutral.** They record what an application does. Findings judge it.
-13. **A match is a candidate.** A person or a further check confirms it before it is reported.
+13. **A match is a candidate.** A person or a further check confirms it before it is reported. Normal settings that may still be too broad prompt a review instead, so a sound application produces no candidates.
 14. **"Checked and fine" is not "never checked".** Record results that are not a problem.
 
 ## Writing and sources

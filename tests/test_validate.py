@@ -300,6 +300,7 @@ ERRORS = [
     (SQLI, "[query, stack-trace]", "[sql]", "error-detail=sql does not exist"),
     (SQLI, "    confirm: The input changed the query.\n", "", "'confirm' is a required"),
     (SQLI, "{error-detail: [query, stack-trace]}", "{}", "non-empty"),
+    (SQLI, "    confirm: The", "    result: maybe\n    confirm: The", "'maybe' is not one"),
     (SQLI, "    confirm: The", UNLESS % ("xss", "a"), "xss does not exist"),
     (SQLI, "    confirm: The", UNLESS % ("error-detail", "a"), "error-detail=a does"),
     (SQLI, "    confirm: The", UNLESS % ("error-detail", "generic"), "both all and unless"),

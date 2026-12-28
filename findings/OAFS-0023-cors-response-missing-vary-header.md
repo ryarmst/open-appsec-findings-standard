@@ -1,5 +1,5 @@
 ---
-id: OAFS-0025
+id: OAFS-0023
 title: CORS Response Missing Vary Header
 kind: weakness
 type: configuration

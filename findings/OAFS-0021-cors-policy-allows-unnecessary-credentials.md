@@ -21,7 +21,11 @@ modifiers:
   - id: public-data-only
 suggested_by:
   - all:
-      cors-credentials: [allowed, sent-without-effect]
+      cors-credentials: [sent-without-effect]
+    confirm: The header is sent together with a wildcard origin.
+  - result: review
+    all:
+      cors-credentials: [allowed]
     confirm: No trusted origin needs to send credentials to the affected responses.
 mappings:
   cre: ["316-272"]

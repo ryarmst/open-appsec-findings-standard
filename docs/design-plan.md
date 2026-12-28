@@ -56,7 +56,7 @@ Structured fields are YAML at the top of the file. Prose fields are Markdown sec
 | Item types | YAML | Yes | Yes | Structures suited to this finding |
 | Baseline risk | YAML | Yes | No | Starting rating and its assumptions |
 | Modifiers | YAML | Yes | No | Conditions that change the rating |
-| Suggested by | YAML | No | No | Behaviors that make the finding a candidate |
+| Suggested by | YAML | No | No | Behaviors that make the finding a candidate or prompt a review |
 | Mappings | YAML | Yes | Optional | CRE, CWE, and others |
 | References | YAML | No | Yes | Further reading |
 | Learning | YAML | No | Optional | Permanent IDs of curriculum modules with examples and exercises |
@@ -166,9 +166,7 @@ CORS follows the same pattern. Each child has its own fix, its own test, and usu
   - CORS Origin Allow-List Bypass
   - CORS Policy Trusts Unencrypted Origins
   - CORS Policy Allows Unnecessary Credentials
-  - CORS Policy Allows Unnecessary Methods
-  - CORS Policy Allows Unnecessary Request Headers
-  - CORS Policy Exposes Unnecessary Response Headers
+  - CORS Policy Allows Unnecessary Methods or Headers
 
 Use a parent when the failure is systemic or spans several of its children. A child has the same type as its parent. For the same evidence, a tester reports one finding from a hierarchy, never a finding and its parent together.
 
@@ -292,7 +290,7 @@ WASMS cannot yet store an OAFS ID and revision. That change is tracked in [the-o
 
 ## Behaviors
 
-A behavior records what an application does, whether or not that is a problem. A finding can list the behaviors that suggest it in the optional `suggested_by` field. A match only creates a candidate. See the [behavior catalog](behaviors.md).
+A behavior records what an application does, whether or not that is a problem. A finding can list the behaviors that suggest it in the optional `suggested_by` field. A match only creates a candidate or, for normal settings, a review prompt. See the [behavior catalog](behaviors.md).
 
 ## Formatting
 
@@ -409,7 +407,7 @@ Thirteen draft findings, each with a fictional completed example. Five were adde
 | Workflow Step Bypass | Workflow arrangement |
 | Race Condition in Business Operation | Issue that depends on timing |
 
-Twelve CORS findings (OAFS-0014 to OAFS-0025) followed. They are the first group written together with the behaviors that suggest them.
+Ten CORS findings (OAFS-0014 to OAFS-0023) followed. They are the first group written together with the behaviors that suggest them.
 
 ## Sequence
 
