@@ -41,10 +41,12 @@ These are the goals and rules behind the project's decisions. When a new case is
 
 ## Writing and sources
 
-19. **Use precise terms.** Follow the [terminology](terminology.md). Write "origin" where a browser compares origins, and never "website".
+19. **Use precise terms.** Follow the [terminology](terminology.md). Write "origin" where a browser compares origins, and never "website". Prefer the technical term to a paraphrase: "the server must revoke the token", not "the server must stop accepting it".
 20. **Name the real mechanism.** Describe how a flaw works in practice, such as a check that only looks at the end of a domain, and not how it looks.
-21. **Do not teach testing.** The OWASP WSTG does that. State what must be seen, not how to look for it. The evidence lines in behaviors do this.
-22. **Everything is new and generic.** Never include client data, or text from an employer, client, or share-alike source.
-23. **OpenCRE is the hub for mappings.** Map directly only where it has gaps, state why when nothing fits, and report the gaps.
-24. **Drafts need a person.** Text written with a language model stays in draft until a person has reviewed it.
-25. **IDs are permanent.** They never change meaning and are never reused.
+21. **Cover every case the finding includes.** Do not describe one form of an issue as if it were the only one. Request forgery, for example, can need only a link, and does not always rely on a session. Give a single case as an example, and check words such as "only", "must", "always", and "because".
+22. **State facts, not filler.** Remove words that add no information, such as "data that matters to the user". Say what is affected and how.
+23. **Do not teach testing.** The OWASP WSTG does that. State what must be seen, not how to look for it. The evidence lines in behaviors do this.
+24. **Everything is new and generic.** Never include client data, or text from an employer, client, or share-alike source.
+25. **OpenCRE is the hub for mappings.** Map directly only where it has gaps, state why when nothing fits, and report the gaps.
+26. **Drafts need a person.** Text written with a language model stays in draft until a person has reviewed it.
+27. **IDs are permanent.** They never change meaning and are never reused.

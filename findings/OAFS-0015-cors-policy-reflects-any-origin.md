@@ -15,8 +15,8 @@ baseline_risk:
   rating: high
   assumptions: >-
     The response allows credentials and contains a signed-in user's non-public data. The
-    user must visit a page on a malicious origin while signed in, and the browser must send the
-    session.
+    user's browser must load a page from a malicious origin while the user is signed in,
+    and the browser must send the session.
 modifiers:
   - id: exposes-sensitive-data
   - id: affects-admin-users
@@ -56,13 +56,13 @@ references:
 
 ## Summary
 
-The application told browsers to trust any origin that asked to read its responses.
+The application's cross-origin policy trusted any origin named in a request.
 
 ## Background
 
 Browsers name the requesting origin in the `Origin` header. Cross-Origin Resource Sharing (CORS) lets the application answer with the origin it trusts. An application that copies the request value into its answer trusts every origin.
 
-This is more serious than a wildcard. Browsers refuse a wildcard when a request carries credentials, but they accept a reflected origin if the response also allows credentials. A page on a malicious origin may then be able to read a visitor's data from the application, including values that allow it to act in the visitor's name.
+This is more serious than a wildcard. Browsers refuse a wildcard when a request carries credentials, but they accept a reflected origin if the response also allows credentials. A page on a malicious origin may then be able to read a visitor's data from the application, including values, such as anti-forgery tokens, that allow it to act in the visitor's name. Data that the server protects only by network location, such as an internal network or an IP address allow-list, can be read even without credentials.
 
 ## Technical Details
 

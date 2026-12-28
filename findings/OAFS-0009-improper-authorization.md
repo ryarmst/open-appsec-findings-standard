@@ -62,7 +62,7 @@ The application did not enforce a rule that limited when or how authorized users
 
 ## Background
 
-Authorization determines what a user may do after signing in. Most rules depend on the user's role, the record involved, or a property of that record. Some depend on circumstances instead. A payment may be changed only until it is approved, or staff records may be open only to the employee's current manager.
+Authorization determines what a user may do, including a user who has not signed in. Most rules depend on the user's role, the record involved, or a property of that record. Some depend on circumstances instead. A payment may be changed only until it is approved, or staff records may be open only to the employee's current manager.
 
 These rules are easy to miss because the user is otherwise allowed to use the function and reach the record. If the server does not enforce them, a user can act outside the permitted conditions. The effect depends on what the rule protected, such as approvals, separation of duties, or confidential information.
 

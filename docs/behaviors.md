@@ -155,7 +155,7 @@ The application in the first section would be recorded as:
 
 ## Links to findings
 
-A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. So far, 14 findings use it.
+A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. So far, 25 findings use it.
 
 For example, CORS Response Missing Vary Header (OAFS-0023) needs two behaviors:
 
@@ -268,18 +268,18 @@ A scan check names the behaviors it can determine and records a value for each. 
 | [`cors-allowed-headers`](../behaviors/cors-allowed-headers.yaml) | `none-added`, `fixed-list`, `wildcard`, `reflects-request` | OAFS-0024 |
 | [`cors-exposed-headers`](../behaviors/cors-exposed-headers.yaml) | `none-added`, `fixed-list`, `wildcard` | OAFS-0024 |
 | [`cors-vary-origin`](../behaviors/cors-vary-origin.yaml) | `always`, `only-for-allowed-origins`, `never` | OAFS-0023 |
-| [`csrf-token-check`](../behaviors/csrf-token-check.yaml) | `no-token`, `not-checked`, `checked-if-present`, `any-value-accepted`, `matches-cookie-only`, `accepts-any-valid-token`, `bound-to-session` | None yet |
-| [`session-cookie-samesite`](../behaviors/session-cookie-samesite.yaml) | `absent`, `none`, `lax`, `strict` | Changes the risk of CORS findings |
+| [`csrf-token-check`](../behaviors/csrf-token-check.yaml) | `no-token`, `not-checked`, `checked-if-present`, `any-value-accepted`, `matches-cookie-only`, `accepts-any-valid-token`, `bound-to-session` | OAFS-0025, OAFS-0026, OAFS-0027 |
+| [`session-cookie-samesite`](../behaviors/session-cookie-samesite.yaml) | `absent`, `none`, `lax`, `strict` | OAFS-0025 |
 | [`session-cookie-httponly`](../behaviors/session-cookie-httponly.yaml) | `present`, `absent` | OAFS-0006 |
 | [`content-security-policy`](../behaviors/content-security-policy.yaml) | `absent`, `report-only`, `enforced` | OAFS-0007 |
-| [`sensitive-response-caching`](../behaviors/sensitive-response-caching.yaml) | `no-directive`, `shared-cache-allowed`, `browser-cache-allowed`, `not-stored` | None yet |
-| [`logout-session-handling`](../behaviors/logout-session-handling.yaml) | `ended-on-server`, `cleared-in-browser-only`, `unchanged` | None yet |
-| [`login-failure-response`](../behaviors/login-failure-response.yaml) | `same-for-all`, `reveals-valid-accounts` | None yet |
+| [`sensitive-response-caching`](../behaviors/sensitive-response-caching.yaml) | `no-directive`, `shared-cache-allowed`, `browser-cache-allowed`, `not-stored` | OAFS-0033 |
+| [`logout-session-handling`](../behaviors/logout-session-handling.yaml) | `ended-on-server`, `cleared-in-browser-only`, `unchanged` | OAFS-0032 |
+| [`login-failure-response`](../behaviors/login-failure-response.yaml) | `same-for-all`, `reveals-valid-accounts` | OAFS-0031 |
 | [`other-users-object-response`](../behaviors/other-users-object-response.yaml) | `same-as-missing`, `refused-but-reveals-existence`, `access-allowed` | OAFS-0011 |
-| [`graphql-introspection`](../behaviors/graphql-introspection.yaml) | `disabled`, `signed-in-only`, `public` | None yet |
-| [`xml-doctype-handling`](../behaviors/xml-doctype-handling.yaml) | `rejected`, `ignored`, `internal-entities-only`, `external-entities-resolved` | None yet |
-| [`redirect-target-handling`](../behaviors/redirect-target-handling.yaml) | `fixed`, `same-origin-only`, `allow-list`, `flawed-check`, `any-target` | None yet |
-| [`error-detail`](../behaviors/error-detail.yaml) | `generic`, `names-technology`, `internal-details` | None yet |
+| [`graphql-introspection`](../behaviors/graphql-introspection.yaml) | `disabled`, `signed-in-only`, `public` | OAFS-0035 |
+| [`xml-doctype-handling`](../behaviors/xml-doctype-handling.yaml) | `rejected`, `ignored`, `internal-entities-only`, `external-entities-resolved` | OAFS-0030 |
+| [`redirect-target-handling`](../behaviors/redirect-target-handling.yaml) | `fixed`, `same-origin-only`, `allow-list`, `flawed-check`, `any-target` | OAFS-0028, OAFS-0029 |
+| [`error-detail`](../behaviors/error-detail.yaml) | `generic`, `names-technology`, `internal-details` | OAFS-0034 |
 
 Together these cover 12 of the 20 WASMS finding codes. TLS needs several questions of its own and can follow later.
 

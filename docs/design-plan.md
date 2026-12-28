@@ -417,6 +417,8 @@ Twelve draft findings, each with a fictional completed example. Five were added 
 
 Eleven CORS findings (OAFS-0014 to OAFS-0024) followed. They are the first group written together with the behaviors that suggest them.
 
+The first batch from the agreed findings list (OAFS-0025 to OAFS-0035) covers request forgery, redirects, XML parsing, account enumeration, sign-out, caching, error messages, and GraphQL introspection. Every behavior now has at least one finding that uses it.
+
 ## Sequence
 
 1. Write the schemas and validator.

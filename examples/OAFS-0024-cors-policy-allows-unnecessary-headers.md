@@ -41,4 +41,4 @@ Access-Control-Allow-Origin: https://partner.example
 Access-Control-Allow-Headers: x-made-up,x-http-method-override
 ```
 
-The `X-HTTP-Method-Override` header mattered because it turned a `POST` request into a `DELETE` request. The `X-Served-By` response header contained the internal host name `search-03.internal.example`.
+The `X-HTTP-Method-Override` header had an effect because it turned a `POST` request into a `DELETE` request. The `X-Served-By` response header contained the internal host name `search-03.internal.example`.

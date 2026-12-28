@@ -22,8 +22,8 @@ The server sends a `Content-Security-Policy` response header that contains direc
 | --- | --- |
 | `script-src` | Which scripts may run |
 | `object-src` | Embedded plugin content |
-| `base-uri` | Which base addresses the document may set |
-| `frame-ancestors` | Which sites may display the document in a frame |
+| `base-uri` | Which base URLs the document may set |
+| `frame-ancestors` | Which origins may display the document in a frame |
 | `sandbox` | Whether the document may run scripts, submit forms, or keep its origin |
 
 A strict policy identifies trusted scripts by a random value, called a nonce, or by a hash of their content. The `Content-Security-Policy-Report-Only` header reports violations but does not block them.
@@ -34,4 +34,4 @@ A policy may be missing, may run only in report-only mode, or may allow too much
 
 ## Security Implications
 
-An effective policy can stop injected script from running, even when the flaw that allowed the injection remains. It can also prevent other sites from framing a page. Without one, the browser runs any script that reaches the document.
+An effective policy can stop injected script from running, even when the flaw that allowed the injection remains. It can also prevent other origins from framing a page. Without one, the browser runs any script that reaches the document.

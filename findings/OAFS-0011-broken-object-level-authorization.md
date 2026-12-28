@@ -45,7 +45,7 @@ references:
 
 ## Scope
 
-**Includes:** reading, changing, or deleting a record that the user has no right to access, usually by supplying its identifier.
+**Includes:** reading, changing, deleting, or otherwise acting on a record that the user has no right to access. The record is usually selected by an identifier in the request.
 
 **Excludes:**
 
@@ -55,13 +55,13 @@ references:
 
 ## Summary
 
-The application allowed users to access records that belonged to other users.
+The application allowed users to access records that they were not authorized to access.
 
 ## Background
 
 Applications commonly identify a record by a value in the request, such as an order number. Broken object level authorization occurs when the application uses that value to find the record and does not check whether the user has a right to it. The flaw is also known as insecure direct object reference.
 
-An attacker can replace the identifier with that of another record. Sequential identifiers make this easy to repeat across a whole collection. Random identifiers make guessing harder, but they often appear in links, logs, and other responses, so they do not replace an authorization check. Other users' information may be disclosed, changed, or deleted.
+An attacker can replace the identifier with that of another record. Sequential identifiers make this easy to repeat across a whole collection. Random identifiers make guessing harder, but they often appear in links, logs, and other responses, so they do not replace an authorization check. Users may be able to read, change, or delete information that belongs to others or is restricted for another reason.
 
 ## Technical Details
 
@@ -83,7 +83,7 @@ Identifiers were `{{identifier_format}}`.
 
 ## Recommendation
 
-Check on the server that the user has a right to the specific record before reading, changing, or deleting it. Base the check on the signed-in user and the stored relationship to the record, not on values supplied in the request.
+Check on the server that the user has a right to the specific record before performing any operation on it. Base the check on the identity that the server has established and the stored relationship to the record, not on values supplied in the request.
 
 Where possible, include the user or tenant in the database query so that other users' records are never retrieved. Apply the same check to nested records, bulk operations, exports, and files.
 
