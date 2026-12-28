@@ -131,7 +131,7 @@ When the fix changes with the context, write separate findings. CSP is the model
 
 ## When to split a finding
 
-Split when at least two of these differ: **fix, test method, typical risk**.
+Each finding should have **one specific root cause**. If it is unclear whether two cases share one, split them when at least two of these differ: **fix, test method, typical risk**.
 
 | Case | Result |
 | --- | --- |
@@ -140,14 +140,22 @@ Split when at least two of these differ: **fix, test method, typical risk**.
 | Reading and modifying unauthorized object properties | Split; fix and test differ |
 | Reflected and stored XSS | Split; test and risk differ |
 | Missing CSP on a page and on an API | Split; fix and risk differ |
+| Missing HttpOnly and missing Secure on a session cookie | Split; each allows a different attack |
 
-A finding has at most one parent, which names the flaw. Delivery routes, themes, and consequences are related links. Stored XSS through an SVG upload has an XSS parent and a related link to file upload.
+A finding has at most one parent, which names the flaw. Delivery routes, themes, and consequences are related links. Stored XSS through an SVG upload is a stored XSS finding with a related link to file upload.
 
 ### Parents
 
-A parent is itself a finding, not a category. Create one only when a tester could report it as a single finding with one recommendation. "Missing Security Headers" passes this test. "Injection" does not, because SQL injection and command injection need different fixes, so it is a type.
+A parent is itself a finding, not a category. It exists for real cases that none of its children describe, and it names at least one. It is never a way to report several children together.
 
-The top of a hierarchy is the broadest issue that is still reportable. For authorization:
+| Proposed parent | Result |
+| --- | --- |
+| Improper Authorization | Keep. An access rule based on time or location fits no child. |
+| Session Cookie Missing Security Attributes | No parent. Every attribute is known and has its own finding. |
+| Missing Security Headers | No parent. It names where controls are set, and they serve unrelated purposes. |
+| Injection | No parent. It covers unrelated root causes, so it is a type. |
+
+For authorization:
 
 - Improper Authorization
   - Broken Function Level Authorization
@@ -155,6 +163,8 @@ The top of a hierarchy is the broadest issue that is still reportable. For autho
   - Broken Object Property Level Authorization
     - Improper Authorization to Read Object Properties
     - Improper Authorization to Modify Object Properties
+
+The findings list proposes removing Broken Object Property Level Authorization, because its two children cover every case.
 
 CORS follows the same pattern. Each child has its own fix, its own test, and usually its own risk:
 
@@ -168,7 +178,7 @@ CORS follows the same pattern. Each child has its own fix, its own test, and usu
   - CORS Policy Allows Unnecessary Credentials
   - CORS Policy Allows Unnecessary Methods or Headers
 
-Use a parent when the failure is systemic or spans several of its children. A child has the same type as its parent. For the same evidence, a tester reports one finding from a hierarchy, never a finding and its parent together.
+When several children apply, report each one. Use the parent only for a case that no child describes. A child has the same type as its parent. For the same evidence, a tester reports one finding from a hierarchy, never a finding and its parent together.
 
 ### Relationships outside the hierarchy
 
@@ -413,6 +423,6 @@ Ten CORS findings (OAFS-0014 to OAFS-0023) followed. They are the first group wr
 
 1. Write the schemas and validator.
 2. Write the pilot findings with the concepts and modifiers they need, then correct the schemas.
-3. Agree the [list of the first 100 findings](findings-list.md), then write them in batches.
+3. Agree the [initial findings list](findings-list.md) line by line in its pull request, then write the findings in batches.
 4. Build the exports and site.
 5. Review, publish, and tag the first release.
