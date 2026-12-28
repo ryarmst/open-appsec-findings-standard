@@ -46,7 +46,7 @@ references:
 
 - a failure at one level only; use Broken Function Level Authorization, Broken Object Level Authorization, or Broken Object Property Level Authorization
 - failure to establish who the user is (authentication)
-- excess privileges held by software; use Overprivileged Database Principal for databases
+- excess privileges held by software; use Overprivileged Database Account for databases
 
 ## Summary
 

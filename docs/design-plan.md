@@ -72,7 +72,7 @@ Scope tells a tester whether they have the right finding. For SQL Injection:
 
 > **Includes:** untrusted input that changes the structure of a SQL query, including through an ORM or stored procedure.
 >
-> **Excludes:** NoSQL injection; database errors shown to users with no injection; excess database privileges (see Overprivileged Database Principal).
+> **Excludes:** NoSQL injection; database errors shown to users with no injection; excess database privileges (see Overprivileged Database Account).
 
 ### Kind
 
@@ -83,7 +83,7 @@ Use the first description that fits.
 | Vulnerability | Can be exploited as it stands | SQL injection |
 | Weakness | A flaw that could become a vulnerability if conditions change | End-of-life component with no known exploitable issue |
 | Missing defense | No flaw, but an expected protective layer is absent | No CSP |
-| Exposure | Works as configured, but grants more access, data, or attack surface than needed | Overprivileged database principal |
+| Exposure | Works as configured, but grants more access, data, or attack surface than needed | Overprivileged database account |
 | Advisory | Worth reporting, with little or no direct risk | Outdated security contact details |
 
 Kind never sets the risk. An exposure can rate higher than a vulnerability.
@@ -369,7 +369,7 @@ Thirteen draft findings, each with a fictional completed example. Five were adde
 | Improper Authorization to Read Object Properties | Child finding |
 | Improper Authorization to Modify Object Properties | Child finding and workflow |
 | SQL Injection | Common vulnerability |
-| Overprivileged Database Principal | Exposure and system identity item type |
+| Overprivileged Database Account | Exposure and system identity item type |
 | Session Cookie Missing HttpOnly Attribute | Cookie item type and shared concept |
 | Web Page Missing Content Security Policy | Missing defense and context split |
 | API Response Missing Browser Rendering Protection | Context split |
