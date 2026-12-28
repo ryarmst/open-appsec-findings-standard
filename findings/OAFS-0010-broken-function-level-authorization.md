@@ -4,7 +4,7 @@ title: Broken Function Level Authorization
 aliases: [BFLA]
 kind: vulnerability
 type: authorization
-targets: [interaction, observation]
+targets: [interface, interaction, observation]
 status: draft
 revision: 1
 parent: OAFS-0009

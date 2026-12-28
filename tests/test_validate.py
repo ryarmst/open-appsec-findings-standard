@@ -255,6 +255,8 @@ ERRORS = [
     (SQLI, "- id: affects-admin-users", "- id: missing", "missing does not exist"),
     (SQLI, "- id: database-runs-commands", "- id: affects-admin-users", "twice"),
     (CHILD, "type: injection", "type: logging", "the parent's type"),
+    (SQLI, "targets: [interaction]", "targets: [shape]", "needs target interaction"),
+    (SQLI, "[http-endpoint, code", "[soap-operation, code", "none of the protocols"),
     # Mappings
     (SQLI, "type: injection", "type: sqli", "'sqli' is not one of"),
     (SQLI, "[document, rest]", "[gopher]", "WASMS protocol: gopher does not"),

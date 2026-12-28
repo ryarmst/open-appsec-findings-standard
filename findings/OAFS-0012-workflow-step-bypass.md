@@ -3,7 +3,7 @@ id: OAFS-0012
 title: Workflow Step Bypass
 kind: vulnerability
 type: business-logic
-targets: [workflow, interaction]
+targets: [workflow, interface, interaction]
 status: draft
 revision: 1
 item_types: [http-endpoint, graphql-operation, soap-operation, websocket-message, ui-function]

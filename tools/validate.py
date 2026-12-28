@@ -301,6 +301,20 @@ class Catalog:
         self.check_known(path, "WASMS object", objects, self.wasms["object_types"])
         self.check_known(path, "WASMS protocol", protocols, self.wasms["protocols"])
 
+    def check_item_types(self, path, finding, item_types):
+        """Each item type must describe something the finding can tag."""
+        for identifier in finding["item_types"]:
+            if identifier not in item_types:
+                continue
+            item_type = item_types[identifier][1]
+            wasms_object = item_type.get("wasms_object")
+            if wasms_object and wasms_object not in finding["targets"]:
+                self.error(path, f"item type {identifier} needs target {wasms_object}")
+            allowed = set(finding.get("protocols", []))
+            used = set(item_type.get("protocols", []))
+            if allowed and used and not allowed & used:
+                self.error(path, f"item type {identifier} fits none of the protocols")
+
     def check_finding(self, path, finding, by_id):
         links = finding.get("related", []) + [
             finding[key] for key in ("parent", "replaced_by") if key in finding
@@ -317,6 +331,7 @@ class Catalog:
         if parent and parent[1]["type"] != finding["type"]:
             self.error(path, f"type must be {parent[1]['type']!r}, the parent's type")
         self.check_wasms(path, finding["targets"], finding.get("protocols", []))
+        self.check_item_types(path, finding, by_id["item-types"])
         self.check_known(path, "concepts", finding.get("concepts", []), by_id["concepts"])
         self.check_known(
             path, "item_types", finding["item_types"], by_id["item-types"]
