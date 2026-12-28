@@ -73,7 +73,7 @@ IDs and value IDs are permanent and never change meaning. A value that proves to
 id: cors-origin-handling
 title: CORS Origin Handling
 question: Which origins does the response allow to read it?
-type: browser-protections
+type: cross-application-attack-protection
 targets: [interface, interaction, observation]
 protocols: [document, rest, graphql, soap]
 status: draft
@@ -155,7 +155,7 @@ The application in the first section would be recorded as:
 
 ## Links to findings
 
-A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. So far, 13 findings use it.
+A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. So far, 14 findings use it.
 
 For example, CORS Response Missing Vary Header (OAFS-0023) needs two behaviors:
 
@@ -265,8 +265,8 @@ A scan check names the behaviors it can determine and records a value for each. 
 | [`cors-null-origin`](../behaviors/cors-null-origin.yaml) | `allowed`, `not-allowed` | OAFS-0018 |
 | [`cors-unencrypted-origin`](../behaviors/cors-unencrypted-origin.yaml) | `allowed`, `not-allowed` | OAFS-0020 |
 | [`cors-allowed-methods`](../behaviors/cors-allowed-methods.yaml) | `none-added`, `fixed-list`, `wildcard`, `reflects-request` | OAFS-0022 |
-| [`cors-allowed-headers`](../behaviors/cors-allowed-headers.yaml) | `none-added`, `fixed-list`, `wildcard`, `reflects-request` | OAFS-0022 |
-| [`cors-exposed-headers`](../behaviors/cors-exposed-headers.yaml) | `none-added`, `fixed-list`, `wildcard` | OAFS-0022 |
+| [`cors-allowed-headers`](../behaviors/cors-allowed-headers.yaml) | `none-added`, `fixed-list`, `wildcard`, `reflects-request` | OAFS-0024 |
+| [`cors-exposed-headers`](../behaviors/cors-exposed-headers.yaml) | `none-added`, `fixed-list`, `wildcard` | OAFS-0024 |
 | [`cors-vary-origin`](../behaviors/cors-vary-origin.yaml) | `always`, `only-for-allowed-origins`, `never` | OAFS-0023 |
 | [`csrf-token-check`](../behaviors/csrf-token-check.yaml) | `no-token`, `not-checked`, `checked-if-present`, `any-value-accepted`, `matches-cookie-only`, `accepts-any-valid-token`, `bound-to-session` | None yet |
 | [`session-cookie-samesite`](../behaviors/session-cookie-samesite.yaml) | `absent`, `none`, `lax`, `strict` | Changes the risk of CORS findings |

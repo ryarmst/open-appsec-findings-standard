@@ -46,7 +46,7 @@ references:
 
 **Excludes:**
 
-- skipping or reordering steps without precise timing; use Workflow Step Bypass
+- skipping or reordering steps without precise timing; use Workflow Step Order Not Enforced
 - memory corruption caused by threads that share data
 - a limit that can be exceeded by sending requests one after another
 

@@ -6,7 +6,7 @@ groups:
   - name: Internal build server
     risk: medium
     rationale: >-
-      The server had no sign-in. A website visited by an employee could read project names
+      The server had no sign-in. A page from any origin, if visited by an employee, could read project names
       and build logs through the employee's browser.
     modifiers:
       - id: access-limited-only-by-network

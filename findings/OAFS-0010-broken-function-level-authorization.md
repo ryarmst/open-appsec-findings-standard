@@ -50,7 +50,7 @@ references:
 **Excludes:**
 
 - permitted actions performed on someone else's record; use Broken Object Level Authorization
-- skipping a required step in a process that the user may take part in; use Workflow Step Bypass
+- skipping a required step in a process that the user may take part in; use Workflow Step Order Not Enforced
 - functions that are intentionally public
 
 ## Summary

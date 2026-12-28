@@ -6,7 +6,7 @@ groups:
   - name: Patient messages
     risk: high
     rationale: >-
-      A website on a newly registered domain could read the messages of a signed-in
+      An origin on a newly registered domain could read the messages of a signed-in
       patient who visited it.
     modifiers:
       - id: exposes-sensitive-data

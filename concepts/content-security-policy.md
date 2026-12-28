@@ -12,7 +12,7 @@ references:
 
 ## What It Is
 
-Content Security Policy (CSP) lets a website tell the browser which content a document may load and run. It is a second layer of protection. It does not replace safe handling of untrusted input.
+Content Security Policy (CSP) lets an application tell the browser which content a document may load and run. It is a second layer of protection. It does not replace safe handling of untrusted input.
 
 ## How It Works
 

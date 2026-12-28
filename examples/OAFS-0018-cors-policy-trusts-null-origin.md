@@ -6,7 +6,7 @@ groups:
   - name: Library account
     risk: medium
     rationale: >-
-      A malicious website could read the loans of a signed-in reader. The loan history was
+      A malicious origin could read the loans of a signed-in reader. The loan history was
       personal but not highly sensitive.
     arrangement: single
     items:

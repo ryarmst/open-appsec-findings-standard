@@ -6,7 +6,7 @@ groups:
   - name: Product catalog
     risk: low
     rationale: >-
-      A partner website read only public product data, but the policy also let it read
+      A partner origin read only public product data, but the policy also let it read
       the signed-in customer's price list.
     arrangement: set
     items:

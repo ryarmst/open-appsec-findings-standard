@@ -1,7 +1,7 @@
 id: cors-allowed-methods
 title: CORS Allowed Methods
 question: Which methods does a preflight response allow other origins to use?
-type: browser-protections
+type: cross-application-attack-protection
 targets: [interface, interaction, observation]
 protocols: [document, rest, graphql, soap]
 status: draft

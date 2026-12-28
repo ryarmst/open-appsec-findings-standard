@@ -6,7 +6,7 @@ groups:
   - name: Member profile
     risk: high
     rationale: >-
-      Any website could read the contact and payment details of a signed-in member who
+      Any origin could read the contact and payment details of a signed-in member who
       visited it.
     modifiers:
       - id: exposes-sensitive-data

@@ -15,12 +15,12 @@ These are the goals and rules behind the project's decisions. When a new case is
 2. **Conditions change the risk, not whether to report.** Public data, a protective cookie setting, or a sound origin check lowers the rating. It does not remove the finding.
 3. **Broad by purpose is not a finding.** A wildcard origin on public fonts is correct.
 4. **Not every finding is a vulnerability.** Weaknesses, missing defenses, excess access, and advisories belong here too.
-5. **Each missing layer counts.** A second layer that would limit a failed control is its own finding when it is absent. For example, a shared database account for all tenants is reportable even if every access check works.
+5. **Each missing layer counts.** A second layer that would limit a failed control is its own finding when it is absent. For example, a shared database account for all tenants is reportable even if every access check works. So is a code with too little entropy, even if guessing it is not practical.
 
 ## How findings are organized
 
-6. **One specific root cause.** This is the key goal for every finding. A few may need to be broader, but never only to make reporting shorter.
-7. **Purpose before mechanism.** Name and group findings by what a control protects, and not by where it is set. "Missing Security Headers" says nothing about security, because headers serve unrelated purposes.
+6. **One specific root cause.** This is the key goal for every finding. The title states that cause, and not the attack or its effect: "Session Token Not Renewed After Authentication", not "Session Fixation". Common attack names become aliases. A few may need to be broader, but never only to make reporting shorter.
+7. **Purpose before mechanism.** Name and group findings by what a control protects, and not by where it is set. This applies to types as well. "Missing Security Headers" says nothing about security, because headers serve unrelated purposes.
 8. **A parent covers what its children do not.** Create one only if real cases would fit no child, and name such a case in it. If the children cover everything, there is no parent. Session cookie attributes are an example: all of them are known, so each has its own finding.
 9. **Split by substance.** If it is unclear whether two cases share a root cause, split them when at least two of these differ: fix, test method, typical risk.
 10. **Report one level for the same evidence.** Never report a finding together with its parent or child.
@@ -41,9 +41,10 @@ These are the goals and rules behind the project's decisions. When a new case is
 
 ## Writing and sources
 
-19. **Name the real mechanism.** Describe how a flaw works in practice, such as a check that only looks at the end of a domain, and not how it looks.
-20. **Do not teach testing.** The OWASP WSTG does that. State what must be seen, not how to look for it. The evidence lines in behaviors do this.
-21. **Everything is new and generic.** Never include client data, or text from an employer, client, or share-alike source.
-22. **OpenCRE is the hub for mappings.** Map directly only where it has gaps, state why when nothing fits, and report the gaps.
-23. **Drafts need a person.** Text written with a language model stays in draft until a person has reviewed it.
-24. **IDs are permanent.** They never change meaning and are never reused.
+19. **Use precise terms.** Follow the [terminology](terminology.md). Write "origin" where a browser compares origins, and never "website".
+20. **Name the real mechanism.** Describe how a flaw works in practice, such as a check that only looks at the end of a domain, and not how it looks.
+21. **Do not teach testing.** The OWASP WSTG does that. State what must be seen, not how to look for it. The evidence lines in behaviors do this.
+22. **Everything is new and generic.** Never include client data, or text from an employer, client, or share-alike source.
+23. **OpenCRE is the hub for mappings.** Map directly only where it has gaps, state why when nothing fits, and report the gaps.
+24. **Drafts need a person.** Text written with a language model stays in draft until a person has reviewed it.
+25. **IDs are permanent.** They never change meaning and are never reused.

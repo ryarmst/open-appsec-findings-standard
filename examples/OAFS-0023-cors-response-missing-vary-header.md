@@ -7,7 +7,7 @@ groups:
     risk: medium
     rationale: >-
       A shared cache stored the response for ten minutes. One direct request was enough to
-      stop two partner websites from showing rates.
+      stop two partner origins from showing rates.
     modifiers:
       - id: response-in-shared-cache
     arrangement: single

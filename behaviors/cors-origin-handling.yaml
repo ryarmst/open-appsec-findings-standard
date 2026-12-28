@@ -1,7 +1,7 @@
 id: cors-origin-handling
 title: CORS Origin Handling
 question: Which origins does the response allow to read it?
-type: browser-protections
+type: cross-application-attack-protection
 targets: [interface, interaction, observation]
 protocols: [document, rest, graphql, soap]
 status: draft

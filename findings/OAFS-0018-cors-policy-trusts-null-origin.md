@@ -2,7 +2,7 @@
 id: OAFS-0018
 title: CORS Policy Trusts Null Origin
 kind: vulnerability
-type: browser-protections
+type: cross-application-attack-protection
 protocols: [document, rest, graphql, soap]
 targets: [targetScope, interface, interaction]
 status: draft
@@ -14,7 +14,7 @@ baseline_risk:
   rating: high
   assumptions: >-
     The response allows credentials and contains a signed-in user's non-public data. The
-    user must visit a malicious website while signed in, and the browser must send the
+    user must visit a page on a malicious origin while signed in, and the browser must send the
     session.
 modifiers:
   - id: exposes-sensitive-data
@@ -57,13 +57,13 @@ references:
 
 ## Summary
 
-The application trusted a null origin, which any website can use.
+The application trusted a null origin, which a page from any origin can use.
 
 ## Background
 
-Browsers normally identify a website by its origin. Some pages have none that can be named, such as a page in a sandboxed frame or a file opened from disk. The browser then sends the word `null`.
+Browsers normally state the origin that a request comes from. Some pages have none that can be named, such as a page in a sandboxed frame or a file opened from disk. The browser then sends the word `null`.
 
-Developers sometimes trust `null` to support local testing or a mobile application. It does not identify anyone, because any website can place its script in a sandboxed frame and send the same value. If the response also allows credentials, a malicious website may be able to read a visitor's data from the application.
+Developers sometimes trust `null` to support local testing or a mobile application. It does not identify anyone, because a page from any origin can place its script in a sandboxed frame and send the same value. If the response also allows credentials, a page on a malicious origin may be able to read a visitor's data from the application.
 
 ## Technical Details
 
@@ -81,7 +81,7 @@ Unrelated origins were refused. The response `{{did_or_did_not}}` allow credenti
 
 ## Recommendation
 
-Remove `null` from the trusted origins. List the exact origin of each website that needs access.
+Remove `null` from the trusted origins. List each origin that needs access exactly.
 
 Serve development copies from a named local address, and trust that address only in development environments. Native mobile applications do not need CORS, because only browsers enforce it.
 

@@ -2,7 +2,7 @@
 id: OAFS-0016
 title: CORS Policy Allows Wildcard Origin
 kind: exposure
-type: browser-protections
+type: cross-application-attack-protection
 protocols: [document, rest, graphql, soap]
 targets: [targetScope, interface, interaction]
 status: draft
@@ -23,7 +23,7 @@ modifiers:
     direction: raises
     affects: [impact]
     strength: major
-    reason: A malicious website can use a visitor's browser to read data that the attacker cannot reach directly.
+    reason: A page on a malicious origin can use a visitor's browser to read data that the attacker cannot reach directly.
   - id: exposes-sensitive-data
 suggested_by:
   - all:
@@ -58,13 +58,13 @@ references:
 
 ## Summary
 
-The application allowed every website to read responses that were not meant to be public.
+The application allowed every origin to read responses that were not meant to be public.
 
 ## Background
 
-Cross-Origin Resource Sharing (CORS) lets an application choose which websites may read its responses in a browser. The value `*` allows all of them. It is a normal choice for public content.
+Cross-Origin Resource Sharing (CORS) lets an application choose which origins may read its responses in a browser. The value `*` allows all of them. It is a normal choice for public content.
 
-Browsers refuse a wildcard when a request carries cookies or other credentials, so a wildcard does not expose a signed-in user's data. The risk lies in responses that need no credentials but are still not public. The main example is an internal service that relies on the network for protection. A malicious website may be able to read it through the browser of someone inside that network.
+Browsers refuse a wildcard when a request carries cookies or other credentials, so a wildcard does not expose a signed-in user's data. The risk lies in responses that need no credentials but are still not public. The main example is an internal service that relies on the network for protection. A malicious origin may be able to read it through the browser of someone inside that network.
 
 ## Technical Details
 
@@ -82,7 +82,7 @@ Access to the endpoint was limited by `{{access_restriction}}`.
 
 ## Recommendation
 
-Remove the wildcard from every response that is not meant to be public. If another website needs the data, name that exact origin.
+Remove the wildcard from every response that is not meant to be public. If another origin needs the data, name that exact origin.
 
 Require authentication for internal services and do not rely on the network alone. Apply a wildcard only to the specific paths that serve public content, not to the whole application.
 
@@ -90,4 +90,4 @@ Require authentication for internal services and do not rely on the network alon
 
 Do not report a wildcard on public content. Do not claim that it exposes signed-in sessions, even if the response also has `Access-Control-Allow-Credentials: true`, because browsers refuse that combination.
 
-Some browsers ask for permission before a public website can reach an internal address. This varies by browser and version, so do not treat it as a fix.
+Some browsers ask for permission before a page from a public origin can reach an internal address. This varies by browser and version, so do not treat it as a fix.

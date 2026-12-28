@@ -2,7 +2,7 @@
 id: OAFS-0008
 title: API Response Missing Browser Rendering Protection
 kind: missing-defense
-type: browser-protections
+type: injection
 protocols: [rest, graphql, soap]
 targets: [interface, interaction]
 status: draft

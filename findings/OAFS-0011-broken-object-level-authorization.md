@@ -50,7 +50,7 @@ references:
 **Excludes:**
 
 - actions that the user's role does not permit at all; use Broken Function Level Authorization
-- restricted properties of a record that the user may access; use Broken Object Property Level Authorization
+- restricted properties of a record that the user may access; use Improper Authorization to Read Object Properties or Improper Authorization to Modify Object Properties
 - records that are intentionally public or shared
 
 ## Summary

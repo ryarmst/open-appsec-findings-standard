@@ -3,7 +3,7 @@ id: OAFS-0019
 title: CORS Origin Allow-List Bypass
 aliases: [Flawed CORS Origin Validation]
 kind: vulnerability
-type: browser-protections
+type: cross-application-attack-protection
 protocols: [document, rest, graphql, soap]
 targets: [targetScope, interface, interaction]
 status: draft
@@ -55,11 +55,11 @@ references:
 
 ## Summary
 
-The application's check for trusted websites could be bypassed by a domain that an attacker could register.
+The application's check for trusted origins could be bypassed by a domain that an attacker could register.
 
 ## Background
 
-An application that supports several trusted websites compares the `Origin` request header with the ones it trusts. The check can be bypassed when it matches only part of the value. An attacker then registers a domain that contains the expected part in the expected place.
+An application that supports several trusted origins compares the `Origin` request header with the ones it trusts. The check can be bypassed when it matches only part of the value. An attacker then registers a domain that contains the expected part in the expected place.
 
 These mistakes are common when the trusted origin is `https://shop.example`:
 
@@ -71,7 +71,7 @@ These mistakes are common when the trusted origin is `https://shop.example`:
 | Regular expression with no end marker | `https://shop.example.attacker.example` |
 | Regular expression `www.shop.example` with unescaped dots | `https://wwwxshop.example` |
 
-If the response also allows credentials, the attacker's website may be able to read the data of any signed-in user who visits it. The policy appears restrictive, so the flaw can remain unnoticed.
+If the response also allows credentials, the attacker's origin may be able to read the data of any signed-in user who visits it. The policy appears restrictive, so the flaw can remain unnoticed.
 
 ## Technical Details
 

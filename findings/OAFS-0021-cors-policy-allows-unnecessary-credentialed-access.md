@@ -1,8 +1,8 @@
 ---
 id: OAFS-0021
-title: CORS Policy Allows Unnecessary Credentials
+title: CORS Policy Allows Unnecessary Credentialed Access
 kind: exposure
-type: browser-protections
+type: cross-application-attack-protection
 protocols: [document, rest, graphql, soap]
 targets: [targetScope, interface, interaction]
 status: draft
@@ -13,7 +13,7 @@ item_types: [http-endpoint, graphql-operation, soap-operation, host-or-service]
 baseline_risk:
   rating: low
   assumptions: >-
-    The origin check appears sound, so no untrusted website is known to benefit. The
+    The origin check appears sound, so no untrusted origin is known to benefit. The
     responses contain data that is specific to the signed-in user.
 modifiers:
   - id: exposes-sensitive-data
@@ -53,13 +53,13 @@ references:
 
 ## Summary
 
-The application allowed trusted websites to read responses for signed-in users, although none of them needed this.
+The application allowed trusted origins to read responses for signed-in users, although none of them needed this.
 
 ## Background
 
-Cross-Origin Resource Sharing (CORS) lets an application choose which other websites may read its responses. A separate header, `Access-Control-Allow-Credentials`, decides whether this includes responses to requests that carry cookies or other credentials.
+Cross-Origin Resource Sharing (CORS) lets an application choose which other origins may read its responses. A separate header, `Access-Control-Allow-Credentials`, decides whether this includes responses to requests that carry cookies or other credentials.
 
-The header separates reading public responses from reading a signed-in user's data. If it is set without need, any fault in the origin check becomes much more serious, as does the compromise of a trusted website. Such faults can exist without being known.
+The header separates reading public responses from reading a signed-in user's data. If it is set without need, any fault in the origin check becomes much more serious, as does the compromise of a trusted origin. Such faults can exist without being known.
 
 ## Technical Details
 
@@ -79,6 +79,6 @@ Where credentials are needed, set the header only on those endpoints and only fo
 
 ## Reporting Guidance
 
-Ask the client which websites depend on credentials. The header alone does not show whether it is needed.
+Ask the client which origins depend on credentials. The header alone does not show whether it is needed.
 
 If untrusted origins can also pass the origin check, that finding carries the risk of credentials. Report this finding as well if credentials are not needed, because correcting the origin check would leave them in place. Do not raise its risk for the same reason.

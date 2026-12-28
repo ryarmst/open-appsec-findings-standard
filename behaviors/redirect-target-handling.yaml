@@ -1,7 +1,7 @@
 id: redirect-target-handling
 title: Redirect Target Handling
 question: Which destinations can a value in the request make the application redirect to?
-type: browser-protections
+type: input-validation
 targets: [interaction]
 protocols: [document, rest]
 status: draft

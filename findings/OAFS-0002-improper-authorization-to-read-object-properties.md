@@ -1,13 +1,13 @@
 ---
 id: OAFS-0002
 title: Improper Authorization to Read Object Properties
-aliases: [Excessive Data Exposure]
+aliases: [Excessive Data Exposure, "BOPLA: Read"]
 kind: vulnerability
 type: authorization
 targets: [interaction, observation, shape]
 status: draft
 revision: 1
-parent: OAFS-0001
+parent: OAFS-0009
 concepts: [access-control-levels]
 item_types: [http-endpoint, graphql-operation, soap-operation, websocket-message]
 baseline_risk:
@@ -57,6 +57,8 @@ references:
 The application returned record properties that the user was not authorized to read.
 
 ## Background
+
+This is the reading half of Broken Object Property Level Authorization (BOPLA). The user may read the record, but not every property of it.
 
 Applications often retrieve a complete record and send all of it to the client, leaving the interface to display only the relevant parts. The user can still see everything in the response by using browser developer tools or an intercepting proxy.
 

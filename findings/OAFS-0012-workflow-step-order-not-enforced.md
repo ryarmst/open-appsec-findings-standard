@@ -1,6 +1,7 @@
 ---
 id: OAFS-0012
-title: Workflow Step Bypass
+title: Workflow Step Order Not Enforced
+aliases: [Workflow Step Bypass]
 kind: vulnerability
 type: business-logic
 targets: [workflow, interface, interaction]

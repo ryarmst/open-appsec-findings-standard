@@ -2,7 +2,7 @@
 id: OAFS-0020
 title: CORS Policy Trusts Unencrypted Origins
 kind: weakness
-type: browser-protections
+type: cross-application-attack-protection
 protocols: [document, rest, graphql, soap]
 targets: [targetScope, interface, interaction]
 status: draft
@@ -67,13 +67,13 @@ references:
 
 ## Summary
 
-The application was protected by encryption but trusted websites that were not.
+The application was protected by encryption but trusted origins that were not.
 
 ## Background
 
 HTTPS prevents others on the network from reading or changing a page. A page loaded over plain HTTP has no such protection, so an attacker on the same network can insert script into it. The script then runs with the origin of that page.
 
-If the application trusts that origin through Cross-Origin Resource Sharing (CORS), the script may be able to read responses that HTTPS was meant to protect. The trusted website does not need to exist. The attacker can answer in its place when the user's browser requests it.
+If the application trusts that origin through Cross-Origin Resource Sharing (CORS), the script may be able to read responses that HTTPS was meant to protect. The trusted host does not need to exist. The attacker can answer in its place when the user's browser requests it.
 
 ## Technical Details
 
@@ -93,7 +93,7 @@ The response `{{did_or_did_not}}` allow credentials. HTTP Strict Transport Secur
 
 Trust only origins that start with `https://`. Compare the scheme as part of the complete origin.
 
-Move any trusted website that still uses plain HTTP to HTTPS before it is given access. Enable HTTP Strict Transport Security (HSTS) for the whole domain so that browsers do not make unencrypted requests to it.
+Move any trusted origin that still uses plain HTTP to HTTPS before it is given access. Enable HTTP Strict Transport Security (HSTS) for the whole domain so that browsers do not make unencrypted requests to it.
 
 ## Reporting Guidance
 

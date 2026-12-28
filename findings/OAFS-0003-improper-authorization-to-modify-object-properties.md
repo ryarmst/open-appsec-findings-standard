@@ -1,12 +1,13 @@
 ---
 id: OAFS-0003
 title: Improper Authorization to Modify Object Properties
+aliases: ["BOPLA: Modify"]
 kind: vulnerability
 type: authorization
 targets: [interaction, observation, shape]
 status: draft
 revision: 1
-parent: OAFS-0001
+parent: OAFS-0009
 concepts: [access-control-levels]
 item_types: [http-endpoint, graphql-operation, soap-operation, websocket-message]
 baseline_risk:
@@ -50,7 +51,7 @@ references:
 
 ## Scope
 
-**Includes:** changes to properties that the user may not control, on a record that the user may otherwise change. Mass assignment is a common cause.
+**Includes:** changes to properties that the user may not control, on a record that the user may otherwise change. Mass assignment is one possible mechanism.
 
 **Excludes:**
 
@@ -64,9 +65,9 @@ The application accepted changes to record properties that the user was not auth
 
 ## Background
 
-Many frameworks can copy the fields of a request directly into an object. This is convenient, but it lets the client decide which properties change. If the application does not restrict them, a user can add a property that the interface never offers. This cause is commonly called mass assignment.
+This is the modifying half of Broken Object Property Level Authorization (BOPLA). The user may change the record, but the application does not check whether they may change each property of it.
 
-The same result can occur without mass assignment when an operation is written to change a specific property but does not check whether the user may change it. Users may be able to bypass approval steps, alter values that the business relies on, or gain additional privileges.
+The missing check can take several forms. An operation may be written to change one specific property without checking who may use it. A framework may also copy every field of a request into an object, so that a user can add a property that the interface never offers. Users may be able to bypass approval steps, alter values that the business relies on, or gain additional privileges.
 
 ## Technical Details
 
@@ -91,6 +92,8 @@ Accept changes only to the properties that the user is authorized to modify. Def
 Where a framework copies request fields into objects, bind the request to a dedicated input type that contains only the permitted properties. Set values such as owner, role, status, and price in server code.
 
 ## Reporting Guidance
+
+This issue is often reported as mass assignment. Use that term only when a framework copies request fields into an object automatically, a mechanism best known from Ruby on Rails and similar frameworks. The root cause is the missing authorization check, whichever way the property is set.
 
 Confirm that the change was stored and had an effect. A response that repeats a submitted value does not prove that the application saved it.
 

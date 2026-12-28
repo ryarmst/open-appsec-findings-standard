@@ -95,7 +95,7 @@ Kind never sets the risk. An exposure can rate higher than a vulnerability.
 
 Each finding has exactly one type, which says what went wrong:
 
-`authorization`, `authentication`, `session-management`, `injection`, `request-forgery`, `browser-protections`, `data-exposure`, `cryptography`, `configuration`, `components`, `file-handling`, `resource-limits`, `business-logic`, `logging`
+`authorization`, `isolation`, `account-administration`, `authentication`, `security-tokens`, `session-management`, `injection`, `input-validation`, `cross-application-attack-protection`, `data-handling-and-exposure`, `cryptography`, `configuration`, `components`, `file-handling`, `resource-limits`, `business-logic`, `logging`
 
 OpenCRE cannot supply the type because it groups requirements by defense. SQL injection, cross-site scripting, request forgery, and debug mode all sit under "Input and output protection", and a finding with two CREs can fall under two branches.
 
@@ -151,6 +151,7 @@ A parent is itself a finding, not a category. It exists for real cases that none
 | Proposed parent | Result |
 | --- | --- |
 | Improper Authorization | Keep. An access rule based on time or location fits no child. |
+| Broken Object Property Level Authorization | No parent. Reading and modifying cover every case. |
 | Session Cookie Missing Security Attributes | No parent. Every attribute is known and has its own finding. |
 | Missing Security Headers | No parent. It names where controls are set, and they serve unrelated purposes. |
 | Injection | No parent. It covers unrelated root causes, so it is a type. |
@@ -160,11 +161,8 @@ For authorization:
 - Improper Authorization
   - Broken Function Level Authorization
   - Broken Object Level Authorization
-  - Broken Object Property Level Authorization
-    - Improper Authorization to Read Object Properties
-    - Improper Authorization to Modify Object Properties
-
-The findings list proposes removing Broken Object Property Level Authorization, because its two children cover every case.
+  - Improper Authorization to Read Object Properties
+  - Improper Authorization to Modify Object Properties
 
 CORS follows the same pattern. Each child has its own fix, its own test, and usually its own risk:
 
@@ -175,8 +173,9 @@ CORS follows the same pattern. Each child has its own fix, its own test, and usu
   - CORS Policy Trusts Null Origin
   - CORS Origin Allow-List Bypass
   - CORS Policy Trusts Unencrypted Origins
-  - CORS Policy Allows Unnecessary Credentials
-  - CORS Policy Allows Unnecessary Methods or Headers
+  - CORS Policy Allows Unnecessary Credentialed Access
+  - CORS Policy Allows Unnecessary Methods
+  - CORS Policy Allows Unnecessary Headers
 
 When several children apply, report each one. Use the parent only for a case that no child describes. A child has the same type as its parent. For the same evidence, a tester reports one finding from a hierarchy, never a finding and its parent together.
 
@@ -399,14 +398,13 @@ A static GitHub Pages site will offer search, filters, and a page for each findi
 
 ## Pilot
 
-Thirteen draft findings, each with a fictional completed example. Five were added so that the first planned scan checks have findings to refer to ([the-orchestrator#21](https://github.com/ryarmst/the-orchestrator/issues/21)).
+Twelve draft findings, each with a fictional completed example. Five were added so that the first planned scan checks have findings to refer to ([the-orchestrator#21](https://github.com/ryarmst/the-orchestrator/issues/21)).
 
 | Finding | What it tests |
 | --- | --- |
 | Improper Authorization | Top-level parent |
 | Broken Function Level Authorization | Large differences in risk between items |
 | Broken Object Level Authorization | Comparison between two users |
-| Broken Object Property Level Authorization | Middle of a hierarchy, and risk groups |
 | Improper Authorization to Read Object Properties | Child finding |
 | Improper Authorization to Modify Object Properties | Child finding and workflow |
 | SQL Injection | Common vulnerability |
@@ -414,15 +412,15 @@ Thirteen draft findings, each with a fictional completed example. Five were adde
 | Session Cookie Missing HttpOnly Attribute | Cookie item type and shared concept |
 | Web Page Missing Content Security Policy | Missing defense and context split |
 | API Response Missing Browser Rendering Protection | Context split |
-| Workflow Step Bypass | Workflow arrangement |
+| Workflow Step Order Not Enforced | Workflow arrangement |
 | Race Condition in Business Operation | Issue that depends on timing |
 
-Ten CORS findings (OAFS-0014 to OAFS-0023) followed. They are the first group written together with the behaviors that suggest them.
+Eleven CORS findings (OAFS-0014 to OAFS-0024) followed. They are the first group written together with the behaviors that suggest them.
 
 ## Sequence
 
 1. Write the schemas and validator.
 2. Write the pilot findings with the concepts and modifiers they need, then correct the schemas.
-3. Agree the [initial findings list](findings-list.md) line by line in its pull request, then write the findings in batches.
+3. Agree the [findings list](findings-list.md) line by line in its pull request, then write the findings in batches.
 4. Build the exports and site.
 5. Review, publish, and tag the first release.
