@@ -1,5 +1,5 @@
 {
- "source": "https://raw.githubusercontent.com/ryarmst/Web-Application-Surface-Area-Specification/main",
+ "source": "https://raw.githubusercontent.com/ryarmst/Web-Application-Surface-Area-Specification/d7ecb0795ea43c93415e68ecb60fca90b6bd09ba",
  "version": "0.6",
  "protocols": [
   "rest",

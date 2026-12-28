@@ -103,6 +103,22 @@ These fields use the vocabulary of WASMS (see [WASMS](#wasms)). They describe **
 - **Targets** are the WASMS objects that the finding can tag, such as `interaction`, `shape`, or `authScheme`.
 - **Protocols** limit the finding to `document`, `rest`, `graphql`, `soap`, or `websocket`. Leave them out when the finding does not depend on a protocol.
 
+These are the targets findings use most. The [WASMS documentation](https://github.com/ryarmst/Web-Application-Surface-Area-Specification/tree/main/docs) describes them all.
+
+| Target | Choose it when the finding is about |
+| --- | --- |
+| `application` | The application as a whole, or something with no closer match, such as a database account |
+| `targetScope` | A host or a group of URLs |
+| `interface` | A page or an API, including settings that apply to all of it |
+| `interaction` | One request or operation |
+| `observation` | One recorded request and response, when the result depends on who sent it |
+| `shape` | The properties of a request or response body |
+| `workflow` | Several steps in order |
+| `authScheme` | How users sign in or how sessions are carried |
+| `technology` | A product or component |
+
+The validator checks that every item type a finding allows has a matching target and protocol.
+
 When the fix changes with the context, write separate findings. CSP is the model case:
 
 | Finding | Protocols | Recommendation | ASVS 5.0 |
@@ -321,6 +337,7 @@ Every pull request is checked for:
 - links to findings, concepts, modifiers, item types, behaviors, or behavior values that do not exist
 - parent loops, and children whose type differs from their parent's
 - unknown WASMS protocols, object types, and finding codes
+- item types that do not match the finding's targets or protocols
 - unknown CRE, CWE, and ASVS 5.0 identifiers, and CRE/CWE pairs that OpenCRE does not link (warning)
 - likely secrets
 - broken reference links (reported separately; does not block a merge)

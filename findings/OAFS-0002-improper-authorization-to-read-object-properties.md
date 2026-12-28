@@ -9,7 +9,7 @@ status: draft
 revision: 1
 parent: OAFS-0001
 concepts: [access-control-levels]
-item_types: [http-endpoint, graphql-operation]
+item_types: [http-endpoint, graphql-operation, soap-operation, websocket-message]
 baseline_risk:
   rating: medium
   assumptions: >-
