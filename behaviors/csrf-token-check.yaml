@@ -1,0 +1,51 @@
+id: csrf-token-check
+title: Anti-Forgery Token Check
+question: >-
+  How does the application check the anti-forgery token on a request that changes data?
+type: cross-application-attack-protection
+targets: [interface, interaction, observation]
+protocols: [document, rest, graphql, soap]
+status: draft
+revision: 1
+values:
+  - id: no-token
+    meaning: No token is used. Another defense may still apply.
+    evidence: Neither the request nor the page that sends it contained a token.
+  - id: not-checked
+    meaning: A token is sent but has no effect.
+    evidence: The request succeeded without the token and with a wrong value.
+  - id: checked-if-present
+    meaning: A wrong token is refused, but the token can be left out.
+    evidence: The request failed with a wrong value and succeeded without the token.
+  - id: any-value-accepted
+    meaning: The token must be present, but its value does not matter.
+    evidence: The request failed without the token and succeeded with a made-up value.
+  - id: matches-cookie-only
+    meaning: >-
+      The token only has to match a cookie, so anyone who can set that cookie can choose
+      both.
+    evidence: >-
+      The request failed with a made-up value alone, and succeeded when the same made-up
+      value was also placed in the cookie.
+  - id: accepts-any-valid-token
+    meaning: The token must be real, but it can come from another session.
+    evidence: >-
+      The request failed with a made-up value and succeeded with a token issued to
+      another session, together with its cookie if there is one.
+  - id: bound-to-session
+    meaning: Only a token issued to the same session is accepted.
+    evidence: >-
+      The request failed without the token, with a made-up value, and with a token
+      issued to another session. If the token has a matching cookie, the cookie was
+      replaced as well.
+details:
+  - key: location
+    label: Location
+    description: Header, field, or cookie that carries the token
+mappings:
+  cre: ["060-472"]
+  asvs_5_0: ["3.5.1"]
+  wasms: csrf-protection
+references:
+  - title: OWASP Cross-Site Request Forgery Prevention Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html

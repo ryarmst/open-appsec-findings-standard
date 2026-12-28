@@ -1,0 +1,29 @@
+id: cors-null-origin
+title: CORS Null Origin
+question: Does the response allow the origin null?
+type: cross-application-attack-protection
+targets: [interface, interaction, observation]
+protocols: [document, rest, graphql, soap]
+status: draft
+revision: 1
+values:
+  - id: allowed
+    meaning: >-
+      Pages without a normal origin, such as sandboxed frames, can read the response.
+      A page from any origin can create one.
+    evidence: >-
+      A request with the origin null received an Access-Control-Allow-Origin header of
+      null.
+  - id: not-allowed
+    meaning: The origin null is not specifically allowed.
+    evidence: >-
+      A request with the origin null received no Access-Control-Allow-Origin header, a
+      wildcard, or a different origin.
+concepts: [cors]
+mappings:
+  cre: ["316-272"]
+  asvs_5_0: ["3.4.2"]
+  wasms: cors
+references:
+  - title: Cross-Origin Resource Sharing (MDN)
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS

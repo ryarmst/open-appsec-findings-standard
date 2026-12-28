@@ -1,0 +1,37 @@
+id: session-cookie-samesite
+title: Session Cookie SameSite Attribute
+question: Which SameSite value does the session cookie have?
+type: session-management
+targets: [authScheme, interaction]
+status: draft
+revision: 1
+values:
+  - id: absent
+    meaning: No usable value is set, so each browser applies its own default.
+    evidence: >-
+      The Set-Cookie header had no SameSite attribute, or its value was not recognized.
+  - id: none
+    meaning: >-
+      The cookie may be sent with cross-site requests. Browsers may reject it if the
+      Secure attribute is missing.
+    evidence: The Set-Cookie header had SameSite=None, with or without Secure.
+  - id: lax
+    meaning: >-
+      The cookie is sent with cross-site requests only for top-level navigation that
+      uses a safe method.
+    evidence: The Set-Cookie header had SameSite=Lax.
+  - id: strict
+    meaning: The cookie is not sent with cross-site requests.
+    evidence: The Set-Cookie header had SameSite=Strict.
+details:
+  - key: cookie
+    label: Cookie
+    description: Name of the session cookie
+concepts: [cookies]
+mappings:
+  cre: ["342-055"]
+  asvs_5_0: ["3.3.2"]
+  wasms: cookie-attributes
+references:
+  - title: Set-Cookie header (MDN)
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie

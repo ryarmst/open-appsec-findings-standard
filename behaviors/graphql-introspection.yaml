@@ -1,0 +1,29 @@
+id: graphql-introspection
+title: GraphQL Introspection
+question: Who can use introspection to read the GraphQL schema?
+type: configuration
+targets: [interface]
+protocols: [graphql]
+status: draft
+revision: 1
+values:
+  - id: disabled
+    meaning: Nobody tested can read the schema.
+    evidence: Introspection queries were refused with and without a session.
+  - id: signed-in-only
+    meaning: Some or all signed-in users can read the schema.
+    evidence: An introspection query was refused without a session and succeeded with one.
+  - id: public
+    meaning: Anyone can read the schema.
+    evidence: An introspection query succeeded without a session.
+details:
+  - key: roles
+    label: Roles
+    description: Roles that were tested
+    type: list
+mappings:
+  asvs_5_0: ["4.3.2"]
+  wasms: graphql-introspection
+references:
+  - title: OWASP GraphQL Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html

@@ -10,7 +10,7 @@ references:
 
 ## What It Is
 
-Access control decides what a user may do after the application knows who the user is. An application usually makes that decision at three levels:
+Access control decides what a user may do. It applies to signed-in users and to those who have not signed in. An application usually makes that decision at three levels:
 
 | Level | Question | Example |
 | --- | --- | --- |

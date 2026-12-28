@@ -1,0 +1,11 @@
+id: public-data-only
+title: Public Data Only
+condition: >-
+  The response contains only information that is already public and is the same for
+  every user.
+direction: lowers
+affects: [impact]
+strength: major
+reason: >-
+  Reading the response gives an attacker nothing new. The setting could still expose
+  data that is added later.

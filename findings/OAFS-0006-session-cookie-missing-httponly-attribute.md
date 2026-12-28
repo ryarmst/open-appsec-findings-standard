@@ -6,14 +6,16 @@ type: session-management
 targets: [authScheme, interaction]
 status: draft
 revision: 1
-related: [OAFS-0007]
+related:
+  - id: OAFS-0007
+    reason: Each limits what injected script can do, so check for both.
 concepts: [cookies]
 item_types: [cookie-or-header]
 baseline_risk:
   rating: low
   assumptions: >-
-    The cookie identifies a signed-in session of an ordinary user, and no script
-    injection issue has been confirmed.
+    The cookie identifies a signed-in session of an ordinary user, and no script injection
+    issue has been confirmed.
 modifiers:
   - id: script-injection-confirmed
   - id: affects-admin-users
@@ -23,6 +25,9 @@ modifiers:
     affects: [impact]
     strength: major
     reason: A stolen cookie value has little use.
+suggested_by:
+  - all: {session-cookie-httponly: [absent]}
+    confirm: Scripts have no need to read the cookie.
 mappings:
   cre: ["804-220"]
   cwe: {id: 1004, fit: exact}
@@ -52,7 +57,7 @@ The application set a session cookie without the HttpOnly attribute, so scripts 
 
 The `HttpOnly` attribute tells the browser not to reveal a cookie to scripts. Session cookies rarely need to be read by scripts, because the browser sends them automatically.
 
-Without the attribute, a script injection flaw anywhere in the cookie's scope can be used to copy the session token. The attacker can then use the session from another device, even after the victim closes the page. The attribute does not prevent script injection, and injected script can still send requests from the victim's browser. It removes the simplest way to steal the session itself.
+Without the attribute, a script injection flaw anywhere in the cookie's scope can be used to copy the session token. The attacker can then use the session from another device, even after the victim closes the page. The attribute does not prevent script injection, and injected script can still send requests from the victim's browser. It prevents script from reading the session token directly.
 
 ## Technical Details
 

@@ -1,0 +1,10 @@
+id: cors-origin-bypass-confirmed
+title: CORS Origin Bypass Confirmed
+condition: >-
+  An untrusted origin has been shown to pass the CORS origin check for the same
+  responses.
+direction: raises
+affects: [likelihood]
+strength: major
+reason: >-
+  The defense is needed now and not only as a precaution.

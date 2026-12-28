@@ -1,0 +1,32 @@
+id: cors-allowed-headers
+title: CORS Allowed Request Headers
+question: Which request headers does a preflight response allow other origins to send?
+type: cross-application-attack-protection
+targets: [interface, interaction, observation]
+protocols: [document, rest, graphql, soap]
+status: draft
+revision: 1
+values:
+  - id: none-added
+    meaning: Only the simple headers that browsers allow in any case.
+    evidence: The preflight response had no Access-Control-Allow-Headers header.
+  - id: fixed-list
+    meaning: A fixed list of headers.
+    evidence: Preflight requests for different headers received the same list.
+  - id: wildcard
+    meaning: Every header, but only for requests without credentials.
+    evidence: Access-Control-Allow-Headers was an asterisk.
+  - id: reflects-request
+    meaning: Whatever headers the browser asks for.
+    evidence: A made-up header named in the preflight request was returned.
+details:
+  - key: headers
+    label: Headers
+    description: Headers that were allowed
+concepts: [cors]
+mappings:
+  cre: ["316-272"]
+  wasms: cors
+references:
+  - title: Cross-Origin Resource Sharing (MDN)
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS

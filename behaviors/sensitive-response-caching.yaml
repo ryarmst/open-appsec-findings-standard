@@ -1,0 +1,41 @@
+id: sensitive-response-caching
+title: Caching of Sensitive Responses
+question: Which caches may store a response that contains sensitive data?
+type: data-handling-and-exposure
+targets: [interface, interaction, observation]
+protocols: [document, rest, graphql, soap]
+status: draft
+revision: 1
+values:
+  - id: no-directive
+    meaning: >-
+      The response gives no instruction, so caches may apply their own rules. Shared
+      caches must still not store it if the request had an Authorization header.
+    evidence: The response had no Cache-Control header.
+  - id: shared-cache-allowed
+    meaning: >-
+      Caches that serve several users may store the response. This includes no-cache,
+      which allows storing but requires a check before each reuse.
+    evidence: >-
+      Cache-Control had neither no-store nor private. If the request had an
+      Authorization header, Cache-Control also had public, s-maxage, or must-revalidate.
+  - id: browser-cache-allowed
+    meaning: Only the cache of the user's own browser may store the response.
+    evidence: >-
+      Cache-Control had private without no-store. The same applies if it had neither,
+      the request had an Authorization header, and none of public, s-maxage, and
+      must-revalidate was present.
+  - id: not-stored
+    meaning: No cache should store the response.
+    evidence: Cache-Control had no-store.
+details:
+  - key: header
+    label: Header
+    description: The Cache-Control value as received
+mappings:
+  cre: ["473-758"]
+  asvs_5_0: ["14.3.2"]
+  wasms: cache-control
+references:
+  - title: Cache-Control header (MDN)
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control
