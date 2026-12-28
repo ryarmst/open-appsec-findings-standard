@@ -181,7 +181,7 @@ A WASMS Finding can hold a behavior today, without a schema change. `state` is t
   "targetRefs": ["ifc_01M8QEDC0R000000000000000R"],
   "state": "Only https://www.site.com is allowed.",
   "status": "confirmed",
-  "provenance": { "origin": "observed", "verified": true },
+  "provenance": { "origin": "observed", "verified": true, "confidence": 0.95 },
   "extensions": {
     "x-oafs-behavior": {
       "id": "cors-origin-handling",
