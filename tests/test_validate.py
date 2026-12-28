@@ -268,6 +268,13 @@ ERRORS = [
     (SQLI, "Use parameterized", "Use {{fix}} parameterized", "placeholders look"),
     (SQLI, "{{affected_endpoint}}", "{{Affected Endpoint}}", "placeholders look"),
     (EXAMPLE, "The `q`", "The {{parameter}}", "placeholders look"),
+    (EXAMPLE, "The `q`", "The `{{parameter}}`", "{{parameter}} was not replaced"),
+    (
+        EXAMPLE,
+        "The `q`",
+        "```http\n{{affected_endpoint}}\n```",
+        "{{affected_endpoint}} was not replaced",
+    ),
     (SQLI, "NoSQL injection.", "AKIAABCDEFGHIJKLMNOP", "possible AWS access key"),
     # Links between files
     (CHILD, "title: Second-Order Injection", "title: sqli", "already used"),
@@ -285,6 +292,14 @@ ERRORS = [
     (CHILD, "type: injection", "type: logging", "the parent's type"),
     (SQLI, "targets: [interaction]", "targets: [shape]", "needs target interaction"),
     (SQLI, "[http-endpoint, code", "[soap-operation, code", "none of the protocols"),
+    (
+        SQLI,
+        "    url: https://cheatsheetseries.owasp.org/",
+        "    url: https://cheatsheetseries.owasp.org/\n"
+        "  - title: Other\n"
+        "    url: https://cheatsheetseries.owasp.org/",
+        "references: https://cheatsheetseries.owasp.org/ is listed twice",
+    ),
     # Mappings
     (SQLI, "type: injection", "type: sqli", "'sqli' is not one of"),
     (SQLI, "[document, rest]", "[gopher]", "WASMS protocol: gopher does not"),
@@ -332,6 +347,13 @@ ERRORS = [
     (EXAMPLE, "type: http-endpoint", "type: component", "does not allow component"),
     (EXAMPLE, "method: GET, ", "", "needs 'method'"),
     (EXAMPLE, "method: GET, ", "method: GET, port: '1', ", "no column 'port'"),
+    (EXAMPLE, "name: Export", "name: Account search", "groups: Account search is listed twice"),
+    (
+        EXAMPLE,
+        "{id: database-runs-commands}",
+        "{id: affects-admin-users, note: Again.}",
+        "modifiers: affects-admin-users is listed twice",
+    ),
 ]
 
 
@@ -352,6 +374,61 @@ def test_related_link_listed_twice(root):
     links = "related:\n  - {id: OAFS-0001, reason: A.}\n  - {id: OAFS-0001, reason: B.}"
     edit(root, CHILD, "parent: OAFS-0001", links)
     assert any("related: OAFS-0001 is listed twice" in e for e in run(root).errors)
+
+
+def test_related_link_to_grandparent(root):
+    grandchild = (
+        (root / CHILD)
+        .read_text()
+        .replace("OAFS-0002", "OAFS-0003")
+        .replace("Second-Order Injection", "Third-Order Injection")
+        .replace("parent: OAFS-0001", "parent: OAFS-0002\n" + LINK % 1)
+    )
+    (root / "findings/OAFS-0003-third-order.md").write_text(grandchild)
+    assert any("same hierarchy" in e for e in run(root).errors)
+
+
+def test_replaced_by_loop(root):
+    edit(root, SQLI, "status: draft", "status: deprecated\nreplaced_by: OAFS-0002")
+    edit(root, CHILD, "status: draft", "status: deprecated\nreplaced_by: OAFS-0001")
+    assert any("replaced_by loop" in e for e in run(root).errors)
+
+
+def test_behavior_replaced_by_loop(root):
+    edit(root, SQLI, "suggested_by:\n  - all: {error-detail: [query, stack-trace]}\n", "")
+    edit(root, SQLI, "    confirm: The input changed the query.\n", "")
+    text = (root / BEHAVIOR).read_text()
+    for name, other in (("error-detail", "error-info"), ("error-info", "error-detail")):
+        copy = text.replace("id: error-detail", f"id: {name}", 1)
+        copy = copy.replace("status: draft", f"status: deprecated\nreplaced_by: {other}")
+        (root / f"behaviors/{name}.yaml").write_text(copy)
+    errors = run(root).errors
+    assert any("replaced_by loop" in e for e in errors), errors
+
+
+def test_replaced_by_deprecated_warning(root):
+    edit(root, SQLI, "status: draft", "status: deprecated\nreplaced_by: OAFS-0002")
+    edit(root, CHILD, "status: draft", "status: deprecated")
+    catalog = run(root)
+    assert catalog.errors == []
+    assert any("replaced_by OAFS-0002 is deprecated" in w for w in catalog.warnings)
+
+
+def test_duplicate_item_type_column_key(root):
+    path = root / "item-types/http-endpoint.yaml"
+    text = path.read_text()
+    path.write_text(text + "  - key: method\n    label: Again\n    description: Dup\n")
+    assert any("columns: method is listed twice" in e for e in run(root).errors)
+
+
+def test_example_json_braces_in_code_allowed(root):
+    edit(root, EXAMPLE, "The `q`", '```json\n{"a": {"b": 1}}\n```\n\nThe `q`')
+    assert run(root).errors == []
+
+
+def test_example_template_payload_in_code_allowed(root):
+    edit(root, EXAMPLE, "The `q`", "```http\nname={{config}}\n```\n\nThe `{{self}}`")
+    assert run(root).errors == []
 
 
 def test_duplicate_id(root):
@@ -394,6 +471,19 @@ def test_placeholder_ids(root):
     edit(root, CHILD, "parent: OAFS-0001\n", "")
     assert any("needs a permanent number" in e for e in run(root).errors)
     assert run(root, allow_placeholder_ids=True).errors == []
+
+
+def test_placeholder_example_validated(root):
+    (root / SQLI).rename(root / "findings/OAFS-XXXX-sql-injection.md")
+    edit(root, "findings/OAFS-XXXX-sql-injection.md", "OAFS-0001", "OAFS-XXXX")
+    (root / EXAMPLE).rename(root / "examples/OAFS-XXXX-sql-injection.md")
+    edit(root, "examples/OAFS-XXXX-sql-injection.md", "OAFS-0001", "OAFS-XXXX")
+    edit(root, CHILD, "parent: OAFS-0001\n", "")
+    assert run(root, allow_placeholder_ids=True).errors == []
+
+    edit(root, "examples/OAFS-XXXX-sql-injection.md", "method: GET, ", "")
+    errors = run(root, allow_placeholder_ids=True).errors
+    assert any("needs 'method'" in e for e in errors), errors
 
 
 WARNINGS = [
