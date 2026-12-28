@@ -21,12 +21,13 @@ modifiers:
   - id: affects-admin-users
   - id: session-not-sent-cross-site
   - id: cors-credentials-not-allowed
+  - id: public-data-only
 suggested_by:
   - all:
       cors-null-origin: [allowed]
-      cors-origin-handling: [no-cors-headers, fixed-origin, allow-list, any-subdomain, flawed-allow-list]
-      cors-credentials: [allowed]
-    confirm: The response contains data that is specific to the signed-in user.
+      cors-origin-handling: [no-cors-headers, fixed-origin, allow-list, any-subdomain, bypassable-allow-list]
+    confirm: >-
+      What an untrusted origin could read from the response, which decides the risk.
 mappings:
   cre: ["316-272"]
   cwe:

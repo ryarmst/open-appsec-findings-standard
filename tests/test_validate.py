@@ -18,6 +18,8 @@ MODIFIER = "modifiers/affects-admin-users.yaml"
 EXAMPLE = "examples/OAFS-0001-sql-injection.md"
 BEHAVIOR = "behaviors/error-detail.yaml"
 
+LINK = "related: [{id: OAFS-%04d, reason: Text.}]"
+
 FILES = {
     SQLI: """---
 id: OAFS-0001
@@ -271,7 +273,9 @@ ERRORS = [
     (CHILD, "parent: OAFS-0001", "parent: OAFS-0009", "OAFS-0009 does not exist"),
     (CHILD, "parent: OAFS-0001", "parent: OAFS-0002", "links to itself"),
     (SQLI, "revision: 1", "revision: 1\nparent: OAFS-0002", "parent loop"),
-    (SQLI, "revision: 1", "revision: 1\nrelated: [OAFS-0002]", "is a child"),
+    (SQLI, "revision: 1", "revision: 1\n" + LINK % 2, "is a child"),
+    (SQLI, "revision: 1", "revision: 1\n" + LINK % 9, "OAFS-0009 does not exist"),
+    (SQLI, "revision: 1", "revision: 1\nrelated: [{id: OAFS-0002}]", "'reason' is a"),
     (SQLI, "concepts: [sql]", "concepts: [cors]", "cors does not exist"),
     (SQLI, "code-location]", "teapot]", "teapot does not exist"),
     (SQLI, "- id: affects-admin-users", "- id: missing", "missing does not exist"),
@@ -330,9 +334,15 @@ def test_error(root, name, old, new, message):
 
 
 def test_related_link_stored_twice(root):
-    edit(root, CHILD, "parent: OAFS-0001", "related: [OAFS-0001]")
-    edit(root, SQLI, "revision: 1", "revision: 1\nrelated: [OAFS-0002]")
+    edit(root, CHILD, "parent: OAFS-0001", LINK % 1)
+    edit(root, SQLI, "revision: 1", "revision: 1\n" + LINK % 2)
     assert any("already lists" in e for e in run(root).errors)
+
+
+def test_related_link_listed_twice(root):
+    links = "related:\n  - {id: OAFS-0001, reason: A.}\n  - {id: OAFS-0001, reason: B.}"
+    edit(root, CHILD, "parent: OAFS-0001", links)
+    assert any("related: OAFS-0001 is listed twice" in e for e in run(root).errors)
 
 
 def test_duplicate_id(root):

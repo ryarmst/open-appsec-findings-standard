@@ -1,0 +1,36 @@
+id: cors-allowed-methods
+title: CORS Allowed Methods
+question: Which methods does a preflight response allow other origins to use?
+type: browser-protections
+targets: [interface, interaction, observation]
+protocols: [document, rest, graphql, soap]
+status: draft
+revision: 1
+values:
+  - id: none-added
+    meaning: Only GET, HEAD, and POST, which browsers allow in any case.
+    evidence: >-
+      The preflight response listed no other method, or had no
+      Access-Control-Allow-Methods header.
+  - id: fixed-list
+    meaning: A fixed list that includes other methods.
+    evidence: >-
+      Preflight requests for different methods received the same list, which named a
+      method other than GET, HEAD, and POST.
+  - id: wildcard
+    meaning: Every method, but only for requests without credentials.
+    evidence: Access-Control-Allow-Methods was an asterisk.
+  - id: reflects-request
+    meaning: Whatever method the browser asks for.
+    evidence: A made-up method named in the preflight request was returned.
+details:
+  - key: methods
+    label: Methods
+    description: Methods that were allowed
+concepts: [cors]
+mappings:
+  cre: ["316-272"]
+  wasms: cors
+references:
+  - title: Cross-Origin Resource Sharing (MDN)
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS

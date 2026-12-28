@@ -6,7 +6,9 @@ type: session-management
 targets: [authScheme, interaction]
 status: draft
 revision: 1
-related: [OAFS-0007]
+related:
+  - id: OAFS-0007
+    reason: Each limits what injected script can do, so check for both.
 concepts: [cookies]
 item_types: [cookie-or-header]
 baseline_risk:

@@ -22,17 +22,19 @@ values:
     meaning: Only origins on a list are allowed.
     evidence: >-
       A listed origin was returned. Unrelated origins, made-up subdomains, and origins
-      that resemble the listed one were not.
+      made to pass a partial check were not.
   - id: any-subdomain
     meaning: Every subdomain of a trusted domain is allowed.
     evidence: >-
       A made-up subdomain of the trusted domain was returned. Origins outside that domain,
-      including ones that resemble it, were not.
-  - id: flawed-allow-list
-    meaning: Untrusted domains are allowed if they resemble a trusted one.
+      including ones made to pass a partial check, were not.
+  - id: bypassable-allow-list
+    meaning: >-
+      Most origins are refused, but an attacker could register a domain that passes the
+      check.
     evidence: >-
-      An unrelated origin was refused, but one that resembles the trusted domain without
-      belonging to it was returned.
+      An unrelated origin was refused, but one outside the trusted domain was returned
+      because it contained the trusted name, such as at its start or end.
   - id: reflects-any-origin
     meaning: Whatever origin the request contains is allowed.
     evidence: An unrelated origin was returned.
@@ -40,6 +42,9 @@ details:
   - key: origins
     label: Origins
     description: Origins that were allowed
+  - key: bypass_method
+    label: Bypass Method
+    description: How the check was bypassed, if it was
 concepts: [cors]
 mappings:
   cre: ["316-272"]

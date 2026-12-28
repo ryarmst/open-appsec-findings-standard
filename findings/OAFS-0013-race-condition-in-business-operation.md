@@ -3,7 +3,9 @@ id: OAFS-0013
 title: Race Condition in Business Operation
 kind: vulnerability
 type: business-logic
-related: [OAFS-0012]
+related:
+  - id: OAFS-0012
+    reason: Both break a business process. The difference is whether timing is the cause.
 targets: [interaction, workflow]
 status: draft
 revision: 1

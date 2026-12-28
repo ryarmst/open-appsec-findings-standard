@@ -1,6 +1,6 @@
 # Behavior catalog
 
-Status: **draft**. The schema, the validator checks, and 16 starter behaviors exist. Their text and mappings have not been reviewed.
+Status: **draft**. The schema, the validator checks, and 20 starter behaviors exist. Their text and mappings have not been reviewed.
 
 ## Purpose
 
@@ -18,7 +18,7 @@ WASMS can already store behaviors, but it records the result as free text. This 
 
 Each behavior is **one question with a fixed set of values**.
 
-- **One answer:** for one target, exactly one value applies. If two values can be true together, split the question. CORS therefore needs four behaviors.
+- **One answer:** for one target, exactly one value applies. If two values can be true together, split the question. CORS therefore needs eight behaviors.
 - **Neutral:** a behavior never says whether a value is good or bad. That judgment belongs to findings.
 - **Details:** specifics, such as the allowed origins, go in separate fields so that the value stays comparable.
 - **Undetermined:** every behavior also accepts `undetermined`, for a check that ran without a clear result. If nothing was checked, record nothing.
@@ -94,17 +94,19 @@ values:
     meaning: Only origins on a list are allowed.
     evidence: >-
       A listed origin was returned. Unrelated origins, made-up subdomains, and origins
-      that resemble the listed one were not.
+      made to pass a partial check were not.
   - id: any-subdomain
     meaning: Every subdomain of a trusted domain is allowed.
     evidence: >-
       A made-up subdomain of the trusted domain was returned. Origins outside that domain,
-      including ones that resemble it, were not.
-  - id: flawed-allow-list
-    meaning: Untrusted domains are allowed if they resemble a trusted one.
+      including ones made to pass a partial check, were not.
+  - id: bypassable-allow-list
+    meaning: >-
+      Most origins are refused, but an attacker could register a domain that passes the
+      check.
     evidence: >-
-      An unrelated origin was refused, but one that resembles the trusted domain without
-      belonging to it was returned.
+      An unrelated origin was refused, but one outside the trusted domain was returned
+      because it contained the trusted name, such as at its start or end.
   - id: reflects-any-origin
     meaning: Whatever origin the request contains is allowed.
     evidence: An unrelated origin was returned.
@@ -112,6 +114,9 @@ details:
   - key: origins
     label: Origins
     description: Origins that were allowed
+  - key: bypass_method
+    label: Bypass Method
+    description: How the check was bypassed, if it was
 concepts: [cors]
 mappings:
   cre: ["316-272"]
@@ -122,13 +127,17 @@ references:
     url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
 ```
 
-Three related questions are separate behaviors because their answers vary independently:
+Seven related questions are separate behaviors because their answers vary independently:
 
 | Behavior | Question | Values |
 | --- | --- | --- |
-| `cors-credentials` | Does the response allow credentials? | `allowed`, `not-allowed` |
-| `cors-null-origin` | Is the origin `null` allowed? | `allowed`, `not-allowed` |
-| `cors-unencrypted-origin` | Is an origin that uses plain HTTP allowed? | `allowed`, `not-allowed` |
+| `cors-credentials` | Does the response allow cross-origin requests with credentials? | `allowed`, `sent-without-effect`, `not-allowed` |
+| `cors-null-origin` | Does the response allow the origin null? | `allowed`, `not-allowed` |
+| `cors-unencrypted-origin` | Does an HTTPS response allow an origin that uses plain HTTP? | `allowed`, `not-allowed` |
+| `cors-allowed-methods` | Which methods does a preflight response allow other origins to use? | `none-added`, `fixed-list`, `wildcard`, `reflects-request` |
+| `cors-allowed-headers` | Which request headers does a preflight response allow other origins to send? | `none-added`, `fixed-list`, `wildcard`, `reflects-request` |
+| `cors-exposed-headers` | Which response headers can other origins read? | `none-added`, `fixed-list`, `wildcard` |
+| `cors-vary-origin` | Do responses that depend on the origin tell caches so? | `always`, `only-for-allowed-origins`, `never` |
 
 The application in the first section would be recorded as:
 
@@ -138,35 +147,45 @@ The application in the first section would be recorded as:
 | `cors-credentials` | `allowed` | |
 | `cors-null-origin` | `not-allowed` | |
 | `cors-unencrypted-origin` | `not-allowed` | |
+| `cors-allowed-methods` | `none-added` | |
+| `cors-allowed-headers` | `fixed-list` | `Content-Type` |
+| `cors-exposed-headers` | `none-added` | |
+| `cors-vary-origin` | `always` | |
 
 ## Links to findings
 
-A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. So far, 10 findings use it.
+A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. So far, 15 findings use it.
 
-For example, CORS Policy Reflects Any Origin (OAFS-0015) has two entries:
+For example, CORS Response Missing Vary Header (OAFS-0025) needs two behaviors:
 
 ```yaml
 suggested_by:
   - all:
-      cors-origin-handling: [reflects-any-origin]
-      cors-credentials: [allowed]
-    confirm: The response contains data that is specific to the signed-in user.
-  - all:
-      cors-origin-handling: [reflects-any-origin]
-      cors-credentials: [not-allowed]
-    confirm: >-
-      The response contains data that is not public, although it can be requested
-      without signing in.
+      cors-origin-handling: [allow-list, any-subdomain, bypassable-allow-list, reflects-any-origin]
+      cors-vary-origin: [never, only-for-allowed-origins]
+    confirm: Whether caches may store the response, which decides the risk.
 ```
 
-- Every behavior under `all` must match. Any one entry in the list is enough.
+- Every behavior under `all` must match. If a finding lists several entries, any one is enough.
 - `confirm` states what a person or a further check must still establish.
 - A match creates a **candidate**, never a reported finding.
-- If only some behaviors are known, the missing ones show what to check next.
 
-Conditions decide only whether a finding is worth considering. Anything that changes how serious it is belongs in a modifier. The `SameSite` value of the session cookie is an example. It can stop an unrelated website from using a reflected origin, but not a subdomain of the same site, so it lowers the risk of OAFS-0015 and does not remove the finding.
+Conditions decide only whether a finding is worth considering. Anything that changes how serious it is belongs in a modifier. Allowing credentials is an example. It raises the harm from a reflected origin, but reflection is worth reporting without it.
 
 Conditions cover the common cases. A tester can still report a finding when none of them match.
+
+### What to check next
+
+The same conditions show what is still to be checked. Compare each entry with the behaviors recorded for a target:
+
+| Recorded behaviors | Result |
+| --- | --- |
+| All of them match | Candidate finding |
+| Some match and the rest are unknown | Check the unknown behaviors next |
+| Any of them is known not to match | Not suggested by this entry |
+| None are recorded | Not checked yet |
+
+Suppose an application is recorded with `cors-origin-handling: allow-list` and nothing else. OAFS-0025 then calls for `cors-vary-origin`, and OAFS-0018 calls for `cors-null-origin`.
 
 ## Recording behaviors in WASMS
 
@@ -216,10 +235,14 @@ A scan check names the behaviors it can determine and records a value for each. 
 
 | Behavior | Values | Finding it can suggest |
 | --- | --- | --- |
-| [`cors-origin-handling`](../behaviors/cors-origin-handling.yaml) | `no-cors-headers`, `wildcard`, `fixed-origin`, `allow-list`, `any-subdomain`, `flawed-allow-list`, `reflects-any-origin` | OAFS-0014 to OAFS-0020 |
-| [`cors-credentials`](../behaviors/cors-credentials.yaml) | `allowed`, `not-allowed` | OAFS-0014, OAFS-0015, OAFS-0017, OAFS-0018, OAFS-0019, OAFS-0020 |
+| [`cors-origin-handling`](../behaviors/cors-origin-handling.yaml) | `no-cors-headers`, `wildcard`, `fixed-origin`, `allow-list`, `any-subdomain`, `bypassable-allow-list`, `reflects-any-origin` | OAFS-0014, OAFS-0015, OAFS-0016, OAFS-0017, OAFS-0018, OAFS-0019, OAFS-0020, OAFS-0025 |
+| [`cors-credentials`](../behaviors/cors-credentials.yaml) | `allowed`, `sent-without-effect`, `not-allowed` | OAFS-0021 |
 | [`cors-null-origin`](../behaviors/cors-null-origin.yaml) | `allowed`, `not-allowed` | OAFS-0018 |
 | [`cors-unencrypted-origin`](../behaviors/cors-unencrypted-origin.yaml) | `allowed`, `not-allowed` | OAFS-0020 |
+| [`cors-allowed-methods`](../behaviors/cors-allowed-methods.yaml) | `none-added`, `fixed-list`, `wildcard`, `reflects-request` | OAFS-0022 |
+| [`cors-allowed-headers`](../behaviors/cors-allowed-headers.yaml) | `none-added`, `fixed-list`, `wildcard`, `reflects-request` | OAFS-0023 |
+| [`cors-exposed-headers`](../behaviors/cors-exposed-headers.yaml) | `none-added`, `fixed-list`, `wildcard` | OAFS-0024 |
+| [`cors-vary-origin`](../behaviors/cors-vary-origin.yaml) | `always`, `only-for-allowed-origins`, `never` | OAFS-0025 |
 | [`csrf-token-check`](../behaviors/csrf-token-check.yaml) | `no-token`, `not-checked`, `checked-if-present`, `any-value-accepted`, `accepts-any-valid-token`, `bound-to-session` | None yet |
 | [`session-cookie-samesite`](../behaviors/session-cookie-samesite.yaml) | `absent`, `none`, `lax`, `strict` | Changes the risk of CORS findings |
 | [`session-cookie-httponly`](../behaviors/session-cookie-httponly.yaml) | `present`, `absent` | OAFS-0006 |
@@ -235,7 +258,7 @@ A scan check names the behaviors it can determine and records a value for each. 
 
 Together these cover 12 of the 20 WASMS finding codes. TLS needs several questions of its own and can follow later.
 
-OpenCRE has no entry for account enumeration or GraphQL introspection, so `login-failure-response` and `graphql-introspection` map only to ASVS.
+OpenCRE has no entry for account enumeration or GraphQL introspection, so `login-failure-response` and `graphql-introspection` map only to ASVS. The behaviors for CORS methods, headers, and `Vary` have no ASVS mapping, because requirement 3.4.2 covers only the allowed origin.
 
 ## Decisions
 

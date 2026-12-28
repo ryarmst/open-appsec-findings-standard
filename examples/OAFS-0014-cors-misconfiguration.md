@@ -31,12 +31,13 @@ groups:
 
 ## Technical Details
 
-The CORS policy of the shop API trusted the following origins without a clear need:
+The CORS policy of the shop API was broader than needed in the following ways:
 
-| Origin | Why it should not be trusted |
-| --- | --- |
-| `https://old-supplier.example` | The contract had ended, and the domain was no longer registered |
-| `http://localhost:3000` | Development address that any software on a user's computer could use |
+| Setting | Value | Why it is too broad |
+| --- | --- | --- |
+| Allowed origin | `https://old-supplier.example` | The contract had ended, and the domain was no longer registered |
+| Allowed origin | `http://localhost:3000` | Development address that any software on a user's computer could use |
+| Allowed methods | `*` | Other websites only read data |
 
 The following request and response show one case:
 

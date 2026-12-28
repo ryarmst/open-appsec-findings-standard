@@ -21,6 +21,7 @@ modifiers:
   - id: affects-admin-users
   - id: session-not-sent-cross-site
   - id: cors-credentials-not-allowed
+  - id: public-data-only
   - id: browser-requires-encryption
     condition: >-
       HTTP Strict Transport Security (HSTS) already makes browsers refuse unencrypted
@@ -32,11 +33,10 @@ modifiers:
 suggested_by:
   - all:
       cors-unencrypted-origin: [allowed]
-      cors-origin-handling: [fixed-origin, allow-list, any-subdomain, flawed-allow-list]
-      cors-credentials: [allowed]
+      cors-origin-handling: [fixed-origin, allow-list, any-subdomain, bypassable-allow-list]
     confirm: >-
-      The application uses HTTPS, and the response contains data that is specific to the
-      signed-in user.
+      The application uses HTTPS, and what the response contains, which decides the
+      risk.
 mappings:
   cre: ["316-272"]
   cwe:
@@ -99,3 +99,5 @@ Move any trusted website that still uses plain HTTP to HTTPS before it is given 
 Browsers differ in whether they treat the HTTP and HTTPS versions of a site as the same site. This affects whether a `SameSite` cookie is sent, so state which browser was used.
 
 A check that ignores the scheme often accompanies trust in any subdomain. Report CORS Misconfiguration if both are present and one change to the policy corrects them.
+
+Report this finding even if HSTS covers the trusted host today. HSTS settings expire and can be removed.

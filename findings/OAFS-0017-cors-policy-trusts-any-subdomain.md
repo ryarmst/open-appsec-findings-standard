@@ -30,11 +30,12 @@ modifiers:
   - id: exposes-sensitive-data
   - id: affects-admin-users
   - id: cors-credentials-not-allowed
+  - id: public-data-only
 suggested_by:
   - all:
       cors-origin-handling: [any-subdomain]
-      cors-credentials: [allowed]
-    confirm: The response contains data that is specific to the signed-in user.
+    confirm: >-
+      What an untrusted origin could read from the response, which decides the risk.
 mappings:
   cre: ["316-272"]
   cwe:
@@ -59,7 +60,7 @@ references:
 **Excludes:**
 
 - a list that names specific subdomains
-- domains outside the trusted domain, such as `https://notexample.com`; use CORS Policy Trusts Lookalike Origins
+- domains outside the trusted domain, such as `https://notexample.com`; use CORS Origin Allow-List Bypass
 - the flaw that gives an attacker control of a subdomain, which is a separate finding
 
 ## Summary

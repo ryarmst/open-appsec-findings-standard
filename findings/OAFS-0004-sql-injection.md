@@ -7,7 +7,9 @@ type: injection
 targets: [interaction]
 status: draft
 revision: 1
-related: [OAFS-0005]
+related:
+  - id: OAFS-0005
+    reason: Database privileges decide how much harm injection can cause.
 item_types: [http-endpoint, graphql-operation, code-location]
 baseline_risk:
   rating: high

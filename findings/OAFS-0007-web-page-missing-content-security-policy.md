@@ -7,7 +7,9 @@ protocols: [document]
 targets: [interface, interaction]
 status: draft
 revision: 1
-related: [OAFS-0008]
+related:
+  - id: OAFS-0008
+    reason: Both use CSP, but pages and API responses need different policies.
 concepts: [content-security-policy]
 item_types: [http-endpoint, cookie-or-header]
 baseline_risk:

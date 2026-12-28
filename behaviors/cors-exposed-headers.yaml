@@ -1,0 +1,29 @@
+id: cors-exposed-headers
+title: CORS Exposed Response Headers
+question: Which response headers can other origins read?
+type: browser-protections
+targets: [interface, interaction, observation]
+protocols: [document, rest, graphql, soap]
+status: draft
+revision: 1
+values:
+  - id: none-added
+    meaning: Only the basic headers that browsers reveal in any case.
+    evidence: The response had no Access-Control-Expose-Headers header.
+  - id: fixed-list
+    meaning: The basic headers and the ones on a list.
+    evidence: Access-Control-Expose-Headers named specific headers.
+  - id: wildcard
+    meaning: Every header, but only for requests without credentials.
+    evidence: Access-Control-Expose-Headers was an asterisk.
+details:
+  - key: headers
+    label: Headers
+    description: Headers that were exposed
+concepts: [cors]
+mappings:
+  cre: ["316-272"]
+  wasms: cors
+references:
+  - title: Cross-Origin Resource Sharing (MDN)
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS

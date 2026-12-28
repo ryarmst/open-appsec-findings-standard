@@ -305,14 +305,15 @@ class Catalog:
         self.check_known(path, "WASMS protocol", protocols, self.wasms["protocols"])
 
     def check_finding(self, path, finding, by_id):
-        links = finding.get("related", []) + [
+        related = [link["id"] for link in finding.get("related", [])]
+        links = related + [
             finding[key] for key in ("parent", "replaced_by") if key in finding
         ]
         self.check_known(path, "finding link", links, by_id["findings"])
         for identifier in links:
             if identifier == finding["id"]:
                 self.error(path, "finding links to itself")
-        if finding.get("parent") in finding.get("related", []):
+        if finding.get("parent") in related:
             self.error(path, "the parent must not also be listed as related")
         parent = by_id["findings"].get(finding.get("parent"))
         if parent and parent[1]["status"] == "deprecated" != finding["status"]:
@@ -401,10 +402,16 @@ class Catalog:
                     self.error(path, f"parent loop: {' > '.join([*loop, current])}")
 
     def check_related_pairs(self, findings):
-        for identifier, (path, finding) in findings.items():
-            for other in finding.get("related", []):
+        related = {
+            identifier: [link["id"] for link in finding.get("related", [])]
+            for identifier, (_, finding) in findings.items()
+        }
+        for identifier, (path, _) in findings.items():
+            for other, count in Counter(related[identifier]).items():
+                if count > 1:
+                    self.error(path, f"related: {other} is listed twice")
                 if other in findings and identifier < other:
-                    if identifier in findings[other][1].get("related", []):
+                    if identifier in related[other]:
                         self.error(path, f"{other} already lists this related link")
                 if other in findings and findings[other][1].get("parent") == identifier:
                     self.error(path, f"{other} is a child, so do not list it as related")

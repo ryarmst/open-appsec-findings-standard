@@ -20,22 +20,22 @@ groups:
 
 ## Technical Details
 
-The `GET /api/messages` endpoint was meant to trust `https://portal.example.com`. It also accepted `https://portal-example.com`, which an attacker could register:
+The `GET /api/messages` endpoint was meant to trust `https://clinic.example`. The check could be bypassed by adding the trusted domain to the end of another name. For example, it accepted `https://attackerclinic.example`, which an attacker could register:
 
 ```http
 GET /api/messages HTTP/1.1
-Host: api.example.com
-Origin: https://portal-example.com
+Host: api.clinic.example
+Origin: https://attackerclinic.example
 Cookie: session=[removed]
 ```
 
 ```http
 HTTP/1.1 200 OK
-Access-Control-Allow-Origin: https://portal-example.com
+Access-Control-Allow-Origin: https://attackerclinic.example
 Access-Control-Allow-Credentials: true
 Content-Type: application/json
 
 [{"id": 5, "subject": "Test message"}]
 ```
 
-Unrelated origins were refused. The likely cause was an unescaped dot in a regular expression. The response did allow credentials. The session cookie had the `SameSite` value `None`.
+Unrelated origins were refused. The response did allow credentials. The session cookie had the `SameSite` value `None`.

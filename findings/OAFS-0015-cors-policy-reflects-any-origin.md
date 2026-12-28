@@ -22,17 +22,11 @@ modifiers:
   - id: affects-admin-users
   - id: session-not-sent-cross-site
   - id: cors-credentials-not-allowed
+  - id: public-data-only
 suggested_by:
   - all:
       cors-origin-handling: [reflects-any-origin]
-      cors-credentials: [allowed]
-    confirm: The response contains data that is specific to the signed-in user.
-  - all:
-      cors-origin-handling: [reflects-any-origin]
-      cors-credentials: [not-allowed]
-    confirm: >-
-      The response contains data that is not public, although it can be requested
-      without signing in.
+    confirm: The application does not need every website to read the response.
 mappings:
   cre: ["316-272"]
   cwe:
@@ -58,7 +52,7 @@ references:
 
 - a fixed `*` value; use CORS Policy Allows Wildcard Origin
 - trust in every subdomain of a domain, but not in unrelated origins; use CORS Policy Trusts Any Subdomain
-- trust only in domains that resemble a trusted one; use CORS Policy Trusts Lookalike Origins
+- a check that refuses most origins but can be bypassed; use CORS Origin Allow-List Bypass
 
 ## Summary
 

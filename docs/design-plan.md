@@ -1,6 +1,6 @@
 # Open AppSec Findings Standard: design plan
 
-Status: **revision 5, with types, WASMS alignment, and behaviors**. The schemas and validator exist and the pilot findings are in draft. The site has not been built.
+Status: **revision 6, with a guiding principle and rules for relationships**. The schemas and validator exist and the pilot findings are in draft. The site has not been built.
 
 ## Purpose
 
@@ -12,6 +12,15 @@ This project gives consultants and internal testers a shared set of application 
 The first release covers web pages, web APIs, and the server-side components behind them. The target is 100 or more findings, including findings that carry risk without being vulnerabilities.
 
 The project does not explain how to test (the OWASP WSTG does that), track remediation, or store engagement data. Every completed example is fictional.
+
+## Guiding principle
+
+**Testing never finds every flaw.** A defense that seems unnecessary today may be the only thing that limits a flaw nobody has found yet. Missing and overly broad defenses are therefore findings in their own right.
+
+- Report a weak defense even when no way to exploit it is known. Broad CORS methods are worth reporting while the origin check still holds.
+- Never treat the absence of a related finding as proof of safety. State it as an assumption in the baseline risk, and add a modifier for when the related flaw is confirmed.
+- Let current conditions lower the risk, not remove the finding. Data that is public today may be joined by sensitive data tomorrow.
+- Do not report a setting that is broad because its purpose requires it, such as a wildcard origin on public fonts.
 
 ## Repository contents
 
@@ -48,7 +57,8 @@ Structured fields are YAML at the top of the file. Prose fields are Markdown sec
 | Targets | YAML | Yes | No | WASMS objects the finding can tag |
 | Protocols | YAML | No | No | WASMS protocols the finding is limited to |
 | Status, revision | YAML | Yes | No | Draft, published, or deprecated; whole-number revision |
-| Parent, related | YAML | No | No | At most one parent; any number of related findings |
+| Parent | YAML | No | No | At most one parent finding |
+| Related | YAML | No | No | Other findings worth checking together, each with a reason |
 | Concepts | YAML | No | Optional | Shared explanations to include |
 | Item types | YAML | Yes | Yes | Structures suited to this finding |
 | Baseline risk | YAML | Yes | No | Starting rating and its assumptions |
@@ -122,7 +132,7 @@ Split when at least two of these differ: **fix, test method, typical risk**.
 | Reflected and stored XSS | Split; test and risk differ |
 | Missing CSP on a page and on an API | Split; fix and risk differ |
 
-A finding has at most one parent, which names the flaw. Delivery routes, themes, and consequences are related links. Stored XSS through an SVG upload has an XSS parent and a related link to file upload. Links are stored on one side only and the reverse links are generated.
+A finding has at most one parent, which names the flaw. Delivery routes, themes, and consequences are related links. Stored XSS through an SVG upload has an XSS parent and a related link to file upload.
 
 ### Parents
 
@@ -144,10 +154,27 @@ CORS follows the same pattern. Each child has its own fix, its own test, and usu
   - CORS Policy Allows Wildcard Origin
   - CORS Policy Trusts Any Subdomain
   - CORS Policy Trusts Null Origin
-  - CORS Policy Trusts Lookalike Origins
+  - CORS Origin Allow-List Bypass
   - CORS Policy Trusts Unencrypted Origins
+  - CORS Policy Allows Unnecessary Credentials
+  - CORS Policy Allows Unnecessary Methods
+  - CORS Policy Allows Unnecessary Request Headers
+  - CORS Policy Exposes Unnecessary Response Headers
 
 Use a parent when the failure is systemic or spans several of its children. A child has the same type as its parent. For the same evidence, a tester reports one finding from a hierarchy, never a finding and its parent together.
+
+### Relationships outside the hierarchy
+
+Findings with different parents can still belong together. CORS Response Missing Vary Header is a caching problem, but it matters only where a CORS policy depends on the origin. Two mechanisms cover this:
+
+| Mechanism | Question it answers | Used by |
+| --- | --- | --- |
+| Related link, with a reason | What else should a reader or tester look at? | People |
+| Shared behaviors in `suggested_by` | What should be checked next, given what is known? | Tools and people |
+
+If an application is known to use a CORS allow-list, and nobody has recorded how it uses `Vary`, the Vary finding is due to be checked. No separate trigger is needed. See [what to check next](behaviors.md#what-to-check-next).
+
+A related link is stored on one side only, and the reverse link is generated. Its reason must make sense from both sides. Findings that share a parent need no link.
 
 ## Concepts
 
@@ -282,7 +309,9 @@ type: injection
 targets: [interaction]
 status: draft
 revision: 1
-related: [OAFS-0005]
+related:
+  - id: OAFS-0005
+    reason: Database privileges decide how much harm injection can cause.
 item_types: [http-endpoint, code-location]
 baseline_risk:
   rating: high
@@ -329,6 +358,7 @@ Every pull request is checked for:
 - schema errors, missing headings, and disallowed formatting
 - duplicate IDs, titles, and aliases
 - links to findings, concepts, modifiers, item types, behaviors, or behavior values that do not exist
+- related links without a reason, or stored on both sides
 - parent loops, and children whose type differs from their parent's
 - unknown WASMS protocols, object types, and finding codes
 - unknown CRE, CWE, and ASVS 5.0 identifiers, and CRE/CWE pairs that OpenCRE does not link (warning)
@@ -369,7 +399,7 @@ Thirteen draft findings, each with a fictional completed example. Five were adde
 | Workflow Step Bypass | Workflow arrangement |
 | Race Condition in Business Operation | Issue that depends on timing |
 
-Seven CORS findings (OAFS-0014 to OAFS-0020) followed. They are the first group written together with the behaviors that suggest them.
+Twelve CORS findings (OAFS-0014 to OAFS-0025) followed. They are the first group written together with the behaviors that suggest them.
 
 ## Sequence
 
