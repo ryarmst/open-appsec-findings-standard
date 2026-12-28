@@ -4,6 +4,7 @@ title: XML Parser Resolves External Entities
 aliases: [XML External Entity Injection, XXE]
 kind: vulnerability
 type: injection
+tags: [xml]
 targets: [interface, interaction]
 status: draft
 revision: 1

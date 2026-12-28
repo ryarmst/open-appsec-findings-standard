@@ -3,6 +3,7 @@ id: OAFS-0033
 title: Sensitive Response Missing Cache Restrictions
 kind: weakness
 type: data-handling-and-exposure
+tags: [caching]
 protocols: [document, rest, graphql, soap]
 targets: [interface, interaction]
 status: draft

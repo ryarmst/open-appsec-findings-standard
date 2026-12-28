@@ -2,7 +2,7 @@
 id: OAFS-0026
 title: Request Forgery Token Not Validated
 kind: vulnerability
-type: cross-application-attack-protection
+type: cross-application-attacks
 protocols: [document, rest, graphql, soap]
 targets: [interface, interaction]
 status: draft

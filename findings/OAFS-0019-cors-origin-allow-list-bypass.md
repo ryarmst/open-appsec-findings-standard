@@ -3,7 +3,8 @@ id: OAFS-0019
 title: CORS Origin Allow-List Bypass
 aliases: [Flawed CORS Origin Validation]
 kind: vulnerability
-type: cross-application-attack-protection
+type: cross-application-attacks
+tags: [cors]
 protocols: [document, rest, graphql, soap]
 targets: [targetScope, interface, interaction]
 status: draft

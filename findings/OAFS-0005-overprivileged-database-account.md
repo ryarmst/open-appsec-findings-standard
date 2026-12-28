@@ -2,7 +2,7 @@
 id: OAFS-0005
 title: Overprivileged Database Account
 kind: exposure
-type: configuration
+type: isolation
 targets: [technology, application]
 status: draft
 revision: 1

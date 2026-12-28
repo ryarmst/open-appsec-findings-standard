@@ -2,7 +2,8 @@
 id: OAFS-0024
 title: CORS Policy Allows Unnecessary Headers
 kind: exposure
-type: cross-application-attack-protection
+type: cross-application-attacks
+tags: [cors]
 protocols: [document, rest, graphql, soap]
 targets: [targetScope, interface, interaction]
 status: draft

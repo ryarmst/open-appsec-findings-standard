@@ -3,7 +3,8 @@ id: OAFS-0015
 title: CORS Policy Reflects Any Origin
 aliases: [Arbitrary Origin Reflection]
 kind: vulnerability
-type: cross-application-attack-protection
+type: cross-application-attacks
+tags: [cors]
 protocols: [document, rest, graphql, soap]
 targets: [targetScope, interface, interaction]
 status: draft

@@ -2,11 +2,13 @@
 id: OAFS-0037
 title: One-Time Code Has Insufficient Entropy
 kind: weakness
-type: security-tokens
+type: authentication
 targets: [authScheme, interaction]
 status: draft
 revision: 1
-parent: OAFS-0036
+related:
+  - id: OAFS-0036
+    reason: Both concern secret values that are too easy to predict. The difference is whether the value is a short code that a user types in.
 concepts: [security-tokens]
 item_types: [security-token, http-endpoint, code-location]
 baseline_risk:

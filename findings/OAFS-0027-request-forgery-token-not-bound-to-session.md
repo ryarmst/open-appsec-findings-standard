@@ -2,7 +2,7 @@
 id: OAFS-0027
 title: Request Forgery Token Not Bound to Session
 kind: weakness
-type: cross-application-attack-protection
+type: cross-application-attacks
 protocols: [document, rest, graphql, soap]
 targets: [interface, interaction]
 status: draft

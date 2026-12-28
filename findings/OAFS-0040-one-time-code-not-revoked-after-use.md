@@ -2,11 +2,13 @@
 id: OAFS-0040
 title: One-Time Code Not Revoked After Use
 kind: weakness
-type: security-tokens
+type: authentication
 targets: [authScheme, interaction]
 status: draft
 revision: 1
-parent: OAFS-0039
+related:
+  - id: OAFS-0039
+    reason: Both concern a value that works again after its single use. The difference is whether it is an authentication factor.
 concepts: [security-tokens]
 item_types: [security-token, http-endpoint, code-location]
 baseline_risk:

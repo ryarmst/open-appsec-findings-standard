@@ -2,7 +2,8 @@
 id: OAFS-0018
 title: CORS Policy Trusts Null Origin
 kind: vulnerability
-type: cross-application-attack-protection
+type: cross-application-attacks
+tags: [cors]
 protocols: [document, rest, graphql, soap]
 targets: [targetScope, interface, interaction]
 status: draft

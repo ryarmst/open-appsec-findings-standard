@@ -3,7 +3,8 @@ id: OAFS-0017
 title: CORS Policy Trusts Any Subdomain
 aliases: [Arbitrary Subdomain Reflection]
 kind: weakness
-type: cross-application-attack-protection
+type: cross-application-attacks
+tags: [cors]
 protocols: [document, rest, graphql, soap]
 targets: [targetScope, interface, interaction]
 status: draft

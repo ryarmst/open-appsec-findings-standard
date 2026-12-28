@@ -3,6 +3,7 @@ id: OAFS-0051
 title: Session Cookie Scope Too Broad
 kind: exposure
 type: session-management
+tags: [cookies]
 targets: [authScheme, interaction]
 status: draft
 revision: 1

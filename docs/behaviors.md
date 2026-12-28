@@ -73,7 +73,7 @@ IDs and value IDs are permanent and never change meaning. A value that proves to
 id: cors-origin-handling
 title: CORS Origin Handling
 question: Which origins does the response allow to read it?
-type: cross-application-attack-protection
+type: cross-application-attacks
 targets: [interface, interaction, observation]
 protocols: [document, rest, graphql, soap]
 status: draft

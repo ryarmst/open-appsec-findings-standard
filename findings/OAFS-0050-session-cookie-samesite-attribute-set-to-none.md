@@ -3,6 +3,7 @@ id: OAFS-0050
 title: Session Cookie SameSite Attribute Set to None
 kind: weakness
 type: session-management
+tags: [cookies]
 targets: [authScheme, interaction]
 status: draft
 revision: 1

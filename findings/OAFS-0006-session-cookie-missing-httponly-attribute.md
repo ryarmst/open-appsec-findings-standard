@@ -3,6 +3,7 @@ id: OAFS-0006
 title: Session Cookie Missing HttpOnly Attribute
 kind: missing-defense
 type: session-management
+tags: [cookies]
 targets: [authScheme, interaction]
 status: draft
 revision: 1

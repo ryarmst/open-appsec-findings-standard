@@ -3,6 +3,7 @@ id: OAFS-0007
 title: Web Page Missing Content Security Policy
 kind: missing-defense
 type: injection
+tags: [csp]
 protocols: [document]
 targets: [interface, interaction]
 status: draft

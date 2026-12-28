@@ -1,7 +1,7 @@
 id: cors-vary-origin
 title: CORS Vary Header
 question: Do responses that depend on the origin tell caches so?
-type: configuration
+type: data-handling-and-exposure
 targets: [interface, interaction, observation]
 protocols: [document, rest, graphql, soap]
 status: draft

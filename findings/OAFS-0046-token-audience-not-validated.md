@@ -3,6 +3,7 @@ id: OAFS-0046
 title: Token Audience Not Validated
 kind: vulnerability
 type: security-tokens
+tags: [jwt]
 targets: [authScheme, interaction]
 status: draft
 revision: 1

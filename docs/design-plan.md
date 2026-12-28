@@ -47,6 +47,7 @@ Structured fields are YAML at the top of the file. Prose fields are Markdown sec
 | Aliases | YAML | No | No | True synonyms only; unique across all titles and aliases |
 | Kind | YAML | Yes | Optional | What sort of finding this is |
 | Type | YAML | Yes | Optional | What went wrong, such as authorization or injection |
+| Tags | YAML | No | No | Technologies and themes, for searching across types |
 | Targets | YAML | Yes | No | WASMS objects the finding can tag |
 | Protocols | YAML | No | No | WASMS protocols the finding is limited to |
 | Status, revision | YAML | Yes | No | Draft, published, or deprecated; whole-number revision |
@@ -93,9 +94,31 @@ Kind never sets the risk. An exposure can rate higher than a vulnerability.
 
 ### Type
 
-Each finding has exactly one type, which says what went wrong:
+Each finding has exactly one type, which says what went wrong. `configuration` is only for findings that fit no other type.
 
-`authorization`, `isolation`, `account-administration`, `authentication`, `security-tokens`, `session-management`, `injection`, `input-validation`, `cross-application-attack-protection`, `data-handling-and-exposure`, `cryptography`, `configuration`, `components`, `file-handling`, `resource-limits`, `business-logic`, `logging`
+| Type | What it covers |
+| --- | --- |
+| `authorization` | What a user may do or reach |
+| `isolation` | Separation and least privilege that limit harm when another control fails |
+| `authentication` | Proving who a user or system is, including passwords, one-time codes, account recovery, and sign-in through another provider |
+| `security-tokens` | What every token needs regardless of its purpose: entropy, limited lifetime and use, and verification |
+| `session-management` | How a session starts, is carried, and ends |
+| `injection` | Untrusted input that an interpreter runs or renders, and the layers that limit this |
+| `input-validation` | Untrusted input that is accepted, or understood differently, when it should be refused. Files, paths, and destinations are included. |
+| `cross-application-attacks` | What another origin can make a user's browser do or reveal |
+| `data-handling-and-exposure` | How data and secrets are stored, cached, shared, and shown |
+| `cryptography` | Encryption, hashing, and certificates |
+| `configuration` | What a deployed system leaves enabled, reachable, or out of date, if no other type fits |
+| `components` | Third-party software and code |
+| `resource-limits` | Limits on how often and how much |
+| `business-logic` | Rules of the business process |
+| `logging` | Recording, protecting, and acting on security events |
+
+### Tags
+
+A subject such as caching or CORS can appear under several types. Optional tags connect those findings for search and filters, so that the type has to answer only one question. The schema holds the fixed list: `administration`, `caching`, `cookies`, `cors`, `csp`, `files`, `graphql`, `jwt`, `multi-tenant`, `oauth`, and `xml`.
+
+A tag names a technology or theme, never a cause. Add one only if it would connect findings that a type or protocol does not.
 
 OpenCRE cannot supply the type because it groups requirements by defense. SQL injection, cross-site scripting, request forgery, and debug mode all sit under "Input and output protection", and a finding with two CREs can fall under two branches.
 

@@ -3,6 +3,7 @@ id: OAFS-0042
 title: Token Signature Algorithm Not Restricted
 kind: vulnerability
 type: security-tokens
+tags: [jwt]
 targets: [authScheme, interaction]
 status: draft
 revision: 1

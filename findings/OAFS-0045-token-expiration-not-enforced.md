@@ -3,6 +3,7 @@ id: OAFS-0045
 title: Token Expiration Not Enforced
 kind: vulnerability
 type: security-tokens
+tags: [jwt]
 targets: [authScheme, interaction]
 status: draft
 revision: 1

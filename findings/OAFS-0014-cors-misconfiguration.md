@@ -3,7 +3,8 @@ id: OAFS-0014
 title: CORS Misconfiguration
 aliases: [Overly Permissive CORS Policy]
 kind: vulnerability
-type: cross-application-attack-protection
+type: cross-application-attacks
+tags: [cors]
 protocols: [document, rest, graphql, soap]
 targets: [targetScope, interface, interaction]
 status: draft
