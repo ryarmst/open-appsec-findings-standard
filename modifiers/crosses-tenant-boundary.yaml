@@ -1,0 +1,7 @@
+id: crosses-tenant-boundary
+title: Crosses Tenant Boundary
+condition: One customer can affect the data or functions of another.
+direction: raises
+affects: [impact]
+strength: major
+reason: The harm extends to the data of other customers, whose administrators cannot prevent it.

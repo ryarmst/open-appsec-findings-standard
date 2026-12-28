@@ -1,0 +1,27 @@
+id: session-cookie-httponly
+title: Session Cookie HttpOnly Attribute
+question: Is the session cookie hidden from scripts?
+type: session-management
+targets: [authScheme, interaction]
+status: draft
+revision: 1
+values:
+  - id: present
+    meaning: Scripts cannot read the cookie.
+    evidence: Every Set-Cookie header seen for the cookie had HttpOnly.
+  - id: absent
+    meaning: Scripts on the page can read the cookie.
+    evidence: >-
+      At least one Set-Cookie header that set a session value had no HttpOnly attribute.
+details:
+  - key: cookie
+    label: Cookie
+    description: Name of the session cookie
+concepts: [cookies]
+mappings:
+  cre: ["804-220"]
+  asvs_5_0: ["3.3.4"]
+  wasms: cookie-attributes
+references:
+  - title: Set-Cookie header (MDN)
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie

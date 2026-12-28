@@ -1,6 +1,8 @@
 id: graphql-operation
 title: GraphQL Operation
 description: A GraphQL query, mutation, or subscription.
+wasms_object: interaction
+protocols: [graphql]
 columns:
   - key: operation
     label: Operation

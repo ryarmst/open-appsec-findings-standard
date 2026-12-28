@@ -1,6 +1,7 @@
 id: cookie-or-header
 title: Cookie or Header
 description: A cookie or an HTTP response header.
+wasms_object: interaction
 columns:
   - key: name
     label: Name

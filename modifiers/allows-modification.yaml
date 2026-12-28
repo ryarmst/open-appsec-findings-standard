@@ -1,0 +1,7 @@
+id: allows-modification
+title: Allows Modification
+condition: The issue allows data to be changed or deleted, and not only read.
+direction: raises
+affects: [impact]
+strength: minor
+reason: Unauthorized changes can disrupt the business and may be hard to detect or reverse.

@@ -1,6 +1,8 @@
 id: ui-function
 title: UI Function
 description: Something a user does in the interface.
+wasms_object: interface
+protocols: [document]
 columns:
   - key: page
     label: Page

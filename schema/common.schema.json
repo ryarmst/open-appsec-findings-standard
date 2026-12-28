@@ -42,7 +42,7 @@
         "high",
         "medium",
         "low",
-        "informational"
+        "info"
       ]
     },
     "references": {
@@ -90,6 +90,123 @@
         }
       },
       "additionalProperties": false
+    },
+    "type": {
+      "description": "What went wrong. A child has the same type as its parent.",
+      "enum": [
+        "authorization",
+        "isolation",
+        "account-administration",
+        "authentication",
+        "security-tokens",
+        "session-management",
+        "injection",
+        "input-validation",
+        "cross-application-attack-protection",
+        "data-handling-and-exposure",
+        "cryptography",
+        "configuration",
+        "components",
+        "file-handling",
+        "resource-limits",
+        "business-logic",
+        "logging"
+      ]
+    },
+    "protocols": {
+      "description": "WASMS protocols, from data/wasms.json.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "targets": {
+      "description": "WASMS object types that can be tagged, from data/wasms.json.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "cre_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9]{3}-[0-9]{3}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "asvs_5_0": {
+      "description": "Temporary, until OpenCRE links ASVS 5.0.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "wasms_code": {
+      "description": "WASMS finding code, from data/wasms.json.",
+      "type": "string"
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "description": "One named value to record.",
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "description"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z]+(_[a-z]+)*$"
+          },
+          "label": {
+            "$ref": "common.schema.json#/$defs/title"
+          },
+          "description": {
+            "$ref": "common.schema.json#/$defs/text"
+          },
+          "type": {
+            "description": "A string or a list of strings.",
+            "enum": [
+              "string",
+              "list"
+            ],
+            "default": "string"
+          },
+          "required": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "conditions": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/slug"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/slug"
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
     }
   }
 }

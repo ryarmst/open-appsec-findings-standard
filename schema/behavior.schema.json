@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "behavior.schema.json",
+  "description": "A file in behaviors/.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "question",
+    "type",
+    "targets",
+    "status",
+    "revision",
+    "values"
+  ],
+  "properties": {
+    "id": {
+      "description": "Permanent.",
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/title"
+    },
+    "question": {
+      "description": "One question that exactly one value answers.",
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "type": {
+      "$ref": "common.schema.json#/$defs/type"
+    },
+    "protocols": {
+      "description": "WASMS protocols the behavior is limited to. Omit if it does not depend on one.",
+      "$ref": "common.schema.json#/$defs/protocols"
+    },
+    "targets": {
+      "$ref": "common.schema.json#/$defs/targets"
+    },
+    "status": {
+      "$ref": "common.schema.json#/$defs/status"
+    },
+    "revision": {
+      "$ref": "common.schema.json#/$defs/revision"
+    },
+    "replaced_by": {
+      "description": "Behavior to use instead of a deprecated one.",
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "values": {
+      "description": "IDs are permanent and never change meaning.",
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "meaning",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "description": "'undetermined' is reserved. Every behavior accepts it.",
+            "$ref": "common.schema.json#/$defs/slug",
+            "not": {
+              "const": "undetermined"
+            }
+          },
+          "meaning": {
+            "$ref": "common.schema.json#/$defs/text"
+          },
+          "evidence": {
+            "description": "What must have been seen before choosing this value.",
+            "$ref": "common.schema.json#/$defs/text"
+          },
+          "deprecated": {
+            "const": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "details": {
+      "description": "Specifics to record with the value.",
+      "$ref": "common.schema.json#/$defs/fields"
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/slug"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "mappings": {
+      "description": "Requirements that the answer helps to verify.",
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "cre": {
+          "$ref": "common.schema.json#/$defs/cre_ids"
+        },
+        "asvs_5_0": {
+          "$ref": "common.schema.json#/$defs/asvs_5_0"
+        },
+        "wasms": {
+          "$ref": "common.schema.json#/$defs/wasms_code"
+        }
+      },
+      "additionalProperties": false
+    },
+    "references": {
+      "$ref": "common.schema.json#/$defs/references"
+    }
+  },
+  "additionalProperties": false,
+  "dependentSchemas": {
+    "replaced_by": {
+      "properties": {
+        "status": {
+          "const": "deprecated"
+        }
+      }
+    }
+  }
+}

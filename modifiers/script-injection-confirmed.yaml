@@ -1,0 +1,7 @@
+id: script-injection-confirmed
+title: Script Injection Confirmed
+condition: A script injection issue has been confirmed in the same origin.
+direction: raises
+affects: [likelihood]
+strength: major
+reason: The missing protection is needed now and not only as a precaution.

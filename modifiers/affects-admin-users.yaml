@@ -1,0 +1,7 @@
+id: affects-admin-users
+title: Exposes Administrators to Attack
+condition: The issue makes administrative users more exposed to attack.
+direction: raises
+affects: [impact]
+strength: major
+reason: An attacker who succeeds against an administrator can reach more data and more powerful functions.

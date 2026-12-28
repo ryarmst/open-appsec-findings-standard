@@ -1,0 +1,35 @@
+id: other-users-object-response
+title: Response to Requests for Other Users' Records
+question: >-
+  What happens when a user requests, changes, or deletes a record that belongs to someone
+  else?
+type: authorization
+targets: [interaction, observation]
+status: draft
+revision: 1
+values:
+  - id: same-as-missing
+    meaning: The request is refused in the same way as for a record that does not exist.
+    evidence: Status and content matched the response for an identifier that does not exist.
+  - id: refused-but-reveals-existence
+    meaning: The request is refused, but the response shows that the record exists.
+    evidence: >-
+      No content of the record was returned, but the response differed from that for an
+      identifier that does not exist.
+  - id: access-allowed
+    meaning: The application returns, changes, or deletes the record.
+    evidence: >-
+      The response contained content of a record that belonged to another account, or the
+      record was changed or deleted. A success status alone is not enough.
+details:
+  - key: status
+    label: Status
+    description: Response status or error code
+concepts: [access-control-levels]
+mappings:
+  cre: ["304-667"]
+  asvs_5_0: ["8.2.2"]
+  wasms: idor
+references:
+  - title: OWASP Insecure Direct Object Reference Prevention Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html

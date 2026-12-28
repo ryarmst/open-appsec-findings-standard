@@ -1,0 +1,20 @@
+id: soap-operation
+title: SOAP Operation
+description: An operation of a SOAP web service.
+wasms_object: interaction
+protocols: [soap]
+columns:
+  - key: path
+    label: Path
+    description: Path of the service
+    required: true
+  - key: operation
+    label: Operation
+    description: Operation name
+    required: true
+  - key: element
+    label: Element
+    description: Affected element in the body or header
+  - key: role
+    label: Role
+    description: Role used to call the operation

@@ -1,6 +1,6 @@
 # Open AppSec Findings Standard: design plan
 
-Status: **revision 3, with owner decisions included**. No schema, finding, or site has been built yet.
+Status: **revision 6, with rules for relationships**. The schemas and validator exist and the pilot findings are in draft. The site has not been built.
 
 ## Purpose
 
@@ -13,6 +13,8 @@ The first release covers web pages, web APIs, and the server-side components beh
 
 The project does not explain how to test (the OWASP WSTG does that), track remediation, or store engagement data. Every completed example is fictional.
 
+The [key principles](principles.md) behind these decisions are kept in one short document.
+
 ## Repository contents
 
 | Folder | Contents |
@@ -22,8 +24,9 @@ The project does not explain how to test (the OWASP WSTG does that), track remed
 | `modifiers/` | Reusable conditions that raise or lower risk |
 | `item-types/` | Structures for describing affected functionality |
 | `examples/` | Fictional completed findings |
+| `behaviors/` | Neutral questions about how an application behaves, with fixed answers |
 | `schema/` | JSON Schemas for all of the above |
-| `data/` | Pinned CRE, CWE, and ASVS identifiers |
+| `data/` | Pinned CRE, CWE, ASVS, and WASMS terms |
 | `tools/` | The validator and the script that refreshes the pinned data |
 
 ## Identifiers
@@ -43,13 +46,17 @@ Structured fields are YAML at the top of the file. Prose fields are Markdown sec
 | Title | YAML | Yes | Yes | Unique standard name |
 | Aliases | YAML | No | No | True synonyms only; unique across all titles and aliases |
 | Kind | YAML | Yes | Optional | What sort of finding this is |
-| Applies to | YAML | Yes | No | Where the finding occurs |
+| Type | YAML | Yes | Optional | What went wrong, such as authorization or injection |
+| Targets | YAML | Yes | No | WASMS objects the finding can tag |
+| Protocols | YAML | No | No | WASMS protocols the finding is limited to |
 | Status, revision | YAML | Yes | No | Draft, published, or deprecated; whole-number revision |
-| Parent, related | YAML | No | No | At most one parent; any number of related findings |
+| Parent | YAML | No | No | At most one parent finding |
+| Related | YAML | No | No | Other findings worth checking together, each with a reason |
 | Concepts | YAML | No | Optional | Shared explanations to include |
 | Item types | YAML | Yes | Yes | Structures suited to this finding |
 | Baseline risk | YAML | Yes | No | Starting rating and its assumptions |
 | Modifiers | YAML | Yes | No | Conditions that change the rating |
+| Suggested by | YAML | No | No | Behaviors that make the finding a candidate or prompt a review |
 | Mappings | YAML | Yes | Optional | CRE, CWE, and others |
 | References | YAML | No | Yes | Further reading |
 | Learning | YAML | No | Optional | Permanent IDs of curriculum modules with examples and exercises |
@@ -68,7 +75,7 @@ Scope tells a tester whether they have the right finding. For SQL Injection:
 
 > **Includes:** untrusted input that changes the structure of a SQL query, including through an ORM or stored procedure.
 >
-> **Excludes:** NoSQL injection; database errors shown to users with no injection; excess database privileges (see Overprivileged Database Principal).
+> **Excludes:** NoSQL injection; database errors shown to users with no injection; excess database privileges (see Overprivileged Database Account).
 
 ### Kind
 
@@ -77,35 +84,54 @@ Use the first description that fits.
 | Kind | Meaning | Example |
 | --- | --- | --- |
 | Vulnerability | Can be exploited as it stands | SQL injection |
-| Weakness | A flaw that could become a vulnerability if conditions change | End-of-life component with no known exploitable issue |
+| Weakness | A flaw that could become a vulnerability if conditions change | CORS policy that trusts any subdomain |
 | Missing defense | No flaw, but an expected protective layer is absent | No CSP |
-| Exposure | Works as configured, but grants more access, data, or attack surface than needed | Overprivileged database principal |
-| Observation | Worth reporting, with little or no direct risk | Outdated security contact details |
+| Exposure | Works as configured, but grants more access, data, or attack surface than needed | Overprivileged database account |
+| Advisory | Worth reporting, with little or no direct risk | Outdated security contact details |
 
 Kind never sets the risk. An exposure can rate higher than a vulnerability.
 
-### Applies to
+### Type
 
-The value describes **the affected item, not the whole application**. One application often has several.
+Each finding has exactly one type, which says what went wrong:
 
-| Value | Test |
+`authorization`, `isolation`, `account-administration`, `authentication`, `security-tokens`, `session-management`, `injection`, `input-validation`, `cross-application-attack-protection`, `data-handling-and-exposure`, `cryptography`, `configuration`, `components`, `file-handling`, `resource-limits`, `business-logic`, `logging`
+
+OpenCRE cannot supply the type because it groups requirements by defense. SQL injection, cross-site scripting, request forgery, and debug mode all sit under "Input and output protection", and a finding with two CREs can fall under two branches.
+
+### Targets and protocols
+
+These fields use the vocabulary of WASMS (see [WASMS](#wasms)). They describe **the affected item, not the whole application**.
+
+- **Targets** are the WASMS objects that the finding can tag, such as `interaction`, `shape`, or `authScheme`.
+- **Protocols** limit the finding to `document`, `rest`, `graphql`, `soap`, or `websocket`. Leave them out when the finding does not depend on a protocol.
+
+These are the targets findings use most. The [WASMS documentation](https://github.com/ryarmst/Web-Application-Surface-Area-Specification/tree/main/docs) describes them all.
+
+| Target | Choose it when the finding is about |
 | --- | --- |
-| `web-page` | A browser is meant to render the response as a document |
-| `web-api` | A program is meant to consume the response as data |
-| `server` | The issue is in backend code, configuration, data stores, or components |
+| `application` | The application as a whole, or something with no closer match, such as a database account |
+| `targetScope` | A host or a group of URLs |
+| `interface` | A page or an API, including settings that apply to all of it |
+| `interaction` | One request or operation |
+| `observation` | One recorded request and response, when the result depends on who sent it |
+| `shape` | The properties of a request or response body |
+| `workflow` | Several steps in order |
+| `authScheme` | How users sign in or how sessions are carried |
+| `technology` | A product or component |
 
-Mobile, desktop, and other areas can be added later. A finding may list several values.
+The validator checks that every item type a finding allows has a matching target and protocol.
 
 When the fix changes with the context, write separate findings. CSP is the model case:
 
-| Finding | Applies to | Recommendation | ASVS 5.0 |
+| Finding | Protocols | Recommendation | ASVS 5.0 |
 | --- | --- | --- | --- |
-| Web Page Missing Content Security Policy | `web-page` | A policy that restricts scripts and other content | 3.4.3 |
-| API Response Missing Browser Rendering Protection | `web-api` | CSP `sandbox`, attachment disposition, or request context checks | 3.2.1 |
+| Web Page Missing Content Security Policy | `document` | A policy that restricts scripts and other content | 3.4.3 |
+| API Response Missing Browser Rendering Protection | `rest`, `graphql`, `soap` | CSP `sandbox`, attachment disposition, or request context checks | 3.2.1 |
 
 ## When to split a finding
 
-Split when at least two of these differ: **fix, test method, typical risk**.
+Each finding should have **one specific root cause**. If it is unclear whether two cases share one, split them when at least two of these differ: **fix, test method, typical risk**.
 
 | Case | Result |
 | --- | --- |
@@ -114,10 +140,57 @@ Split when at least two of these differ: **fix, test method, typical risk**.
 | Reading and modifying unauthorized object properties | Split; fix and test differ |
 | Reflected and stored XSS | Split; test and risk differ |
 | Missing CSP on a page and on an API | Split; fix and risk differ |
+| Missing HttpOnly and missing Secure on a session cookie | Split; each allows a different attack |
 
-A finding has at most one parent, which names the flaw. Delivery routes, themes, and consequences are related links. Stored XSS through an SVG upload has an XSS parent and a related link to file upload. Links are stored on one side only and the reverse links are generated.
+A finding has at most one parent, which names the flaw. Delivery routes, themes, and consequences are related links. Stored XSS through an SVG upload is a stored XSS finding with a related link to file upload.
 
-A tester reports either the parent or its children for the same evidence, never both.
+### Parents
+
+A parent is itself a finding, not a category. It exists for real cases that none of its children describe, and it names at least one. It is never a way to report several children together.
+
+| Proposed parent | Result |
+| --- | --- |
+| Improper Authorization | Keep. An access rule based on time or location fits no child. |
+| Broken Object Property Level Authorization | No parent. Reading and modifying cover every case. |
+| Session Cookie Missing Security Attributes | No parent. Every attribute is known and has its own finding. |
+| Missing Security Headers | No parent. It names where controls are set, and they serve unrelated purposes. |
+| Injection | No parent. It covers unrelated root causes, so it is a type. |
+
+For authorization:
+
+- Improper Authorization
+  - Broken Function Level Authorization
+  - Broken Object Level Authorization
+  - Improper Authorization to Read Object Properties
+  - Improper Authorization to Modify Object Properties
+
+CORS follows the same pattern. Each child has its own fix, its own test, and usually its own risk:
+
+- CORS Misconfiguration
+  - CORS Policy Reflects Any Origin
+  - CORS Policy Allows Wildcard Origin
+  - CORS Policy Trusts Any Subdomain
+  - CORS Policy Trusts Null Origin
+  - CORS Origin Allow-List Bypass
+  - CORS Policy Trusts Unencrypted Origins
+  - CORS Policy Allows Unnecessary Credentialed Access
+  - CORS Policy Allows Unnecessary Methods
+  - CORS Policy Allows Unnecessary Headers
+
+When several children apply, report each one. Use the parent only for a case that no child describes. A child has the same type as its parent. For the same evidence, a tester reports one finding from a hierarchy, never a finding and its parent together.
+
+### Relationships outside the hierarchy
+
+Findings with different parents can still belong together. CORS Response Missing Vary Header is a caching problem, but it matters only where a CORS policy depends on the origin. Two mechanisms cover this:
+
+| Mechanism | Question it answers | Used by |
+| --- | --- | --- |
+| Related link, with a reason | What else should a reader or tester look at? | People |
+| Shared behaviors in `suggested_by` | What should be checked next, given what is known? | Tools and people |
+
+If an application is known to use a CORS allow-list, and nobody has recorded how it uses `Vary`, the Vary finding is due to be checked. No separate trigger is needed. See [what to check next](behaviors.md#what-to-check-next).
+
+A related link is stored on one side only, and the reverse link is generated. Its reason must make sense from both sides. Findings that share a parent need no link.
 
 ## Concepts
 
@@ -129,7 +202,7 @@ Exports can place concept text before Background, link to it, or omit it.
 
 ### Baseline
 
-Each finding has one baseline rating (Critical, High, Medium, Low, or Informational) and the assumptions behind it. It is a starting point, not a verdict. Testers may use any risk methodology for the final rating.
+Each finding has one baseline rating (Critical, High, Medium, Low, or Info) and the assumptions behind it. It is a starting point, not a verdict. Testers may use any risk methodology for the final rating.
 
 ### Modifier library
 
@@ -137,7 +210,7 @@ A shared modifier records its condition, direction, what it affects (likelihood 
 
 | Modifier | Direction | Affects | Strength |
 | --- | --- | --- | --- |
-| `affects-admin-users` | Raises | Impact | Major |
+| `affects-admin-users` (administrators are more exposed to attack) | Raises | Impact | Major |
 | `requires-admin-privileges` | Lowers | Likelihood | Major |
 | `reachable-without-authentication` | Raises | Likelihood | Major |
 | `requires-user-interaction` | Lowers | Likelihood | Minor |
@@ -152,16 +225,18 @@ A shared modifier records its condition, direction, what it affects (likelihood 
 
 ### Item types
 
-| Type | Columns |
-| --- | --- |
-| HTTP endpoint | Method, path, parameter, role |
-| GraphQL operation | Operation, field, role |
-| UI function | Page, action, role |
-| Cookie or header | Name, where set, current value |
-| Component | Name, version, location |
-| Principal | Name, system, privileges held, privileges needed |
-| Host or service | Host, port, protocol |
-| Code location | Repository, file, line, commit |
+| Type | Columns | WASMS object |
+| --- | --- | --- |
+| HTTP endpoint | Method, path, parameter, role | Interaction |
+| GraphQL operation | Operation, field, role | Interaction |
+| SOAP operation | Path, operation, element, role | Interaction |
+| WebSocket message | Path, message, field, role | Interaction |
+| UI function | Page, action, role | Interface |
+| Cookie or header | Name, where set, current value | Interaction |
+| Component | Name, version, location | Technology |
+| System identity | Name, system, privileges held, privileges needed | None |
+| Host or service | Host, port, protocol | Target Scope |
+| Code location | Repository, file, line, commit | None |
 
 ### Arrangements
 
@@ -195,6 +270,7 @@ OpenCRE is the hub. A finding stores a small number of hand-chosen mappings, and
 | WSTG | Derived | How to test for it |
 | OWASP Top 10 2025, API Top 10 2023 | Direct until available in OpenCRE | Category |
 | Older editions and other standards | Derived | Shown for reference |
+| WASMS | Direct, optional | Matching WASMS finding code |
 
 Direct ASVS 5.0 mappings are temporary. When OpenCRE publishes its own, compare the two, resolve any differences, and remove the direct entries that are no longer needed.
 
@@ -209,6 +285,21 @@ OpenCRE links to CWE well enough to check a mapping but not to replace it. A che
 - Automatic links add noise. CRE `042-550` (mass assignment) links to CWE-915, but also to CWE-1321 (prototype pollution).
 
 One CWE per finding costs little and gives report readers and trackers an exact answer. The validator warns when a finding's CWE and CRE are not linked in OpenCRE. Each warning is either a mapping mistake or a gap to report to OpenCRE.
+
+## WASMS
+
+The [Web Application Surface Mapping Specification](https://github.com/ryarmst/Web-Application-Surface-Area-Specification) (WASMS) records what an application exposes and how it behaves. Its objects will be tagged with findings from this catalog, so the two share a vocabulary: protocols, object types, finding codes, and the lowest rating, `info`.
+
+- The validator checks these terms against a pinned copy in `data/wasms.json`.
+- "Principal" is reserved for its WASMS meaning, a test user. Accounts used by software are system identities.
+- A finding with nothing more specific to tag uses `application`.
+- A WASMS Finding holds one severity, so each risk group becomes its own WASMS Finding. All of them refer to the same OAFS ID and revision.
+
+WASMS cannot yet store an OAFS ID and revision. That change is tracked in [the-orchestrator#16](https://github.com/ryarmst/the-orchestrator/issues/16).
+
+## Behaviors
+
+A behavior records what an application does, whether or not that is a problem. A finding can list the behaviors that suggest it in the optional `suggested_by` field. A match only creates a candidate or, for normal settings, a review prompt. See the [behavior catalog](behaviors.md).
 
 ## Formatting
 
@@ -230,10 +321,13 @@ id: OAFS-0004
 title: SQL Injection
 aliases: [SQLi]
 kind: vulnerability
-applies_to: [web-page, web-api, server]
+type: injection
+targets: [interaction]
 status: draft
 revision: 1
-related: [OAFS-0005]
+related:
+  - id: OAFS-0005
+    reason: Database privileges decide how much harm injection can cause.
 item_types: [http-endpoint, code-location]
 baseline_risk:
   rating: high
@@ -279,8 +373,11 @@ Every pull request is checked for:
 
 - schema errors, missing headings, and disallowed formatting
 - duplicate IDs, titles, and aliases
-- links to findings, concepts, modifiers, or item types that do not exist
-- parent loops
+- links to findings, concepts, modifiers, item types, behaviors, or behavior values that do not exist
+- related links without a reason, or stored on both sides
+- parent loops, and children whose type differs from their parent's
+- unknown WASMS protocols, object types, and finding codes
+- item types that do not match the finding's targets or protocols
 - unknown CRE, CWE, and ASVS 5.0 identifiers, and CRE/CWE pairs that OpenCRE does not link (warning)
 - likely secrets
 - broken reference links (reported separately; does not block a merge)
@@ -301,23 +398,31 @@ A static GitHub Pages site will offer search, filters, and a page for each findi
 
 ## Pilot
 
-Eight draft findings, each with a fictional completed example:
+Twelve draft findings, each with a fictional completed example. Five were added so that the first planned scan checks have findings to refer to ([the-orchestrator#21](https://github.com/ryarmst/the-orchestrator/issues/21)).
 
 | Finding | What it tests |
 | --- | --- |
-| Broken Object Property Level Authorization (parent) | Hierarchy and risk groups |
+| Improper Authorization | Top-level parent |
+| Broken Function Level Authorization | Large differences in risk between items |
+| Broken Object Level Authorization | Comparison between two users |
 | Improper Authorization to Read Object Properties | Child finding |
 | Improper Authorization to Modify Object Properties | Child finding and workflow |
 | SQL Injection | Common vulnerability |
-| Overprivileged Database Principal | Exposure and principal item type |
+| Overprivileged Database Account | Exposure and system identity item type |
 | Session Cookie Missing HttpOnly Attribute | Cookie item type and shared concept |
 | Web Page Missing Content Security Policy | Missing defense and context split |
 | API Response Missing Browser Rendering Protection | Context split |
+| Workflow Step Order Not Enforced | Workflow arrangement |
+| Race Condition in Business Operation | Issue that depends on timing |
+
+Eleven CORS findings (OAFS-0014 to OAFS-0024) followed. They are the first group written together with the behaviors that suggest them.
+
+The first batch from the agreed findings list (OAFS-0025 to OAFS-0035) covers request forgery, redirects, XML parsing, account enumeration, sign-out, caching, error messages, and GraphQL introspection. Every behavior now has at least one finding that uses it.
 
 ## Sequence
 
 1. Write the schemas and validator.
 2. Write the pilot findings with the concepts and modifiers they need, then correct the schemas.
-3. Agree the list of the first 100 findings, then write them in batches.
+3. Agree the [findings list](findings-list.md) line by line in its pull request, then write the findings in batches.
 4. Build the exports and site.
 5. Review, publish, and tag the first release.

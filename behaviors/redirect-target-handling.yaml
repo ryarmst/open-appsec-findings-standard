@@ -1,0 +1,47 @@
+id: redirect-target-handling
+title: Redirect Target Handling
+question: Which destinations can a value in the request make the application redirect to?
+type: input-validation
+targets: [interaction]
+protocols: [document, rest]
+status: draft
+revision: 1
+values:
+  - id: fixed
+    meaning: The request cannot change the destination.
+    evidence: >-
+      Changing the value did not change the destination, or no value in the request
+      controls it.
+  - id: same-origin-only
+    meaning: Any location within the application is accepted.
+    evidence: >-
+      Another path was accepted. Unrelated hosts, and values written to look like a
+      local path, were not.
+  - id: allow-list
+    meaning: Only destinations on a list are accepted.
+    evidence: >-
+      A listed host was accepted. Unrelated hosts, and hosts made to pass a
+      partial check, were not.
+  - id: flawed-check
+    meaning: The destination is checked, but some untrusted destinations pass.
+    evidence: >-
+      A plain unrelated host was refused, but another way of writing an untrusted
+      destination was accepted.
+  - id: any-target
+    meaning: Any destination is accepted.
+    evidence: The application redirected to an unrelated host.
+details:
+  - key: parameter
+    label: Parameter
+    description: Request value that controls the destination
+  - key: destinations
+    label: Destinations
+    description: Destinations that were accepted
+    type: list
+mappings:
+  cre: ["232-217"]
+  asvs_5_0: ["3.7.2"]
+  wasms: open-redirect
+references:
+  - title: OWASP Unvalidated Redirects and Forwards Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html

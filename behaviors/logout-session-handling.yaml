@@ -1,0 +1,32 @@
+id: logout-session-handling
+title: Session Handling at Sign-Out
+question: What happens to the session when the user signs out?
+type: session-management
+targets: [authScheme, interaction]
+status: draft
+revision: 1
+values:
+  - id: ended-on-server
+    meaning: The server no longer accepts the session.
+    evidence: >-
+      The old session value was refused after sign-out. The same request had succeeded
+      before.
+  - id: cleared-in-browser-only
+    meaning: The browser forgets the session, but the server still accepts it.
+    evidence: >-
+      Sign-out removed the session value from the browser, and the old value still
+      worked.
+  - id: unchanged
+    meaning: Signing out does not end the session anywhere.
+    evidence: The browser kept the session value after sign-out, and it still worked.
+details:
+  - key: remaining_lifetime
+    label: Remaining Lifetime
+    description: How long the old session was still accepted, if known
+mappings:
+  cre: ["457-165"]
+  asvs_5_0: ["7.4.1"]
+  wasms: session-management
+references:
+  - title: OWASP Session Management Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html

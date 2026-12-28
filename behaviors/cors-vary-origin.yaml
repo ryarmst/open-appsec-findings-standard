@@ -1,0 +1,32 @@
+id: cors-vary-origin
+title: CORS Vary Header
+question: Do responses that depend on the origin tell caches so?
+type: configuration
+targets: [interface, interaction, observation]
+protocols: [document, rest, graphql, soap]
+status: draft
+revision: 1
+values:
+  - id: always
+    meaning: Caches keep a separate copy for each origin.
+    evidence: >-
+      Vary contained Origin or an asterisk for trusted origins, untrusted origins, and
+      requests without an Origin header.
+  - id: only-for-allowed-origins
+    meaning: >-
+      Caches are told only when the origin is trusted, so other responses can be reused
+      wrongly.
+    evidence: >-
+      Vary contained Origin for a trusted origin, but not for an untrusted origin or a
+      request without an Origin header.
+  - id: never
+    meaning: Caches are not told that the response depends on the origin.
+    evidence: >-
+      Vary did not contain Origin or an asterisk, although Access-Control-Allow-Origin
+      changed with the request.
+concepts: [cors]
+mappings:
+  wasms: cors
+references:
+  - title: Vary header (MDN)
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary

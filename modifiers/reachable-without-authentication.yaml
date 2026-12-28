@@ -1,0 +1,7 @@
+id: reachable-without-authentication
+title: Reachable Without Authentication
+condition: An attacker does not need an account.
+direction: raises
+affects: [likelihood]
+strength: major
+reason: Anyone who can reach the application can attempt the attack.

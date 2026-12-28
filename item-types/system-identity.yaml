@@ -1,6 +1,6 @@
-id: principal
-title: Principal
-description: An account, role, or service identity.
+id: system-identity
+title: System Identity
+description: An account, role, or service identity that software uses.
 columns:
   - key: name
     label: Name
@@ -12,7 +12,7 @@ columns:
     required: true
   - key: privileges_held
     label: Privileges Held
-    description: Privileges the principal has
+    description: Privileges the identity has
     required: true
   - key: privileges_needed
     label: Privileges Needed

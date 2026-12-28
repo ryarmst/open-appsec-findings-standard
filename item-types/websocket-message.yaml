@@ -1,0 +1,20 @@
+id: websocket-message
+title: WebSocket Message
+description: A message sent over a WebSocket connection.
+wasms_object: interaction
+protocols: [websocket]
+columns:
+  - key: path
+    label: Path
+    description: Path used to open the connection
+    required: true
+  - key: message
+    label: Message
+    description: Message name or type
+    required: true
+  - key: field
+    label: Field
+    description: Affected field
+  - key: role
+    label: Role
+    description: Role used to send the message

@@ -1,0 +1,26 @@
+id: login-failure-response
+title: Sign-In Failure Response
+question: Does a failed sign-in show whether the account exists?
+type: authentication
+targets: [interaction, observation]
+status: draft
+revision: 1
+values:
+  - id: same-for-all
+    meaning: Failures look the same for existing and unknown accounts.
+    evidence: >-
+      Message, status, and other visible content matched for both. Response times showed
+      no consistent difference over repeated attempts.
+  - id: reveals-valid-accounts
+    meaning: A failure shows whether the account exists.
+    evidence: A repeatable difference separated existing accounts from unknown ones.
+details:
+  - key: signal
+    label: Signal
+    description: What differed, such as the message, status, or response time
+mappings:
+  asvs_5_0: ["6.3.8"]
+  wasms: authentication
+references:
+  - title: OWASP Authentication Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html

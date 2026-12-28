@@ -16,6 +16,11 @@ CHILD = "findings/OAFS-0002-second-order-injection.md"
 CONCEPT = "concepts/sql.md"
 MODIFIER = "modifiers/affects-admin-users.yaml"
 EXAMPLE = "examples/OAFS-0001-sql-injection.md"
+BEHAVIOR = "behaviors/error-detail.yaml"
+
+LINK = "related: [{id: OAFS-%04d, reason: Text.}]"
+
+UNLESS = "    unless: {%s: [%s]}\n    confirm: The"
 
 FILES = {
     SQLI: """---
@@ -23,7 +28,9 @@ id: OAFS-0001
 title: SQL Injection
 aliases: [SQLi]
 kind: vulnerability
-applies_to: [web-page, server]
+type: injection
+protocols: [document, rest]
+targets: [interaction]
 status: draft
 revision: 1
 concepts: [sql]
@@ -39,11 +46,15 @@ modifiers:
     affects: [impact]
     strength: major
     reason: Injection can lead to control of the database host.
+suggested_by:
+  - all: {error-detail: [query, stack-trace]}
+    confirm: The input changed the query.
 mappings:
   cre: ["732-873"]
   cwe: {id: 89, fit: exact}
   asvs_5_0: ["1.2.4"]
   owasp_top10_2025: [A05]
+  wasms: injection
 references:
   - title: Query Parameterization Cheat Sheet
     url: https://cheatsheetseries.owasp.org/
@@ -83,7 +94,8 @@ db.execute("SELECT 1 WHERE id = ?", [value])
 id: OAFS-0002
 title: Second-Order Injection
 kind: vulnerability
-applies_to: [server]
+type: injection
+targets: [application]
 status: draft
 revision: 2
 parent: OAFS-0001
@@ -178,6 +190,24 @@ groups:
 
 The `q` parameter was not parameterized.
 """,
+    BEHAVIOR: """id: error-detail
+title: Error Detail
+question: What do errors reveal?
+type: data-handling-and-exposure
+protocols: [rest]
+targets: [interaction]
+status: draft
+revision: 1
+values:
+  - {id: generic, meaning: Nothing., evidence: No error had details.}
+  - {id: query, meaning: A query., evidence: An error had a query.}
+  - {id: stack-trace, meaning: A stack trace., evidence: An error had one.}
+details:
+  - {key: product, label: Product, description: Product named}
+  - {key: version, label: Version, description: Version named}
+concepts: [sql]
+mappings: {cre: ["513-183"], asvs_5_0: ["16.5.1"], wasms: xss}
+""",
 }
 
 
@@ -252,11 +282,16 @@ ERRORS = [
     (CHILD, "parent: OAFS-0001", "parent: OAFS-0009", "OAFS-0009 does not exist"),
     (CHILD, "parent: OAFS-0001", "parent: OAFS-0002", "links to itself"),
     (SQLI, "revision: 1", "revision: 1\nparent: OAFS-0002", "parent loop"),
-    (SQLI, "revision: 1", "revision: 1\nrelated: [OAFS-0002]", "is a child"),
+    (SQLI, "revision: 1", "revision: 1\n" + LINK % 2, "is a child"),
+    (SQLI, "revision: 1", "revision: 1\n" + LINK % 9, "OAFS-0009 does not exist"),
+    (SQLI, "revision: 1", "revision: 1\nrelated: [{id: OAFS-0002}]", "'reason' is a"),
     (SQLI, "concepts: [sql]", "concepts: [cors]", "cors does not exist"),
     (SQLI, "code-location]", "teapot]", "teapot does not exist"),
     (SQLI, "- id: affects-admin-users", "- id: missing", "missing does not exist"),
     (SQLI, "- id: database-runs-commands", "- id: affects-admin-users", "twice"),
+    (CHILD, "type: injection", "type: logging", "the parent's type"),
+    (SQLI, "targets: [interaction]", "targets: [shape]", "needs target interaction"),
+    (SQLI, "[http-endpoint, code", "[soap-operation, code", "none of the protocols"),
     (
         SQLI,
         "    url: https://cheatsheetseries.owasp.org/",
@@ -266,17 +301,50 @@ ERRORS = [
         "references: https://cheatsheetseries.owasp.org/ is listed twice",
     ),
     # Mappings
+    (SQLI, "type: injection", "type: sqli", "'sqli' is not one of"),
+    (SQLI, "[document, rest]", "[gopher]", "WASMS protocol: gopher does not"),
+    (SQLI, "[interaction]", "[database]", "WASMS object: database does not"),
+    (SQLI, "wasms: injection", "wasms: sqli", "WASMS code: sqli does not"),
     (SQLI, "732-873", "999-999", "CRE: 999-999 does not exist"),
     (SQLI, "id: 89", "id: 99999", "CWE: 99999 does not exist"),
     (SQLI, "1.2.4", "1.2.99", "ASVS 5.0: 1.2.99 does not exist"),
     (SQLI, "[A05]", "[A11]", "'A11' is not one of"),
     (SQLI, "fit: exact", "fit: broader", "'note' is a required property"),
+    # Behaviors
+    (SQLI, "{error-detail:", "{error-details:", "error-details does not exist"),
+    (SQLI, "[query, stack-trace]", "[sql]", "error-detail=sql does not exist"),
+    (SQLI, "    confirm: The input changed the query.\n", "", "'confirm' is a required"),
+    (SQLI, "{error-detail: [query, stack-trace]}", "{}", "non-empty"),
+    (SQLI, "    confirm: The", "    result: maybe\n    confirm: The", "'maybe' is not one"),
+    (SQLI, "    confirm: The", UNLESS % ("xss", "a"), "xss does not exist"),
+    (SQLI, "    confirm: The", UNLESS % ("error-detail", "a"), "error-detail=a does"),
+    (SQLI, "    confirm: The", UNLESS % ("error-detail", "generic"), "both all and unless"),
+    (BEHAVIOR, "key: product,", "key: product, type: map,", "'map' is not one of"),
+    (BEHAVIOR, "id: error-detail", "id: errors", "file name must match id"),
+    (BEHAVIOR, "id: generic", "id: undetermined", "should not be valid"),
+    (BEHAVIOR, "id: generic", "id: query", "values: query is listed twice"),
+    (BEHAVIOR, "key: version", "key: product", "details: product is listed twice"),
+    (BEHAVIOR, ", evidence: No error had details.", "", "'evidence' is a required"),
+    (BEHAVIOR, "revision: 1", "revision: 1\nrisk: low", "'risk' was unexpected"),
+    (BEHAVIOR, "[interaction]", "[database]", "WASMS object: database does not"),
+    (BEHAVIOR, "[rest]", "[gopher]", "WASMS protocol: gopher does not"),
+    (BEHAVIOR, "[sql]", "[cors]", "concepts: cors does not exist"),
+    (BEHAVIOR, "513-183", "999-999", "CRE: 999-999 does not exist"),
+    (BEHAVIOR, "16.5.1", "16.5.99", "ASVS 5.0: 16.5.99 does not exist"),
+    (BEHAVIOR, "wasms: xss", "wasms: errors", "WASMS code: errors does not"),
+    (BEHAVIOR, "status: draft", "status: draft\nreplaced_by: x", "'deprecated' was"),
+    (
+        BEHAVIOR,
+        "status: draft",
+        "status: deprecated\nreplaced_by: error-detail",
+        "replaced_by: error-detail does not exist",
+    ),
     # Examples
     (EXAMPLE, "fictional: true", "fictional: false", "True was expected"),
     (EXAMPLE, "finding_revision: 1", "finding_revision: 3", "must be 1"),
     (EXAMPLE, "arrangement: single", "arrangement: set", "too short"),
     (EXAMPLE, "        control_fails: true\n", "", "does not contain items"),
-    (EXAMPLE, "type: http-endpoint", "type: principal", "does not allow principal"),
+    (EXAMPLE, "type: http-endpoint", "type: component", "does not allow component"),
     (EXAMPLE, "method: GET, ", "", "needs 'method'"),
     (EXAMPLE, "method: GET, ", "method: GET, port: '1', ", "no column 'port'"),
     (EXAMPLE, "name: Export", "name: Account search", "groups: Account search is listed twice"),
@@ -297,9 +365,15 @@ def test_error(root, name, old, new, message):
 
 
 def test_related_link_stored_twice(root):
-    edit(root, CHILD, "parent: OAFS-0001", "related: [OAFS-0001]")
-    edit(root, SQLI, "revision: 1", "revision: 1\nrelated: [OAFS-0002]")
+    edit(root, CHILD, "parent: OAFS-0001", LINK % 1)
+    edit(root, SQLI, "revision: 1", "revision: 1\n" + LINK % 2)
     assert any("already lists" in e for e in run(root).errors)
+
+
+def test_related_link_listed_twice(root):
+    links = "related:\n  - {id: OAFS-0001, reason: A.}\n  - {id: OAFS-0001, reason: B.}"
+    edit(root, CHILD, "parent: OAFS-0001", links)
+    assert any("related: OAFS-0001 is listed twice" in e for e in run(root).errors)
 
 
 def test_related_link_to_grandparent(root):
@@ -308,7 +382,7 @@ def test_related_link_to_grandparent(root):
         .read_text()
         .replace("OAFS-0002", "OAFS-0003")
         .replace("Second-Order Injection", "Third-Order Injection")
-        .replace("parent: OAFS-0001", "parent: OAFS-0002\nrelated: [OAFS-0001]")
+        .replace("parent: OAFS-0001", "parent: OAFS-0002\n" + LINK % 1)
     )
     (root / "findings/OAFS-0003-third-order.md").write_text(grandchild)
     assert any("same hierarchy" in e for e in run(root).errors)
@@ -318,6 +392,18 @@ def test_replaced_by_loop(root):
     edit(root, SQLI, "status: draft", "status: deprecated\nreplaced_by: OAFS-0002")
     edit(root, CHILD, "status: draft", "status: deprecated\nreplaced_by: OAFS-0001")
     assert any("replaced_by loop" in e for e in run(root).errors)
+
+
+def test_behavior_replaced_by_loop(root):
+    edit(root, SQLI, "suggested_by:\n  - all: {error-detail: [query, stack-trace]}\n", "")
+    edit(root, SQLI, "    confirm: The input changed the query.\n", "")
+    text = (root / BEHAVIOR).read_text()
+    for name, other in (("error-detail", "error-info"), ("error-info", "error-detail")):
+        copy = text.replace("id: error-detail", f"id: {name}", 1)
+        copy = copy.replace("status: draft", f"status: deprecated\nreplaced_by: {other}")
+        (root / f"behaviors/{name}.yaml").write_text(copy)
+    errors = run(root).errors
+    assert any("replaced_by loop" in e for e in errors), errors
 
 
 def test_replaced_by_deprecated_warning(root):
@@ -351,9 +437,31 @@ def test_duplicate_id(root):
     assert any("OAFS-0001 is already used" in e for e in run(root).errors)
 
 
+def test_unmapped_behavior(root):
+    path = root / BEHAVIOR
+    path.write_text(path.read_text().rsplit("mappings:", 1)[0])
+    assert run(root).errors == []
+
+
+def test_unknown_wasms_object_in_item_type(root):
+    name = "item-types/component.yaml"
+    edit(root, name, "wasms_object: technology", "wasms_object: library")
+    assert any("library does not exist" in e for e in run(root).errors)
+
+
 def test_unexpected_file(root):
     (root / "findings/notes.txt").write_text("x")
     assert any("expected findings/<name>.md" in e for e in run(root).errors)
+
+
+def test_placeholder_related_twice(root):
+    link = "{id: OAFS-0001, reason: Text.}"
+    text = (root / CHILD).read_text().replace("OAFS-0002", "OAFS-XXXX")
+    text = text.replace("parent: OAFS-0001", f"related: [{link}, {link[:-2]} Two.}}]")
+    (root / CHILD).unlink()
+    (root / "findings/OAFS-XXXX-second-order-injection.md").write_text(text)
+    errors = run(root, allow_placeholder_ids=True).errors
+    assert any("related: OAFS-0001 is listed twice" in e for e in errors), errors
 
 
 def test_placeholder_ids(root):
@@ -383,6 +491,8 @@ WARNINGS = [
     (SQLI, "id: 89", "id: 564", "only automatically links CWE-564"),
     (CHILD, "`{{file}}`", "a file", "no placeholders"),
     (SQLI, "status: draft", "status: deprecated", "parent OAFS-0001 is deprecated"),
+    (BEHAVIOR, "status: draft", "status: deprecated", "error-detail=query is deprecated"),
+    (BEHAVIOR, "id: query,", "id: query, deprecated: true,", "=query is deprecated"),
 ]
 
 

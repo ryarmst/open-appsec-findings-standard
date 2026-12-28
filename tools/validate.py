@@ -36,6 +36,7 @@ KINDS = {
     "examples": ("example", ".md", ["Technical Details"], None),
     "modifiers": ("modifier", ".yaml", None, None),
     "item-types": ("item-type", ".yaml", None, None),
+    "behaviors": ("behavior", ".yaml", None, None),
 }
 
 ALLOWED_TOKENS = set(
@@ -102,6 +103,7 @@ class Catalog:
         self.placeholders = {}
         self.opencre = json.loads((ROOT / "data/opencre.json").read_text("utf-8"))
         self.asvs = json.loads((ROOT / "data/asvs-5.0.json").read_text("utf-8"))
+        self.wasms = json.loads((ROOT / "data/wasms.json").read_text("utf-8"))
 
     def error(self, path, message):
         self.errors.append(f"{path.relative_to(self.root)}: error: {message}")
@@ -253,19 +255,24 @@ class Catalog:
     def check(self):
         self.load()
         by_id = {}
-        for folder in ("findings", "concepts", "modifiers", "item-types"):
+        for folder in ("findings", "concepts", "modifiers", "item-types", "behaviors"):
             by_id[folder] = self.index(folder)
         self.check_titles()
         for path, item_type in self.entries["item-types"]:
+            objects = [item_type["wasms_object"]] if "wasms_object" in item_type else []
+            self.check_wasms(path, objects, item_type.get("protocols", []))
             self.check_unique(path, "columns", [c["key"] for c in item_type["columns"]])
         for path, concept in self.entries["concepts"]:
             self.check_unique(
                 path, "references", [r["url"] for r in concept.get("references", [])]
             )
+        for path, behavior in self.entries["behaviors"]:
+            self.check_behavior(path, behavior, by_id)
         for path, finding in self.entries["findings"]:
             self.check_finding(path, finding, by_id)
         self.check_loops(by_id["findings"], "parent")
         self.check_loops(by_id["findings"], "replaced_by")
+        self.check_loops(by_id["behaviors"], "replaced_by")
         self.check_related_pairs(by_id["findings"])
         placeholders = {
             path.stem: (path, data)
@@ -295,7 +302,7 @@ class Catalog:
         return found
 
     def check_titles(self):
-        for folder in ("findings", "concepts", "modifiers", "item-types"):
+        for folder in ("findings", "concepts", "modifiers", "item-types", "behaviors"):
             seen = {}
             for path, data in self.entries[folder]:
                 for name in [data["title"], *data.get("aliases", [])]:
@@ -309,24 +316,48 @@ class Catalog:
             if identifier not in known:
                 self.error(path, f"{field}: {identifier} does not exist")
 
+    def check_wasms(self, path, objects, protocols):
+        self.check_known(path, "WASMS object", objects, self.wasms["object_types"])
+        self.check_known(path, "WASMS protocol", protocols, self.wasms["protocols"])
+
+    def check_item_types(self, path, finding, item_types):
+        """Each item type must describe something the finding can tag."""
+        for identifier in finding["item_types"]:
+            if identifier not in item_types:
+                continue
+            item_type = item_types[identifier][1]
+            wasms_object = item_type.get("wasms_object")
+            if wasms_object and wasms_object not in finding["targets"]:
+                self.error(path, f"item type {identifier} needs target {wasms_object}")
+            allowed = set(finding.get("protocols", []))
+            used = set(item_type.get("protocols", []))
+            if allowed and used and not allowed & used:
+                self.error(path, f"item type {identifier} fits none of the protocols")
+
     def check_unique(self, path, field, values):
         for value, count in Counter(values).items():
             if count > 1:
                 self.error(path, f"{field}: {value} is listed twice")
 
     def check_finding(self, path, finding, by_id):
-        links = finding.get("related", []) + [
+        related = [link["id"] for link in finding.get("related", [])]
+        self.check_unique(path, "related", related)
+        links = related + [
             finding[key] for key in ("parent", "replaced_by") if key in finding
         ]
         self.check_known(path, "finding link", links, by_id["findings"])
         for identifier in links:
             if identifier == finding["id"]:
                 self.error(path, "finding links to itself")
-        if finding.get("parent") in finding.get("related", []):
+        if finding.get("parent") in related:
             self.error(path, "the parent must not also be listed as related")
         parent = by_id["findings"].get(finding.get("parent"))
         if parent and parent[1]["status"] == "deprecated" != finding["status"]:
             self.warn(path, f"parent {finding['parent']} is deprecated")
+        if parent and parent[1]["type"] != finding["type"]:
+            self.error(path, f"type must be {parent[1]['type']!r}, the parent's type")
+        self.check_wasms(path, finding["targets"], finding.get("protocols", []))
+        self.check_item_types(path, finding, by_id["item-types"])
         replacement = by_id["findings"].get(finding.get("replaced_by"))
         if replacement and replacement[1]["status"] == "deprecated":
             self.warn(path, f"replaced_by {finding['replaced_by']} is deprecated")
@@ -345,14 +376,51 @@ class Catalog:
                 )
             elif modifier["id"] in by_id["modifiers"]:
                 self.error(path, f"modifiers: {modifier['id']} is a shared modifier")
-        self.check_mappings(path, finding["mappings"])
+        for suggestion in finding.get("suggested_by", []):
+            for part in ("all", "unless"):
+                conditions = suggestion.get(part, {})
+                self.check_suggestion(path, conditions, by_id["behaviors"])
+            for identifier in suggestion["all"].keys() & suggestion.get("unless", {}):
+                self.error(path, f"suggested_by: {identifier} is in both all and unless")
+        self.check_requirements(path, finding["mappings"])
+        self.check_cwe(path, finding["mappings"])
 
-    def check_mappings(self, path, mappings):
+    def check_suggestion(self, path, conditions, behaviors):
+        self.check_known(path, "suggested_by", conditions, behaviors)
+        for identifier in conditions.keys() & behaviors.keys():
+            behavior = behaviors[identifier][1]
+            values = {v["id"]: v for v in behavior["values"]}
+            for value in conditions[identifier]:
+                name = f"{identifier}={value}"
+                if value not in values:
+                    self.error(path, f"suggested_by: {name} does not exist")
+                elif behavior["status"] == "deprecated" or values[value].get(
+                    "deprecated"
+                ):
+                    self.warn(path, f"suggested_by: {name} is deprecated")
+
+    def check_behavior(self, path, behavior, by_id):
+        self.check_wasms(path, behavior["targets"], behavior.get("protocols", []))
+        self.check_known(path, "concepts", behavior.get("concepts", []), by_id["concepts"])
+        if "replaced_by" in behavior:
+            others = by_id["behaviors"].keys() - {behavior["id"]}
+            self.check_known(path, "replaced_by", [behavior["replaced_by"]], others)
+        for field, key in (("values", "id"), ("details", "key")):
+            self.check_unique(path, field, [e[key] for e in behavior.get(field, [])])
+        self.check_requirements(path, behavior.get("mappings", {}))
+
+    def check_requirements(self, path, mappings):
+        cres = mappings.get("cre", [])
+        if isinstance(cres, list):
+            self.check_known(path, "CRE", cres, self.opencre["cres"])
+        self.check_known(path, "ASVS 5.0", mappings.get("asvs_5_0", []), self.asvs["ids"])
+        codes = [mappings["wasms"]] if "wasms" in mappings else []
+        self.check_known(path, "WASMS code", codes, self.wasms["finding_codes"])
+
+    def check_cwe(self, path, mappings):
         cres = mappings["cre"] if isinstance(mappings["cre"], list) else []
         cwe = mappings["cwe"].get("id")
         known = self.opencre["cres"]
-        self.check_known(path, "CRE", cres, known)
-        self.check_known(path, "ASVS 5.0", mappings.get("asvs_5_0", []), self.asvs["ids"])
         if cwe is None:
             return
         self.check_known(path, "CWE", [cwe], self.opencre["cwes"])
@@ -362,19 +430,19 @@ class Catalog:
             how = "only automatically links" if automatic else "does not link"
             self.warn(path, f"OpenCRE {how} CWE-{cwe} to CRE {', '.join(cres)}")
 
-    def check_loops(self, findings, field):
+    def check_loops(self, entries, field):
         reported = set()
-        for start in findings:
+        for start in entries:
             trail = []
             current = start
-            while current in findings and current not in trail:
+            while current in entries and current not in trail:
                 trail.append(current)
-                current = findings[current][1].get(field)
+                current = entries[current][1].get(field)
             if current in trail:
                 loop = trail[trail.index(current) :]
                 if len(loop) > 1 and not reported & set(loop):
                     reported |= set(loop)
-                    path = findings[min(loop)][0]
+                    path = entries[min(loop)][0]
                     self.error(path, f"{field} loop: {' > '.join([*loop, current])}")
 
     def ancestors(self, findings, identifier):
@@ -386,12 +454,16 @@ class Catalog:
         return seen
 
     def check_related_pairs(self, findings):
+        related = {
+            identifier: [link["id"] for link in finding.get("related", [])]
+            for identifier, (_, finding) in findings.items()
+        }
         ancestors = {i: self.ancestors(findings, i) for i in findings}
         for identifier, (path, finding) in findings.items():
-            for other in finding.get("related", []):
+            for other in dict.fromkeys(related[identifier]):
                 if other not in findings:
                     continue
-                if identifier < other and identifier in findings[other][1].get("related", []):
+                if identifier < other and identifier in related[other]:
                     self.error(path, f"{other} already lists this related link")
                 if findings[other][1].get("parent") == identifier:
                     self.error(path, f"{other} is a child, so do not list it as related")
