@@ -1,6 +1,6 @@
 # Open AppSec Findings Standard: design plan
 
-Status: **revision 6, with a guiding principle and rules for relationships**. The schemas and validator exist and the pilot findings are in draft. The site has not been built.
+Status: **revision 6, with rules for relationships**. The schemas and validator exist and the pilot findings are in draft. The site has not been built.
 
 ## Purpose
 
@@ -13,14 +13,7 @@ The first release covers web pages, web APIs, and the server-side components beh
 
 The project does not explain how to test (the OWASP WSTG does that), track remediation, or store engagement data. Every completed example is fictional.
 
-## Guiding principle
-
-**Testing never finds every flaw.** A defense that seems unnecessary today may be the only thing that limits a flaw nobody has found yet. Missing and overly broad defenses are therefore findings in their own right.
-
-- Report a weak defense even when no way to exploit it is known. Broad CORS methods are worth reporting while the origin check still holds.
-- Never treat the absence of a related finding as proof of safety. State it as an assumption in the baseline risk, and add a modifier for when the related flaw is confirmed.
-- Let current conditions lower the risk, not remove the finding. Data that is public today may be joined by sensitive data tomorrow.
-- Do not report a setting that is broad because its purpose requires it, such as a wildcard origin on public fonts.
+The [key principles](principles.md) behind these decisions are kept in one short document.
 
 ## Repository contents
 
