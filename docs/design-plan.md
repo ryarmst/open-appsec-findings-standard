@@ -242,6 +242,8 @@ The [Web Application Surface Mapping Specification](https://github.com/ryarmst/W
 
 WASMS cannot yet store an OAFS ID and revision. That change is tracked in [the-orchestrator#16](https://github.com/ryarmst/the-orchestrator/issues/16).
 
+A companion catalog of neutral behaviors is proposed in [behaviors.md](behaviors.md).
+
 ## Formatting
 
 Markdown is the source and HTML is the output.
