@@ -35,6 +35,6 @@ The origin `null` is a further risk. Browsers use it for sandboxed frames, which
 
 ## Security Implications
 
-If a server trusts the wrong origin and allows credentials, a malicious website may be able to read a visitor's data from the application. The browser must also send the visitor's session with the request, which cookie settings can prevent.
+If a server trusts the wrong origin and allows credentials, a malicious website may be able to read a visitor's data from the application. The browser must also send the visitor's session with the request. The `SameSite` cookie attribute can prevent this for unrelated websites, but not for other subdomains of the same site.
 
 CORS controls who can read responses in a browser. It does not replace authorization, and it does not affect requests sent by other software.

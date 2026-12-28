@@ -21,13 +21,18 @@ values:
   - id: allow-list
     meaning: Only origins on a list are allowed.
     evidence: >-
-      A listed origin was returned. Unrelated origins, and origins that resemble the
-      listed one, were not.
-  - id: flawed-allow-list
-    meaning: Untrusted origins are allowed if they resemble a trusted one.
+      A listed origin was returned. Unrelated origins, made-up subdomains, and origins
+      that resemble the listed one were not.
+  - id: any-subdomain
+    meaning: Every subdomain of a trusted domain is allowed.
     evidence: >-
-      An unrelated origin was refused, but an untrusted origin that resembles a trusted
-      one was returned.
+      A made-up subdomain of the trusted domain was returned. Origins outside that domain,
+      including ones that resemble it, were not.
+  - id: flawed-allow-list
+    meaning: Untrusted domains are allowed if they resemble a trusted one.
+    evidence: >-
+      An unrelated origin was refused, but one that resembles the trusted domain without
+      belonging to it was returned.
   - id: reflects-any-origin
     meaning: Whatever origin the request contains is allowed.
     evidence: An unrelated origin was returned.

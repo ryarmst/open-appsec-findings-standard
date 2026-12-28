@@ -1,6 +1,6 @@
 # Behavior catalog
 
-Status: **draft**. The schema, the validator checks, and 15 starter behaviors exist. Their text and mappings have not been reviewed.
+Status: **draft**. The schema, the validator checks, and 16 starter behaviors exist. Their text and mappings have not been reviewed.
 
 ## Purpose
 
@@ -18,7 +18,7 @@ WASMS can already store behaviors, but it records the result as free text. This 
 
 Each behavior is **one question with a fixed set of values**.
 
-- **One answer:** for one target, exactly one value applies. If two values can be true together, split the question. CORS therefore needs three behaviors.
+- **One answer:** for one target, exactly one value applies. If two values can be true together, split the question. CORS therefore needs four behaviors.
 - **Neutral:** a behavior never says whether a value is good or bad. That judgment belongs to findings.
 - **Details:** specifics, such as the allowed origins, go in separate fields so that the value stays comparable.
 - **Undetermined:** every behavior also accepts `undetermined`, for a check that ran without a clear result. If nothing was checked, record nothing.
@@ -93,13 +93,18 @@ values:
   - id: allow-list
     meaning: Only origins on a list are allowed.
     evidence: >-
-      A listed origin was returned. Unrelated origins, and origins that resemble the
-      listed one, were not.
-  - id: flawed-allow-list
-    meaning: Untrusted origins are allowed if they resemble a trusted one.
+      A listed origin was returned. Unrelated origins, made-up subdomains, and origins
+      that resemble the listed one were not.
+  - id: any-subdomain
+    meaning: Every subdomain of a trusted domain is allowed.
     evidence: >-
-      An unrelated origin was refused, but an untrusted origin that resembles a trusted
-      one was returned.
+      A made-up subdomain of the trusted domain was returned. Origins outside that domain,
+      including ones that resemble it, were not.
+  - id: flawed-allow-list
+    meaning: Untrusted domains are allowed if they resemble a trusted one.
+    evidence: >-
+      An unrelated origin was refused, but one that resembles the trusted domain without
+      belonging to it was returned.
   - id: reflects-any-origin
     meaning: Whatever origin the request contains is allowed.
     evidence: An unrelated origin was returned.
@@ -117,12 +122,13 @@ references:
     url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
 ```
 
-Two related questions are separate behaviors because their answers vary independently:
+Three related questions are separate behaviors because their answers vary independently:
 
 | Behavior | Question | Values |
 | --- | --- | --- |
 | `cors-credentials` | Does the response allow credentials? | `allowed`, `not-allowed` |
 | `cors-null-origin` | Is the origin `null` allowed? | `allowed`, `not-allowed` |
+| `cors-unencrypted-origin` | Is an origin that uses plain HTTP allowed? | `allowed`, `not-allowed` |
 
 The application in the first section would be recorded as:
 
@@ -131,25 +137,26 @@ The application in the first section would be recorded as:
 | `cors-origin-handling` | `allow-list` | `https://www.site.com` |
 | `cors-credentials` | `allowed` | |
 | `cors-null-origin` | `not-allowed` | |
+| `cors-unencrypted-origin` | `not-allowed` | |
 
 ## Links to findings
 
-A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. Three pilot findings use it so far.
+A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. So far, 10 findings use it.
 
-This is how a future CORS finding could use the optional `suggested_by` field:
+For example, CORS Policy Reflects Any Origin (OAFS-0015) has two entries:
 
 ```yaml
 suggested_by:
   - all:
-      cors-origin-handling: [flawed-allow-list, reflects-any-origin]
+      cors-origin-handling: [reflects-any-origin]
       cors-credentials: [allowed]
-      session-cookie-samesite: [none, absent]
     confirm: The response contains data that is specific to the signed-in user.
   - all:
-      cors-null-origin: [allowed]
-      cors-credentials: [allowed]
-      session-cookie-samesite: [none, absent]
-    confirm: The response contains data that is specific to the signed-in user.
+      cors-origin-handling: [reflects-any-origin]
+      cors-credentials: [not-allowed]
+    confirm: >-
+      The response contains data that is not public, although it can be requested
+      without signing in.
 ```
 
 - Every behavior under `all` must match. Any one entry in the list is enough.
@@ -157,9 +164,9 @@ suggested_by:
 - A match creates a **candidate**, never a reported finding.
 - If only some behaviors are known, the missing ones show what to check next.
 
-Reflecting any origin does not match on its own. A browser also has to send the session with the cross-site request, which is why the cookie's `SameSite` value is part of the condition. `absent` is included because browsers treat a missing attribute differently. An application that takes its session from an `Authorization` header set by its own script would not match either.
+Conditions decide only whether a finding is worth considering. Anything that changes how serious it is belongs in a modifier. The `SameSite` value of the session cookie is an example. It can stop an unrelated website from using a reflected origin, but not a subdomain of the same site, so it lowers the risk of OAFS-0015 and does not remove the finding.
 
-These conditions cover the common case, not every case. A tester can still report the finding when none of them match, such as when the attacker controls another subdomain of the same site.
+Conditions cover the common cases. A tester can still report a finding when none of them match.
 
 ## Recording behaviors in WASMS
 
@@ -209,11 +216,12 @@ A scan check names the behaviors it can determine and records a value for each. 
 
 | Behavior | Values | Finding it can suggest |
 | --- | --- | --- |
-| [`cors-origin-handling`](../behaviors/cors-origin-handling.yaml) | `no-cors-headers`, `wildcard`, `fixed-origin`, `allow-list`, `flawed-allow-list`, `reflects-any-origin` | None yet |
-| [`cors-credentials`](../behaviors/cors-credentials.yaml) | `allowed`, `not-allowed` | None yet |
-| [`cors-null-origin`](../behaviors/cors-null-origin.yaml) | `allowed`, `not-allowed` | None yet |
+| [`cors-origin-handling`](../behaviors/cors-origin-handling.yaml) | `no-cors-headers`, `wildcard`, `fixed-origin`, `allow-list`, `any-subdomain`, `flawed-allow-list`, `reflects-any-origin` | OAFS-0014 to OAFS-0020 |
+| [`cors-credentials`](../behaviors/cors-credentials.yaml) | `allowed`, `not-allowed` | OAFS-0014, OAFS-0015, OAFS-0017, OAFS-0018, OAFS-0019, OAFS-0020 |
+| [`cors-null-origin`](../behaviors/cors-null-origin.yaml) | `allowed`, `not-allowed` | OAFS-0018 |
+| [`cors-unencrypted-origin`](../behaviors/cors-unencrypted-origin.yaml) | `allowed`, `not-allowed` | OAFS-0020 |
 | [`csrf-token-check`](../behaviors/csrf-token-check.yaml) | `no-token`, `not-checked`, `checked-if-present`, `any-value-accepted`, `accepts-any-valid-token`, `bound-to-session` | None yet |
-| [`session-cookie-samesite`](../behaviors/session-cookie-samesite.yaml) | `absent`, `none`, `lax`, `strict` | None yet |
+| [`session-cookie-samesite`](../behaviors/session-cookie-samesite.yaml) | `absent`, `none`, `lax`, `strict` | Changes the risk of CORS findings |
 | [`session-cookie-httponly`](../behaviors/session-cookie-httponly.yaml) | `present`, `absent` | OAFS-0006 |
 | [`content-security-policy`](../behaviors/content-security-policy.yaml) | `absent`, `report-only`, `enforced` | OAFS-0007 |
 | [`sensitive-response-caching`](../behaviors/sensitive-response-caching.yaml) | `no-directive`, `shared-cache-allowed`, `browser-cache-allowed`, `not-stored` | None yet |

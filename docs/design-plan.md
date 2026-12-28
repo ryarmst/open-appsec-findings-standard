@@ -81,7 +81,7 @@ Use the first description that fits.
 | Kind | Meaning | Example |
 | --- | --- | --- |
 | Vulnerability | Can be exploited as it stands | SQL injection |
-| Weakness | A flaw that could become a vulnerability if conditions change | End-of-life component with no known exploitable issue |
+| Weakness | A flaw that could become a vulnerability if conditions change | CORS policy that trusts any subdomain |
 | Missing defense | No flaw, but an expected protective layer is absent | No CSP |
 | Exposure | Works as configured, but grants more access, data, or attack surface than needed | Overprivileged database principal |
 | Advisory | Worth reporting, with little or no direct risk | Outdated security contact details |
@@ -136,6 +136,16 @@ The top of a hierarchy is the broadest issue that is still reportable. For autho
   - Broken Object Property Level Authorization
     - Improper Authorization to Read Object Properties
     - Improper Authorization to Modify Object Properties
+
+CORS follows the same pattern. Each child has its own fix, its own test, and usually its own risk:
+
+- CORS Misconfiguration
+  - CORS Policy Reflects Any Origin
+  - CORS Policy Allows Wildcard Origin
+  - CORS Policy Trusts Any Subdomain
+  - CORS Policy Trusts Null Origin
+  - CORS Policy Trusts Lookalike Origins
+  - CORS Policy Trusts Unencrypted Origins
 
 Use a parent when the failure is systemic or spans several of its children. A child has the same type as its parent. For the same evidence, a tester reports one finding from a hierarchy, never a finding and its parent together.
 
@@ -358,6 +368,8 @@ Thirteen draft findings, each with a fictional completed example. Five were adde
 | API Response Missing Browser Rendering Protection | Context split |
 | Workflow Step Bypass | Workflow arrangement |
 | Race Condition in Business Operation | Issue that depends on timing |
+
+Seven CORS findings (OAFS-0014 to OAFS-0020) followed. They are the first group written together with the behaviors that suggest them.
 
 ## Sequence
 

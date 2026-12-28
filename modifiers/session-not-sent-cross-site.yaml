@@ -1,0 +1,11 @@
+id: session-not-sent-cross-site
+title: Session Not Sent Cross-Site
+condition: >-
+  Browsers do not send the user's session with requests from other sites, for example
+  because of the SameSite cookie attribute, or because the application's own script adds
+  the session to a header.
+direction: lowers
+affects: [likelihood]
+strength: major
+reason: >-
+  An attacker must first control a page on the same site, such as a subdomain.

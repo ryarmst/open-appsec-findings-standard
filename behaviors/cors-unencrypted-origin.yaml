@@ -1,0 +1,27 @@
+id: cors-unencrypted-origin
+title: CORS Unencrypted Origin
+question: Does an HTTPS response allow an origin that uses plain HTTP?
+type: browser-protections
+targets: [interface, interaction, observation]
+protocols: [document, rest, graphql, soap]
+status: draft
+revision: 1
+values:
+  - id: allowed
+    meaning: A page loaded without encryption can read the response.
+    evidence: >-
+      The response was served over HTTPS, and Access-Control-Allow-Origin named an origin
+      that starts with http:// and not https://.
+  - id: not-allowed
+    meaning: No unencrypted origin is specifically allowed.
+    evidence: >-
+      The plain HTTP version of each origin known to be trusted was refused, or no origin
+      is named.
+concepts: [cors]
+mappings:
+  cre: ["316-272"]
+  asvs_5_0: ["3.4.2"]
+  wasms: cors
+references:
+  - title: Cross-Origin Resource Sharing (MDN)
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
