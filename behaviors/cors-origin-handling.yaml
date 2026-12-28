@@ -1,0 +1,45 @@
+id: cors-origin-handling
+title: CORS Origin Handling
+question: Which origins does the response allow to read it?
+type: browser-protections
+targets: [interface, interaction, observation]
+protocols: [document, rest, graphql, soap]
+status: draft
+revision: 1
+values:
+  - id: no-cors-headers
+    meaning: No other origin is allowed.
+    evidence: >-
+      No tested origin received an Access-Control-Allow-Origin header. An allow-list
+      that contains only untested origins would look the same.
+  - id: wildcard
+    meaning: Every origin is allowed, but only for requests without credentials.
+    evidence: The Access-Control-Allow-Origin header was an asterisk.
+  - id: fixed-origin
+    meaning: One origin is always named, whatever the request contains.
+    evidence: Requests with different origins received the same named origin.
+  - id: allow-list
+    meaning: Only origins on a list are allowed.
+    evidence: >-
+      A listed origin was returned. Unrelated origins, and origins that resemble the
+      listed one, were not.
+  - id: flawed-allow-list
+    meaning: Untrusted origins are allowed if they resemble a trusted one.
+    evidence: >-
+      An unrelated origin was refused, but an untrusted origin that resembles a trusted
+      one was returned.
+  - id: reflects-any-origin
+    meaning: Whatever origin the request contains is allowed.
+    evidence: An unrelated origin was returned.
+details:
+  - key: origins
+    label: Origins
+    description: Origins that were allowed
+concepts: [cors]
+mappings:
+  cre: ["316-272"]
+  asvs_5_0: ["3.4.2"]
+  wasms: cors
+references:
+  - title: Cross-Origin Resource Sharing (MDN)
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS

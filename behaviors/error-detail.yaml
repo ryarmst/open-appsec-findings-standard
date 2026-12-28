@@ -1,0 +1,32 @@
+id: error-detail
+title: Error Detail
+question: How much do error responses reveal about the application?
+type: data-exposure
+targets: [interface, interaction, observation]
+status: draft
+revision: 1
+values:
+  - id: generic
+    meaning: Errors contain nothing about how the application is built.
+    evidence: No error seen named a product or contained internal details.
+  - id: names-technology
+    meaning: Errors identify a product or version, and nothing more.
+    evidence: >-
+      At least one error named a product, framework, or version, and none contained
+      internal details.
+  - id: internal-details
+    meaning: Errors contain internal details.
+    evidence: >-
+      At least one error contained a stack trace, query, file path, configuration value,
+      or similar detail.
+details:
+  - key: revealed
+    label: Revealed
+    description: What the errors showed
+mappings:
+  cre: ["513-183"]
+  asvs_5_0: ["16.5.1"]
+  wasms: information-disclosure
+references:
+  - title: OWASP Error Handling Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html

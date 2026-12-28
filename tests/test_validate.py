@@ -16,6 +16,7 @@ CHILD = "findings/OAFS-0002-second-order-injection.md"
 CONCEPT = "concepts/sql.md"
 MODIFIER = "modifiers/affects-admin-users.yaml"
 EXAMPLE = "examples/OAFS-0001-sql-injection.md"
+BEHAVIOR = "behaviors/error-detail.yaml"
 
 FILES = {
     SQLI: """---
@@ -41,6 +42,9 @@ modifiers:
     affects: [impact]
     strength: major
     reason: Injection can lead to control of the database host.
+suggested_by:
+  - all: {error-detail: [query, stack-trace]}
+    confirm: The input changed the query.
 mappings:
   cre: ["732-873"]
   cwe: {id: 89, fit: exact}
@@ -182,6 +186,24 @@ groups:
 
 The `q` parameter was not parameterized.
 """,
+    BEHAVIOR: """id: error-detail
+title: Error Detail
+question: What do errors reveal?
+type: data-exposure
+protocols: [rest]
+targets: [interaction]
+status: draft
+revision: 1
+values:
+  - {id: generic, meaning: Nothing., evidence: No error had details.}
+  - {id: query, meaning: A query., evidence: An error had a query.}
+  - {id: stack-trace, meaning: A stack trace., evidence: An error had one.}
+details:
+  - {key: product, label: Product, description: Product named}
+  - {key: version, label: Version, description: Version named}
+concepts: [sql]
+mappings: {cre: ["513-183"], asvs_5_0: ["16.5.1"], wasms: xss}
+""",
 }
 
 
@@ -265,6 +287,30 @@ ERRORS = [
     (SQLI, "1.2.4", "1.2.99", "ASVS 5.0: 1.2.99 does not exist"),
     (SQLI, "[A05]", "[A11]", "'A11' is not one of"),
     (SQLI, "fit: exact", "fit: broader", "'note' is a required property"),
+    # Behaviors
+    (SQLI, "{error-detail:", "{error-details:", "error-details does not exist"),
+    (SQLI, "[query, stack-trace]", "[sql]", "error-detail=sql does not exist"),
+    (SQLI, "    confirm: The input changed the query.\n", "", "'confirm' is a required"),
+    (SQLI, "{error-detail: [query, stack-trace]}", "{}", "non-empty"),
+    (BEHAVIOR, "id: error-detail", "id: errors", "file name must match id"),
+    (BEHAVIOR, "id: generic", "id: undetermined", "should not be valid"),
+    (BEHAVIOR, "id: generic", "id: query", "values: query is listed twice"),
+    (BEHAVIOR, "key: version", "key: product", "details: product is listed twice"),
+    (BEHAVIOR, ", evidence: No error had details.", "", "'evidence' is a required"),
+    (BEHAVIOR, "revision: 1", "revision: 1\nrisk: low", "'risk' was unexpected"),
+    (BEHAVIOR, "[interaction]", "[database]", "WASMS object: database does not"),
+    (BEHAVIOR, "[rest]", "[gopher]", "WASMS protocol: gopher does not"),
+    (BEHAVIOR, "[sql]", "[cors]", "concepts: cors does not exist"),
+    (BEHAVIOR, "513-183", "999-999", "CRE: 999-999 does not exist"),
+    (BEHAVIOR, "16.5.1", "16.5.99", "ASVS 5.0: 16.5.99 does not exist"),
+    (BEHAVIOR, "wasms: xss", "wasms: errors", "WASMS code: errors does not"),
+    (BEHAVIOR, "status: draft", "status: draft\nreplaced_by: x", "'deprecated' was"),
+    (
+        BEHAVIOR,
+        "status: draft",
+        "status: deprecated\nreplaced_by: error-detail",
+        "replaced_by: error-detail does not exist",
+    ),
     # Examples
     (EXAMPLE, "fictional: true", "fictional: false", "True was expected"),
     (EXAMPLE, "finding_revision: 1", "finding_revision: 3", "must be 1"),
@@ -295,6 +341,12 @@ def test_duplicate_id(root):
     assert any("OAFS-0001 is already used" in e for e in run(root).errors)
 
 
+def test_unmapped_behavior(root):
+    path = root / BEHAVIOR
+    path.write_text(path.read_text().rsplit("mappings:", 1)[0])
+    assert run(root).errors == []
+
+
 def test_unknown_wasms_object_in_item_type(root):
     name = "item-types/component.yaml"
     edit(root, name, "wasms_object: technology", "wasms_object: library")
@@ -320,6 +372,8 @@ WARNINGS = [
     (SQLI, "id: 89", "id: 564", "only automatically links CWE-564"),
     (CHILD, "`{{file}}`", "a file", "no placeholders"),
     (SQLI, "status: draft", "status: deprecated", "parent OAFS-0001 is deprecated"),
+    (BEHAVIOR, "status: draft", "status: deprecated", "error-detail=query is deprecated"),
+    (BEHAVIOR, "id: query,", "id: query, deprecated: true,", "=query is deprecated"),
 ]
 
 

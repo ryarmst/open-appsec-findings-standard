@@ -24,6 +24,9 @@ modifiers:
     affects: [likelihood, impact]
     strength: major
     reason: There is little opportunity for injection and little to gain from it.
+suggested_by:
+  - all: {content-security-policy: [absent, report-only]}
+    confirm: The response is meant to be displayed as a web page.
 mappings:
   cre: ["257-668"]
   cwe:

@@ -1,0 +1,35 @@
+id: xml-doctype-handling
+title: XML Document Type Handling
+question: How does the application handle a document type declaration in XML input?
+type: configuration
+targets: [interface, interaction]
+protocols: [soap, rest, document]
+status: draft
+revision: 1
+values:
+  - id: rejected
+    meaning: Input with a declaration is refused.
+    evidence: >-
+      Input with a harmless declaration failed, and the same input without it succeeded.
+  - id: ignored
+    meaning: The declaration is accepted, but its entities are not expanded.
+    evidence: >-
+      The input was accepted, and references to internal and external entities had no
+      visible effect.
+  - id: internal-entities-only
+    meaning: Entities defined in the input are expanded, but external ones are not.
+    evidence: >-
+      The value of an internal entity appeared in the result, and no external entity was
+      retrieved.
+  - id: external-entities-resolved
+    meaning: The parser retrieves external entities.
+    evidence: >-
+      The content of an external entity appeared in the result, or the parser contacted
+      a host named in the input.
+mappings:
+  cre: ["764-507"]
+  asvs_5_0: ["1.5.1"]
+  wasms: xxe
+references:
+  - title: OWASP XML External Entity Prevention Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html

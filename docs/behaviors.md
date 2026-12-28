@@ -1,6 +1,6 @@
-# Behavior catalog: design
+# Behavior catalog
 
-Status: **draft for review**. Nothing described here has been built.
+Status: **draft**. The schema, the validator checks, and 15 starter behaviors exist. Their text and mappings have not been reviewed.
 
 ## Purpose
 
@@ -56,13 +56,14 @@ Behaviors are short, so each is one YAML file in `behaviors/`.
 | `values` | Yes | Each has an `id`, a `meaning`, and the `evidence` needed to choose it |
 | `details` | No | Extra fields to record, defined like item type columns |
 | `concepts`, `references` | No | Shared background and links |
+| `replaced_by` | No | Behavior to use instead of a deprecated one |
 | `mappings` | No | WASMS code, plus the CRE and ASVS requirements that the answer helps to verify |
 
 Behaviors have no risk rating and no CWE, because they are not weaknesses.
 
 `evidence` states what must have been seen before a value can be claimed. It keeps values consistent between testers and tools. It is not a test procedure.
 
-IDs and value IDs are permanent and never change meaning. A value that proves too broad is deprecated and replaced by new ones.
+IDs and value IDs are permanent and never change meaning. A value that proves too broad is marked `deprecated: true` and replaced by new ones.
 
 ## Worked example: CORS
 
@@ -73,19 +74,19 @@ id: cors-origin-handling
 title: CORS Origin Handling
 question: Which origins does the response allow to read it?
 type: browser-protections
+targets: [interface, interaction, observation]
+protocols: [document, rest, graphql, soap]
 status: draft
 revision: 1
-targets: [interface, interaction, observation]
-protocols: [rest, graphql, soap, document]
 values:
   - id: no-cors-headers
-    meaning: No origin is allowed.
+    meaning: No other origin is allowed.
     evidence: >-
-      No tested origin received an Access-Control-Allow-Origin header. An allow-list that
-      contains only untested origins would look the same.
+      No tested origin received an Access-Control-Allow-Origin header. An allow-list
+      that contains only untested origins would look the same.
   - id: wildcard
-    meaning: Every origin is allowed, but only without credentials.
-    evidence: The header value is an asterisk.
+    meaning: Every origin is allowed, but only for requests without credentials.
+    evidence: The Access-Control-Allow-Origin header was an asterisk.
   - id: fixed-origin
     meaning: One origin is always named, whatever the request contains.
     evidence: Requests with different origins received the same named origin.
@@ -97,8 +98,8 @@ values:
   - id: flawed-allow-list
     meaning: Untrusted origins are allowed if they resemble a trusted one.
     evidence: >-
-      An unrelated origin was refused, but one that resembles a trusted origin was
-      returned.
+      An unrelated origin was refused, but an untrusted origin that resembles a trusted
+      one was returned.
   - id: reflects-any-origin
     meaning: Whatever origin the request contains is allowed.
     evidence: An unrelated origin was returned.
@@ -108,9 +109,12 @@ details:
     description: Origins that were allowed
 concepts: [cors]
 mappings:
-  wasms: cors
   cre: ["316-272"]
   asvs_5_0: ["3.4.2"]
+  wasms: cors
+references:
+  - title: Cross-Origin Resource Sharing (MDN)
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
 ```
 
 Two related questions are separate behaviors because their answers vary independently:
@@ -130,7 +134,7 @@ The application in the first section would be recorded as:
 
 ## Links to findings
 
-A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. Reverse links are generated.
+A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. Three pilot findings use it so far.
 
 This is how a future CORS finding could use the optional `suggested_by` field:
 
@@ -203,35 +207,30 @@ A scan check names the behaviors it can determine and records a value for each. 
 
 ## Starter list
 
-| Behavior | Values | Finding it could suggest |
+| Behavior | Values | Finding it can suggest |
 | --- | --- | --- |
-| `cors-origin-handling` | See above | Not written |
-| `cors-credentials` | See above | Not written |
-| `cors-null-origin` | See above | Not written |
-| `csrf-token-check` | `no-token`, `not-checked`, `checked-if-present`, `accepts-any-valid-token`, `bound-to-session` | Not written |
-| `session-cookie-samesite` | `absent`, `none`, `lax`, `strict` | Used with others |
-| `session-cookie-httponly` | `present`, `absent` | OAFS-0006 |
-| `content-security-policy` | `absent`, `report-only`, `enforced` | OAFS-0007 |
-| `sensitive-response-caching` | `no-directive`, `shared-cache-allowed`, `browser-cache-allowed`, `not-stored` | Not written |
-| `logout-session-handling` | `ended-on-server`, `cleared-in-browser-only` | Not written |
-| `login-failure-response` | `same-for-all`, `reveals-valid-accounts` | Not written |
-| `other-users-object-response` | `same-as-missing`, `refused-but-reveals-existence`, `record-returned` | OAFS-0011 |
-| `graphql-introspection` | `disabled`, `signed-in-only`, `public` | Not written |
-| `xml-doctype-handling` | `rejected`, `ignored`, `internal-entities-only`, `external-entities-resolved` | Not written |
-| `redirect-target-handling` | `fixed`, `allow-list`, `same-site-only`, `flawed-allow-list`, `any-target` | Not written |
-| `error-detail` | `generic`, `names-technology`, `internal-details` | Not written |
+| [`cors-origin-handling`](../behaviors/cors-origin-handling.yaml) | `no-cors-headers`, `wildcard`, `fixed-origin`, `allow-list`, `flawed-allow-list`, `reflects-any-origin` | None yet |
+| [`cors-credentials`](../behaviors/cors-credentials.yaml) | `allowed`, `not-allowed` | None yet |
+| [`cors-null-origin`](../behaviors/cors-null-origin.yaml) | `allowed`, `not-allowed` | None yet |
+| [`csrf-token-check`](../behaviors/csrf-token-check.yaml) | `no-token`, `not-checked`, `checked-if-present`, `any-value-accepted`, `accepts-any-valid-token`, `bound-to-session` | None yet |
+| [`session-cookie-samesite`](../behaviors/session-cookie-samesite.yaml) | `absent`, `none`, `lax`, `strict` | None yet |
+| [`session-cookie-httponly`](../behaviors/session-cookie-httponly.yaml) | `present`, `absent` | OAFS-0006 |
+| [`content-security-policy`](../behaviors/content-security-policy.yaml) | `absent`, `report-only`, `enforced` | OAFS-0007 |
+| [`sensitive-response-caching`](../behaviors/sensitive-response-caching.yaml) | `no-directive`, `shared-cache-allowed`, `browser-cache-allowed`, `not-stored` | None yet |
+| [`logout-session-handling`](../behaviors/logout-session-handling.yaml) | `ended-on-server`, `cleared-in-browser-only`, `unchanged` | None yet |
+| [`login-failure-response`](../behaviors/login-failure-response.yaml) | `same-for-all`, `reveals-valid-accounts` | None yet |
+| [`other-users-object-response`](../behaviors/other-users-object-response.yaml) | `same-as-missing`, `refused-but-reveals-existence`, `record-returned` | OAFS-0011 |
+| [`graphql-introspection`](../behaviors/graphql-introspection.yaml) | `disabled`, `signed-in-only`, `public` | None yet |
+| [`xml-doctype-handling`](../behaviors/xml-doctype-handling.yaml) | `rejected`, `ignored`, `internal-entities-only`, `external-entities-resolved` | None yet |
+| [`redirect-target-handling`](../behaviors/redirect-target-handling.yaml) | `fixed`, `same-origin-only`, `allow-list`, `flawed-check`, `any-target` | None yet |
+| [`error-detail`](../behaviors/error-detail.yaml) | `generic`, `names-technology`, `internal-details` | None yet |
 
 Together these cover 12 of the 20 WASMS finding codes. TLS needs several questions of its own and can follow later.
 
-## Changes to this repository
+OpenCRE has no entry for account enumeration or GraphQL introspection, so `login-failure-response` and `graphql-introspection` map only to ASVS.
 
-- `behaviors/` and its schema
-- an optional `suggested_by` field on findings
-- validator checks that behaviors, values, and detail fields exist, and that no value is listed twice
-- a `cors` concept
+## Decisions
 
-## Decisions needed
-
-1. **Location:** keep behaviors in this repository, so that the validator can check links to findings. *Recommended.*
-2. **Evidence line:** include what must be seen for each value. The project does not explain how to test, and this comes close to that line. *Recommended, because values would otherwise be used inconsistently.*
-3. **Name clash:** rename the finding kind `observation` to `advisory`. WASMS uses Observation for a recorded request and response, and this catalog covers the neutral facts that people might file under that kind. *Recommended.*
+- Behaviors live in this repository so that the validator can check their links to findings.
+- Each value states the evidence it needs. Without that, testers would use the same value to mean different things.
+- The finding kind `observation` is now `advisory`, because WASMS uses Observation for a recorded request and response.

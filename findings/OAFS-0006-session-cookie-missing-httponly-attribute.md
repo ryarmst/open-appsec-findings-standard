@@ -23,6 +23,9 @@ modifiers:
     affects: [impact]
     strength: major
     reason: A stolen cookie value has little use.
+suggested_by:
+  - all: {session-cookie-httponly: [absent]}
+    confirm: Scripts have no need to read the cookie.
 mappings:
   cre: ["804-220"]
   cwe: {id: 1004, fit: exact}

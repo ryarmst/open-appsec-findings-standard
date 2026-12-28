@@ -38,7 +38,7 @@
         "weakness",
         "missing-defense",
         "exposure",
-        "observation"
+        "advisory"
       ]
     },
     "type": {
@@ -49,13 +49,7 @@
       "$ref": "common.schema.json#/$defs/protocols"
     },
     "targets": {
-      "description": "WASMS object types that the finding can tag, from data/wasms.json.",
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "minItems": 1,
-      "uniqueItems": true
+      "$ref": "common.schema.json#/$defs/targets"
     },
     "status": {
       "$ref": "common.schema.json#/$defs/status"
@@ -188,6 +182,42 @@
       "minItems": 1,
       "uniqueItems": true
     },
+    "suggested_by": {
+      "description": "Combinations of behaviors that make this finding a candidate. Any one is enough.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "all",
+          "confirm"
+        ],
+        "properties": {
+          "all": {
+            "description": "Every behavior must have one of its listed values.",
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {
+              "$ref": "common.schema.json#/$defs/slug"
+            },
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/slug"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "confirm": {
+            "description": "What must still be established before reporting.",
+            "$ref": "common.schema.json#/$defs/text"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
     "mappings": {
       "description": "Hand-chosen mappings. The rest are derived from OpenCRE.",
       "type": "object",
@@ -201,13 +231,7 @@
             "type": "array"
           },
           "then": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^[0-9]{3}-[0-9]{3}$"
-            },
-            "minItems": 1,
-            "uniqueItems": true
+            "$ref": "common.schema.json#/$defs/cre_ids"
           },
           "else": {
             "$ref": "common.schema.json#/$defs/no_mapping"
@@ -268,14 +292,7 @@
           }
         },
         "asvs_5_0": {
-          "description": "Temporary, until OpenCRE links ASVS 5.0.",
-          "type": "array",
-          "items": {
-            "type": "string",
-            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
-          },
-          "minItems": 1,
-          "uniqueItems": true
+          "$ref": "common.schema.json#/$defs/asvs_5_0"
         },
         "wstg": {
           "description": "Only to pin an exact test when the derived set is too broad.",
@@ -326,8 +343,7 @@
           "uniqueItems": true
         },
         "wasms": {
-          "description": "WASMS finding code, from data/wasms.json.",
-          "type": "string"
+          "$ref": "common.schema.json#/$defs/wasms_code"
         }
       },
       "additionalProperties": false

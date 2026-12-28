@@ -26,6 +26,9 @@ modifiers:
     affects: [likelihood]
     strength: major
     reason: An attacker must first obtain an identifier from another source.
+suggested_by:
+  - all: {other-users-object-response: [record-returned]}
+    confirm: The record is not meant to be public or shared with the user who requested it.
 mappings:
   cre: ["304-667"]
   cwe: {id: 639, fit: exact}

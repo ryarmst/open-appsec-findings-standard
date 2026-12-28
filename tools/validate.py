@@ -36,6 +36,7 @@ KINDS = {
     "examples": ("example", ".md", ["Technical Details"], None),
     "modifiers": ("modifier", ".yaml", None, None),
     "item-types": ("item-type", ".yaml", None, None),
+    "behaviors": ("behavior", ".yaml", None, None),
 }
 
 ALLOWED_TOKENS = set(
@@ -250,12 +251,14 @@ class Catalog:
     def check(self):
         self.load()
         by_id = {}
-        for folder in ("findings", "concepts", "modifiers", "item-types"):
+        for folder in ("findings", "concepts", "modifiers", "item-types", "behaviors"):
             by_id[folder] = self.index(folder)
         self.check_titles()
         for path, item_type in self.entries["item-types"]:
             objects = [item_type["wasms_object"]] if "wasms_object" in item_type else []
             self.check_wasms(path, objects, item_type.get("protocols", []))
+        for path, behavior in self.entries["behaviors"]:
+            self.check_behavior(path, behavior, by_id)
         for path, finding in self.entries["findings"]:
             self.check_finding(path, finding, by_id)
         self.check_parent_loops(by_id["findings"])
@@ -283,7 +286,7 @@ class Catalog:
         return found
 
     def check_titles(self):
-        for folder in ("findings", "concepts", "modifiers", "item-types"):
+        for folder in ("findings", "concepts", "modifiers", "item-types", "behaviors"):
             seen = {}
             for path, data in self.entries[folder]:
                 for name in [data["title"], *data.get("aliases", [])]:
@@ -331,16 +334,48 @@ class Catalog:
                 )
             elif modifier["id"] in by_id["modifiers"]:
                 self.error(path, f"modifiers: {modifier['id']} is a shared modifier")
-        self.check_mappings(path, finding["mappings"])
+        for suggestion in finding.get("suggested_by", []):
+            self.check_suggestion(path, suggestion["all"], by_id["behaviors"])
+        self.check_requirements(path, finding["mappings"])
+        self.check_cwe(path, finding["mappings"])
 
-    def check_mappings(self, path, mappings):
-        cres = mappings["cre"] if isinstance(mappings["cre"], list) else []
-        cwe = mappings["cwe"].get("id")
-        known = self.opencre["cres"]
-        self.check_known(path, "CRE", cres, known)
+    def check_suggestion(self, path, conditions, behaviors):
+        self.check_known(path, "suggested_by", conditions, behaviors)
+        for identifier in conditions.keys() & behaviors.keys():
+            behavior = behaviors[identifier][1]
+            values = {v["id"]: v for v in behavior["values"]}
+            for value in conditions[identifier]:
+                name = f"{identifier}={value}"
+                if value not in values:
+                    self.error(path, f"suggested_by: {name} does not exist")
+                elif "deprecated" in (behavior["status"], *values[value]):
+                    self.warn(path, f"suggested_by: {name} is deprecated")
+
+    def check_behavior(self, path, behavior, by_id):
+        self.check_wasms(path, behavior["targets"], behavior.get("protocols", []))
+        self.check_known(path, "concepts", behavior.get("concepts", []), by_id["concepts"])
+        if "replaced_by" in behavior:
+            others = by_id["behaviors"].keys() - {behavior["id"]}
+            self.check_known(path, "replaced_by", [behavior["replaced_by"]], others)
+        for field, key in (("values", "id"), ("details", "key")):
+            names = Counter(entry[key] for entry in behavior.get(field, []))
+            for name, count in names.items():
+                if count > 1:
+                    self.error(path, f"{field}: {name} is listed twice")
+        self.check_requirements(path, behavior.get("mappings", {}))
+
+    def check_requirements(self, path, mappings):
+        cres = mappings.get("cre", [])
+        if isinstance(cres, list):
+            self.check_known(path, "CRE", cres, self.opencre["cres"])
         self.check_known(path, "ASVS 5.0", mappings.get("asvs_5_0", []), self.asvs["ids"])
         codes = [mappings["wasms"]] if "wasms" in mappings else []
         self.check_known(path, "WASMS code", codes, self.wasms["finding_codes"])
+
+    def check_cwe(self, path, mappings):
+        cres = mappings["cre"] if isinstance(mappings["cre"], list) else []
+        cwe = mappings["cwe"].get("id")
+        known = self.opencre["cres"]
         if cwe is None:
             return
         self.check_known(path, "CWE", [cwe], self.opencre["cwes"])

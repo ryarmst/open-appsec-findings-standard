@@ -1,0 +1,31 @@
+id: content-security-policy
+title: Content Security Policy
+question: Does the page have a Content Security Policy (CSP)?
+type: browser-protections
+targets: [interface, interaction, observation]
+protocols: [document]
+status: draft
+revision: 1
+values:
+  - id: absent
+    meaning: No policy applies.
+    evidence: The response had no CSP header and no equivalent meta element.
+  - id: report-only
+    meaning: Violations are reported but not blocked.
+    evidence: The response had only a Content-Security-Policy-Report-Only header.
+  - id: enforced
+    meaning: A policy is enforced. This value says nothing about how strict it is.
+    evidence: >-
+      The response had a Content-Security-Policy header or an equivalent meta element.
+details:
+  - key: policy
+    label: Policy
+    description: The policy as received
+concepts: [content-security-policy]
+mappings:
+  cre: ["257-668"]
+  asvs_5_0: ["3.4.3"]
+  wasms: security-headers
+references:
+  - title: Content Security Policy (MDN)
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP

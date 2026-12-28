@@ -4,8 +4,9 @@ A shared, open set of application security findings for consultants and internal
 
 - **A standard:** unique finding names, descriptions, and mappings.
 - **Templates:** report-ready text and structures to complete for each engagement.
+- **Behaviors:** fixed terms for recording how an application behaves, including behavior that is not a problem. See the [behavior catalog](docs/behaviors.md).
 
-The project is at an **early stage**: thirteen pilot findings are in draft, and their text and mappings have not been reviewed. The [design plan](docs/design-plan.md) explains how it fits together.
+The project is at an **early stage**: thirteen pilot findings and 15 behaviors are in draft, and their text and mappings have not been reviewed. The [design plan](docs/design-plan.md) explains how it fits together.
 
 Content must stay generic. Never submit client data, engagement evidence, or text that belongs to an employer or client.
 

@@ -1,0 +1,40 @@
+---
+id: cors
+title: Cross-Origin Resource Sharing
+status: draft
+revision: 1
+references:
+  - title: Cross-Origin Resource Sharing (MDN)
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
+  - title: Access-Control-Allow-Origin header (MDN)
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Allow-Origin
+---
+
+## What It Is
+
+Browsers normally prevent a script on one website from reading responses from another. This rule is the same-origin policy. An origin is the combination of scheme, host, and port, such as `https://www.example.com`. Cross-Origin Resource Sharing (CORS) lets a server relax the rule for origins it chooses.
+
+## How It Works
+
+The browser adds an `Origin` header that names the website making the request. The server answers with headers that state what is allowed:
+
+| Header | Purpose |
+| --- | --- |
+| `Access-Control-Allow-Origin` | Names the origin that may read the response, or `*` for any origin |
+| `Access-Control-Allow-Credentials` | Allows the response to be read when the request carried cookies or other credentials |
+
+The browser enforces the answer. It does not accept `*` for requests that carry credentials, so a server that supports several trusted origins has to compare the `Origin` header with a list and return the one that matches.
+
+For some requests, such as those that use `PUT` or send JSON, the browser first sends a separate preflight request to ask for permission.
+
+## What Can Go Wrong
+
+Returning whatever origin the request contains is an easy way to make CORS work for every client, and it trusts every website. Lists can also be checked loosely. A rule that accepts any origin ending in `example.com` also accepts `https://notexample.com`.
+
+The origin `null` is a further risk. Browsers use it for sandboxed frames, which any website can create.
+
+## Security Implications
+
+If a server trusts the wrong origin and allows credentials, a malicious website may be able to read a visitor's data from the application. The browser must also send the visitor's session with the request, which cookie settings can prevent.
+
+CORS controls who can read responses in a browser. It does not replace authorization, and it does not affect requests sent by other software.

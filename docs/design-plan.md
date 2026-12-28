@@ -1,6 +1,6 @@
 # Open AppSec Findings Standard: design plan
 
-Status: **revision 4, with types and WASMS alignment**. The schemas and validator exist and the pilot findings are in draft. The site has not been built.
+Status: **revision 5, with types, WASMS alignment, and behaviors**. The schemas and validator exist and the pilot findings are in draft. The site has not been built.
 
 ## Purpose
 
@@ -22,6 +22,7 @@ The project does not explain how to test (the OWASP WSTG does that), track remed
 | `modifiers/` | Reusable conditions that raise or lower risk |
 | `item-types/` | Structures for describing affected functionality |
 | `examples/` | Fictional completed findings |
+| `behaviors/` | Neutral questions about how an application behaves, with fixed answers |
 | `schema/` | JSON Schemas for all of the above |
 | `data/` | Pinned CRE, CWE, ASVS, and WASMS terms |
 | `tools/` | The validator and the script that refreshes the pinned data |
@@ -52,6 +53,7 @@ Structured fields are YAML at the top of the file. Prose fields are Markdown sec
 | Item types | YAML | Yes | Yes | Structures suited to this finding |
 | Baseline risk | YAML | Yes | No | Starting rating and its assumptions |
 | Modifiers | YAML | Yes | No | Conditions that change the rating |
+| Suggested by | YAML | No | No | Behaviors that make the finding a candidate |
 | Mappings | YAML | Yes | Optional | CRE, CWE, and others |
 | References | YAML | No | Yes | Further reading |
 | Learning | YAML | No | Optional | Permanent IDs of curriculum modules with examples and exercises |
@@ -82,7 +84,7 @@ Use the first description that fits.
 | Weakness | A flaw that could become a vulnerability if conditions change | End-of-life component with no known exploitable issue |
 | Missing defense | No flaw, but an expected protective layer is absent | No CSP |
 | Exposure | Works as configured, but grants more access, data, or attack surface than needed | Overprivileged database principal |
-| Observation | Worth reporting, with little or no direct risk | Outdated security contact details |
+| Advisory | Worth reporting, with little or no direct risk | Outdated security contact details |
 
 Kind never sets the risk. An exposure can rate higher than a vulnerability.
 
@@ -242,7 +244,9 @@ The [Web Application Surface Mapping Specification](https://github.com/ryarmst/W
 
 WASMS cannot yet store an OAFS ID and revision. That change is tracked in [the-orchestrator#16](https://github.com/ryarmst/the-orchestrator/issues/16).
 
-A companion catalog of neutral behaviors is proposed in [behaviors.md](behaviors.md).
+## Behaviors
+
+A behavior records what an application does, whether or not that is a problem. A finding can list the behaviors that suggest it in the optional `suggested_by` field. A match only creates a candidate. See the [behavior catalog](behaviors.md).
 
 ## Formatting
 
@@ -314,7 +318,7 @@ Every pull request is checked for:
 
 - schema errors, missing headings, and disallowed formatting
 - duplicate IDs, titles, and aliases
-- links to findings, concepts, modifiers, or item types that do not exist
+- links to findings, concepts, modifiers, item types, behaviors, or behavior values that do not exist
 - parent loops, and children whose type differs from their parent's
 - unknown WASMS protocols, object types, and finding codes
 - unknown CRE, CWE, and ASVS 5.0 identifiers, and CRE/CWE pairs that OpenCRE does not link (warning)
