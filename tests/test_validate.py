@@ -376,6 +376,16 @@ def test_unexpected_file(root):
     assert any("expected findings/<name>.md" in e for e in run(root).errors)
 
 
+def test_placeholder_related_twice(root):
+    link = "{id: OAFS-0001, reason: Text.}"
+    text = (root / CHILD).read_text().replace("OAFS-0002", "OAFS-XXXX")
+    text = text.replace("parent: OAFS-0001", f"related: [{link}, {link[:-2]} Two.}}]")
+    (root / CHILD).unlink()
+    (root / "findings/OAFS-XXXX-second-order-injection.md").write_text(text)
+    errors = run(root, allow_placeholder_ids=True).errors
+    assert any("related: OAFS-0001 is listed twice" in e for e in errors), errors
+
+
 def test_placeholder_ids(root):
     (root / EXAMPLE).unlink()
     (root / SQLI).rename(root / "findings/OAFS-XXXX-sql-injection.md")

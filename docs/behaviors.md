@@ -183,8 +183,8 @@ The same conditions show what is still to be checked. Compare each entry with th
 | Recorded behaviors | Result |
 | --- | --- |
 | All of them match | Candidate finding |
-| Some match and the rest are unknown | Check the unknown behaviors next |
-| Any of them is known not to match | Not suggested by this entry |
+| Some match, or a behavior under `unless` is recorded without an excluded value, and the rest are unknown | Check the unknown behaviors next |
+| Any of them is known not to match, or an excluded value is recorded | Not suggested by this entry |
 | None are recorded | Not checked yet |
 
 Suppose an application is recorded with `cors-origin-handling: allow-list` and nothing else. OAFS-0025 then calls for `cors-vary-origin`, and OAFS-0018 calls for `cors-null-origin`.
@@ -237,7 +237,7 @@ A scan check names the behaviors it can determine and records a value for each. 
 
 | Behavior | Values | Finding it can suggest |
 | --- | --- | --- |
-| [`cors-origin-handling`](../behaviors/cors-origin-handling.yaml) | `no-cors-headers`, `wildcard`, `fixed-origin`, `allow-list`, `any-subdomain`, `bypassable-allow-list`, `reflects-any-origin` | OAFS-0014, OAFS-0015, OAFS-0016, OAFS-0017, OAFS-0018, OAFS-0019, OAFS-0020, OAFS-0025 |
+| [`cors-origin-handling`](../behaviors/cors-origin-handling.yaml) | `no-cors-headers`, `wildcard`, `fixed-origin`, `allow-list`, `any-subdomain`, `bypassable-allow-list`, `reflects-any-origin` | OAFS-0014, OAFS-0015, OAFS-0016, OAFS-0017, OAFS-0019, OAFS-0025 |
 | [`cors-credentials`](../behaviors/cors-credentials.yaml) | `allowed`, `sent-without-effect`, `not-allowed` | OAFS-0021 |
 | [`cors-null-origin`](../behaviors/cors-null-origin.yaml) | `allowed`, `not-allowed` | OAFS-0018 |
 | [`cors-unencrypted-origin`](../behaviors/cors-unencrypted-origin.yaml) | `allowed`, `not-allowed` | OAFS-0020 |

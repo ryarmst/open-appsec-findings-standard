@@ -320,6 +320,9 @@ class Catalog:
 
     def check_finding(self, path, finding, by_id):
         related = [link["id"] for link in finding.get("related", [])]
+        for identifier, count in Counter(related).items():
+            if count > 1:
+                self.error(path, f"related: {identifier} is listed twice")
         links = related + [
             finding[key] for key in ("parent", "replaced_by") if key in finding
         ]
@@ -428,9 +431,7 @@ class Catalog:
             for identifier, (_, finding) in findings.items()
         }
         for identifier, (path, _) in findings.items():
-            for other, count in Counter(related[identifier]).items():
-                if count > 1:
-                    self.error(path, f"related: {other} is listed twice")
+            for other in dict.fromkeys(related[identifier]):
                 if other in findings and identifier < other:
                     if identifier in related[other]:
                         self.error(path, f"{other} already lists this related link")

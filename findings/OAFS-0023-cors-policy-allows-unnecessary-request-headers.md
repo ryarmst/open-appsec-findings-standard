@@ -87,6 +87,6 @@ Do not treat the presence of a custom header as the only defense against forged 
 
 ## Reporting Guidance
 
-Browsers treat a wildcard as a literal name when a request carries credentials. They differ in how a wildcard applies to the `Authorization` header, so do not rely on it being refused.
+Browsers treat a wildcard as a literal name when a request carries credentials. The Fetch standard also says that a wildcard does not cover the `Authorization` header, which must be listed by name. Not every browser enforces this, so do not rely on it.
 
 Look for headers that change how the application works, such as `X-HTTP-Method-Override`. They matter more than a long list of ordinary ones.

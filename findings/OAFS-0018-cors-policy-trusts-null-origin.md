@@ -25,7 +25,8 @@ modifiers:
 suggested_by:
   - all:
       cors-null-origin: [allowed]
-      cors-origin-handling: [no-cors-headers, fixed-origin, allow-list, any-subdomain, bypassable-allow-list]
+    unless:
+      cors-origin-handling: [reflects-any-origin]
     confirm: >-
       What an untrusted origin could read from the response, which decides the risk.
 mappings:

@@ -31,7 +31,7 @@ These are the rules behind the project's decisions. When a new case is unclear, 
 ## Writing and sources
 
 15. **Name the real mechanism.** Describe how a flaw works in practice, such as a check that only looks at the end of a domain, and not how it looks.
-16. **Do not teach testing.** The OWASP WSTG does that. State what must be seen, not how to look for it.
+16. **Do not teach testing.** The OWASP WSTG does that. State what must be seen, not how to look for it. The evidence lines in behaviors do this.
 17. **Everything is new and generic.** Never include client data, or text from an employer, client, or share-alike source.
 18. **OpenCRE is the hub for mappings.** Map directly only where it has gaps, state why when nothing fits, and report the gaps.
 19. **Drafts need a person.** Text written with a language model stays in draft until a person has reviewed it.

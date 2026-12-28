@@ -1,7 +1,7 @@
 ---
 id: OAFS-0020
 title: CORS Policy Trusts Unencrypted Origins
-kind: vulnerability
+kind: weakness
 type: browser-protections
 protocols: [document, rest, graphql, soap]
 targets: [targetScope, interface, interaction]
@@ -33,7 +33,8 @@ modifiers:
 suggested_by:
   - all:
       cors-unencrypted-origin: [allowed]
-      cors-origin-handling: [fixed-origin, allow-list, any-subdomain, bypassable-allow-list]
+    unless:
+      cors-origin-handling: [reflects-any-origin]
     confirm: >-
       The application uses HTTPS, and what the response contains, which decides the
       risk.
@@ -101,3 +102,5 @@ Browsers differ in whether they treat the HTTP and HTTPS versions of a site as t
 A check that ignores the scheme often accompanies trust in any subdomain. Report CORS Misconfiguration if both are present and one change to the policy corrects them.
 
 Report this finding even if HSTS covers the trusted host today. HSTS settings expire and can be removed.
+
+HSTS covers a host only after the browser has visited it over HTTPS, unless the domain is on the browser's preload list. It covers subdomains only when `includeSubDomains` is set.
