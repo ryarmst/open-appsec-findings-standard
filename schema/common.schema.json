@@ -77,36 +77,6 @@
       "minItems": 1,
       "uniqueItems": true
     },
-    "modifier_effect": {
-      "properties": {
-        "direction": {
-          "enum": [
-            "raises",
-            "lowers"
-          ]
-        },
-        "affects": {
-          "type": "array",
-          "items": {
-            "enum": [
-              "likelihood",
-              "impact"
-            ]
-          },
-          "minItems": 1,
-          "uniqueItems": true
-        },
-        "strength": {
-          "enum": [
-            "minor",
-            "major"
-          ]
-        },
-        "reason": {
-          "$ref": "common.schema.json#/$defs/text"
-        }
-      }
-    },
     "no_mapping": {
       "description": "Used when nothing fits a required mapping.",
       "type": "object",
