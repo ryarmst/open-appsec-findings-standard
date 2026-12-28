@@ -14,18 +14,18 @@ baseline_risk:
   rating: high
   assumptions: >-
     An authenticated, non-administrative user can use a function that is intended for a
-    more privileged role and that has a meaningful effect.
+    more privileged role and that reads or changes non-public data.
 modifiers:
   - id: reachable-without-authentication
   - id: exposes-sensitive-data
   - id: allows-modification
   - id: crosses-tenant-boundary
   - id: function-has-little-value
-    condition: The function reveals or changes nothing of importance, such as a display setting.
+    condition: The function reveals no non-public data and changes only settings without security or business effect.
     direction: lowers
     affects: [impact]
     strength: major
-    reason: Using the function gives the user no meaningful advantage.
+    reason: Using the function gives the user no additional capability.
 mappings:
   cre: ["746-705"]
   cwe:
@@ -50,7 +50,7 @@ references:
 **Excludes:**
 
 - permitted actions performed on someone else's record; use Broken Object Level Authorization
-- skipping a required step in a process that the user may take part in; use Workflow Step Bypass
+- skipping a required step in a process that the user may take part in; use Workflow Step Order Not Enforced
 - functions that are intentionally public
 
 ## Summary

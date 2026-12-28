@@ -12,11 +12,11 @@ references:
 
 ## What It Is
 
-Browsers normally prevent a script on one website from reading responses from another. This rule is the same-origin policy. An origin is the combination of scheme, host, and port, such as `https://www.example.com`. Cross-Origin Resource Sharing (CORS) lets a server relax the rule for origins it chooses.
+Browsers normally prevent a script from one origin from reading responses from another. This rule is the same-origin policy. An origin is the combination of scheme, host, and port, such as `https://www.example.com`. Cross-Origin Resource Sharing (CORS) lets a server relax the rule for origins it chooses.
 
 ## How It Works
 
-The browser adds an `Origin` header that names the website making the request. The server answers with headers that state what is allowed:
+The browser adds an `Origin` header to cross-origin requests. It names the origin that caused the request. The server answers with headers that state what is allowed:
 
 | Header | Purpose |
 | --- | --- |
@@ -34,9 +34,9 @@ When the answer depends on the origin, the response also needs `Vary: Origin`, s
 
 ## What Can Go Wrong
 
-Returning whatever origin the request contains is an easy way to make CORS work for every client, and it trusts every website. Lists can also be checked loosely. A rule that accepts any origin ending in `example.com` also accepts `https://notexample.com`.
+Returning whatever origin the request contains is an easy way to make CORS work for every client, and it trusts every origin. Lists can also be checked loosely. A rule that accepts any origin ending in `example.com` also accepts `https://notexample.com`.
 
-The origin `null` is a further risk. Browsers use it for sandboxed frames, which any website can create.
+The origin `null` is a further risk. Browsers use it for sandboxed frames, which a page from any origin can create.
 
 Methods, headers, and credentials are often allowed for every trusted origin because that is easier than finding out what each one needs.
 
@@ -44,6 +44,6 @@ Methods, headers, and credentials are often allowed for every trusted origin bec
 
 Each part of the policy limits the harm when another part fails. An unused method or an unneeded credentials setting may appear harmless while the origin check holds, but it decides what an attacker can do if that check is bypassed.
 
-If a server trusts the wrong origin and allows credentials, a malicious website may be able to read a visitor's data from the application. The browser must also send the visitor's session with the request. The `SameSite` cookie attribute can prevent this for unrelated websites, but not for other subdomains of the same site.
+If a server trusts the wrong origin and allows credentials, a page on a malicious origin may be able to read a visitor's data from the application. The browser must also send the visitor's session with the request. The `SameSite` cookie attribute can prevent this for unrelated sites, but not for other subdomains of the same site.
 
 CORS controls who can read responses in a browser. It does not replace authorization, and it does not affect requests sent by other software.

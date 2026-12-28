@@ -1,7 +1,7 @@
 id: cors-unencrypted-origin
 title: CORS Unencrypted Origin
 question: Does an HTTPS response allow an origin that uses plain HTTP?
-type: browser-protections
+type: cross-application-attack-protection
 targets: [interface, interaction, observation]
 protocols: [document, rest, graphql, soap]
 status: draft

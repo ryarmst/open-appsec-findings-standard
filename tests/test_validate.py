@@ -193,7 +193,7 @@ The `q` parameter was not parameterized.
     BEHAVIOR: """id: error-detail
 title: Error Detail
 question: What do errors reveal?
-type: data-exposure
+type: data-handling-and-exposure
 protocols: [rest]
 targets: [interaction]
 status: draft

@@ -1,7 +1,7 @@
 id: content-security-policy
 title: Content Security Policy
 question: Does the page have a Content Security Policy (CSP)?
-type: browser-protections
+type: injection
 targets: [interface, interaction, observation]
 protocols: [document]
 status: draft

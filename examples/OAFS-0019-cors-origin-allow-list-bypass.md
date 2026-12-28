@@ -6,7 +6,7 @@ groups:
   - name: Patient messages
     risk: high
     rationale: >-
-      A website on a newly registered domain could read the messages of a signed-in
+      An origin on a newly registered domain could read the messages of a signed-in
       patient who visited it.
     modifiers:
       - id: exposes-sensitive-data
@@ -20,7 +20,7 @@ groups:
 
 ## Technical Details
 
-The `GET /api/messages` endpoint was meant to trust `https://clinic.example`. The check could be bypassed by adding the trusted domain to the end of another name. For example, it accepted `https://attackerclinic.example`, which an attacker could register:
+The `GET /api/messages` endpoint was meant to trust `https://clinic.example`. The check could be bypassed by adding the trusted domain to the end of another name. For example, it accepted `https://attackerclinic.example`, which an attacker could control by registering the domain:
 
 ```http
 GET /api/messages HTTP/1.1

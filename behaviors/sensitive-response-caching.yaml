@@ -1,7 +1,7 @@
 id: sensitive-response-caching
 title: Caching of Sensitive Responses
 question: Which caches may store a response that contains sensitive data?
-type: data-exposure
+type: data-handling-and-exposure
 targets: [interface, interaction, observation]
 protocols: [document, rest, graphql, soap]
 status: draft

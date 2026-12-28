@@ -3,7 +3,7 @@ id: OAFS-0015
 title: CORS Policy Reflects Any Origin
 aliases: [Arbitrary Origin Reflection]
 kind: vulnerability
-type: browser-protections
+type: cross-application-attack-protection
 protocols: [document, rest, graphql, soap]
 targets: [targetScope, interface, interaction]
 status: draft
@@ -15,8 +15,8 @@ baseline_risk:
   rating: high
   assumptions: >-
     The response allows credentials and contains a signed-in user's non-public data. The
-    user must visit a malicious website while signed in, and the browser must send the
-    session.
+    user's browser must load a page from a malicious origin while the user is signed in,
+    and the browser must send the session.
 modifiers:
   - id: exposes-sensitive-data
   - id: affects-admin-users
@@ -26,7 +26,7 @@ modifiers:
 suggested_by:
   - all:
       cors-origin-handling: [reflects-any-origin]
-    confirm: The application does not need every website to read the response.
+    confirm: The application does not need every origin to read the response.
 mappings:
   cre: ["316-272"]
   cwe:
@@ -56,13 +56,13 @@ references:
 
 ## Summary
 
-The application told browsers to trust any website that asked to read its responses.
+The application's cross-origin policy trusted any origin named in a request.
 
 ## Background
 
-Browsers name the requesting website in the `Origin` header. Cross-Origin Resource Sharing (CORS) lets the application answer with the origin it trusts. An application that copies the request value into its answer trusts every website.
+Browsers name the requesting origin in the `Origin` header. Cross-Origin Resource Sharing (CORS) lets the application answer with the origin it trusts. An application that copies the request value into its answer trusts every origin.
 
-This is more serious than a wildcard. Browsers refuse a wildcard when a request carries credentials, but they accept a reflected origin if the response also allows credentials. A malicious website may then be able to read a visitor's data from the application, including values that allow it to act in the visitor's name.
+This is more serious than a wildcard. Browsers refuse a wildcard when a request carries credentials, but they accept a reflected origin if the response also allows credentials. A page on a malicious origin may then be able to read a visitor's data from the application, including values, such as anti-forgery tokens, that allow it to act in the visitor's name. Data that the server protects only by network location, such as an internal network or an IP address allow-list, can be read even without credentials.
 
 ## Technical Details
 
@@ -82,9 +82,9 @@ The response `{{did_or_did_not}}` allow credentials. The session cookie had the 
 
 Compare the `Origin` header with a fixed list of trusted origins, and name an origin in the response only if it matches exactly. Send no CORS headers for any other origin.
 
-Allow credentials only where a trusted origin needs them. If no other website needs to read the response, remove the CORS headers.
+Allow credentials only where a trusted origin needs them. If no other origin needs to read the response, remove the CORS headers.
 
-Add `Vary: Origin` to responses that name an origin, so that a cache does not give one website a response prepared for another.
+Add `Vary: Origin` to responses that name an origin, so that a cache does not give one origin a response prepared for another.
 
 ## Reporting Guidance
 

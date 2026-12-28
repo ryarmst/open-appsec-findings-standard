@@ -1,20 +1,20 @@
 ---
 id: OAFS-0002
 title: Improper Authorization to Read Object Properties
-aliases: [Excessive Data Exposure]
+aliases: [Excessive Data Exposure, "BOPLA: Read"]
 kind: vulnerability
 type: authorization
 targets: [interaction, observation, shape]
 status: draft
 revision: 1
-parent: OAFS-0001
+parent: OAFS-0009
 concepts: [access-control-levels]
 item_types: [http-endpoint, graphql-operation, soap-operation, websocket-message]
 baseline_risk:
   rating: medium
   assumptions: >-
-    An authenticated, non-administrative user can read internal or personal data,
-    but not credentials or regulated data.
+    An authenticated, non-administrative user can read internal or personal data, but not
+    credentials or regulated data.
 modifiers:
   - id: exposes-sensitive-data
   - id: reachable-without-authentication
@@ -22,11 +22,11 @@ modifiers:
   - id: requires-admin-privileges
     note: Matters less when an administrator of one tenant can read data from other tenants.
   - id: properties-have-little-value
-    condition: The exposed properties are internal but reveal nothing useful, such as display settings.
+    condition: The exposed properties contain no personal, confidential, or security-related data, such as display settings.
     direction: lowers
     affects: [impact]
     strength: major
-    reason: Reading the properties gives the user no meaningful advantage.
+    reason: Reading the properties gives the user no additional capability.
 mappings:
   cre: ["801-310"]
   cwe:
@@ -58,9 +58,11 @@ The application returned record properties that the user was not authorized to r
 
 ## Background
 
-Applications often retrieve a complete record and send all of it to the client, leaving the interface to display only the relevant parts. The user can still see everything in the response by using browser developer tools or an intercepting proxy.
+This is the reading half of Broken Object Property Level Authorization (BOPLA). The user may read the record, but not every property of it.
 
-Properties intended for staff or for internal processing can therefore reach users who should not have them. These may include personal information about other people, internal notes, or values used in business decisions. New properties added to the record later can be exposed in the same way without anyone noticing.
+Applications often retrieve a complete record and send all of it to the client, leaving the interface to display only the relevant parts. The complete response is still sent to the user, whatever the interface displays.
+
+Properties intended for staff or for internal processing can therefore reach users who should not have them. These may include personal information about other people, internal notes, or values used in business decisions. New properties added to the record later can be exposed in the same way .
 
 ## Technical Details
 

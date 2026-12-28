@@ -1,6 +1,7 @@
 ---
 id: OAFS-0012
-title: Workflow Step Bypass
+title: Workflow Step Order Not Enforced
+aliases: [Workflow Step Bypass]
 kind: vulnerability
 type: business-logic
 targets: [workflow, interface, interaction]
@@ -55,7 +56,7 @@ The application allowed users to complete a process without performing all of it
 
 Many processes consist of steps that must happen in sequence, such as choosing goods, paying, and confirming an order. The interface leads the user through them, but each step is usually a separate request that can be sent on its own.
 
-If the server does not track which steps are complete, a user can send a later request directly. Payments, approvals, identity checks, and the acceptance of terms can then be avoided. The effect depends on what the skipped step was meant to protect.
+If the server does not track which steps are complete, a user can send requests out of order, repeat them, or leave some out. Payments, approvals, identity checks, and the acceptance of terms can then be avoided. The effect depends on what the skipped step was meant to protect.
 
 ## Technical Details
 
@@ -75,7 +76,7 @@ The application accepted it, and the process reached the `{{final_state}}` state
 
 ## Recommendation
 
-Record the progress of each process on the server. Before performing a step, confirm that every earlier step is complete for the same user and the same record, and refuse the request if it is not.
+Record the progress of each process on the server. Before performing a step, confirm that every required earlier step is complete for the same instance of the process, and that a permitted user completed it. Refuse the request if not.
 
 Do not rely on the order of pages, hidden fields, or status values sent by the client. Define the permitted transitions between states in one place, so that every route into the process follows them.
 

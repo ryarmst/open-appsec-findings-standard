@@ -35,7 +35,7 @@ groups:
 
 ## Technical Details
 
-The `booking_web` account is used by the booking website to read and update reservations. Review of the `pg_roles` catalog view showed that it held the following privileges:
+The `booking_web` account is used by the booking application to read and update reservations. Review of the `pg_roles` catalog view showed that it held the following privileges:
 
 ```text
  rolname     | rolsuper | rolcreaterole | rolcreatedb

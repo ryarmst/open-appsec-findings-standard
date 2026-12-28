@@ -3,7 +3,7 @@ id: OAFS-0014
 title: CORS Misconfiguration
 aliases: [Overly Permissive CORS Policy]
 kind: vulnerability
-type: browser-protections
+type: cross-application-attack-protection
 protocols: [document, rest, graphql, soap]
 targets: [targetScope, interface, interaction]
 status: draft
@@ -13,9 +13,9 @@ item_types: [http-endpoint, graphql-operation, soap-operation, host-or-service]
 baseline_risk:
   rating: high
   assumptions: >-
-    A website that should not be trusted can read a signed-in user's non-public data.
-    The user must visit that website while signed in, and the browser must send the
-    session.
+    An origin that should not be trusted can read a signed-in user's non-public data. The
+    user's browser must load a page from that origin while the user is signed in, and the
+    browser must send the session.
 modifiers:
   - id: exposes-sensitive-data
   - id: affects-admin-users
@@ -47,7 +47,7 @@ references:
 
 ## Scope
 
-**Includes:** a Cross-Origin Resource Sharing (CORS) policy that allows more than other websites need. Use this finding when the policy is too broad in several ways, or for a case that no specific finding covers, such as an allow-list that still names a former supplier or a development host.
+**Includes:** a Cross-Origin Resource Sharing (CORS) policy that allows more than other origins need. Use this finding only for a case that no specific finding covers, such as an allow-list that still names a former supplier or a development host.
 
 **Excludes:**
 
@@ -58,13 +58,13 @@ references:
 
 ## Summary
 
-The application's cross-origin policy gave other websites more access than they needed.
+The application's cross-origin policy gave other origins more access than they needed.
 
 ## Background
 
-Browsers normally prevent one website from reading another website's responses. Cross-Origin Resource Sharing (CORS) lets an application make exceptions for origins it trusts. It also decides which methods and headers those origins may use, and whether credentials are allowed. A misconfigured policy makes exceptions that are too broad.
+Browsers normally prevent a page from one origin from reading the responses of another origin. Cross-Origin Resource Sharing (CORS) lets an application make exceptions for origins it trusts. It also decides which methods and headers those origins may use, and whether credentials are allowed. A misconfigured policy makes exceptions that are too broad.
 
-Every trusted origin can read what the application returns to a visitor's browser. If the policy also allows credentials, this can include the signed-in user's data. An attacker who controls a trusted origin may be able to read that data when the user visits a malicious page, and may obtain values, such as anti-forgery tokens, that allow actions in the user's name. Broad methods, headers, and credentials increase the harm if any trusted origin is compromised or the origin check can be bypassed.
+Every trusted origin can read the responses to requests that it makes through a user's browser. If the policy also allows credentials, this can include the signed-in user's data. An attacker who controls a trusted origin may be able to read that data when the user's browser loads a page from it, and may obtain values, such as anti-forgery tokens, that allow actions in the user's name. Broad methods, headers, and credentials increase the harm if any trusted origin is compromised or the origin check can be bypassed.
 
 ## Technical Details
 
@@ -88,7 +88,7 @@ Allow only the exact origins that need to read the application's responses, and 
 
 Allow only the methods and headers those origins use, and allow credentials only where they are needed. Define the policy in one place, and remove origins when they are no longer used.
 
-Add `Vary: Origin` to responses that name an origin, so that a cache does not give one website a response prepared for another.
+Add `Vary: Origin` to responses that name an origin, so that a cache does not give one origin a response prepared for another.
 
 ## Reporting Guidance
 

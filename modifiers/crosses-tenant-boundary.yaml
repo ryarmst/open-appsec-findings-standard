@@ -4,4 +4,4 @@ condition: One customer can affect the data or functions of another.
 direction: raises
 affects: [impact]
 strength: major
-reason: Separation between customers is a core promise of a shared application.
+reason: The harm extends to the data of other customers, whose administrators cannot prevent it.

@@ -67,13 +67,13 @@ references:
 
 ## Summary
 
-The application did not tell caches that its cross-origin headers differed between websites.
+The application did not tell caches that its cross-origin headers differed between origins.
 
 ## Background
 
-An application that trusts several websites names the one that made the request in its response. Caches normally store a response by its address alone. The header `Vary: Origin` tells them to keep a separate copy for each requesting origin.
+An application that trusts several origins names the one that made the request in its response. Caches normally identify a stored response by its URL and method. The header `Vary: Origin` tells them to keep a separate copy for each requesting origin.
 
-Without it, a cache can give one website a response prepared for another, or one with no CORS headers at all. The browser then refuses to let the trusted website read it. An attacker who can cause such a response to be stored in a shared cache may be able to block a feature for other users.
+Without it, a cache can give one origin a response prepared for another, or one with no CORS headers at all. The browser then refuses to let the trusted origin read it. An attacker who can cause such a response to be stored in a shared cache may be able to block a feature for other users.
 
 ## Technical Details
 

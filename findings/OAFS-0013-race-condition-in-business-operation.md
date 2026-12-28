@@ -46,25 +46,25 @@ references:
 
 **Excludes:**
 
-- skipping or reordering steps without precise timing; use Workflow Step Bypass
+- skipping or reordering steps without precise timing; use Workflow Step Order Not Enforced
 - memory corruption caused by threads that share data
 - a limit that can be exceeded by sending requests one after another
 
 ## Summary
 
-The application did not handle simultaneous requests safely, which allowed users to exceed a limit that applied to single requests.
+The application did not handle simultaneous requests safely, which allowed users to break a rule that it enforced for single requests.
 
 ## Background
 
 Many operations check a condition and then act on the result. For example, an application confirms that a voucher is unused, applies the discount, and marks the voucher as used. A short interval separates the check from the change.
 
-If two requests arrive within that interval, both can pass the check before either records its change. Attackers can send requests at almost the same moment to make this likely. They may be able to use a single-use item several times, withdraw more than a balance, or book more places than exist.
+If two requests arrive within that interval, both can pass the check before either records its change. Attackers can send requests at almost the same moment to make this likely. They may be able to use a single-use item several times, withdraw more than a balance, or book more places than exist. The requests can come from one account or from several.
 
 ## Technical Details
 
 The application did not protect `{{operation}}` against simultaneous requests. The operation is meant to enforce this rule: `{{business_rule}}`.
 
-`{{number_of_requests}}` copies of the following request were sent at the same time with one `{{role}}` account:
+`{{number_of_requests}}` copies of the following request were sent at the same time by `{{accounts_used}}`:
 
 ```http
 {{request}}
@@ -82,4 +82,4 @@ Enforce the rule where the data is stored. A lock held in the memory of one appl
 
 Compare the result with the same requests sent one after another, to show that timing is the cause.
 
-Record how many attempts were needed. A race that succeeds rarely may still matter if attempts are cheap and leave no trace. Agree on limits with the client before testing operations that move money or stock.
+Record how many attempts were needed. A race that succeeds rarely is still exploitable if the number of attempts is not limited. Agree on limits with the client before testing operations that move money or stock.
