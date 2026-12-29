@@ -155,7 +155,7 @@ The application in the first section would be recorded as:
 
 ## Links to findings
 
-A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. So far, 39 findings use it.
+A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. So far, 51 findings use it.
 
 For example, CORS Response Missing Vary Header (OAFS-0023) needs two behaviors:
 
@@ -298,7 +298,18 @@ A scan check names the behaviors it can determine and records a value for each. 
 | [`graphql-introspection`](../behaviors/graphql-introspection.yaml) | `disabled`, `signed-in-only`, `public` | OAFS-0035 |
 | [`xml-doctype-handling`](../behaviors/xml-doctype-handling.yaml) | `rejected`, `ignored`, `internal-entities-only`, `external-entities-resolved` | OAFS-0030 |
 | [`redirect-target-handling`](../behaviors/redirect-target-handling.yaml) | `fixed`, `same-origin-only`, `allow-list`, `flawed-check`, `any-target` | OAFS-0028, OAFS-0029 |
-| [`error-detail`](../behaviors/error-detail.yaml) | `generic`, `names-technology`, `internal-details` | OAFS-0034 |
+| [`version-disclosure`](../behaviors/version-disclosure.yaml) | `not-shown`, `product-only`, `version-shown` | OAFS-0078 |
+| [`url-sensitive-data`](../behaviors/url-sensitive-data.yaml) | `none-seen`, `single-use-token-only`, `sensitive-data` | OAFS-0079 |
+| [`local-storage-content`](../behaviors/local-storage-content.yaml) | `nothing-sensitive`, `tokens-only`, `sensitive-data` | OAFS-0081 |
+| [`session-storage-content`](../behaviors/session-storage-content.yaml) | `nothing-sensitive`, `tokens-only`, `sensitive-data` | OAFS-0082 |
+| [`other-browser-storage-content`](../behaviors/other-browser-storage-content.yaml) | `nothing-sensitive`, `tokens-only`, `sensitive-data` | OAFS-0080 |
+| [`client-side-secrets`](../behaviors/client-side-secrets.yaml) | `none-found`, `public-identifiers-only`, `possible-secret`, `secret-found` | OAFS-0083 |
+| [`source-map-access`](../behaviors/source-map-access.yaml) | `not-available`, `without-source`, `with-source` | OAFS-0086 |
+| [`source-control-metadata-access`](../behaviors/source-control-metadata-access.yaml) | `none-found`, `readable` | OAFS-0084, OAFS-0087 |
+| [`backup-file-access`](../behaviors/backup-file-access.yaml) | `none-found`, `readable` | OAFS-0088 |
+| [`configuration-file-access`](../behaviors/configuration-file-access.yaml) | `none-found`, `readable` | OAFS-0089 |
+| [`internal-file-access`](../behaviors/internal-file-access.yaml) | `none-found`, `readable` | OAFS-0085 |
+| [`error-detail`](../behaviors/error-detail.yaml) | `generic`, `names-technology`, `internal-details` | OAFS-0034, OAFS-0078 |
 
 Together these cover 13 of the 20 WASMS finding codes. TLS needs several questions of its own and can follow later.
 

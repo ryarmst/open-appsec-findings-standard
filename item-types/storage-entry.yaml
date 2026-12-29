@@ -1,0 +1,19 @@
+id: storage-entry
+title: Storage Entry
+description: A value that the application saves in the browser.
+columns:
+  - key: storage
+    label: Storage
+    description: "Kind of storage, such as Local Storage or IndexedDB"
+    required: true
+  - key: key
+    label: Key
+    description: Key or name of the entry
+    required: true
+  - key: data
+    label: Data
+    description: What the entry contains
+    required: true
+  - key: origin
+    label: Origin
+    description: Origin that the storage belongs to

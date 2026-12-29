@@ -1,0 +1,12 @@
+id: public-file
+title: Public File
+description: A file that can be requested from the application.
+columns:
+  - key: url
+    label: URL
+    description: URL of the file or folder
+    required: true
+  - key: content
+    label: Content
+    description: What the file contains
+    required: true

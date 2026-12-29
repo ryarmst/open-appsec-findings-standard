@@ -55,7 +55,7 @@ references:
 
 - public files, such as images and scripts, that are meant to be cached
 - a cache that stores private responses despite correct instructions
-- sensitive data that the application itself saves in browser storage
+- sensitive data that the application itself saves in browser storage; use Sensitive Data in Browser Storage or a finding below it
 
 ## Summary
 

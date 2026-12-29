@@ -1,0 +1,9 @@
+id: token-expires-quickly
+title: Token Expires Quickly
+condition: >-
+  The only sensitive value is a token that expires within minutes.
+direction: lowers
+affects: [impact]
+strength: minor
+reason: >-
+  A copied token soon stops giving access.

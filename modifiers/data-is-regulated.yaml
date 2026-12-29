@@ -1,0 +1,9 @@
+id: data-is-regulated
+title: Data Is Regulated
+condition: >-
+  The data has special legal protection, such as health or payment data.
+direction: raises
+affects: [impact]
+strength: major
+reason: >-
+  Disclosure can cause serious harm and legal consequences.

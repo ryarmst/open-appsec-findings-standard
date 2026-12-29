@@ -1,0 +1,37 @@
+id: url-sensitive-data
+title: Sensitive Data in URLs
+question: >-
+  Do URLs contain sensitive data?
+type: data-handling-and-exposure
+targets: [interface, interaction, observation]
+status: draft
+revision: 1
+values:
+  - id: none-seen
+    meaning: >-
+      No sensitive data was seen in a URL.
+    evidence: >-
+      No URL seen in requests, links, or redirects contained sensitive data. Other URLs
+      may exist.
+  - id: single-use-token-only
+    meaning: >-
+      URLs contain only tokens for one use, such as a link to reset a password.
+    evidence: >-
+      The only sensitive values were tokens that were refused after their first use.
+  - id: sensitive-data
+    meaning: >-
+      URLs contain other sensitive data.
+    evidence: >-
+      At least one URL contained personal data, a credential, or a token that can be used
+      again.
+details:
+  - key: data
+    label: Data
+    description: Kind of data and the parameter or path that contained it
+mappings:
+  cre: ["333-888"]
+  asvs_5_0: ["14.2.1"]
+  wasms: information-disclosure
+references:
+  - title: OWASP REST Security Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html

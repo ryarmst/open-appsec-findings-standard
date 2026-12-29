@@ -47,7 +47,7 @@ references:
 **Excludes:**
 
 - cookies that scripts must read by design, such as some request forgery tokens and display preferences
-- session tokens kept in browser storage
+- session tokens kept in browser storage; use Sensitive Data in Browser Storage or a finding below it
 - other missing cookie attributes, such as `Secure` and `SameSite`
 
 ## Summary

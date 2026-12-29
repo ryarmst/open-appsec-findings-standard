@@ -1,6 +1,6 @@
 # Findings list
 
-This is the planned structure of the catalog: 205 findings, of which 76 are drafted. Titles, root causes, and parents are settled here before a finding is written.
+This is the planned structure of the catalog: 205 findings, of which 88 are drafted. Titles, root causes, and parents are settled here before a finding is written.
 
 **To comment on a finding, comment on its line in a pull request.** Each finding is one line. A finding indented under another is its child. A line gives the title, the ID or "planned", the kind, the ASVS 5.0 section it relates to, and **one root cause**. Common names that describe the attack, such as clickjacking, become aliases so that people can still find them.
 
@@ -176,29 +176,29 @@ These findings are reported even if no injection flaw is known. Strict validatio
 ## Data handling and exposure
 
 - **Internal Details in Error Messages** (OAFS-0034, v1.0, exposure, ASVS 16.5): Errors show technical detail, such as stack traces, to the user.
-- **Software Version Disclosed** (planned, v1.0, advisory, ASVS 13.4): Responses name the exact version of a component.
+- **Software Version Disclosed** (OAFS-0078, v1.0, advisory, ASVS 13.4): Responses name the exact version of a component.
 - **Sensitive Response Missing Cache Restrictions** (OAFS-0033, v1.0, missing defense, ASVS 14.3): The response does not tell caches not to store it.
 - **CORS Response Missing Vary Header** (OAFS-0023, v1.0, weakness, no ASVS section): Caches are not told that the response depends on the origin.
 - **Cached Response Depends on Input Missing from Cache Key** (planned, vulnerability, no ASVS section): The response changes with a header or parameter that the cache ignores, so one request can change what others receive. *Also known as: web cache poisoning.*
 - **Cache Stores Private Response as Static File** (planned, vulnerability, ASVS 14.2): The cache decides by the URL alone, and the application answers a made-up file name with a private page. *Also known as: web cache deception.*
-- **Sensitive Data in URL** (planned, v1.0, exposure, ASVS 14.2): URLs contain secrets or personal data, and URLs are logged and shared.
+- **Sensitive Data in URL** (OAFS-0079, v1.0, exposure, ASVS 14.2): URLs contain secrets or personal data, and URLs are logged and shared.
 - **Missing Referrer Policy** (planned, missing defense, ASVS 3.4): The application does not state how much of its URLs the browser may send to other origins.
 - **Referrer Policy Shares Full URL with Other Origins** (planned, weakness, ASVS 3.4): A policy exists, but it sends the complete URL.
-- **Sensitive Data in Browser Storage** (planned, v1.0, exposure, ASVS 14.3): Sensitive data is kept in browser storage that no child describes, such as IndexedDB or the Cache API.
-  - **Sensitive Data in Local Storage** (planned, v1.0, exposure, ASVS 14.3): The data stays after the browser closes, and any script of the origin can read it.
-  - **Sensitive Data in Session Storage** (planned, v1.0, exposure, ASVS 14.3): Any script of the origin can read the data while the tab is open.
+- **Sensitive Data in Browser Storage** (OAFS-0080, v1.0, exposure, ASVS 14.3): Sensitive data is kept in browser storage that no child describes, such as IndexedDB or the Cache API.
+  - **Sensitive Data in Local Storage** (OAFS-0081, v1.0, exposure, ASVS 14.3): The data stays after the browser closes, and any script of the origin can read it.
+  - **Sensitive Data in Session Storage** (OAFS-0082, v1.0, exposure, ASVS 14.3): Any script of the origin can read the data while the tab is open.
 - **Sensitive Data Not Cleared on Sign-Out** (planned, weakness, ASVS 14.3): Data stays in the browser when the session ends.
 - **Sensitive Data Shown Without Masking** (planned, exposure, ASVS 14.2): Full values are shown where a part would be enough.
 - **Sensitive Data Shared with Third Parties** (planned, exposure, ASVS 14.2): Data is sent to an outside service that does not need it, such as analytics.
 - **Sensitive Data in Logs** (planned, exposure, ASVS 16.2): Logs contain secrets or personal data.
 - **User File Metadata Not Removed** (planned, exposure, ASVS 14.2): Files shared with others still contain details such as the place a photo was taken.
-- **Secret Included in Client-Side Code** (planned, v1.0, vulnerability, ASVS 13.3): A key or password is sent to every visitor.
-- **Secret Stored in Source Code** (planned, v1.0, weakness, ASVS 13.3): Everyone with access to the code also has the secret.
-- **Internal Files Publicly Accessible** (planned, v1.0, vulnerability, ASVS 13.4): Files that no child describes are deployed with the application, such as logs or internal documents.
-  - **Source Maps Publicly Accessible** (planned, v1.0, exposure, ASVS 13.4): Files made for debugging reveal the original source code of the page.
-  - **Source Control Metadata Publicly Accessible** (planned, v1.0, vulnerability, ASVS 13.4): A folder such as `.git` lets anyone rebuild the source code and its history.
-  - **Backup Files Publicly Accessible** (planned, v1.0, vulnerability, ASVS 13.4): Old copies of code or data can be downloaded.
-  - **Configuration Files Publicly Accessible** (planned, v1.0, vulnerability, ASVS 13.4): Settings, which often include secrets, can be downloaded.
+- **Secret Included in Client-Side Code** (OAFS-0083, v1.0, vulnerability, ASVS 13.3): A key or password is sent to every visitor.
+- **Secret Stored in Source Code** (OAFS-0084, v1.0, weakness, ASVS 13.3): Everyone with access to the code also has the secret. *Also known as: hard-coded secret.*
+- **Internal Files Publicly Accessible** (OAFS-0085, v1.0, vulnerability, ASVS 13.4, 15.2): Files that no child describes are deployed with the application, such as logs or internal documents.
+  - **Source Maps Publicly Accessible** (OAFS-0086, v1.0, exposure, ASVS 13.4, 15.2): Files made for debugging reveal the original source code of the page.
+  - **Source Control Metadata Publicly Accessible** (OAFS-0087, v1.0, vulnerability, ASVS 13.4): A folder such as `.git` lets anyone rebuild the source code and its history.
+  - **Backup Files Publicly Accessible** (OAFS-0088, v1.0, vulnerability, ASVS 13.4): Old copies of code or data can be downloaded.
+  - **Configuration Files Publicly Accessible** (OAFS-0089, v1.0, vulnerability, ASVS 13.4): Settings, which often include secrets, can be downloaded.
 
 ## Cryptography
 
