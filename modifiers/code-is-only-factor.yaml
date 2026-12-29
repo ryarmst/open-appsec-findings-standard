@@ -1,0 +1,10 @@
+id: code-is-only-factor
+title: Code Is Only Factor
+condition: >-
+  The code alone gives access, for example in a password reset or a sign-in without a
+  password.
+direction: raises
+affects: [impact]
+strength: major
+reason: >-
+  An attacker needs nothing else to take over the account.

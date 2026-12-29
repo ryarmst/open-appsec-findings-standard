@@ -9,7 +9,7 @@ revision: 1
 related:
   - id: OAFS-0039
     reason: Both concern a value that works again after its single use. The difference is whether it is an authentication factor.
-concepts: [security-tokens]
+concepts: [multi-factor-authentication, security-tokens]
 item_types: [security-token, http-endpoint, code-location]
 baseline_risk:
   rating: low
@@ -23,11 +23,6 @@ modifiers:
     strength: major
     reason: An attacker has much more time to obtain and use the code.
   - id: code-is-only-factor
-    condition: The code alone gives access, for example in a password reset or a sign-in without a password.
-    direction: raises
-    affects: [impact]
-    strength: major
-    reason: An attacker needs nothing else to take over the account.
   - id: affects-admin-users
 mappings:
   cre: ["404-126", "168-186", "101-217"]

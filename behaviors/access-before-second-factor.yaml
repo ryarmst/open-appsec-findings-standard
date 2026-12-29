@@ -1,0 +1,33 @@
+id: access-before-second-factor
+title: Access before Second Factor
+question: >-
+  What can a user reach after the first factor and before the second?
+type: authentication
+targets: [authScheme, interaction, workflow]
+status: draft
+revision: 1
+values:
+  - id: nothing
+    meaning: >-
+      Only the step for the second factor is available.
+    evidence: >-
+      Requests for other functions were refused until the second factor was accepted.
+  - id: some-functions
+    meaning: >-
+      Some protected functions are available.
+    evidence: >-
+      At least one protected function worked before the second factor was accepted, and
+      others were refused.
+  - id: everything
+    meaning: >-
+      All tested functions are available.
+    evidence: >-
+      Every tested protected function worked before the second factor was accepted.
+concepts: [multi-factor-authentication]
+mappings:
+  cre: ["576-042"]
+  asvs_5_0: ["6.3.3", "6.3.4"]
+  wasms: authentication
+references:
+  - title: OWASP Multifactor Authentication Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html

@@ -59,7 +59,7 @@ references:
 **Excludes:**
 
 - lists or profiles of users that the application shows on purpose
-- missing limits on repeated sign-in attempts
+- missing limits on repeated sign-in attempts; use Missing Protection Against Password Guessing
 - identifiers of records other than accounts
 
 ## Summary

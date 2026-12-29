@@ -46,7 +46,7 @@ references:
 
 - a token issued for another service; use Token Audience Not Validated
 - an access token that is limited to certain actions, when those limits are not enforced; use Broken Function Level Authorization
-- a second factor that is not enforced for any other reason
+- a second factor that is not enforced for any other reason; use Multi-Factor Authentication Not Enforced on Server
 
 ## Summary
 

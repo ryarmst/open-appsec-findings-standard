@@ -1,6 +1,6 @@
 # Findings list
 
-This is the planned structure of the catalog: 205 findings, of which 66 are drafted. Titles, root causes, and parents are settled here before a finding is written.
+This is the planned structure of the catalog: 205 findings, of which 76 are drafted. Titles, root causes, and parents are settled here before a finding is written.
 
 **To comment on a finding, comment on its line in a pull request.** Each finding is one line. A finding indented under another is its child. A line gives the title, the ID or "planned", the kind, the ASVS 5.0 section it relates to, and **one root cause**. Common names that describe the attack, such as clickjacking, become aliases so that people can still find them.
 
@@ -41,27 +41,27 @@ These findings are about separation and least privilege, which limit harm when a
 
 ## Authentication
 
-- **Missing Authentication for Sensitive Function** (planned, v1.0, vulnerability, ASVS 8.2): A function that needs a signed-in user can be used without one.
+- **Missing Authentication for Sensitive Function** (OAFS-0068, v1.0, vulnerability, ASVS 8.2): A function that needs a signed-in user can be used without one.
 - **Backend Service Accepts Unauthenticated Requests** (planned, missing defense, ASVS 13.2, 12.3): An internal service trusts any caller that can reach it on the network.
 - **Response Reveals Whether Account Exists** (OAFS-0031, v1.0, weakness, ASVS 6.3): Responses differ between accounts that exist and accounts that do not. *Also known as: account enumeration.*
-- **Missing Protection Against Password Guessing** (planned, v1.0, missing defense, ASVS 6.3): Nothing slows or stops repeated sign-in attempts. *Also known as: brute force, credential stuffing.*
-- **Weak Passwords Accepted** (planned, v1.0, weakness, ASVS 6.2): Short, common, or known breached passwords can be set.
+- **Missing Protection Against Password Guessing** (OAFS-0069, v1.0, missing defense, ASVS 6.3): Nothing slows or stops repeated sign-in attempts. *Also known as: brute force, credential stuffing.*
+- **Weak Passwords Accepted** (OAFS-0070, v1.0, weakness, ASVS 6.2): Short, common, or known breached passwords can be set. *Also known as: weak password policy.*
 - **Password Rules Discourage Strong Passwords** (planned, advisory, ASVS 6.2): Rules such as a low maximum length or blocked pasting work against strong passwords and password managers.
-- **Default Credentials Not Removed** (planned, v1.0, vulnerability, ASVS 6.3): An account still has the password it was shipped with.
-- **Multi-Factor Authentication Not Required** (planned, v1.0, missing defense, ASVS 6.3): A password alone gives access where the risk calls for a second factor.
-- **Multi-Factor Authentication Not Enforced on Server** (planned, v1.0, vulnerability, ASVS 6.3): The server does not check that the second factor was completed.
+- **Default Credentials Not Removed** (OAFS-0071, v1.0, vulnerability, ASVS 6.3, 13.2): An account still has the password it was shipped with.
+- **Multi-Factor Authentication Not Required** (OAFS-0072, v1.0, missing defense, ASVS 6.3): A password alone gives access where the risk calls for a second factor.
+- **Multi-Factor Authentication Not Enforced on Server** (OAFS-0073, v1.0, vulnerability, ASVS 6.3): The server does not check that the second factor was completed. *Also known as: MFA bypass.*
 - **One-Time Code Has Insufficient Entropy** (OAFS-0037, v1.0, weakness, ASVS 6.5): The code is short or generated predictably. Codes have their own minimum, because attempts can be limited.
-- **One-Time Code Attempts Not Limited** (planned, v1.0, vulnerability, ASVS 6.5, 6.6): The number of guesses for one code is not limited.
+- **One-Time Code Attempts Not Limited** (OAFS-0074, v1.0, vulnerability, ASVS 6.6): The number of guesses for one code is not limited.
 - **One-Time Code Not Revoked After Use** (OAFS-0040, v1.0, weakness, ASVS 6.5): A second-factor code is accepted again during its validity period.
 - **Authentication Factor Cannot Be Revoked** (planned, missing defense, ASVS 6.5): A lost or stolen factor, such as a security key, cannot be removed.
 - **Insufficient Identity Verification in Account Recovery** (planned, vulnerability, ASVS 6.4): Recovery accepts weak evidence of identity that no child describes, such as support staff accepting a date of birth.
   - **Account Recovery Uses Secret Questions** (planned, weakness, ASVS 6.4): Answers can be guessed or found, and cannot be kept secret.
   - **Account Recovery Skips Multi-Factor Authentication** (planned, weakness, ASVS 6.4): A user who resets the password is signed in without the second factor.
-- **Password Reset Link Uses Untrusted Host** (planned, v1.0, vulnerability, ASVS 6.4): The link is built from a request header that the attacker controls.
+- **Password Reset Link Uses Untrusted Host** (OAFS-0075, v1.0, vulnerability, ASVS 6.4): The link is built from a request header that the attacker controls. *Also known as: password reset poisoning.*
 - **Administrators Can Set User Passwords** (planned, weakness, ASVS 6.4): An administrator can choose a user's password, and so act as that user.
-- **Sensitive Account Change Without Reauthentication** (planned, v1.0, missing defense, ASVS 7.5): A session alone is enough to change the password, email address, or second factor.
+- **Sensitive Account Change Without Reauthentication** (OAFS-0076, v1.0, missing defense, ASVS 6.2, 7.5): A session alone is enough to change the password, email address, or second factor.
 - **User Not Notified of Sensitive Account Change** (planned, missing defense, ASVS 6.3): The user is not told when sign-in details change, so a takeover goes unnoticed.
-- **OAuth Redirect URI Not Strictly Validated** (planned, v1.0, vulnerability, ASVS 10.4): The server accepts more destinations for codes or tokens than the client registered.
+- **OAuth Redirect URI Not Strictly Validated** (OAFS-0077, v1.0, vulnerability, ASVS 10.4): The server accepts more destinations for codes or tokens than the client registered.
 - **OAuth Client Missing Browser-Based Request Forgery Protection** (planned, vulnerability, ASVS 10.2): The client does not check that a sign-in response belongs to a request it started.
 - **OAuth Client Granted Unnecessary Scopes** (planned, exposure, ASVS 10.2, 10.4): A client receives more access than its purpose needs.
 - **Deprecated OAuth Flow Enabled** (planned, weakness, ASVS 10.4): The server still offers a flow that exposes tokens or passwords by design.

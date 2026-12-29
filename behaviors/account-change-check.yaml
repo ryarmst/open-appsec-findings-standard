@@ -1,0 +1,36 @@
+id: account-change-check
+title: Account Change Check
+question: >-
+  What does a signed-in user need to change a password, email address, or other sign-in
+  detail?
+type: authentication
+targets: [interaction, observation]
+status: draft
+revision: 1
+values:
+  - id: reauthentication-for-all
+    meaning: >-
+      Every such change requires the user to authenticate again.
+    evidence: >-
+      Each tested change was refused without the current password or another factor.
+  - id: missing-for-some
+    meaning: >-
+      Some changes require this and others do not.
+    evidence: >-
+      At least one tested change succeeded with the session alone.
+  - id: missing-for-all
+    meaning: >-
+      The session alone is enough.
+    evidence: >-
+      Every tested change succeeded with the session alone.
+details:
+  - key: changes
+    label: Changes
+    description: Changes that succeeded with the session alone
+mappings:
+  cre: ["582-541"]
+  asvs_5_0: ["7.5.1"]
+  wasms: authentication
+references:
+  - title: OWASP Authentication Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html

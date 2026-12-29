@@ -1,0 +1,10 @@
+id: function-has-little-value
+title: Function Has Little Value
+condition: >-
+  The function reveals no non-public data and changes only settings without security or
+  serious business effect.
+direction: lowers
+affects: [impact]
+strength: major
+reason: >-
+  Using the function gives an attacker little.

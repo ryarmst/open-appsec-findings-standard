@@ -1,0 +1,37 @@
+id: oauth-redirect-uri-check
+title: OAuth Redirect URI Check
+question: >-
+  Which redirect URIs does the authorization server accept for a client?
+type: authentication
+targets: [interaction, observation]
+protocols: [document]
+status: draft
+revision: 1
+values:
+  - id: exact-match
+    meaning: >-
+      Only the registered URIs are accepted.
+    evidence: >-
+      URIs with a different host, path, or added text were refused.
+  - id: partial-match
+    meaning: >-
+      URIs that partly match a registered one are accepted.
+    evidence: >-
+      A URI that was not registered was accepted because part of it matched, such as its
+      host or start.
+  - id: any-uri
+    meaning: >-
+      Any URI is accepted.
+    evidence: >-
+      A URI on an unrelated host was accepted.
+details:
+  - key: accepted_uri
+    label: Accepted URI
+    description: URI that was accepted although it was not registered
+mappings:
+  cre: ["232-217"]
+  asvs_5_0: ["10.4.1"]
+  wasms: authentication
+references:
+  - title: OWASP OAuth 2.0 Protocol Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/OAuth2_Cheat_Sheet.html
