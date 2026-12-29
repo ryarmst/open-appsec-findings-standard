@@ -27,3 +27,16 @@ A new finding uses `OAFS-XXXX` until a maintainer assigns its number. Add `--all
 Errors must be fixed. Warnings need a decision: for example, a CWE that OpenCRE does not link to the chosen CRE is either a mapping mistake or a gap to report to OpenCRE.
 
 `python tools/refresh_data.py` updates the pinned OpenCRE, ASVS, and WASMS terms. Review the changes before committing them.
+
+## License
+
+You may use, change, and share everything here for any purpose, including in commercial reports. Attribution is not required.
+
+| Part | License |
+| --- | --- |
+| Findings, examples, behaviors, concepts, modifiers, item types, and documentation | [CC0 1.0](LICENSE) |
+| Code in `tools/`, `tests/`, `schema/`, and `.github/` | [MIT-0](LICENSE-CODE) |
+
+The names and identifiers in `data/` refer to other projects, such as OpenCRE, ASVS, and CWE. This project claims no rights in them.
+
+By contributing, you agree that your contribution is published under these licenses. Contributions must be your own work.
