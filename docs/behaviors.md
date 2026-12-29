@@ -155,7 +155,7 @@ The application in the first section would be recorded as:
 
 ## Links to findings
 
-A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. So far, 73 findings use it.
+A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. So far, 74 findings use it.
 
 For example, CORS Response Missing Vary Header (OAFS-0023) needs two behaviors:
 
@@ -330,6 +330,7 @@ A scan check names the behaviors it can determine and records a value for each. 
 | [`business-limit-check`](../behaviors/business-limit-check.yaml) | `enforced`, `enforced-in-part`, `not-enforced` | OAFS-0109 |
 | [`calculated-value-handling`](../behaviors/calculated-value-handling.yaml) | `not-accepted`, `used-in-part`, `used` | OAFS-0110 |
 | [`security-event-logging`](../behaviors/security-event-logging.yaml) | `recorded`, `incomplete`, `not-recorded` | OAFS-0111 |
+| [`method-override`](../behaviors/method-override.yaml) | `not-accepted`, `post-only`, `get-requests` | OAFS-0112 |
 | [`error-detail`](../behaviors/error-detail.yaml) | `generic`, `names-technology`, `internal-details` | OAFS-0034, OAFS-0078 |
 
 Together these cover 16 of the 20 WASMS finding codes. The others are `bfla`, `bopla`, `injection`, and `xss`.

@@ -112,7 +112,7 @@ Do not treat the presence of a custom header as the only defense against forged 
 
 Delete the table row that does not apply.
 
-Look for headers that change how the application works, such as `X-HTTP-Method-Override`. These raise the risk more than the number of headers does.
+Look for headers that change how the application works, such as `X-HTTP-Method-Override`. These raise the risk more than the number of headers does. If the server acts on such a header, also check for HTTP Method Override Enabled.
 
 Browsers treat a wildcard as a literal name when a request carries credentials, so it has less effect there. The Fetch standard also says that a wildcard does not cover the `Authorization` request header, which must be listed by name. Not every browser enforces this, so do not rely on it.
 

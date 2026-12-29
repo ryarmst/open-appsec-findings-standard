@@ -9,7 +9,7 @@ This project gives consultants and internal testers a shared set of application 
 - **The standard:** unique finding names, descriptions, and mappings.
 - **The templates:** report-ready text and structures that a tester completes for an engagement.
 
-The first release covers web pages, web APIs, and the server-side components behind them. Version 1.0 contains 110 findings, which are marked in the [findings list](findings-list.md). They include findings that carry risk without being vulnerabilities. The rest of the list follows in later releases.
+The first release covers web pages, web APIs, and the server-side components behind them. Version 1.0 contains 111 findings, which are marked in the [findings list](findings-list.md). They include findings that carry risk without being vulnerabilities. The rest of the list follows in later releases.
 
 The project does not explain how to test (the OWASP WSTG does that), track remediation, or store engagement data. Every completed example is fictional.
 
@@ -465,7 +465,7 @@ The fifth batch (OAFS-0078 to OAFS-0089) completes the data handling and exposur
 
 The sixth batch (OAFS-0090 to OAFS-0100) completes the cryptography and input validation findings of version 1.0. It adds the Transport Layer Security concept, an item type for a TLS setting, and behaviors for encrypted connections, password storage, server requests, and files.
 
-The seventh batch (OAFS-0101 to OAFS-0111) completes the drafts for version 1.0. It adds item types for cloud storage and security events, and behaviors for framing, storage permissions, outgoing connections, administration, debugging, components, limits, and logging. The next step for version 1.0 is a person's review of each draft.
+The seventh batch (OAFS-0101 to OAFS-0111) completes the drafts for version 1.0. It adds item types for cloud storage and security events, and behaviors for framing, storage permissions, outgoing connections, administration, debugging, components, limits, and logging. HTTP Method Override Enabled (OAFS-0112) was added afterwards. The next step for version 1.0 is a person's review of each draft.
 
 ## Sequence
 
