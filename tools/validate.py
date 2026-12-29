@@ -86,6 +86,7 @@ class Catalog:
         self.errors = []
         self.warnings = []
         self.entries = {folder: [] for folder in KINDS}
+        self.bodies = {}
         self.markdown = MarkdownIt("commonmark").enable(["table", "strikethrough"])
 
         schemas = {}
@@ -151,6 +152,7 @@ class Catalog:
         if not problems:
             # Later checks rely on the schema, so invalid files stop here.
             self.entries[folder].append((path, data))
+            self.bodies[path] = body
 
     def check_secrets(self, path, text):
         for name, pattern in SECRETS.items():

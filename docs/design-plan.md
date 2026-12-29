@@ -1,6 +1,6 @@
 # Open AppSec Findings Standard: design plan
 
-Status: **revision 7, with fewer types, clearer kinds, and a v1.0 subset**. The schemas and validator exist and the pilot findings are in draft. The site has not been built.
+Status: **revision 7, with fewer types, clearer kinds, and a v1.0 subset**. The schemas and validator exist and the pilot findings are in draft. The exports are built, and the site is not.
 
 ## Purpose
 
@@ -27,7 +27,7 @@ The [key principles](principles.md) behind these decisions are kept in one short
 | `behaviors/` | Neutral questions about how an application behaves, with fixed answers |
 | `schema/` | JSON Schemas for all of the above |
 | `data/` | Pinned CRE, CWE, ASVS, and WASMS terms |
-| `tools/` | The validator and the script that refreshes the pinned data |
+| `tools/` | The validator, the exporter, and the script that refreshes the pinned data |
 
 ## Identifiers
 
@@ -229,7 +229,7 @@ A related link is stored on one side only, and the reverse link is generated. It
 
 A concept explains a technology once: what it is, how it works, what can go wrong, and the security implications. A CORS concept can then serve every CORS finding. The finding's own Background covers only the specific issue.
 
-Exports can place concept text before Background, link to it, or omit it.
+Exports can place concept text before Background or omit it. Linking to it needs the site.
 
 ## Risk
 
@@ -345,7 +345,7 @@ Markdown is the source and HTML is the output.
 - **Not allowed:** raw HTML. Payloads always appear as text.
 - **Plain text only:** title and summary.
 - **Placeholders:** `{{affected_endpoint}}`. HTML output highlights them so they are not missed.
-- **Exports:** JSON, clean HTML, and HTML with inline styles for editors that remove CSS classes.
+- **Exports:** JSON, clean HTML, and HTML with inline styles for editors that remove CSS classes. See [exports](exports.md).
 
 ## Example source file
 

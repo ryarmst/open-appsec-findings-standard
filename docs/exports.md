@@ -1,0 +1,57 @@
+# Exports
+
+`python tools/export.py` turns the catalog into formats that reports and tools can use. It writes to `dist/`, which is not part of the repository. It exports nothing if the catalog has errors.
+
+| Output | Use |
+| --- | --- |
+| `dist/html/` | Clean HTML with no styling, for editors that apply their own |
+| `dist/html-inline/` | The same pages with inline styles, for editors that remove CSS classes |
+| `dist/oafs.json` | The whole catalog, for tools |
+
+| Option | Effect |
+| --- | --- |
+| `--concepts` | Places the text of a finding's concepts before its Background |
+| `--output` | Writes to another folder. The folder must be empty, new, or hold an earlier export, which is replaced. |
+
+## Pages
+
+Each HTML folder has a page for every finding, example, and concept.
+
+- **Findings** contain only the fields that the [design plan](design-plan.md#finding-fields) marks as part of a report. Scope, baseline risk, modifiers, and Reporting Guidance are for the tester, so they are left out.
+- **Examples** show the same page completed with fictional results.
+- **The line at the top** gives the ID, revision, and status. It is not part of the report. Copy the text below it.
+
+Before a page goes into a report:
+
+- Replace everything that is highlighted, such as `{{risk}}`.
+- Affected Functionality has one table for each item type that suits the finding. Keep those that apply, and delete the rest. Repeat the table for each risk group.
+
+Risk is always left for the tester. The baseline is in the source file and in the JSON.
+
+## JSON
+
+| Key | Contents |
+| --- | --- |
+| `format` | Version of this structure. It increases when a change could break a tool. |
+| `license` | License of the content |
+| `findings`, `concepts`, `examples`, `modifiers`, `item_types`, `behaviors` | Lists of entries with the fields of the source files, as the [schemas](../schema) describe them |
+
+The export adds or completes these fields:
+
+| Field | In | Contents |
+| --- | --- | --- |
+| `sections` | Findings, concepts, examples | Each section as `markdown`, `html`, and `html_inline`, under keys such as `technical_details` |
+| `page` | Findings, concepts, examples | Path of the page inside either HTML folder |
+| `placeholders` | Findings | Placeholders to replace in Technical Details |
+| `modifiers` | Findings | Shared modifiers written out in full, together with the finding's own |
+| `related` | Findings | Related links in both directions. The source files store each on one side only. |
+| `children` | Findings | IDs of the findings that name this one as their parent |
+| `risk` | Examples | Highest rating among the groups |
+
+An example's groups keep separate ratings, so a tool can create one ticket for each group if its tracker allows only one rating.
+
+Findings without a permanent number are not exported.
+
+## Not included yet
+
+Mappings are those that a finding states. Mappings derived from OpenCRE, such as WSTG tests, need more of its data than `data/opencre.json` holds.

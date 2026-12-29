@@ -23,3 +23,9 @@ jobs:
       - run: python -m pytest -q
       # Contributions may use OAFS-XXXX until a maintainer assigns a number.
       - run: python tools/validate.py ${{ github.event_name == 'pull_request' && '--allow-placeholder-ids' || '' }}
+      - run: python tools/export.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: github.event_name == 'push'
+        with:
+          name: oafs-exports
+          path: dist/
