@@ -1,0 +1,9 @@
+id: grants-account-control
+title: Grants Account Control
+condition: >-
+  The attack can lead to control of an account, for example by changing its email
+  address or adding a user.
+direction: raises
+affects: [impact]
+strength: major
+reason: The attacker gains lasting access and not only one action.

@@ -20,11 +20,6 @@ modifiers:
   - id: session-not-sent-cross-site
   - id: affects-admin-users
   - id: grants-account-control
-    condition: The forged request can lead to control of an account, for example by changing its email address or adding a user.
-    direction: raises
-    affects: [impact]
-    strength: major
-    reason: The attacker gains lasting access and not only one action.
   - id: forged-action-has-little-effect
     condition: The forged request has no security effect and little or no business effect, such as a changed display setting.
     direction: lowers

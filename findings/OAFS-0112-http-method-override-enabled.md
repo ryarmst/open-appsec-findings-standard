@@ -8,6 +8,8 @@ targets: [interface, interaction]
 status: draft
 revision: 1
 related:
+  - id: OAFS-0010
+    reason: An override can avoid an access rule that considers only the method that was sent. The difference is whether the check fails without an override too.
   - id: OAFS-0024
     reason: A policy that allows every request header also lets a trusted origin state another method in a header.
   - id: OAFS-0025
@@ -24,6 +26,7 @@ modifiers:
     affects: [impact]
     strength: major
     reason: An attacker can use a function that the control was meant to protect.
+  - id: grants-account-control
   - id: get-requests-can-state-method
     condition: A GET request can state another method.
     direction: raises
@@ -43,7 +46,7 @@ mappings:
   cwe:
     id: 650
     fit: narrower
-    note: Covers only protection that relies on GET requests not changing anything.
+    note: Covers only protection that assumes that GET requests change nothing, and not other controls that an override avoids.
   asvs_5_0: ["4.1.4"]
   owasp_top10_2025: [A02]
   owasp_api_top10_2023: [API8]
@@ -76,7 +79,7 @@ The request now has two methods, the one it was sent with and the one it states.
 | --- | --- |
 | `GET` that states `POST` | `SameSite=Lax`, because browsers send such a cookie when the user follows a link from another site |
 | `POST` that states `DELETE` | A rule in a proxy or firewall that blocks `DELETE` |
-| `POST` that states `GET` | A request forgery check that covers only methods that change data |
+| `POST` that states `GET` | A request forgery check that covers only methods that change data, if the action still runs, for example because its handler accepts every method |
 
 Common frameworks accept an override only in `POST` requests by default. Some can be configured to accept it in every request, and then a link is enough to change data.
 
@@ -96,7 +99,7 @@ The override avoided the following control: `{{control_or_none}}`.
 
 Turn off the override if the application does not need it. Check each parameter and header that the framework supports, because they may be configured separately.
 
-If forms need it, accept the override only in `POST` requests, and permit only the methods that the forms use, such as `PUT` and `DELETE`. Never permit an override to `GET`, and never accept one in a `GET` request.
+If forms need it, accept the override only in `POST` requests, and permit only the methods that the forms use, such as `PUT` and `DELETE`. Never permit an override to a method that should change nothing, such as `GET` or `HEAD`, and never accept an override in such a request.
 
 Apply the override before access checks and request forgery protection, so that these controls see the method that is used. Remove override headers at the proxy if its rules depend on the method.
 
@@ -104,4 +107,6 @@ Apply the override before access checks and request forgery protection, so that 
 
 Compare the result with the same request without the override. Some applications handle all methods in the same way, and the override then has no effect.
 
-If the override avoids a control, report the result here and not a second time under the name of the control. If no control is known to be avoided, the finding is still valid, because it describes a function that is not needed.
+If the override avoids a control, report the result here and not a second time under the name of the control. The rating must then reflect what the control protected. An override that gives access to an administrative function, for example, can carry a high or critical risk.
+
+If no control is known to be avoided, the finding is still valid, because it describes a function that is not needed.
