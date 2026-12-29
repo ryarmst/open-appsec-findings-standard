@@ -1,12 +1,12 @@
 # Findings list
 
-This is the planned structure of the catalog: 206 findings, of which 110 are drafted. Titles, root causes, and parents are settled here before a finding is written.
+This is the planned structure of the catalog: 207 findings, of which 111 are drafted. Titles, root causes, and parents are settled here before a finding is written.
 
 **To comment on a finding, comment on its line in a pull request.** Each finding is one line. A finding indented under another is its child. A line gives the title, the ID or "planned", the kind, the ASVS 5.0 section it relates to, and **one root cause**. Common names that describe the attack, such as clickjacking, become aliases so that people can still find them.
 
 The list follows the [key principles](principles.md) and the [terminology](terminology.md). A parent exists only for cases that its children do not cover, and its line names such a case.
 
-**v1.0** marks the 110 findings planned for the first release: every finding drafted so far, and a selection of common and high-risk ones. A parent and its children are always in the same release, so that no case is left out. The rest follow in later releases.
+**v1.0** marks the 111 findings planned for the first release: every finding drafted so far, and a selection of common and high-risk ones. A parent and its children are always in the same release, so that no case is left out. The rest follow in later releases.
 
 IDs are assigned when a finding is merged. The ASVS section shows coverage only; the exact requirement is chosen when the finding is written.
 
@@ -221,6 +221,7 @@ These findings are reported even if no injection flaw is known. Strict validatio
 - **API Documentation Publicly Accessible** (planned, advisory, ASVS 13.4): Documentation meant for internal use can be read by anyone.
 - **Outdated API Version Still Available** (planned, exposure, ASVS 15.2): An old version stays reachable without the protections of the current one.
 - **Unnecessary HTTP Methods Enabled** (planned, advisory, ASVS 4.1, 13.4): The server answers methods that the application does not use.
+- **HTTP Method Override Enabled** (OAFS-0112, v1.0, exposure, ASVS 4.1): A request can state another method than the one it was sent with, for example with `_method=POST`, so controls may consider the wrong method. *Also known as: HTTP verb tunneling.*
 - **Administrative Interface Exposed to Untrusted Networks** (OAFS-0104, v1.0, exposure, ASVS 8.4): Only the sign-in page protects a powerful function that few people need to reach.
 - **Debug Features Enabled in Production** (OAFS-0105, v1.0, exposure, ASVS 13.4, 15.2): Tools meant for development are available in the live system.
 - **Directory Listing Enabled** (planned, exposure, ASVS 13.4): The web server shows the names of all files in a folder.
