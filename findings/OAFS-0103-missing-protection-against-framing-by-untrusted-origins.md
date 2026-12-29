@@ -4,6 +4,7 @@ title: Missing Protection Against Framing by Untrusted Origins
 aliases: [Clickjacking, UI Redressing]
 kind: missing-defense
 type: cross-application-attacks
+tags: [csp]
 protocols: [document]
 targets: [interface, interaction]
 status: draft

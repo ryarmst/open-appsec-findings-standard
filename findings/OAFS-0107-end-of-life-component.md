@@ -33,10 +33,14 @@ modifiers:
 suggested_by:
   - all:
       component-support: [unsupported]
+    unless:
+      component-vulnerabilities: [version-affected, confirmed]
     confirm: No vulnerability has been published for the component.
   - result: review
     all:
       version-disclosure: [version-shown]
+    unless:
+      component-vulnerabilities: [version-affected, confirmed]
     confirm: Support for the version that is shown has ended.
 mappings:
   cre: ["053-751"]

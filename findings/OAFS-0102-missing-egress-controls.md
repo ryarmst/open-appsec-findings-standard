@@ -41,7 +41,7 @@ suggested_by:
   - result: review
     all:
       server-request-destination: [any-public-host, any-destination]
-    confirm: The function does not need to reach every public host.
+    confirm: The network does not limit the server to the destinations and ports that the application needs.
 mappings:
   cre: ["515-021"]
   cwe:
