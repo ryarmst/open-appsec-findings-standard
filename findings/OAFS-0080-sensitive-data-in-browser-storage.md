@@ -18,6 +18,7 @@ modifiers:
   - id: shared-devices-are-common
   - id: affects-admin-users
   - id: data-is-regulated
+  - id: token-expires-quickly
 suggested_by:
   - all:
       other-browser-storage-content: [sensitive-data]

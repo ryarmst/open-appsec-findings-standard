@@ -2,7 +2,7 @@ id: other-browser-storage-content
 title: Content of Other Browser Storage
 question: >-
   What does the application keep in IndexedDB, the Cache API, or cookies that scripts can
-  read?
+  read, other than the session cookie?
 type: data-handling-and-exposure
 targets: [interface, observation]
 status: draft
@@ -13,12 +13,13 @@ values:
       Nothing sensitive is stored.
     evidence: >-
       No entry seen after use of the main functions contained sensitive data or a token.
+      The session cookie does not count here, because session-cookie-httponly records it.
   - id: tokens-only
     meaning: >-
-      Session or access tokens are stored, but no other sensitive data.
+      Tokens that give access are stored, but no other sensitive data.
     evidence: >-
-      At least one entry contained a token that gave access, and no entry contained other
-      sensitive data.
+      At least one entry other than the session cookie contained a token that gave access,
+      and no entry contained other sensitive data.
   - id: sensitive-data
     meaning: >-
       Sensitive data other than tokens is stored.

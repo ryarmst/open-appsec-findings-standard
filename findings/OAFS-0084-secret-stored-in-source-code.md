@@ -82,3 +82,5 @@ Scan new changes for secrets before they are accepted, and scan the existing his
 Never include the secret in the report. Give the file, line, and commit, so that the client can find it.
 
 Report all secrets in one finding, with an item for each. Rate them by what they give access to and by who can read the code.
+
+If another finding describes how the code became public, such as Source Control Metadata Publicly Accessible, that finding carries the risk of the disclosure. Rate this one by who has access to the repository.

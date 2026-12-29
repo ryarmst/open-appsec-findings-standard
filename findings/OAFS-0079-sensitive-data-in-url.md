@@ -64,6 +64,8 @@ The application placed sensitive data in URLs.
 
 A URL is recorded in many places. These include the browser history, bookmarks, and the logs of servers, proxies, and monitoring services. People also copy URLs into messages, and scripts of third parties often report the URL of each page. Depending on the referrer policy, the browser can send the URL to other origins as well.
 
+The part after the `#` sign is an exception. The browser does not send it in requests or in the `Referer` header, so it does not reach server logs that way. It remains in the history, in bookmarks, and in copied URLs, and scripts in the page can read it and send it elsewhere.
+
 Most of these places are not designed to protect secrets. People who may read the logs are often not allowed to see the data itself. If the URL contains a session token or API key, anyone who finds it can use the access until the token expires or is revoked. HTTPS protects the URL on the way to the server, but not in these places.
 
 ## Technical Details

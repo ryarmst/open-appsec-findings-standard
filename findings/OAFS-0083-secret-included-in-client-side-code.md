@@ -19,6 +19,8 @@ modifiers:
   - id: secret-grants-administrative-access
   - id: secret-has-few-privileges
   - id: secret-is-no-longer-valid
+  - id: internal-network-only
+    note: Applies if the service that accepts the secret can be reached only from that network.
 suggested_by:
   - all:
       client-side-secrets: [secret-found]
