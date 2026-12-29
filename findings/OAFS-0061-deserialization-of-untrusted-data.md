@@ -28,7 +28,7 @@ modifiers:
     direction: lowers
     affects: [likelihood]
     strength: major
-    reason: An attacker must first obtain the key.
+    reason: The issue cannot be exploited unless the key is disclosed or the verification fails.
 mappings:
   cre: ["831-563", "736-554"]
   cwe: {id: 502, fit: exact}
@@ -87,3 +87,5 @@ Remove libraries that the application does not need. Do not rely on a list of bl
 Prove the issue with an object that does no harm, such as one that causes a name lookup. Agree with the client before testing anything that runs code.
 
 An application can be vulnerable even if no combination of types is known to run code. Rate that case with the baseline, and explain that a later library change can make it worse.
+
+If the application verifies a signature before deserialization and the attacker does not know the key, the issue cannot be exploited as it stands. Report it only to strengthen defenses, and explain that disclosure of the key would make it exploitable.

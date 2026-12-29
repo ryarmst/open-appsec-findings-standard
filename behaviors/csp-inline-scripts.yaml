@@ -13,7 +13,8 @@ values:
     meaning: >-
       No inline script runs.
     evidence: >-
-      The effective directives had no 'unsafe-inline', nonce, or hash.
+      Scripts were limited, no nonce or hash was present, and 'unsafe-inline' was either
+      absent or ignored because of 'strict-dynamic'.
   - id: approved-only
     meaning: >-
       Only inline scripts with an approved nonce or hash run.

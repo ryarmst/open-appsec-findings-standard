@@ -24,6 +24,7 @@ modifiers:
   - id: affects-admin-users
   - id: policy-blocks-injected-script
   - id: origin-has-little-to-protect
+  - id: crosses-tenant-boundary
   - id: input-reaches-others-when-saved
     condition: The input is saved and reaches the browsers of other users in normal use.
     direction: raises

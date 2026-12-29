@@ -3,11 +3,11 @@ finding: OAFS-0066
 finding_revision: 1
 fictional: true
 groups:
-  - name: Script restrictions
+  - name: All pages
     risk: low
     rationale: >-
-      The policy would not have stopped injected script. No script injection issue was
-      found.
+      The policy would not have stopped injected script or an injected form. No script
+      injection issue was found.
     arrangement: set
     items:
       - type: policy-directive
@@ -16,11 +16,6 @@ groups:
         values: {directive: script-src, current_value: "'self' 'unsafe-inline' https://libraries.example.net", allows: Any file on a public library host to which anyone can publish, where_set: All pages}
       - type: policy-directive
         values: {directive: base-uri, current_value: not set, allows: A base element with any URL, where_set: All pages}
-  - name: Other limits
-    risk: low
-    rationale: An injected form could have sent data to any origin.
-    arrangement: single
-    items:
       - type: policy-directive
         values: {directive: form-action, current_value: not set, allows: Forms that send data to any origin, where_set: All pages}
 ---

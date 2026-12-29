@@ -9,6 +9,8 @@ revision: 1
 related:
   - id: OAFS-0062
     reason: Both place input from a request in a page without encoding. The difference is whether script can run.
+  - id: OAFS-0064
+    reason: Both can add markup through code in the browser. The difference is whether script can run.
   - id: OAFS-0063
     reason: Both place saved input in a page without encoding. The difference is whether script can run.
 item_types: [http-endpoint, graphql-operation, ui-function, code-location]
@@ -48,7 +50,7 @@ references:
 
 ## Scope
 
-**Includes:** untrusted input that adds markup to a page or an HTML email when script cannot be made to run, for example because a filter removes it or because email programs do not run it. The input can come from a request or from saved data.
+**Includes:** untrusted input that adds markup to a page or an HTML email when script cannot be made to run, for example because a filter removes it or because email programs do not run it. The input can come from a request or from saved data, and either the server or code in the browser can add it to the page.
 
 **Excludes:**
 

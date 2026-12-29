@@ -28,16 +28,17 @@ values:
       The effective directive had 'self' and no other host or scheme.
   - id: named-hosts
     meaning: >-
-      Scripts may load from hosts that the policy names.
+      Scripts may load from hosts that the policy names, including all subdomains of a
+      named domain.
     evidence: >-
-      The effective directive named one or more hosts, without a wildcard or a scheme on its
-      own.
+      The effective directive named one or more hosts, such as cdn.example.com or
+      *.example.com. No value matched every host.
   - id: broad-sources
     meaning: >-
       Scripts may load from hosts that the policy does not name.
     evidence: >-
-      The effective directive had a wildcard or a scheme on its own, such as https: or data:,
-      and no 'strict-dynamic'.
+      The effective directive had a value that matches every host, such as * or https:, or
+      another scheme on its own, such as data:. It had no 'strict-dynamic'.
   - id: not-restricted
     meaning: >-
       The policy does not limit scripts.

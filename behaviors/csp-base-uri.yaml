@@ -12,12 +12,15 @@ values:
     meaning: >-
       The policy sets a limit.
     evidence: >-
-      The policy had a base-uri directive that did not allow every host.
+      The policy had a base-uri directive without a wildcard for every host and without a
+      scheme on its own, such as https: or data:.
   - id: not-restricted
     meaning: >-
       The policy sets no limit.
     evidence: >-
-      The policy had no base-uri directive, or it allowed every host. The default-src directive does not count, because it does not cover this.
+      The policy had no base-uri directive, or the directive had a wildcard for every host
+      or a scheme on its own, such as https: or data:. The default-src directive does not
+      count, because it does not cover this.
 concepts: [content-security-policy]
 mappings:
   cre: ["257-668"]

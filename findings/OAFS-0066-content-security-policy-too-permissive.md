@@ -40,7 +40,9 @@ suggested_by:
     confirm: The policy applies to a page and not to a data response.
   - all:
       csp-host-bypass: [known]
-    confirm: The policy does not use 'strict-dynamic', which makes browsers ignore the host.
+    unless:
+      csp-script-sources: [nonce-or-hash-only]
+    confirm: The policy applies to a page and not to a data response.
   - all:
       csp-base-uri: [not-restricted]
     confirm: The policy applies to a page and not to a data response.
@@ -57,9 +59,10 @@ suggested_by:
 mappings:
   cre: ["257-668"]
   cwe:
-    id: 942
-    fit: narrower
-    note: Covers policies that trust hosts they should not, but not other permissive values, such as inline scripts.
+    none: >-
+      The usual choice, CWE-693, is a pillar that MITRE discourages for mapping. CWE-942
+      covers only policies that trust hosts they should not, and most permissive values,
+      such as inline scripts, do not concern hosts.
   asvs_5_0: ["3.4.3"]
   owasp_top10_2025: [A02]
   wasms: security-headers
@@ -93,7 +96,7 @@ A CSP limits the damage when untrusted input reaches a page. It can do this only
 | --- | --- |
 | `'unsafe-inline'` without a nonce or hash | Script and event handlers that are injected into the page run. |
 | `'unsafe-eval'` | The page can run text as code, so input that reaches such a function runs. |
-| A wildcard, or a scheme such as `https:` or `data:`, as a script source | An attacker can load script from their own host or include it in a URL. |
+| A wildcard for every host, or a scheme such as `https:` or `data:`, as a script source | An attacker can load script from their own host or include it in a URL. |
 | A trusted host that also serves content an attacker can use | A public library host or a JSONP endpoint can supply script that carries out the attacker's instructions. |
 | No `script-src` or `default-src` | Scripts are not limited at all. |
 | No `base-uri` | An injected `base` element can change where scripts with relative URLs load from. |
