@@ -1,0 +1,28 @@
+id: csp-form-targets
+title: CSP Form Targets
+question: >-
+  Does an enforced Content Security Policy (CSP) limit where forms can send data?
+type: injection
+targets: [interface, interaction, observation]
+protocols: [document]
+status: draft
+revision: 1
+values:
+  - id: restricted
+    meaning: >-
+      The policy sets a limit.
+    evidence: >-
+      The policy had a form-action directive that did not allow every host.
+  - id: not-restricted
+    meaning: >-
+      The policy sets no limit.
+    evidence: >-
+      The policy had no form-action directive, or it allowed every host. The default-src directive does not count, because it does not cover this.
+concepts: [content-security-policy]
+mappings:
+  cre: ["257-668"]
+  asvs_5_0: ["3.4.3"]
+  wasms: security-headers
+references:
+  - title: Content-Security-Policy header (MDN)
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy

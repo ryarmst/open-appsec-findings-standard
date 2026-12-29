@@ -1,0 +1,10 @@
+id: code-runs-with-broad-access
+title: Code Runs with Broad Access
+condition: >-
+  The affected process has administrative privileges, holds secrets for other systems, or
+  can reach other internal systems.
+direction: raises
+affects: [impact]
+strength: major
+reason: >-
+  An attacker can move from the application to the host or to other systems.

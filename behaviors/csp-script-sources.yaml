@@ -1,0 +1,58 @@
+id: csp-script-sources
+title: CSP Script Sources
+question: >-
+  From where does an enforced Content Security Policy (CSP) allow scripts to load? If several
+  values apply, choose the last one in the list.
+type: injection
+targets: [interface, interaction, observation]
+protocols: [document]
+status: draft
+revision: 1
+values:
+  - id: no-scripts
+    meaning: >-
+      The page may not load or run scripts.
+    evidence: >-
+      The effective directive was 'none'.
+  - id: nonce-or-hash-only
+    meaning: >-
+      Only scripts with an approved nonce or hash may load, and scripts that they load
+      themselves if the policy permits this.
+    evidence: >-
+      The effective directive had a nonce or hash, and either 'strict-dynamic' or no 'self',
+      host, or scheme.
+  - id: own-origin
+    meaning: >-
+      Scripts may load from the origin of the page.
+    evidence: >-
+      The effective directive had 'self' and no other host or scheme.
+  - id: named-hosts
+    meaning: >-
+      Scripts may load from hosts that the policy names.
+    evidence: >-
+      The effective directive named one or more hosts, without a wildcard or a scheme on its
+      own.
+  - id: broad-sources
+    meaning: >-
+      Scripts may load from hosts that the policy does not name.
+    evidence: >-
+      The effective directive had a wildcard or a scheme on its own, such as https: or data:,
+      and no 'strict-dynamic'.
+  - id: not-restricted
+    meaning: >-
+      The policy does not limit scripts.
+    evidence: >-
+      The policy had neither a script-src nor a default-src directive.
+details:
+  - key: sources
+    label: Sources
+    description: Hosts and schemes that the policy allows for scripts
+    type: list
+concepts: [content-security-policy]
+mappings:
+  cre: ["257-668"]
+  asvs_5_0: ["3.4.3"]
+  wasms: security-headers
+references:
+  - title: Content-Security-Policy header (MDN)
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy

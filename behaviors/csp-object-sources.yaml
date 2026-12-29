@@ -1,0 +1,28 @@
+id: csp-object-sources
+title: CSP Object Sources
+question: >-
+  Does an enforced Content Security Policy (CSP) limit what embedded objects may load?
+type: injection
+targets: [interface, interaction, observation]
+protocols: [document]
+status: draft
+revision: 1
+values:
+  - id: restricted
+    meaning: >-
+      The policy sets a limit.
+    evidence: >-
+      The policy had a object-src or default-src directive that did not allow every host.
+  - id: not-restricted
+    meaning: >-
+      The policy sets no limit.
+    evidence: >-
+      The policy had no object-src or default-src directive, or it allowed every host.
+concepts: [content-security-policy]
+mappings:
+  cre: ["257-668"]
+  asvs_5_0: ["3.4.3"]
+  wasms: security-headers
+references:
+  - title: Content-Security-Policy header (MDN)
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy

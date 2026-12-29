@@ -1,0 +1,29 @@
+id: csp-dynamic-code
+title: CSP Dynamic Code
+question: >-
+  Does an enforced Content Security Policy (CSP) allow the page to turn text into code, for
+  example with eval?
+type: injection
+targets: [interface, interaction, observation]
+protocols: [document]
+status: draft
+revision: 1
+values:
+  - id: blocked
+    meaning: >-
+      The page cannot run text as JavaScript.
+    evidence: >-
+      Scripts were limited, and 'unsafe-eval' was not present.
+  - id: allowed
+    meaning: >-
+      The page can run text as JavaScript.
+    evidence: >-
+      The effective directive had 'unsafe-eval', or the policy did not limit scripts.
+concepts: [content-security-policy]
+mappings:
+  cre: ["257-668"]
+  asvs_5_0: ["3.4.3"]
+  wasms: security-headers
+references:
+  - title: Content-Security-Policy header (MDN)
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy

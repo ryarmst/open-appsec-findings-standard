@@ -1,0 +1,10 @@
+id: code-runs-in-isolation
+title: Code Runs in Isolation
+condition: >-
+  The affected process runs in a separate, restricted environment without data or secrets
+  of other users.
+direction: lowers
+affects: [impact]
+strength: major
+reason: >-
+  Control of the process gives an attacker little to read or change.

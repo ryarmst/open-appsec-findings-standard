@@ -26,6 +26,9 @@ Findings use precise terms so that readers and tools understand them in the same
 | **User** | A person or client that uses the application. A **signed-in user** has authenticated. |
 | **Tenant** | A customer organization whose data must stay separate from that of others. |
 | **Untrusted input** | Any data that someone outside the application can influence, including stored data and headers. |
+| **Encode** | Change characters so that a certain context treats them as data, such as writing `<` as `&lt;` in HTML. The content stays the same. |
+| **Sanitize** | Remove the unsafe parts of input and keep the rest, such as removing script from rich text. |
+| **Source** and **sink** | Where untrusted input enters browser code, and the function or property that can run it. |
 | **Security token** | A secret or signed value that grants something to whoever holds it, such as a session token, a reset link, or a one-time code. |
 | **Reference token** | A random security token that the server looks up in stored data. |
 | **Self-contained token** | A security token that carries its own data and a signature, such as a JSON Web Token (JWT). |

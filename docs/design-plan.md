@@ -164,6 +164,8 @@ Each finding should have **one specific root cause**. If it is unclear whether t
 | SQL injection on MySQL and on SQL Server | One finding |
 | Reading and modifying unauthorized object properties | Split; fix and test differ |
 | Reflected and stored XSS | Split; test and risk differ |
+| Saved input that browser code adds to the page unsafely | DOM-based XSS; the fix is in the browser code. A modifier covers the higher risk of saved input. |
+| Script that only a CSP blocks | XSS; the flaw is the same, and a modifier covers the policy |
 | Missing CSP on a page and on an API | Split; fix and risk differ |
 | Missing HttpOnly and missing Secure on a session cookie | Split; each allows a different attack |
 | `unsafe-inline` and a missing `base-uri` in one CSP | One finding; fix, test, and typical risk are the same |
@@ -265,6 +267,8 @@ A shared modifier records its condition, direction, what it affects (likelihood 
 | UI function | Page, action, role | Interface |
 | Cookie or header | Name, where set, current value | Interaction |
 | Security token | Token, format, issued by, accepted by | Auth Scheme |
+| Source and sink | Page, source, sink, script, changes on the way | Interface |
+| Policy directive | Directive, current value, what it allows, where set | Interaction |
 | Component | Name, version, location | Technology |
 | System identity | Name, system, privileges held, privileges needed | None |
 | Host or service | Host, port, protocol | Target Scope |
@@ -452,6 +456,8 @@ Eleven CORS findings (OAFS-0014 to OAFS-0024) followed. They are the first group
 The first batch from the agreed findings list (OAFS-0025 to OAFS-0035) covers request forgery, redirects, XML parsing, account enumeration, sign-out, caching, error messages, and GraphQL introspection. Every behavior now has at least one finding that uses it.
 
 The second batch (OAFS-0036 to OAFS-0056) completes security tokens and session management. It adds the Security Tokens concept and the `security-token` item type.
+
+The third batch (OAFS-0057 to OAFS-0067) completes the injection findings of version 1.0. It adds the Cross-Site Scripting concept, item types for a source and sink and for a policy directive, and behaviors for each part of a Content Security Policy.
 
 ## Sequence
 
