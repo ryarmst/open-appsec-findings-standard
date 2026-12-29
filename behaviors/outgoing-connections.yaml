@@ -1,0 +1,37 @@
+id: outgoing-connections
+title: Outgoing Connections
+question: >-
+  To which systems can the server open connections?
+type: isolation
+targets: [targetScope, technology]
+status: draft
+revision: 1
+values:
+  - id: needed-systems-only
+    meaning: >-
+      Only the systems that the application needs can be reached.
+    evidence: >-
+      The rules name the permitted systems, or connections to unrelated systems were
+      refused.
+  - id: some-limits
+    meaning: >-
+      Some connections are blocked, but unrelated systems can be reached.
+    evidence: >-
+      Connections to certain ports or networks were refused, and a connection to an
+      unrelated system succeeded.
+  - id: any-system
+    meaning: >-
+      No limit applies.
+    evidence: >-
+      Connections to unrelated systems succeeded on every port that was tried, or the
+      rules allow all outgoing traffic.
+details:
+  - key: destinations
+    label: Destinations
+    description: Systems and ports that were reached
+mappings:
+  cre: ["515-021"]
+  asvs_5_0: ["13.2.4", "13.2.5"]
+references:
+  - title: OWASP Secure Cloud Architecture Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Secure_Cloud_Architecture_Cheat_Sheet.html

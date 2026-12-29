@@ -55,7 +55,8 @@ references:
 **Excludes:**
 
 - changes to records that belong to someone else; use Broken Object Level Authorization
-- permitted properties that accept invalid values, such as a negative quantity
+- permitted properties that accept invalid values, such as a negative quantity; use Business Limits Not Enforced
+- values that the server should determine itself and no user should send, such as a price; use Client-Supplied Value Trusted for Business Decision
 - unauthorized reading of properties; use Improper Authorization to Read Object Properties
 
 ## Summary

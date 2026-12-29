@@ -1,6 +1,6 @@
 # Findings list
 
-This is the planned structure of the catalog: 206 findings, of which 99 are drafted. Titles, root causes, and parents are settled here before a finding is written.
+This is the planned structure of the catalog: 206 findings, of which 110 are drafted. Titles, root causes, and parents are settled here before a finding is written.
 
 **To comment on a finding, comment on its line in a pull request.** Each finding is one line. A finding indented under another is its child. A line gives the title, the ID or "planned", the kind, the ASVS 5.0 section it relates to, and **one root cause**. Common names that describe the attack, such as clickjacking, become aliases so that people can still find them.
 
@@ -19,7 +19,7 @@ IDs are assigned when a finding is merged. The ASVS section shows coverage only;
 - **Contextual Access Rule Not Enforced** (OAFS-0009, v1.0, vulnerability, ASVS 8.2): The server does not enforce a rule that depends on circumstances, such as the time, the location, or the state of a record.
 - **Tenant Identifier Trusted from Request** (planned, vulnerability, ASVS 8.4): The application uses a tenant identifier from the request instead of the one tied to the session.
 - **Permission Changes Not Applied Immediately** (planned, weakness, ASVS 8.3): Access decisions use an old copy of the user's permissions.
-- **Cloud Storage Permissions Allow Public Access** (planned, v1.0, vulnerability, no ASVS section): Storage permissions let anyone read or change files.
+- **Cloud Storage Permissions Allow Public Access** (OAFS-0101, v1.0, vulnerability, no ASVS section): Storage permissions let anyone list, read, or change files that are not meant to be public.
 
 ## Isolation
 
@@ -34,7 +34,7 @@ These findings are about separation and least privilege, which limit harm when a
   - **Missing Resource Limits per Tenant** (planned, missing defense, ASVS 8.4): No limit applies to each tenant, so one can make the service unavailable to the others.
 - **Separate Applications or Tenants Share an Origin** (planned, missing defense, ASVS 3.5): Content that should be separate is served from one origin, so the same-origin policy does not keep it apart.
 - **Separate Applications or Tenants Share a Site** (planned, missing defense, ASVS 3.5): Origins differ, but share a registrable domain. Browsers treat them as the same site, so SameSite cookies give no protection between them.
-- **Missing Egress Controls** (planned, v1.0, missing defense, ASVS 13.2): Outgoing connections are not limited to the systems the application needs.
+- **Missing Egress Controls** (OAFS-0102, v1.0, missing defense, ASVS 13.2): Outgoing connections are not limited to the systems the application needs.
 - **Application Service Has Unnecessary Privileges** (planned, exposure, ASVS 13.2): The application process runs with more operating system or cloud privileges than it needs.
 - **Overprivileged Database Account** (OAFS-0005, v1.0, exposure, ASVS 13.2): The account that the application uses can do more than its purpose needs.
 - **Uploads Stored in Executable Location** (planned, weakness, ASVS 5.3): Uploaded files are stored where the server treats them as code.
@@ -155,7 +155,7 @@ These findings are reported even if no injection flaw is known. Strict validatio
 - **Request Forgery Token Not Bound to Session** (OAFS-0027, v1.0, weakness, ASVS 3.5): A token from another session is accepted, or the token only has to match a cookie.
 - **GET Request Changes State** (planned, weakness, ASVS 3.5): A request type meant only for reading changes data, which avoids protections such as SameSite=Lax.
 - **WebSocket Connection Origin Not Validated** (planned, vulnerability, ASVS 4.4): The server accepts a connection from any origin with the user's session cookie. *Also known as: cross-site WebSocket hijacking.*
-- **Missing Protection Against Framing by Untrusted Origins** (planned, v1.0, missing defense, ASVS 3.4): The application does not limit which origins may show its pages in a frame. *Also known as: clickjacking.*
+- **Missing Protection Against Framing by Untrusted Origins** (OAFS-0103, v1.0, missing defense, ASVS 3.4): The application does not limit which origins may show its pages in a frame. *Also known as: clickjacking.*
 - **Cross-Window Message Origin Not Validated** (planned, vulnerability, ASVS 3.5): The page acts on messages without checking which origin sent them.
 - **Cross-Window Message Sent Without Target Origin** (planned, vulnerability, ASVS 3.5): The page sends data with the target `*`, so any origin in that window can read it.
 - **JSONP Endpoint Enabled** (planned, weakness, ASVS 3.5): The endpoint returns data as a script, which avoids the same-origin policy, whatever the data is.
@@ -221,16 +221,16 @@ These findings are reported even if no injection flaw is known. Strict validatio
 - **API Documentation Publicly Accessible** (planned, advisory, ASVS 13.4): Documentation meant for internal use can be read by anyone.
 - **Outdated API Version Still Available** (planned, exposure, ASVS 15.2): An old version stays reachable without the protections of the current one.
 - **Unnecessary HTTP Methods Enabled** (planned, advisory, ASVS 4.1, 13.4): The server answers methods that the application does not use.
-- **Administrative Interface Exposed to Untrusted Networks** (planned, v1.0, exposure, ASVS 8.4): Only the sign-in page protects a powerful function that few people need to reach.
-- **Debug Features Enabled in Production** (planned, v1.0, exposure, ASVS 13.4): Tools meant for development are available in the live system.
+- **Administrative Interface Exposed to Untrusted Networks** (OAFS-0104, v1.0, exposure, ASVS 8.4): Only the sign-in page protects a powerful function that few people need to reach.
+- **Debug Features Enabled in Production** (OAFS-0105, v1.0, exposure, ASVS 13.4, 15.2): Tools meant for development are available in the live system.
 - **Directory Listing Enabled** (planned, exposure, ASVS 13.4): The web server shows the names of all files in a folder.
 - **DNS Record Points to Unclaimed Resource** (planned, vulnerability, no ASVS section): A record points to an outside service that someone else can claim. *Also known as: subdomain takeover.*
 - **Outdated Security Contact Details** (planned, advisory, no ASVS section): People who find a flaw cannot reach the right team.
 
 ## Components
 
-- **Component with Known Vulnerability** (planned, v1.0, vulnerability, ASVS 15.2): A published fix has not been applied.
-- **End-of-Life Component** (planned, v1.0, weakness, ASVS 15.2): The component no longer receives security fixes.
+- **Component with Known Vulnerability** (OAFS-0106, v1.0, vulnerability, ASVS 15.2): A published fix has not been applied.
+- **End-of-Life Component** (OAFS-0107, v1.0, weakness, ASVS 15.2): The component no longer receives security fixes.
 - **Dependency Source Not Restricted** (planned, vulnerability, ASVS 15.2): The build can fetch a public package in place of an internal one. *Also known as: dependency confusion.*
 - **Untrusted Third-Party Code Loaded in Page** (planned, weakness, ASVS 3.6): The page runs code from an outside party without assurance, in a way that no child describes, such as from a domain that has expired.
   - **Third-Party Script Missing Integrity Check** (planned, missing defense, ASVS 3.6): The file is fixed and could be checked with Subresource Integrity (SRI), but is not.
@@ -239,7 +239,7 @@ These findings are reported even if no injection flaw is known. Strict validatio
 
 ## Resource limits
 
-- **Missing Rate Limiting** (planned, v1.0, missing defense, ASVS 2.4): The number of requests is not limited.
+- **Missing Rate Limiting** (OAFS-0108, v1.0, missing defense, ASVS 2.4): The number of requests from one client is not limited, or the limit is easy to avoid.
 - **Cost of Request Not Limited** (planned, vulnerability, ASVS 15.2): One request can cause unlimited work, in a way that no child describes, such as an unlimited page size.
   - **Upload Size Not Limited** (planned, vulnerability, ASVS 5.2): Large files are accepted until storage or memory runs out.
   - **Archive Expansion Not Limited** (planned, vulnerability, ASVS 5.2): A small archive can expand to an extreme size.
@@ -251,8 +251,8 @@ These findings are reported even if no injection flaw is known. Strict validatio
 - **Workflow Step Order Not Enforced** (OAFS-0012, v1.0, vulnerability, ASVS 2.3): The server does not check that earlier steps were completed.
 - **Business Operation Not Protected Against Concurrent Requests** (OAFS-0013, v1.0, vulnerability, ASVS 2.3, 15.4): Two requests at the same moment both pass a check that only one should. *Also known as: race condition.*
 - **Missing Concurrency Control on Data Updates** (planned, missing defense, ASVS 2.3, 15.4): Two users who edit the same record are not told of each other, so the later change silently replaces the earlier one. *Also known as: lost update.*
-- **Business Limits Not Enforced** (planned, v1.0, vulnerability, ASVS 2.3): A documented limit on amount, quantity, or frequency is not checked.
-- **Client-Supplied Value Trusted for Business Decision** (planned, v1.0, vulnerability, ASVS 2.2): The server believes a value, such as a price, that it should work out itself.
+- **Business Limits Not Enforced** (OAFS-0109, v1.0, vulnerability, ASVS 2.3): A documented limit on amount, quantity, or frequency is not checked.
+- **Client-Supplied Value Trusted for Business Decision** (OAFS-0110, v1.0, vulnerability, ASVS 2.2): The server believes a value, such as a price, that it should work out itself.
 - **Business Function Missing Protection Against Automation** (planned, missing defense, ASVS 2.4): Nothing separates scripts from people where that matters, such as limited sales.
 - **High-Value Action Missing Second Approval** (planned, missing defense, ASVS 2.3): One person can complete an action that should need two.
 - **Failed Operation Leaves Inconsistent State** (planned, weakness, ASVS 2.3): Completed steps are not undone when a later step fails.
@@ -260,7 +260,7 @@ These findings are reported even if no injection flaw is known. Strict validatio
 
 ## Logging
 
-- **Security Events Not Logged** (planned, v1.0, missing defense, ASVS 16.3): Important actions leave no record.
+- **Security Events Not Logged** (OAFS-0111, v1.0, missing defense, ASVS 16.3): Important actions leave no record.
 - **Security Events Do Not Trigger Alerts** (planned, missing defense, ASVS 16.4): Records exist, but nobody is told of an attack.
 - **Logs Not Protected from Change** (planned, missing defense, ASVS 16.4): Someone who controls the application can remove the traces.
 - **Content Security Policy Violations Not Reported** (planned, advisory, ASVS 3.4): The owners do not learn when the policy blocks something.

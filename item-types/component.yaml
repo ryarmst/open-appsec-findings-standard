@@ -14,3 +14,6 @@ columns:
   - key: location
     label: Location
     description: Where the component is used
+  - key: problem
+    label: Problem
+    description: Published vulnerability or end of support, if relevant

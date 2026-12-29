@@ -55,7 +55,7 @@ references:
 **Excludes:**
 
 - one-time codes; use One-Time Code Attempts Not Limited
-- limits on functions that do not check a password
+- limits on functions that do not check a password; use Missing Rate Limiting
 - weak passwords themselves; use Weak Passwords Accepted
 
 ## Summary

@@ -1,0 +1,36 @@
+id: framing-policy
+title: Framing Policy
+question: >-
+  On which origins may the page be displayed in a frame?
+type: cross-application-attacks
+targets: [interface, interaction, observation]
+status: draft
+revision: 1
+values:
+  - id: no-origin
+    meaning: >-
+      The page may not be displayed in a frame.
+    evidence: >-
+      The page was not displayed in a frame on any origin that was tried, or its
+      frame-ancestors directive was 'none'.
+  - id: trusted-origins-only
+    meaning: >-
+      Only the origin of the page or named origins may display it.
+    evidence: >-
+      The page was displayed only on its own origin or on origins that the policy names.
+  - id: any-origin
+    meaning: >-
+      Any origin may display the page.
+    evidence: >-
+      The page was displayed in a frame on an unrelated origin.
+details:
+  - key: headers
+    label: Headers
+    description: Response headers that concern frames, as received
+mappings:
+  cre: ["480-071"]
+  asvs_5_0: ["3.4.6"]
+  wasms: security-headers
+references:
+  - title: OWASP Clickjacking Defense Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html

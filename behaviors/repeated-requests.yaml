@@ -1,0 +1,37 @@
+id: repeated-requests
+title: Repeated Requests
+question: >-
+  What happens when one client uses a function many times in a short period?
+type: resource-limits
+targets: [interaction, observation]
+status: draft
+revision: 1
+values:
+  - id: limited
+    meaning: >-
+      Further requests are refused, delayed, or challenged.
+    evidence: >-
+      After the recorded number of requests, responses showed a limit, such as status code
+      429.
+  - id: limit-can-be-avoided
+    meaning: >-
+      A limit exists, but the same client can continue.
+    evidence: >-
+      Requests were refused at first, and succeeded again with a new session, account,
+      source address, or header value, without a further limit.
+  - id: no-limit-seen
+    meaning: >-
+      Further requests are handled as before.
+    evidence: >-
+      All requests in the recorded number and period succeeded.
+details:
+  - key: requests
+    label: Requests
+    description: Number of requests and the time they took
+mappings:
+  cre: ["630-573"]
+  asvs_5_0: ["2.4.1"]
+  wasms: rate-limiting
+references:
+  - title: OWASP Denial of Service Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html

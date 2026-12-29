@@ -1,0 +1,38 @@
+id: business-limit-check
+title: Business Limit Check
+question: >-
+  Does the server enforce a limit that the business defines, such as an amount, a
+  quantity, or a number of uses?
+type: business-logic
+targets: [interaction, workflow]
+status: draft
+revision: 1
+values:
+  - id: enforced
+    meaning: >-
+      The limit is enforced.
+    evidence: >-
+      Requests beyond the limit were refused, including when they were split or sent
+      through another function.
+  - id: enforced-in-part
+    meaning: >-
+      The limit can be exceeded in some ways.
+    evidence: >-
+      A request beyond the limit was refused, but the limit was exceeded in another way,
+      such as by several smaller requests.
+  - id: not-enforced
+    meaning: >-
+      The limit is not enforced.
+    evidence: >-
+      A request beyond the limit was accepted.
+details:
+  - key: limit
+    label: Limit
+    description: Limit as documented or stated by the business
+mappings:
+  cre: ["660-867"]
+  asvs_5_0: ["2.3.2"]
+  wasms: business-logic
+references:
+  - title: OWASP Business Logic Security Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Business_Logic_Security_Cheat_Sheet.html

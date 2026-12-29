@@ -15,6 +15,8 @@ Findings use precise terms so that readers and tools understand them in the same
 | **Malicious origin** | An origin that an attacker controls. A **page on a malicious origin** is what the user visits. |
 | **Page** | A document that the browser displays, together with its scripts. |
 | **Network path** | The systems and connections between a client and a server. An attacker there can read or change traffic that is not encrypted. |
+| **Frame** | A part of a page that displays another page. The displayed page keeps its own origin. |
+| **Untrusted network** | A network whose users the organization does not control, such as the internet or a network for guests. |
 | **Response** | What the server returns for one request, whether or not it is a page. |
 | **Credentials** (in a request) | What the browser adds to identify the user: cookies, HTTP authentication, and client certificates. A request that carries them is **credentialed**. |
 
@@ -29,9 +31,11 @@ Findings use precise terms so that readers and tools understand them in the same
 | **Authentication factor** | A kind of evidence of identity: something the user knows, has, or is. A **second factor** is of a different kind than the first. |
 | **One-time code** | A short code that a user types in to prove control of a device or account. |
 | **Authenticate again** | Prove identity during an active session, before a sensitive action. Titles use **Reauthentication**. |
+| **Component** | Software from others that the application includes or runs on, such as a library, framework, runtime, or operating system. |
 | **Tenant** | A customer organization whose data must stay separate from that of others. |
 | **Untrusted input** | Any data that someone outside the application can influence, including stored data and headers. |
 | **Validate** | Check input against defined rules, and refuse it if it does not meet them. The input is not changed. |
+| **Business limit** | A limit that the business defines, such as an amount or a number of uses. A **rate limit** protects resources by restricting how often a client can use a function. |
 | **Encode** | Change characters so that a certain context treats them as data, such as writing `<` as `&lt;` in HTML. The content stays the same. |
 | **Sanitize** | Remove the unsafe parts of input and keep the rest, such as removing script from rich text. |
 | **Source** and **sink** | Where untrusted input enters browser code, and the function or property that can run it. |

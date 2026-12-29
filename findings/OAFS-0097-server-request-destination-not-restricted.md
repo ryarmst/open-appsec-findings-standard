@@ -52,7 +52,7 @@ references:
 - a check that exists but can be avoided; use Server Request Destination Allow-List Bypass
 - a request that an XML parser sends; use XML Parser Resolves External Entities
 - redirects that the browser follows; use Redirect Accepts Untrusted Target
-- network rules that let servers connect to any destination
+- network rules that let servers connect to any destination; use Missing Egress Controls
 
 ## Summary
 

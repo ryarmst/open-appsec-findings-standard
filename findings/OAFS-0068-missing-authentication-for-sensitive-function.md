@@ -26,6 +26,9 @@ suggested_by:
   - all:
       request-without-sign-in: [works, works-in-part]
     confirm: The function is not public on purpose.
+  - all:
+      administrative-interface-access: [no-protection]
+    confirm: The functions that were used need a signed-in user.
 mappings:
   cre: ["576-042"]
   cwe: {id: 306, fit: exact}

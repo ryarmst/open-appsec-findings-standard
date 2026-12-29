@@ -40,6 +40,7 @@ references:
 - the flaw that causes the error, such as injection; report it separately
 - product names and version numbers alone, which reveal much less; use Software Version Disclosed for exact versions
 - errors that show whether an account exists; use Response Reveals Whether Account Exists
+- functions for debugging that do more than add detail to errors; use Debug Features Enabled in Production
 - details that are written only to logs
 
 ## Summary

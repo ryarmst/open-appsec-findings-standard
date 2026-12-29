@@ -52,7 +52,8 @@ references:
 - rules that neither the page nor the server checks
 - permission to use a function, when only the page checks it; use Broken Function Level Authorization
 - a property that the user must not change, such as the role of an account; use Improper Authorization to Modify Object Properties
-- a value that the server should not take from the user at all, such as a price
+- a value that the server should not take from the user at all, such as a price; use Client-Supplied Value Trusted for Business Decision
+- a limit that the business defines, such as the number of tickets for each customer; use Business Limits Not Enforced
 - input that is run as code or markup; use the injection finding that fits
 
 ## Summary

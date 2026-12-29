@@ -49,7 +49,7 @@ references:
 
 - skipping or reordering steps without precise timing; use Workflow Step Order Not Enforced
 - memory corruption caused by threads that share data
-- a limit that can be exceeded by sending requests one after another
+- a limit that can be exceeded by sending requests one after another; use Business Limits Not Enforced
 
 ## Summary
 
