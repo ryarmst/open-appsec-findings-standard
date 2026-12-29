@@ -1,7 +1,7 @@
 id: xml-doctype-handling
 title: XML Document Type Handling
 question: How does the application handle a document type declaration in XML input?
-type: configuration
+type: injection
 targets: [interface, interaction]
 protocols: [soap, rest, document]
 status: draft

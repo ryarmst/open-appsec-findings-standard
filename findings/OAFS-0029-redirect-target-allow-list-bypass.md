@@ -7,7 +7,9 @@ protocols: [document, rest]
 targets: [interface, interaction]
 status: draft
 revision: 1
-parent: OAFS-0028
+related:
+  - id: OAFS-0028
+    reason: Both let an attacker choose where users are sent. The difference is whether a check exists.
 item_types: [http-endpoint, ui-function, code-location]
 baseline_risk:
   rating: low
@@ -57,7 +59,7 @@ references:
 
 **Excludes:**
 
-- a destination that is not checked at all; use Redirection to Untrusted Target Allowed
+- a destination that is not checked at all; use Redirect Accepts Untrusted Target
 - a listed destination that is itself no longer trustworthy
 - the same kind of flaw in a Cross-Origin Resource Sharing (CORS) policy; use CORS Origin Allow-List Bypass
 

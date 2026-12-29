@@ -1,8 +1,8 @@
 id: csrf-token-check
-title: Anti-Forgery Token Check
+title: Request Forgery Token Check
 question: >-
-  How does the application check the anti-forgery token on a request that changes data?
-type: cross-application-attack-protection
+  How does the application check the request forgery token on a request that changes data?
+type: cross-application-attacks
 targets: [interface, interaction, observation]
 protocols: [document, rest, graphql, soap]
 status: draft

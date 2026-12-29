@@ -2,14 +2,14 @@
 id: OAFS-0027
 title: Request Forgery Token Not Bound to Session
 kind: weakness
-type: cross-application-attack-protection
+type: cross-application-attacks
 protocols: [document, rest, graphql, soap]
 targets: [interface, interaction]
 status: draft
 revision: 1
 related:
   - id: OAFS-0026
-    reason: Both concern how the server checks an anti-forgery token, and a server can have both faults.
+    reason: Both concern how the server checks a request forgery token, and a server can have both faults.
 concepts: [cookies]
 item_types: [http-endpoint, graphql-operation, soap-operation, ui-function]
 baseline_risk:
@@ -52,7 +52,7 @@ references:
 
 ## Scope
 
-**Includes:** an anti-forgery token that the server accepts although it was not issued to the current session. This covers a token taken from another session, and a token that only has to match a cookie.
+**Includes:** a request forgery token that the server accepts although it was not issued to the current session. This covers a token taken from another session, and a token that only has to match a cookie.
 
 **Excludes:**
 
@@ -61,17 +61,17 @@ references:
 
 ## Summary
 
-The application accepted anti-forgery tokens that did not belong to the user's session.
+The application accepted request forgery tokens that did not belong to the user's session.
 
 ## Background
 
-An anti-forgery token shows that a request came from the application's own pages. It can do this only if an attacker cannot obtain a token that works for the victim. If any genuine token is accepted, an attacker can sign in with their own account and use the token they receive.
+A request forgery token shows that a request came from the application's own pages. It can do this only if an attacker cannot obtain a token that works for the victim. If any genuine token is accepted, an attacker can sign in with their own account and use the token they receive.
 
 Some applications compare the token with a cookie instead of the session. An attacker who can set cookies for the application, for example from a compromised subdomain or over an unencrypted connection, can then choose both values. In either case, a forged request passes the validation.
 
 ## Technical Details
 
-Requests to `{{affected_endpoint}}` contained an anti-forgery token in `{{token_location}}`. The server accepted a token that did not belong to the session: `{{how_token_was_chosen}}`.
+Requests to `{{affected_endpoint}}` contained a request forgery token in `{{token_location}}`. The server accepted a token that did not belong to the session: `{{how_token_was_chosen}}`.
 
 ```http
 {{request}}

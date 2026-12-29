@@ -2,7 +2,8 @@
 id: OAFS-0023
 title: CORS Response Missing Vary Header
 kind: weakness
-type: configuration
+type: data-handling-and-exposure
+tags: [caching, cors]
 protocols: [document, rest, graphql, soap]
 targets: [targetScope, interface, interaction]
 status: draft

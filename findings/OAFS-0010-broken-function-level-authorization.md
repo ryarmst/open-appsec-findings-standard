@@ -7,7 +7,9 @@ type: authorization
 targets: [interface, interaction, observation]
 status: draft
 revision: 1
-parent: OAFS-0009
+related:
+  - id: OAFS-0009
+    reason: Both limit the use of a function. The difference is whether the limit depends on the role or on circumstances.
 concepts: [access-control-levels]
 item_types: [http-endpoint, graphql-operation, soap-operation, websocket-message, ui-function]
 baseline_risk:

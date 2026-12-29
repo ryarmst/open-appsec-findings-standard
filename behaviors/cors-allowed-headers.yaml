@@ -1,7 +1,7 @@
 id: cors-allowed-headers
 title: CORS Allowed Request Headers
 question: Which request headers does a preflight response allow other origins to send?
-type: cross-application-attack-protection
+type: cross-application-attacks
 targets: [interface, interaction, observation]
 protocols: [document, rest, graphql, soap]
 status: draft

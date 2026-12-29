@@ -2,7 +2,8 @@
 id: OAFS-0018
 title: CORS Policy Trusts Null Origin
 kind: vulnerability
-type: cross-application-attack-protection
+type: cross-application-attacks
+tags: [cors]
 protocols: [document, rest, graphql, soap]
 targets: [targetScope, interface, interaction]
 status: draft
@@ -83,7 +84,7 @@ Unrelated origins were refused. The response `{{did_or_did_not}}` allow credenti
 
 Remove `null` from the trusted origins. List each origin that needs access exactly.
 
-Serve development copies from a named local address, and trust that address only in development environments. Native mobile applications do not need CORS, because only browsers enforce it.
+Serve development copies from a named local origin, and trust that origin only in development environments. Native mobile applications do not need CORS, because only browsers enforce it.
 
 ## Reporting Guidance
 

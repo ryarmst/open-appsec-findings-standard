@@ -96,22 +96,40 @@
       "enum": [
         "authorization",
         "isolation",
-        "account-administration",
         "authentication",
         "security-tokens",
         "session-management",
         "injection",
         "input-validation",
-        "cross-application-attack-protection",
+        "cross-application-attacks",
         "data-handling-and-exposure",
         "cryptography",
         "configuration",
         "components",
-        "file-handling",
         "resource-limits",
         "business-logic",
         "logging"
       ]
+    },
+    "tags": {
+      "description": "Technologies and themes for searching across types.",
+      "type": "array",
+      "items": {
+        "enum": [
+          "administration",
+          "caching",
+          "cookies",
+          "cors",
+          "csp",
+          "files",
+          "jwt",
+          "multi-tenant",
+          "oauth",
+          "xml"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
     },
     "protocols": {
       "description": "WASMS protocols, from data/wasms.json.",

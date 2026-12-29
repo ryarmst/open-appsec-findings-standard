@@ -3,6 +3,7 @@ id: OAFS-0044
 title: Token Signing Key Has Insufficient Entropy
 kind: vulnerability
 type: security-tokens
+tags: [jwt]
 targets: [authScheme, interaction]
 status: draft
 revision: 1

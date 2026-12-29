@@ -502,3 +502,10 @@ def test_warning(root, name, old, new, message):
     catalog = run(root)
     assert catalog.errors == []
     assert any(message in w for w in catalog.warnings), catalog.warnings
+
+
+def test_tags(root):
+    edit(root, SQLI, "revision: 1", "revision: 1\ntags: [jwt]")
+    assert run(root).errors == []
+    edit(root, SQLI, "tags: [jwt]", "tags: [headers]")
+    assert any("'headers' is not one of" in e for e in run(root).errors)

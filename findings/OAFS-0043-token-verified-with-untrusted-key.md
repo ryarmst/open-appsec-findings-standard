@@ -3,6 +3,7 @@ id: OAFS-0043
 title: Token Verified with Untrusted Key
 kind: vulnerability
 type: security-tokens
+tags: [jwt]
 targets: [authScheme, interaction]
 status: draft
 revision: 1

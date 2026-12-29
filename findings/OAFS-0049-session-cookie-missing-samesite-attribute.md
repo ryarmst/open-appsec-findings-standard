@@ -3,6 +3,7 @@ id: OAFS-0049
 title: Session Cookie Missing SameSite Attribute
 kind: missing-defense
 type: session-management
+tags: [cookies]
 targets: [authScheme, interaction]
 status: draft
 revision: 1

@@ -14,15 +14,15 @@ These are the goals and rules behind the project's decisions. When a new case is
 1. **Testing never finds every flaw.** A defense that seems unnecessary today may be the only thing that limits a flaw nobody has found. Report missing and overly broad defenses even when no way to exploit them is known.
 2. **Conditions change the risk, not whether to report.** Public data, a protective cookie setting, or a sound origin check lowers the rating. It does not remove the finding.
 3. **Broad by purpose is not a finding.** A wildcard origin on public fonts is correct.
-4. **Not every finding is a vulnerability.** Weaknesses, missing defenses, excess access, and advisories belong here too.
+4. **Not every finding is a vulnerability.** Weaknesses, missing defenses, excess access, and advisories belong here too. A control that is absent is a missing defense, or a vulnerability if its absence can be exploited directly. A control that is present but flawed is a weakness.
 5. **Each missing layer counts.** A second layer that would limit a failed control is its own finding when it is absent. For example, a shared database account for all tenants is reportable even if every access check works. So is a code with too little entropy, even if guessing it is not practical.
 
 ## How findings are organized
 
-6. **One specific root cause.** This is the key goal for every finding. The title states that cause, and not the attack or its effect: "Session Token Not Renewed After Authentication", not "Session Fixation". Common attack names become aliases. A few may need to be broader, but never only to make reporting shorter.
-7. **Purpose before mechanism.** Name and group findings by what a control protects, and not by where it is set. This applies to types as well. "Missing Security Headers" says nothing about security, because headers serve unrelated purposes.
-8. **A parent covers what its children do not.** Create one only if real cases would fit no child, and name such a case in it. If the children cover everything, there is no parent. Session cookie attributes are an example: all of them are known, so each has its own finding.
-9. **Split by substance.** If it is unclear whether two cases share a root cause, split them when at least two of these differ: fix, test method, typical risk.
+6. **One specific root cause.** This is the key goal for every finding. The title states that cause, and not the attack or its effect: "Session Token Not Renewed After Authentication", not "Session Fixation". Common attack names become aliases, with the exceptions in the [title style](terminology.md#title-style). A few may need to be broader, but never only to make reporting shorter.
+7. **Purpose before mechanism.** Name and group findings by what a control protects, and not by where it is set. This applies to types as well, and tags carry the technology. "Missing Security Headers" says nothing about security, because headers serve unrelated purposes.
+8. **A parent covers what its children do not.** Create one only if real cases would fit no child, and name such a case in it. It needs at least two children. If the children cover everything, there is no parent. Session cookie attributes are an example: all of them are known, so each has its own finding. A missing check and a flawed check are siblings, never parent and child.
+9. **Split by substance.** If it is unclear whether two cases share a root cause, split them when at least two of these differ: fix, test method, typical risk. Several weak settings of one control, such as the directives of one Content Security Policy, are then one finding with an item for each.
 10. **Report one level for the same evidence.** Never report a finding together with its parent or child.
 11. **Connect findings across parents.** Use a related link with a reason for people, and shared behaviors to show what to check next.
 12. **Agree the list before the text.** Settle titles, root causes, and parents first, with one line for each finding so that each can be discussed.

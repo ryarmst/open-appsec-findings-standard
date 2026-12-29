@@ -3,6 +3,7 @@ id: OAFS-0041
 title: Token Signature Not Verified
 kind: vulnerability
 type: security-tokens
+tags: [jwt]
 targets: [authScheme, interaction]
 status: draft
 revision: 1

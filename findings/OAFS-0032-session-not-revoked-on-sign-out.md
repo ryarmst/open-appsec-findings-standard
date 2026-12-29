@@ -1,6 +1,7 @@
 ---
 id: OAFS-0032
-title: Session Not Revoked on Logout
+title: Session Not Revoked on Sign-Out
+aliases: [Session Not Revoked on Logout]
 kind: weakness
 type: session-management
 targets: [authScheme, interaction]
@@ -69,12 +70,12 @@ Otherwise, anyone who has obtained the token can use the session until the token
 
 ## Technical Details
 
-The server did not revoke the session token after sign-out through `{{logout_endpoint}}`.
+The server did not revoke the session token after sign-out through `{{sign_out_endpoint}}`.
 
 A request to `{{test_endpoint}}` was sent before and after sign-out with the same token. Both requests succeeded:
 
 ```http
-{{request_and_response_after_logout}}
+{{request_and_response_after_sign_out}}
 ```
 
 The token remained valid for `{{remaining_lifetime}}`.

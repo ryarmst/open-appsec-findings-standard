@@ -44,6 +44,9 @@
     "type": {
       "$ref": "common.schema.json#/$defs/type"
     },
+    "tags": {
+      "$ref": "common.schema.json#/$defs/tags"
+    },
     "protocols": {
       "description": "WASMS protocols the finding is limited to. Omit if it does not depend on one.",
       "$ref": "common.schema.json#/$defs/protocols"

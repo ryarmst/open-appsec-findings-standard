@@ -3,7 +3,7 @@ id: OAFS-0025
 title: Missing Browser-Based Request Forgery Protection
 aliases: [Cross-Site Request Forgery, CSRF, Browser-Based Request Forgery]
 kind: vulnerability
-type: cross-application-attack-protection
+type: cross-application-attacks
 protocols: [document, rest, graphql, soap]
 targets: [interface, interaction]
 status: draft

@@ -3,6 +3,7 @@ id: OAFS-0045
 title: Token Expiration Not Enforced
 kind: vulnerability
 type: security-tokens
+tags: [jwt]
 targets: [authScheme, interaction]
 status: draft
 revision: 1
@@ -48,7 +49,7 @@ references:
 **Excludes:**
 
 - a token that states an unsuitably long period; use Excessive Token Expiration Time
-- a session that remains valid after sign-out; use Session Not Revoked on Logout
+- a session that remains valid after sign-out; use Session Not Revoked on Sign-Out
 - a difference of a few minutes that allows for clocks that are not synchronized
 
 ## Summary

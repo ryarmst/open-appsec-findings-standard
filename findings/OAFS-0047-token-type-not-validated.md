@@ -3,6 +3,7 @@ id: OAFS-0047
 title: Token Type Not Validated
 kind: vulnerability
 type: security-tokens
+tags: [jwt]
 targets: [authScheme, interaction]
 status: draft
 revision: 1

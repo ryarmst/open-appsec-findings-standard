@@ -18,7 +18,7 @@ groups:
 
 ## Technical Details
 
-Requests to `POST /profile/address` contained an anti-forgery token in the `csrf_token` form field. The server handled changed tokens as follows:
+Requests to `POST /profile/address` contained a request forgery token in the `csrf_token` form field. The server handled changed tokens as follows:
 
 | Token in the request | Result |
 | --- | --- |

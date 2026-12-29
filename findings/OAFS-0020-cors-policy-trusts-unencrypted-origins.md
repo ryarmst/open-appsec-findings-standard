@@ -2,7 +2,8 @@
 id: OAFS-0020
 title: CORS Policy Trusts Unencrypted Origins
 kind: weakness
-type: cross-application-attack-protection
+type: cross-application-attacks
+tags: [cors]
 protocols: [document, rest, graphql, soap]
 targets: [targetScope, interface, interaction]
 status: draft
@@ -63,7 +64,7 @@ references:
 
 - applications that are themselves available without encryption
 - a policy that accepts every origin; use CORS Policy Reflects Any Origin
-- unencrypted addresses used only in development environments
+- unencrypted origins used only in development environments
 
 ## Summary
 

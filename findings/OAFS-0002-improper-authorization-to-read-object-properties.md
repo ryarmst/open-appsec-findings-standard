@@ -7,7 +7,11 @@ type: authorization
 targets: [interaction, observation, shape]
 status: draft
 revision: 1
-parent: OAFS-0009
+related:
+  - id: OAFS-0003
+    reason: Both concern properties of a record that the user may otherwise access. One covers reading and the other changing them.
+  - id: OAFS-0011
+    reason: Both concern access to stored data. The difference is whether the user may reach the record at all.
 concepts: [access-control-levels]
 item_types: [http-endpoint, graphql-operation, soap-operation, websocket-message]
 baseline_risk:

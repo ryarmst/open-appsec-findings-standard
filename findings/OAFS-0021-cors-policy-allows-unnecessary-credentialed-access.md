@@ -2,7 +2,8 @@
 id: OAFS-0021
 title: CORS Policy Allows Unnecessary Credentialed Access
 kind: exposure
-type: cross-application-attack-protection
+type: cross-application-attacks
+tags: [cors]
 protocols: [document, rest, graphql, soap]
 targets: [targetScope, interface, interaction]
 status: draft

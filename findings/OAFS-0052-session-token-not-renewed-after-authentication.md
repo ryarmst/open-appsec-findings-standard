@@ -43,7 +43,7 @@ references:
 
 - a new token that is issued while the old one stays valid without the new access
 - a token that is predictable; use Insufficient Token Entropy
-- a session that remains valid after sign-out; use Session Not Revoked on Logout
+- a session that remains valid after sign-out; use Session Not Revoked on Sign-Out
 
 ## Summary
 

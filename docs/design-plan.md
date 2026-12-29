@@ -1,6 +1,6 @@
 # Open AppSec Findings Standard: design plan
 
-Status: **revision 6, with rules for relationships**. The schemas and validator exist and the pilot findings are in draft. The site has not been built.
+Status: **revision 7, with fewer types, clearer kinds, and a v1.0 subset**. The schemas and validator exist and the pilot findings are in draft. The site has not been built.
 
 ## Purpose
 
@@ -9,7 +9,7 @@ This project gives consultants and internal testers a shared set of application 
 - **The standard:** unique finding names, descriptions, and mappings.
 - **The templates:** report-ready text and structures that a tester completes for an engagement.
 
-The first release covers web pages, web APIs, and the server-side components behind them. The target is 100 or more findings, including findings that carry risk without being vulnerabilities.
+The first release covers web pages, web APIs, and the server-side components behind them. Version 1.0 contains 110 findings, which are marked in the [findings list](findings-list.md). They include findings that carry risk without being vulnerabilities. The rest of the list follows in later releases.
 
 The project does not explain how to test (the OWASP WSTG does that), track remediation, or store engagement data. Every completed example is fictional.
 
@@ -47,6 +47,7 @@ Structured fields are YAML at the top of the file. Prose fields are Markdown sec
 | Aliases | YAML | No | No | True synonyms only; unique across all titles and aliases |
 | Kind | YAML | Yes | Optional | What sort of finding this is |
 | Type | YAML | Yes | Optional | What went wrong, such as authorization or injection |
+| Tags | YAML | No | No | Technologies and themes, for searching across types |
 | Targets | YAML | Yes | No | WASMS objects the finding can tag |
 | Protocols | YAML | No | No | WASMS protocols the finding is limited to |
 | Status, revision | YAML | Yes | No | Draft, published, or deprecated; whole-number revision |
@@ -79,25 +80,49 @@ Scope tells a tester whether they have the right finding. For SQL Injection:
 
 ### Kind
 
-Use the first description that fits.
+Ask these questions in order and use the first that fits.
 
-| Kind | Meaning | Example |
+| Kind | Question | Examples |
 | --- | --- | --- |
-| Vulnerability | Can be exploited as it stands | SQL injection |
-| Weakness | A flaw that could become a vulnerability if conditions change | CORS policy that trusts any subdomain |
-| Missing defense | No flaw, but an expected protective layer is absent | No CSP |
-| Exposure | Works as configured, but grants more access, data, or attack surface than needed | Overprivileged database account |
-| Advisory | Worth reporting, with little or no direct risk | Outdated security contact details |
+| Vulnerability | Can it be exploited as it stands? This includes a missing primary control. | SQL injection; no authentication on a sensitive function; no protection against request forgery |
+| Exposure | Does it work as configured, but grant more access, data, or attack surface than needed? | Overprivileged database account; sensitive data in a URL |
+| Missing defense | Is a layer that limits harm or supports another control absent? | No CSP; no session inactivity timeout; no HttpOnly attribute |
+| Weakness | Is a function or control present, but flawed, incomplete, or outdated? | A CSP that allows inline scripts; a token with too little entropy; sign-out that does not revoke the session |
+| Advisory | Is it worth reporting, with little or no direct risk? | Outdated security contact details |
+
+To tell a missing defense from a weakness, ask whether the control exists at all. A page without a CSP has a missing defense. A CSP without `base-uri` is a weakness, because the policy exists and is incomplete. The word "Missing" in a title does not decide the kind.
 
 Kind never sets the risk. An exposure can rate higher than a vulnerability.
 
 ### Type
 
-Each finding has exactly one type, which says what went wrong:
+Each finding has exactly one type, which says what went wrong. `configuration` is only for findings that fit no other type.
 
-`authorization`, `isolation`, `account-administration`, `authentication`, `security-tokens`, `session-management`, `injection`, `input-validation`, `cross-application-attack-protection`, `data-handling-and-exposure`, `cryptography`, `configuration`, `components`, `file-handling`, `resource-limits`, `business-logic`, `logging`
+| Type | What it covers |
+| --- | --- |
+| `authorization` | What a user may do or reach |
+| `isolation` | Separation and least privilege that limit harm when another control fails |
+| `authentication` | Proving who a user or system is, including passwords, one-time codes, account recovery, and sign-in through another provider |
+| `security-tokens` | What every token needs regardless of its purpose: entropy, limited lifetime and use, and verification |
+| `session-management` | How a session starts, is carried, and ends |
+| `injection` | Untrusted input that an interpreter runs or renders, and the layers that limit this |
+| `input-validation` | Untrusted input that is accepted, or understood differently, when it should be refused. Files, paths, and destinations are included. |
+| `cross-application-attacks` | What another origin can make a user's browser do or reveal |
+| `data-handling-and-exposure` | How data and secrets are stored, cached, shared, and shown |
+| `cryptography` | Encryption, hashing, and certificates |
+| `configuration` | What a deployed system leaves enabled, reachable, or out of date, if no other type fits |
+| `components` | Third-party software and code |
+| `resource-limits` | Limits on how often and how much |
+| `business-logic` | Rules of the business process |
+| `logging` | Recording, protecting, and acting on security events |
 
 OpenCRE cannot supply the type because it groups requirements by defense. SQL injection, cross-site scripting, request forgery, and debug mode all sit under "Input and output protection", and a finding with two CREs can fall under two branches.
+
+### Tags
+
+A subject such as caching or CORS can appear under several types. Optional tags connect those findings for search and filters, so that the type has to answer only one question. The schema holds the fixed list: `administration`, `caching`, `cookies`, `cors`, `csp`, `files`, `jwt`, `multi-tenant`, `oauth`, and `xml`.
+
+A tag names a technology or theme, never a cause. Add one only if it would connect findings that a type or protocol does not. GraphQL and SOAP, for example, are protocols and need no tag.
 
 ### Targets and protocols
 
@@ -141,6 +166,12 @@ Each finding should have **one specific root cause**. If it is unclear whether t
 | Reflected and stored XSS | Split; test and risk differ |
 | Missing CSP on a page and on an API | Split; fix and risk differ |
 | Missing HttpOnly and missing Secure on a session cookie | Split; each allows a different attack |
+| `unsafe-inline` and a missing `base-uri` in one CSP | One finding; fix, test, and typical risk are the same |
+| CSP nonce that is reused | Split; the fix is in the code that creates the nonce, and the test compares responses |
+| CORS origins and CORS methods | Split; each limits something different, and the risk differs |
+| Inactivity timeout and absolute session lifetime | Split; they are separate controls with separate fixes and tests |
+
+Settings of one control that share fix, test, and typical risk are one finding. List each setting as an affected item, and use risk groups where the ratings differ.
 
 A finding has at most one parent, which names the flaw. Delivery routes, themes, and consequences are related links. Stored XSS through an SVG upload is a stored XSS finding with a related link to file upload.
 
@@ -150,21 +181,21 @@ A parent is itself a finding, not a category. It exists for real cases that none
 
 | Proposed parent | Result |
 | --- | --- |
-| Improper Authorization | Keep. An access rule based on time or location fits no child. |
+| CORS Misconfiguration | Keep. Trusting a named origin that nobody needs fits no child. |
+| Improper Authorization | No parent. Functions, records, properties, and circumstances each have a finding, and together they cover every case. |
 | Broken Object Property Level Authorization | No parent. Reading and modifying cover every case. |
 | Session Cookie Missing Security Attributes | No parent. Every attribute is known and has its own finding. |
 | Missing Security Headers | No parent. It names where controls are set, and they serve unrelated purposes. |
 | Injection | No parent. It covers unrelated root causes, so it is a type. |
 
-For authorization:
+Before adding a parent, check two more things:
 
-- Improper Authorization
-  - Broken Function Level Authorization
-  - Broken Object Level Authorization
-  - Improper Authorization to Read Object Properties
-  - Improper Authorization to Modify Object Properties
+- **It has at least two children.** With one child, the two are usually siblings, or the child is a variant that belongs in the finding itself.
+- **It does not exclude what its children cover.** A missing check and a check that can be bypassed are siblings. The first says that there is no check, so it cannot contain the second.
 
-CORS follows the same pattern. Each child has its own fix, its own test, and usually its own risk:
+Siblings without a parent use related links where a reader needs the other finding.
+
+CORS is the model case. Each child has its own fix, its own test, and usually its own risk:
 
 - CORS Misconfiguration
   - CORS Policy Reflects Any Origin
@@ -403,18 +434,18 @@ Twelve draft findings, each with a fictional completed example. Five were added 
 
 | Finding | What it tests |
 | --- | --- |
-| Improper Authorization | Top-level parent |
+| Contextual Access Rule Not Enforced | A rule that must be confirmed with the client |
 | Broken Function Level Authorization | Large differences in risk between items |
 | Broken Object Level Authorization | Comparison between two users |
-| Improper Authorization to Read Object Properties | Child finding |
-| Improper Authorization to Modify Object Properties | Child finding and workflow |
+| Improper Authorization to Read Object Properties | Related findings |
+| Improper Authorization to Modify Object Properties | Workflow |
 | SQL Injection | Common vulnerability |
 | Overprivileged Database Account | Exposure and system identity item type |
 | Session Cookie Missing HttpOnly Attribute | Cookie item type and shared concept |
 | Web Page Missing Content Security Policy | Missing defense and context split |
 | API Response Missing Browser Rendering Protection | Context split |
 | Workflow Step Order Not Enforced | Workflow arrangement |
-| Race Condition in Business Operation | Issue that depends on timing |
+| Business Operation Not Protected Against Concurrent Requests | Issue that depends on timing |
 
 Eleven CORS findings (OAFS-0014 to OAFS-0024) followed. They are the first group written together with the behaviors that suggest them.
 
@@ -428,4 +459,5 @@ The second batch (OAFS-0036 to OAFS-0056) completes security tokens and session 
 2. Write the pilot findings with the concepts and modifiers they need, then correct the schemas.
 3. Agree the [findings list](findings-list.md) line by line in its pull request, then write the findings in batches.
 4. Build the exports and site.
-5. Review, publish, and tag the first release.
+5. Review and publish the findings marked v1.0, and tag the first release once all of them are published. Exports and the site do not wait for this. They can use drafts, which carry a badge.
+6. Write, review, and publish the remaining findings in later releases.

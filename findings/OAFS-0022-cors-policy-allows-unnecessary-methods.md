@@ -2,7 +2,8 @@
 id: OAFS-0022
 title: CORS Policy Allows Unnecessary Methods
 kind: exposure
-type: cross-application-attack-protection
+type: cross-application-attacks
+tags: [cors]
 protocols: [document, rest, graphql, soap]
 targets: [targetScope, interface, interaction]
 status: draft
