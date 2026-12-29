@@ -38,6 +38,12 @@ suggested_by:
   - all:
       common-password-check: [accepted, common-refused-breached-accepted]
     confirm: The function sets the password of a user and not a different value, such as a PIN for a device.
+  - result: review
+    all:
+      password-minimum-length: [from-8-to-14]
+    unless:
+      second-factor-requirement: [always]
+    confirm: The password is the only factor for the affected accounts, and they need stronger protection than the usual minimum gives.
 mappings:
   cre: ["027-555", "576-651"]
   cwe: {id: 521, fit: exact}
@@ -48,6 +54,8 @@ mappings:
 references:
   - title: OWASP Authentication Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
+  - title: NIST SP 800-63B-4, Authentication and Authenticator Management
+    url: https://pages.nist.gov/800-63-4/sp800-63b.html
 ---
 
 ## Scope
@@ -91,5 +99,7 @@ Apply the check on the server wherever a password can be set, including registra
 ## Reporting Guidance
 
 Use invented passwords and those on public lists. Never include the password of a real user.
+
+A minimum of 8 to 14 characters is common. NIST SP 800-63B-4 requires at least 15 if the password is the only factor, and 8 if a second factor is also required. Agree with the client which of these applies before reporting the length alone.
 
 If the application has no sign-in of its own, such as when it uses a central service, report the finding for the service that sets the rules.

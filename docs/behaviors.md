@@ -283,7 +283,7 @@ A scan check names the behaviors it can determine and records a value for each. 
 | [`sensitive-response-caching`](../behaviors/sensitive-response-caching.yaml) | `no-directive`, `shared-cache-allowed`, `browser-cache-allowed`, `not-stored` | OAFS-0033 |
 | [`logout-session-handling`](../behaviors/logout-session-handling.yaml) | `ended-on-server`, `cleared-in-browser-only`, `unchanged` | OAFS-0032 |
 | [`request-without-sign-in`](../behaviors/request-without-sign-in.yaml) | `refused`, `works-in-part`, `works` | OAFS-0068 |
-| [`repeated-password-failures`](../behaviors/repeated-password-failures.yaml) | `no-change`, `slowed-or-challenged`, `blocked-for-a-time`, `blocked-until-unlocked` | OAFS-0069 |
+| [`repeated-password-failures`](../behaviors/repeated-password-failures.yaml) | `no-change`, `limit-can-be-reset`, `slowed-or-challenged`, `blocked-for-a-time`, `blocked-until-unlocked` | OAFS-0069 |
 | [`password-minimum-length`](../behaviors/password-minimum-length.yaml) | `under-8`, `from-8-to-14`, `15-or-more` | OAFS-0070 |
 | [`common-password-check`](../behaviors/common-password-check.yaml) | `refused`, `common-refused-breached-accepted`, `accepted` | OAFS-0070 |
 | [`default-credentials`](../behaviors/default-credentials.yaml) | `refused`, `accepted` | OAFS-0071 |

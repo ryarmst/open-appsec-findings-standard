@@ -77,7 +77,7 @@ The accounts gave access to `{{data_and_functions}}`. Sign-in was possible from 
 
 Require a second factor for all users, and begin with accounts that have administrative access or can reach sensitive data. Apply the requirement to every way of signing in, including APIs and older clients.
 
-Prefer methods that are bound to the domain of the application, such as passkeys and security keys, because they also protect against pages that imitate it. Codes from an authenticator application are better than codes sent by text message.
+Prefer methods that are bound to the origin of the application, such as passkeys and security keys, because they also protect against pages that imitate it. Codes from an authenticator application are better than codes sent by text message.
 
 Plan how users can recover access if they lose a factor. The recovery must need evidence as strong as the original sign-in.
 

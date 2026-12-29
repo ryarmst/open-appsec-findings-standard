@@ -12,7 +12,8 @@ values:
     meaning: >-
       Only the registered URIs are accepted.
     evidence: >-
-      URIs with a different host, path, or added text were refused.
+      URIs with a different scheme, host, path, or query, or with added text, were
+      refused.
   - id: partial-match
     meaning: >-
       URIs that partly match a registered one are accepted.

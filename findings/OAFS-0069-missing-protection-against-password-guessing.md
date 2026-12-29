@@ -31,6 +31,9 @@ suggested_by:
   - all:
       repeated-password-failures: [no-change]
     confirm: No other limit applies, such as one for the source address or for a larger number of attempts.
+  - all:
+      repeated-password-failures: [limit-can-be-reset]
+    confirm: The number of attempts that remain possible gives a realistic chance to guess a password.
 mappings:
   cre: ["802-056"]
   cwe: {id: 307, fit: exact}

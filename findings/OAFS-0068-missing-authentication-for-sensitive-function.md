@@ -14,7 +14,7 @@ item_types: [http-endpoint, graphql-operation, soap-operation, websocket-message
 baseline_risk:
   rating: high
   assumptions: >-
-    Anyone who can reach the application can use a function that reads or changes
+    Anyone who can reach the application can use a function that reads
     non-public data.
 modifiers:
   - id: exposes-sensitive-data

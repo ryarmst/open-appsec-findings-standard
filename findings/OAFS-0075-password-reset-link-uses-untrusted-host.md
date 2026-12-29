@@ -16,6 +16,7 @@ baseline_risk:
 modifiers:
   - id: affects-admin-users
   - id: second-factor-required
+    note: Applies only if the second factor is still required after a password reset.
   - id: link-is-opened-automatically
     condition: Mail systems of the affected users open links without an action by the user.
     direction: raises

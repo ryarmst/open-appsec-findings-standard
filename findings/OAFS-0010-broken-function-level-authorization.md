@@ -16,7 +16,7 @@ baseline_risk:
   rating: high
   assumptions: >-
     An authenticated, non-administrative user can use a function that is intended for a
-    more privileged role and that reads or changes non-public data.
+    more privileged role and that reads non-public data.
 modifiers:
   - id: exposes-sensitive-data
   - id: allows-modification

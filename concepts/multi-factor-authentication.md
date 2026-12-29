@@ -22,7 +22,7 @@ Authentication factors are kinds of evidence that show who a user is. Multi-fact
 
 In a common form, the user first enters a password and then a one-time code. The server records that the first step is complete, but gives access only after the second.
 
-Some authenticators combine two factors in one step. A security key or passkey can require a PIN or fingerprint before it responds. It is also bound to the domain of the application, so a page on an unrelated domain cannot obtain a usable response.
+Some authenticators combine two factors in one step. A security key or passkey can require a PIN or fingerprint before it responds. Its key is limited to the domain of the application, and its signed response names the origin of the page that asked for it. The application can therefore refuse a response that a page on another origin obtained.
 
 ## What Can Go Wrong
 

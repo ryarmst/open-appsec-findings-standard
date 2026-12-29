@@ -16,7 +16,6 @@ baseline_risk:
 modifiers:
   - id: reachable-without-authentication
   - id: exposes-sensitive-data
-  - id: allows-modification
   - id: crosses-tenant-boundary
   - id: rule-protects-approval
     condition: The rule protects an approval, a separation of duties, or a payment.
