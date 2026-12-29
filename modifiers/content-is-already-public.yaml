@@ -1,0 +1,9 @@
+id: content-is-already-public
+title: Content Is Already Public
+condition: >-
+  The same content is published elsewhere on purpose, for example as open source.
+direction: lowers
+affects: [impact]
+strength: major
+reason: >-
+  Reading it gives an attacker nothing new.

@@ -1,0 +1,38 @@
+id: version-disclosure
+title: Version Disclosure
+question: >-
+  Do responses name the software that the server uses?
+type: data-handling-and-exposure
+targets: [interface, observation]
+status: draft
+revision: 1
+values:
+  - id: not-shown
+    meaning: >-
+      No server software is named.
+    evidence: >-
+      No response seen named a product that runs on the server.
+  - id: product-only
+    meaning: >-
+      Products are named without an exact version.
+    evidence: >-
+      At least one response named a product, and none gave an exact version.
+  - id: version-shown
+    meaning: >-
+      At least one exact version is shown.
+    evidence: >-
+      A response gave the exact version of a product that runs on the server.
+details:
+  - key: product
+    label: Product
+    description: Product and version as shown
+  - key: location
+    label: Location
+    description: Where it was shown, such as a header or page
+mappings:
+  cre: ["743-110"]
+  asvs_5_0: ["13.4.6"]
+  wasms: information-disclosure
+references:
+  - title: OWASP Web Security Testing Guide 4.2, Fingerprint Web Server
+    url: https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/01-Information_Gathering/02-Fingerprint_Web_Server

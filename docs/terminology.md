@@ -33,6 +33,7 @@ Findings use precise terms so that readers and tools understand them in the same
 | **Encode** | Change characters so that a certain context treats them as data, such as writing `<` as `&lt;` in HTML. The content stays the same. |
 | **Sanitize** | Remove the unsafe parts of input and keep the rest, such as removing script from rich text. |
 | **Source** and **sink** | Where untrusted input enters browser code, and the function or property that can run it. |
+| **Secret** | A password, key, or token that software uses and that must not become known. A value that its provider intends to be public is not a secret. |
 | **Security token** | A secret or signed value that grants something to whoever holds it, such as a session token, a reset link, or a one-time code. |
 | **Reference token** | A random security token that the server looks up in stored data. |
 | **Self-contained token** | A security token that carries its own data and a signature, such as a JSON Web Token (JWT). |

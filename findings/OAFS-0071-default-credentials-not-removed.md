@@ -54,7 +54,7 @@ references:
 
 - a weak password that a person chose; use Weak Passwords Accepted
 - a key that signs tokens and is publicly known; use Token Signing Key Has Insufficient Entropy
-- a secret that is unique to the application but was disclosed, for example in source code
+- a secret that is unique to the application but was disclosed; use the finding that names the place, such as Secret Stored in Source Code
 
 ## Summary
 

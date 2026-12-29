@@ -1,0 +1,38 @@
+id: local-storage-content
+title: Content of Local Storage
+question: >-
+  What does the application keep in Local Storage?
+type: data-handling-and-exposure
+targets: [interface, observation]
+status: draft
+revision: 1
+values:
+  - id: nothing-sensitive
+    meaning: >-
+      Nothing sensitive is stored.
+    evidence: >-
+      No entry seen after use of the main functions contained sensitive data or a token.
+  - id: tokens-only
+    meaning: >-
+      Session or access tokens are stored, but no other sensitive data.
+    evidence: >-
+      At least one entry contained a token that gave access, and no entry contained other
+      sensitive data.
+  - id: sensitive-data
+    meaning: >-
+      Sensitive data other than tokens is stored.
+    evidence: >-
+      At least one entry contained personal data, a password, or other sensitive data.
+      Tokens may also be present.
+details:
+  - key: entries
+    label: Entries
+    description: Names of the entries and what they contained
+concepts: [browser-storage]
+mappings:
+  cre: ["617-524"]
+  asvs_5_0: ["14.3.3"]
+  wasms: information-disclosure
+references:
+  - title: OWASP HTML5 Security Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html
