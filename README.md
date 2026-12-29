@@ -35,8 +35,8 @@ You may use, change, and share everything here for any purpose, including in com
 | Part | License |
 | --- | --- |
 | Findings, examples, behaviors, concepts, modifiers, item types, and documentation | [CC0 1.0](LICENSE) |
-| Code in `tools/`, `tests/`, `schema/`, and `.github/` | [MIT-0](LICENSE-CODE) |
+| Code in `tools/`, `tests/`, `schema/`, and `.github/`, and configuration files such as `requirements.txt` | [MIT-0](LICENSE-CODE) |
 
 The names and identifiers in `data/` refer to other projects, such as OpenCRE, ASVS, and CWE. This project claims no rights in them.
 
-By contributing, you agree that your contribution is published under these licenses. Contributions must be your own work.
+By contributing, you agree that your contribution is published under these licenses. Contributions must be your own work, and you must have the right to publish them. Do not contribute material that belongs to an employer or client.
