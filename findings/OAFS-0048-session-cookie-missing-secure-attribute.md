@@ -47,7 +47,7 @@ references:
 
 **Excludes:**
 
-- an application that can be used over unencrypted HTTP, which is a separate finding
+- an application that can be used over unencrypted HTTP; use Application Available over Unencrypted HTTP
 - cookies that hold no sensitive value
 - other missing cookie attributes, such as `HttpOnly` and `SameSite`
 

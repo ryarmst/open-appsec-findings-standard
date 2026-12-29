@@ -14,6 +14,7 @@ Findings use precise terms so that readers and tools understand them in the same
 | **Trusted origin** | An origin that the application has deliberately allowed. Any other origin is **untrusted**. |
 | **Malicious origin** | An origin that an attacker controls. A **page on a malicious origin** is what the user visits. |
 | **Page** | A document that the browser displays, together with its scripts. |
+| **Network path** | The systems and connections between a client and a server. An attacker there can read or change traffic that is not encrypted. |
 | **Response** | What the server returns for one request, whether or not it is a page. |
 | **Credentials** (in a request) | What the browser adds to identify the user: cookies, HTTP authentication, and client certificates. A request that carries them is **credentialed**. |
 
@@ -30,6 +31,7 @@ Findings use precise terms so that readers and tools understand them in the same
 | **Authenticate again** | Prove identity during an active session, before a sensitive action. Titles use **Reauthentication**. |
 | **Tenant** | A customer organization whose data must stay separate from that of others. |
 | **Untrusted input** | Any data that someone outside the application can influence, including stored data and headers. |
+| **Validate** | Check input against defined rules, and refuse it if it does not meet them. The input is not changed. |
 | **Encode** | Change characters so that a certain context treats them as data, such as writing `<` as `&lt;` in HTML. The content stays the same. |
 | **Sanitize** | Remove the unsafe parts of input and keep the rest, such as removing script from rich text. |
 | **Source** and **sink** | Where untrusted input enters browser code, and the function or property that can run it. |

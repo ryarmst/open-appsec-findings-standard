@@ -56,7 +56,7 @@ references:
 
 - a destination check that exists but can be avoided; use Redirect Target Allow-List Bypass
 - links that the user can see and chooses to follow
-- requests that the server itself sends to a URL from untrusted input
+- requests that the server itself sends to a URL from untrusted input; use Server Request Destination Not Restricted
 - redirect URIs of OAuth clients; use OAuth Redirect URI Not Strictly Validated
 
 ## Summary

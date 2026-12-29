@@ -1,6 +1,6 @@
 # Findings list
 
-This is the planned structure of the catalog: 205 findings, of which 88 are drafted. Titles, root causes, and parents are settled here before a finding is written.
+This is the planned structure of the catalog: 206 findings, of which 99 are drafted. Titles, root causes, and parents are settled here before a finding is written.
 
 **To comment on a finding, comment on its line in a pull request.** Each finding is one line. A finding indented under another is its child. A line gives the title, the ID or "planned", the kind, the ASVS 5.0 section it relates to, and **one root cause**. Common names that describe the attack, such as clickjacking, become aliases so that people can still find them.
 
@@ -128,7 +128,7 @@ These findings are reported even if no injection flaw is known. Strict validatio
 
 - **Input Not Validated Against Expected Format** (planned, missing defense, ASVS 2.2): Data with a defined format, such as an email address, is accepted when it does not follow it or when it uses risky parts of the standard.
 - **Markup Accepted in Plain Text Field** (planned, missing defense, ASVS 2.2): A field such as a username accepts scripts or markup, even if no page currently runs it.
-- **Input Validated Only in Browser** (planned, v1.0, weakness, ASVS 2.2): The server does not repeat the checks that the page performs.
+- **Input Validated Only in Browser** (OAFS-0096, v1.0, weakness, ASVS 2.2): The server does not repeat the checks that the page performs.
 - **Input Changed After Validation** (planned, weakness, ASVS 1.1): A later step decodes, normalizes, or converts the input, so the checked value is not the one used. A conversion to similar characters, for example, can create a quote or path separator. *Also known as: Unicode best-fit mapping.*
 - **Validation Relies on Blocked Patterns** (planned, weakness, ASVS 2.2): The check looks for known bad input instead of allowing known good input, so variations pass.
 - **Parsers Interpret Input Differently** (planned, weakness, ASVS 1.5): Two components read the same URL, JSON, or XML in different ways, so a check in one does not hold in the other.
@@ -136,16 +136,16 @@ These findings are reported even if no injection flaw is known. Strict validatio
 - **Unexpected Data Type Accepted** (planned, missing defense, ASVS 15.3): A value of another type, such as an array instead of text, changes the result of a comparison. *Also known as: type juggling.*
 - **Redirect Accepts Untrusted Target** (OAFS-0028, v1.0, vulnerability, ASVS 3.7): The application redirects the user to a destination from untrusted input without checking that it is trusted. *Also known as: open redirect.*
 - **Redirect Target Allow-List Bypass** (OAFS-0029, v1.0, vulnerability, ASVS 3.7): A check on the target exists, but it matches only part of the URL.
-- **Server Request Destination Not Restricted** (planned, v1.0, vulnerability, ASVS 1.3): The server connects to a URL from untrusted input without checking that it is allowed. *Also known as: server-side request forgery, SSRF.*
-- **Server Request Destination Allow-List Bypass** (planned, v1.0, vulnerability, ASVS 1.3): A check on the destination exists, but a redirect, name lookup, or unusual address avoids it.
+- **Server Request Destination Not Restricted** (OAFS-0097, v1.0, vulnerability, ASVS 1.3): The server connects to a URL from untrusted input without checking that it is allowed. *Also known as: server-side request forgery, SSRF.*
+- **Server Request Destination Allow-List Bypass** (OAFS-0098, v1.0, vulnerability, ASVS 1.3): A check on the destination exists, but a redirect, name lookup, or unusual address avoids it.
 - **Client IP Address Taken from Untrusted Header** (planned, weakness, ASVS 4.1, 15.3): The application takes the user's IP address from a header that the user can set.
 - **Inconsistent HTTP Message Boundaries** (planned, vulnerability, ASVS 4.2): Two systems disagree about where a message ends, in a way that no child describes, such as a response left over from an earlier request. *Also known as: HTTP desync.*
   - **Conflicting Request Length Headers Accepted** (planned, vulnerability, ASVS 4.2): Servers accept a request with contradictory length information, and each believes a different one. *Also known as: HTTP request smuggling.*
   - **Request Length Not Checked in Protocol Conversion** (planned, vulnerability, ASVS 4.2): A front-end server converts HTTP/2 to HTTP/1.1 without checking the length or line breaks. *Also known as: HTTP/2 downgrade smuggling.*
   - **Request Body Ignored on Reused Connection** (planned, vulnerability, ASVS 4.2): The server answers without reading the body, and then treats the body as the next request. *Also known as: client-side desync.*
-- **Uploaded File Type Not Restricted** (planned, v1.0, vulnerability, ASVS 5.2): The type and content of a file are not limited to what the function needs.
+- **Uploaded File Type Not Restricted** (OAFS-0099, v1.0, vulnerability, ASVS 5.2, 5.3): The type and content of a file are not limited to what the function needs. *Also known as: unrestricted file upload.*
 - **Uploaded Files Not Scanned for Malware** (planned, missing defense, ASVS 5.4): Harmful files can be passed on to other users.
-- **Untrusted Input Used in File Path** (planned, v1.0, vulnerability, ASVS 5.3): A path or file name from untrusted input decides which file is opened. *Also known as: path traversal.*
+- **Untrusted Input Used in File Path** (OAFS-0100, v1.0, vulnerability, ASVS 5.3): A path or file name from untrusted input decides which file is opened. *Also known as: path traversal.*
 - **Archive Entry Path Not Validated** (planned, vulnerability, ASVS 5.3): File names inside an archive are trusted when it is unpacked. *Also known as: zip slip.*
 
 ## Cross-application attacks
@@ -202,14 +202,15 @@ These findings are reported even if no injection flaw is known. Strict validatio
 
 ## Cryptography
 
-- **Application Available over Unencrypted HTTP** (planned, v1.0, vulnerability, ASVS 12.2): The application can be used without encryption.
-- **Missing HTTP Strict Transport Security** (planned, v1.0, missing defense, ASVS 3.4): The browser is not told to use only encrypted connections.
-- **Outdated TLS Version Supported** (planned, v1.0, weakness, ASVS 12.1): The server still accepts protocol versions with known weaknesses.
-- **Weak TLS Cipher Suite Supported** (planned, v1.0, weakness, ASVS 12.1): The server still accepts weak encryption settings.
-- **Untrusted TLS Certificate** (planned, v1.0, weakness, ASVS 12.2): Browsers cannot verify the certificate, for example because it has expired.
+- **Application Available over Unencrypted HTTP** (OAFS-0090, v1.0, vulnerability, ASVS 12.2, 4.1): The application can be used without encryption.
+- **Missing HTTP Strict Transport Security** (OAFS-0091, v1.0, missing defense, ASVS 3.4): The browser is not told to use only encrypted connections. *Also known as: missing HSTS.*
+- **HTTP Strict Transport Security Policy Too Weak** (planned, weakness, ASVS 3.4): A policy exists, but it is too short or does not cover subdomains.
+- **Outdated TLS Version Supported** (OAFS-0092, v1.0, weakness, ASVS 12.1): The server still accepts protocol versions with known weaknesses.
+- **Weak TLS Cipher Suite Supported** (OAFS-0093, v1.0, weakness, ASVS 12.1): The server still accepts weak encryption settings.
+- **Untrusted TLS Certificate** (OAFS-0094, v1.0, weakness, ASVS 12.2): Browsers cannot verify the certificate, for example because it has expired.
 - **TLS Certificate Not Verified by Application** (planned, vulnerability, ASVS 12.3): The application accepts any certificate when it connects to another service.
 - **Unencrypted Connection Between Internal Services** (planned, missing defense, ASVS 12.3): Traffic inside the network can be read or changed.
-- **Weak Password Hashing** (planned, v1.0, weakness, ASVS 11.4): Passwords are stored with a fast or unsalted hash, or in a form that can be reversed.
+- **Weak Password Hashing** (OAFS-0095, v1.0, weakness, ASVS 11.4): Passwords are stored with a fast or unsalted hash, or in a form that can be reversed.
 - **Sensitive Data Stored Without Encryption** (planned, missing defense, ASVS 14.2): Stored data can be read by anyone who obtains the files.
 - **Weak Encryption Algorithm or Mode** (planned, weakness, ASVS 11.3): Data is encrypted in a way that can be broken.
 - **Encrypted Data Missing Integrity Protection** (planned, weakness, ASVS 11.3): Encrypted data can be changed without being noticed.

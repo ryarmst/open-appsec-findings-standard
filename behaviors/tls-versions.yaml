@@ -1,0 +1,36 @@
+id: tls-versions
+title: TLS Versions
+question: >-
+  Which versions of TLS or SSL does the server accept?
+type: cryptography
+targets: [targetScope, interaction]
+status: draft
+revision: 1
+values:
+  - id: current-only
+    meaning: >-
+      Only TLS 1.2, TLS 1.3, or both are accepted.
+    evidence: >-
+      Connections with older versions were refused.
+  - id: tls-1-0-or-1-1
+    meaning: >-
+      TLS 1.0 or 1.1 is also accepted.
+    evidence: >-
+      A connection with TLS 1.0 or 1.1 was completed, and SSL was refused.
+  - id: ssl
+    meaning: >-
+      SSL 2.0 or 3.0 is also accepted.
+    evidence: >-
+      A connection with SSL 2.0 or 3.0 was completed.
+details:
+  - key: versions
+    label: Versions
+    description: Versions that were accepted
+concepts: [transport-layer-security]
+mappings:
+  cre: ["248-646"]
+  asvs_5_0: ["12.1.1"]
+  wasms: tls
+references:
+  - title: OWASP Transport Layer Security Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html

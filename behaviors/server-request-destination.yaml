@@ -1,0 +1,53 @@
+id: server-request-destination
+title: Server Request Destination
+question: >-
+  Where can a value in a request make the server connect to?
+type: input-validation
+targets: [interface, interaction]
+status: draft
+revision: 1
+values:
+  - id: fixed
+    meaning: >-
+      The request cannot change the destination.
+    evidence: >-
+      Changing the value did not change where the server connected.
+  - id: allow-list
+    meaning: >-
+      Only destinations on a list are accepted.
+    evidence: >-
+      A listed destination was accepted. Other hosts, internal addresses, and values made
+      to pass a partial check were not.
+  - id: any-public-host
+    meaning: >-
+      Any public host is accepted, but no internal address.
+    evidence: >-
+      The server connected to an unrelated public host. Internal addresses were refused in
+      every form that was tried, including after a redirect.
+  - id: flawed-check
+    meaning: >-
+      The destination is checked, but some forbidden destinations pass.
+    evidence: >-
+      A forbidden destination was refused, but another way to name or reach it was
+      accepted.
+  - id: any-destination
+    meaning: >-
+      Any destination is accepted.
+    evidence: >-
+      The server connected to an internal address without a check, or it connected to an
+      unrelated host and nothing showed that destinations are checked. Record in the details
+      if internal addresses were not tested or could not be reached.
+details:
+  - key: parameter
+    label: Parameter
+    description: Request value that controls the destination
+  - key: destinations
+    label: Destinations
+    description: Destinations that were reached, and whether internal addresses were tested
+mappings:
+  cre: ["657-084"]
+  asvs_5_0: ["1.3.6"]
+  wasms: ssrf
+references:
+  - title: OWASP Server-Side Request Forgery Prevention Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html

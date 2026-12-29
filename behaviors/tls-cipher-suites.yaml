@@ -1,0 +1,39 @@
+id: tls-cipher-suites
+title: TLS Cipher Suites
+question: >-
+  Which cipher suites does the server accept?
+type: cryptography
+targets: [targetScope, interaction]
+status: draft
+revision: 1
+values:
+  - id: recommended-only
+    meaning: >-
+      Only recommended suites are accepted.
+    evidence: >-
+      Every accepted suite had forward secrecy and authenticated encryption, such as
+      AES-GCM or ChaCha20-Poly1305.
+  - id: older-suites
+    meaning: >-
+      Older suites without a practical break are also accepted.
+    evidence: >-
+      At least one accepted suite lacked forward secrecy or used cipher block chaining
+      (CBC), and none was insecure.
+  - id: insecure-suites
+    meaning: >-
+      Insecure suites are also accepted.
+    evidence: >-
+      At least one accepted suite had no encryption, no authentication of the server,
+      export-grade keys, or a broken or outdated cipher such as RC4, DES, or 3DES.
+details:
+  - key: suites
+    label: Suites
+    description: Suites that were accepted and are not recommended
+concepts: [transport-layer-security]
+mappings:
+  cre: ["742-431"]
+  asvs_5_0: ["12.1.2"]
+  wasms: tls
+references:
+  - title: OWASP Transport Layer Security Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html

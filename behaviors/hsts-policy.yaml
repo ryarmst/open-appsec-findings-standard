@@ -1,0 +1,42 @@
+id: hsts-policy
+title: HTTP Strict Transport Security Policy
+question: >-
+  Does the application tell browsers to use only HTTPS?
+type: cryptography
+targets: [interface, interaction, observation]
+status: draft
+revision: 1
+values:
+  - id: absent
+    meaning: >-
+      No policy is set.
+    evidence: >-
+      No HTTPS response seen had a Strict-Transport-Security header.
+  - id: disabled
+    meaning: >-
+      The header removes the policy.
+    evidence: >-
+      The header had max-age=0.
+  - id: limited
+    meaning: >-
+      A policy is set, but it is short or does not cover subdomains.
+    evidence: >-
+      The header had a max-age above 0. The max-age was under one year, or
+      includeSubDomains was missing.
+  - id: full
+    meaning: >-
+      A policy is set for at least one year and covers subdomains.
+    evidence: >-
+      The header had a max-age of at least 31536000 and includeSubDomains.
+details:
+  - key: header
+    label: Header
+    description: The header value as received
+concepts: [transport-layer-security]
+mappings:
+  cre: ["036-147"]
+  asvs_5_0: ["3.4.1"]
+  wasms: security-headers
+references:
+  - title: OWASP HTTP Strict Transport Security Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html

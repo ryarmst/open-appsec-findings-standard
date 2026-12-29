@@ -463,6 +463,8 @@ The fourth batch (OAFS-0068 to OAFS-0077) completes the authentication findings 
 
 The fifth batch (OAFS-0078 to OAFS-0089) completes the data handling and exposure findings of version 1.0. It adds the Browser Storage concept, item types for a storage entry, a secret, and a public file, and behaviors for what a scan can see from outside.
 
+The sixth batch (OAFS-0090 to OAFS-0100) completes the cryptography and input validation findings of version 1.0. It adds the Transport Layer Security concept, an item type for a TLS setting, and behaviors for encrypted connections, password storage, server requests, and files.
+
 ## Sequence
 
 1. Write the schemas and validator.

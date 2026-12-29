@@ -155,7 +155,7 @@ The application in the first section would be recorded as:
 
 ## Links to findings
 
-A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. So far, 51 findings use it.
+A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. So far, 62 findings use it.
 
 For example, CORS Response Missing Vary Header (OAFS-0023) needs two behaviors:
 
@@ -309,9 +309,19 @@ A scan check names the behaviors it can determine and records a value for each. 
 | [`backup-file-access`](../behaviors/backup-file-access.yaml) | `none-found`, `readable` | OAFS-0088 |
 | [`configuration-file-access`](../behaviors/configuration-file-access.yaml) | `none-found`, `readable` | OAFS-0089 |
 | [`internal-file-access`](../behaviors/internal-file-access.yaml) | `none-found`, `readable` | OAFS-0085 |
+| [`unencrypted-http-response`](../behaviors/unencrypted-http-response.yaml) | `refused`, `redirects-pages`, `redirects-api-requests`, `serves-content` | OAFS-0090 |
+| [`hsts-policy`](../behaviors/hsts-policy.yaml) | `absent`, `disabled`, `limited`, `full` | OAFS-0091 |
+| [`tls-versions`](../behaviors/tls-versions.yaml) | `current-only`, `tls-1-0-or-1-1`, `ssl` | OAFS-0092 |
+| [`tls-cipher-suites`](../behaviors/tls-cipher-suites.yaml) | `recommended-only`, `older-suites`, `insecure-suites` | OAFS-0093 |
+| [`tls-certificate-status`](../behaviors/tls-certificate-status.yaml) | `trusted`, `incomplete-chain`, `expired`, `wrong-host`, `untrusted-issuer`, `revoked` | OAFS-0094 |
+| [`password-storage-method`](../behaviors/password-storage-method.yaml) | `recommended`, `weak-settings`, `fast-hash`, `recoverable` | OAFS-0095 |
+| [`server-request-destination`](../behaviors/server-request-destination.yaml) | `fixed`, `allow-list`, `any-public-host`, `flawed-check`, `any-destination` | OAFS-0097, OAFS-0098 |
+| [`uploaded-file-types`](../behaviors/uploaded-file-types.yaml) | `extension-and-content`, `name-or-declared-type-only`, `any-type` | OAFS-0099 |
+| [`file-path-input`](../behaviors/file-path-input.yaml) | `not-possible`, `intended-files-only`, `other-files` | OAFS-0100 |
+| [`server-side-validation`](../behaviors/server-side-validation.yaml) | `repeated`, `missing-for-some`, `missing-for-all` | OAFS-0096 |
 | [`error-detail`](../behaviors/error-detail.yaml) | `generic`, `names-technology`, `internal-details` | OAFS-0034, OAFS-0078 |
 
-Together these cover 13 of the 20 WASMS finding codes. TLS needs several questions of its own and can follow later.
+Together these cover 15 of the 20 WASMS finding codes. The others are `bfla`, `bopla`, `injection`, `xss`, and `business-logic`.
 
 OpenCRE has no entry for account enumeration or GraphQL introspection, so `login-failure-response` and `graphql-introspection` map only to ASVS. The behaviors for CORS methods, headers, and `Vary` have no ASVS mapping, because requirement 3.4.2 covers only the allowed origin.
 
@@ -319,4 +329,5 @@ OpenCRE has no entry for account enumeration or GraphQL introspection, so `login
 
 - Behaviors live in this repository so that the validator can check their links to findings.
 - Each value states the evidence it needs. Without that, testers would use the same value to mean different things.
+- If several values can apply at once, the question says which one to choose. The details record the rest.
 - The finding kind `observation` is now `advisory`, because WASMS uses Observation for a recorded request and response.

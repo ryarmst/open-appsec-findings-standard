@@ -1,0 +1,35 @@
+id: uploaded-file-types
+title: Uploaded File Types
+question: >-
+  Which types of file does an upload function accept?
+type: input-validation
+targets: [interface, interaction]
+status: draft
+revision: 1
+values:
+  - id: extension-and-content
+    meaning: >-
+      Only expected types are accepted, by extension and content.
+    evidence: >-
+      Files with another extension were refused, and so were files whose content did not
+      match the extension.
+  - id: name-or-declared-type-only
+    meaning: >-
+      Only the name or the declared type is checked.
+    evidence: >-
+      A file with other content was accepted after its name or declared type was changed.
+  - id: any-type
+    meaning: >-
+      Any type is accepted.
+    evidence: >-
+      A file of a type that the function does not need was accepted without changes.
+details:
+  - key: accepted
+    label: Accepted
+    description: Types that were accepted and are not needed
+mappings:
+  cre: ["175-235"]
+  asvs_5_0: ["5.2.2"]
+references:
+  - title: OWASP File Upload Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html
