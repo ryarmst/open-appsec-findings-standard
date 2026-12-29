@@ -1,0 +1,7 @@
+id: shared-devices-are-common
+title: Shared Devices Are Common
+condition: Users often sign in on shared or public computers.
+direction: raises
+affects: [likelihood]
+strength: minor
+reason: Other people are more likely to have access to what remains on the device.

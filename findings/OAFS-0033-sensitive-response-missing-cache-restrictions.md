@@ -21,11 +21,6 @@ modifiers:
     strength: major
     reason: Another user can receive the response without access to the device.
   - id: shared-devices-are-common
-    condition: Users often sign in on shared or public computers.
-    direction: raises
-    affects: [likelihood]
-    strength: minor
-    reason: Other people are more likely to have access to the stored copy.
   - id: exposes-sensitive-data
 suggested_by:
   - all:

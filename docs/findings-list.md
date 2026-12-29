@@ -1,6 +1,6 @@
 # Findings list
 
-This is the planned structure of the catalog: 212 findings, of which 34 are drafted. Titles, root causes, and parents are settled here before a finding is written.
+This is the planned structure of the catalog: 213 findings, of which 55 are drafted. Titles, root causes, and parents are settled here before a finding is written.
 
 **To comment on a finding, comment on its line in a pull request.** Each finding is one line. A finding indented under another is its child. A line gives the title, the ID or "planned", the kind, the ASVS 5.0 section it relates to, and **one root cause**. Common names that describe the attack, such as clickjacking, become aliases so that people can still find them.
 
@@ -67,31 +67,32 @@ These findings are about layers that limit harm when an access check fails, so t
 
 ## Security tokens
 
-- **Insufficient Token Entropy** (planned, weakness, ASVS 11.5, 7.2): A token is too short or comes from a predictable source. This is a flaw even if guessing it is not practical. *Also known as: predictable token.*
-  - **One-Time Code Has Insufficient Entropy** (planned, weakness, ASVS 6.5): The code is short or generated predictably. Codes have their own minimum, because attempts can be limited.
-- **Excessive Token Expiration Time** (planned, weakness, ASVS 6.4, 9.2): A token, such as a password reset or access token, stays valid longer than its purpose needs.
-- **Single-Use Token Not Revoked After Use** (planned, weakness, ASVS 6.4, 10.4): A token meant for one use is accepted again, such as a password reset link or OAuth code.
-  - **One-Time Code Not Revoked After Use** (planned, weakness, ASVS 6.5): A second-factor code is accepted again during its validity period.
-- **Token Signature Not Verified** (planned, vulnerability, ASVS 9.1): A self-contained token, such as a JSON Web Token (JWT), is accepted without a valid signature.
-- **Token Verified with Untrusted Key** (planned, vulnerability, ASVS 9.1): The application verifies a token with a key that the token itself supplies or points to.
-- **Token Signing Key Has Insufficient Entropy** (planned, vulnerability, ASVS 11.2): The signing secret is short or well known, so an attacker can find it and create tokens.
-- **Token Expiration Not Enforced** (planned, vulnerability, ASVS 9.2): The token states when it expires, but the application does not check.
-- **Token Audience Not Validated** (planned, vulnerability, ASVS 9.2): A token issued for another service is accepted.
-- **Token Type Not Validated** (planned, vulnerability, ASVS 9.2): A token issued for another purpose is accepted, such as an ID token used as an access token.
+- **Insufficient Token Entropy** (OAFS-0036, weakness, ASVS 7.2, 11.5): A token is too short or comes from a predictable source. This is a flaw even if guessing it is not practical. *Also known as: predictable token.*
+  - **One-Time Code Has Insufficient Entropy** (OAFS-0037, weakness, ASVS 6.5): The code is short or generated predictably. Codes have their own minimum, because attempts can be limited.
+- **Excessive Token Expiration Time** (OAFS-0038, weakness, ASVS 6.4, 6.5, 10.4): A token, such as a password reset link or access token, stays valid longer than its purpose needs.
+- **Single-Use Token Not Revoked After Use** (OAFS-0039, weakness, ASVS 6.4, 10.4): A token meant for one use is accepted again, such as a password reset link or OAuth code.
+  - **One-Time Code Not Revoked After Use** (OAFS-0040, weakness, ASVS 6.5): A second-factor code is accepted again during its validity period.
+- **Token Signature Not Verified** (OAFS-0041, vulnerability, ASVS 9.1): A self-contained token, such as a JSON Web Token (JWT), is accepted without a valid signature.
+- **Token Signature Algorithm Not Restricted** (OAFS-0042, vulnerability, ASVS 9.1): The token itself decides how it is verified, for example by stating that it has no signature. *Also known as: JWT algorithm confusion.*
+- **Token Verified with Untrusted Key** (OAFS-0043, vulnerability, ASVS 9.1): The application verifies a token with a key that the token itself supplies or points to.
+- **Token Signing Key Has Insufficient Entropy** (OAFS-0044, vulnerability, ASVS 11.2): The signing key is short or publicly known, so an attacker can find it and create tokens.
+- **Token Expiration Not Enforced** (OAFS-0045, vulnerability, ASVS 9.2): The token states when it expires, but the application does not check.
+- **Token Audience Not Validated** (OAFS-0046, vulnerability, ASVS 9.2, 10.3): A token issued for another service is accepted.
+- **Token Type Not Validated** (OAFS-0047, vulnerability, ASVS 9.2): A token issued for another purpose is accepted, such as an ID token used as an access token.
 
 ## Session management
 
 - **Session Cookie Missing HttpOnly Attribute** (OAFS-0006, missing defense, ASVS 3.3): Scripts on the page can read the session cookie.
-- **Session Cookie Missing Secure Attribute** (planned, missing defense, ASVS 3.3): The browser may send the session cookie over an unencrypted connection.
-- **Session Cookie Missing SameSite Attribute** (planned, missing defense, ASVS 3.3): The application leaves it to each browser to decide when other sites may cause the cookie to be sent.
-- **Session Cookie SameSite Attribute Set to None** (planned, weakness, ASVS 3.3): The application allows every site to cause the cookie to be sent, without needing this.
-- **Session Cookie Scope Too Broad** (planned, exposure, ASVS 3.3): The cookie is sent to other hosts that do not need it.
-- **Session Token Not Renewed After Authentication** (planned, vulnerability, ASVS 7.2): The session token from before sign-in stays valid after it. *Also known as: session fixation.*
+- **Session Cookie Missing Secure Attribute** (OAFS-0048, missing defense, ASVS 3.3): The browser may send the session cookie over an unencrypted connection.
+- **Session Cookie Missing SameSite Attribute** (OAFS-0049, missing defense, ASVS 3.3): The application leaves it to each browser to decide when other sites may cause the cookie to be sent.
+- **Session Cookie SameSite Attribute Set to None** (OAFS-0050, weakness, ASVS 3.3): The application allows every site to cause the cookie to be sent, without needing this.
+- **Session Cookie Scope Too Broad** (OAFS-0051, exposure, ASVS 3.3): The cookie is sent to other hosts that do not need it.
+- **Session Token Not Renewed After Authentication** (OAFS-0052, vulnerability, ASVS 7.2): The session token from before sign-in stays valid after it. *Also known as: session fixation.*
 - **Session Not Revoked on Logout** (OAFS-0032, weakness, ASVS 7.4): The server does not revoke the session when the user signs out.
-- **Other Sessions Not Revoked After Credential Change** (planned, weakness, ASVS 7.4): Existing sessions continue after the password or second factor changes.
-- **Missing Session Inactivity Timeout** (planned, weakness, ASVS 7.3): An unused session does not end.
-- **Missing Absolute Session Lifetime** (planned, weakness, ASVS 7.3): A session that stays in use never ends.
-- **Users Cannot View or Revoke Active Sessions** (planned, missing defense, ASVS 7.5): A user who suspects misuse has no way to see or stop other sessions.
+- **Other Sessions Not Revoked After Credential Change** (OAFS-0053, weakness, ASVS 7.4): Existing sessions continue after the password or second factor changes.
+- **Missing Session Inactivity Timeout** (OAFS-0054, weakness, ASVS 7.3): An unused session does not end.
+- **Missing Absolute Session Lifetime** (OAFS-0055, weakness, ASVS 7.3): A session that stays in use never ends.
+- **Users Cannot View or Revoke Active Sessions** (OAFS-0056, missing defense, ASVS 7.5): A user who suspects misuse has no way to see or stop other sessions.
 
 ## Injection
 
