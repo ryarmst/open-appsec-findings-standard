@@ -59,7 +59,7 @@ An application that connects to a destination from untrusted input should check 
 | Redirect | An allowed host answers with a redirect to an internal address |
 | Name lookup | A host name of the attacker resolves to an internal address |
 | Change between check and use | The name resolves to a public address during the check and to an internal one for the connection |
-| Other notation | `http://2130706433/` and `http://0x7f.1/` can both mean `127.0.0.1` |
+| Other notation | `http://2130706433/`, `http://0x7f.1/`, and `http://[::ffff:127.0.0.1]/` can all mean `127.0.0.1` |
 | Partial comparison | `https://trusted.example.com.attacker.example/` begins with the expected text |
 
 An attacker who finds one of these ways can make the server contact systems that the check was meant to protect. The effect is the same as without a check. The check can also give the impression that the function is safe.

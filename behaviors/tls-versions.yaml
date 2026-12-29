@@ -9,7 +9,7 @@ revision: 1
 values:
   - id: current-only
     meaning: >-
-      Only TLS 1.2 and 1.3 are accepted.
+      Only TLS 1.2, TLS 1.3, or both are accepted.
     evidence: >-
       Connections with older versions were refused.
   - id: tls-1-0-or-1-1

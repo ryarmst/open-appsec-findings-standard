@@ -34,15 +34,16 @@ values:
     meaning: >-
       Any destination is accepted.
     evidence: >-
-      The server connected to an unrelated host and to an internal address, without a
-      check.
+      The server connected to an internal address without a check, or it connected to an
+      unrelated host and nothing showed that destinations are checked. Record in the details
+      if internal addresses were not tested or could not be reached.
 details:
   - key: parameter
     label: Parameter
     description: Request value that controls the destination
   - key: destinations
     label: Destinations
-    description: Destinations that were reached
+    description: Destinations that were reached, and whether internal addresses were tested
 mappings:
   cre: ["657-084"]
   asvs_5_0: ["1.3.6"]

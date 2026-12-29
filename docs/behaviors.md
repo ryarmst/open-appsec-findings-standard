@@ -313,8 +313,8 @@ A scan check names the behaviors it can determine and records a value for each. 
 | [`hsts-policy`](../behaviors/hsts-policy.yaml) | `absent`, `disabled`, `limited`, `full` | OAFS-0091 |
 | [`tls-versions`](../behaviors/tls-versions.yaml) | `current-only`, `tls-1-0-or-1-1`, `ssl` | OAFS-0092 |
 | [`tls-cipher-suites`](../behaviors/tls-cipher-suites.yaml) | `recommended-only`, `older-suites`, `insecure-suites` | OAFS-0093 |
-| [`tls-certificate-status`](../behaviors/tls-certificate-status.yaml) | `trusted`, `expired`, `wrong-host`, `untrusted-issuer`, `incomplete-chain`, `revoked` | OAFS-0094 |
-| [`password-storage-method`](../behaviors/password-storage-method.yaml) | `recommended`, `low-cost-settings`, `fast-hash`, `recoverable` | OAFS-0095 |
+| [`tls-certificate-status`](../behaviors/tls-certificate-status.yaml) | `trusted`, `incomplete-chain`, `expired`, `wrong-host`, `untrusted-issuer`, `revoked` | OAFS-0094 |
+| [`password-storage-method`](../behaviors/password-storage-method.yaml) | `recommended`, `weak-settings`, `fast-hash`, `recoverable` | OAFS-0095 |
 | [`server-request-destination`](../behaviors/server-request-destination.yaml) | `fixed`, `allow-list`, `any-public-host`, `flawed-check`, `any-destination` | OAFS-0097, OAFS-0098 |
 | [`uploaded-file-types`](../behaviors/uploaded-file-types.yaml) | `extension-and-content`, `name-or-declared-type-only`, `any-type` | OAFS-0099 |
 | [`file-path-input`](../behaviors/file-path-input.yaml) | `not-possible`, `intended-files-only`, `other-files` | OAFS-0100 |
@@ -329,4 +329,5 @@ OpenCRE has no entry for account enumeration or GraphQL introspection, so `login
 
 - Behaviors live in this repository so that the validator can check their links to findings.
 - Each value states the evidence it needs. Without that, testers would use the same value to mean different things.
+- If several values can apply at once, the question says which one to choose. The details record the rest.
 - The finding kind `observation` is now `advisory`, because WASMS uses Observation for a recorded request and response.

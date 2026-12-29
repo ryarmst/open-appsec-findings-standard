@@ -1,6 +1,6 @@
 # Findings list
 
-This is the planned structure of the catalog: 205 findings, of which 99 are drafted. Titles, root causes, and parents are settled here before a finding is written.
+This is the planned structure of the catalog: 206 findings, of which 99 are drafted. Titles, root causes, and parents are settled here before a finding is written.
 
 **To comment on a finding, comment on its line in a pull request.** Each finding is one line. A finding indented under another is its child. A line gives the title, the ID or "planned", the kind, the ASVS 5.0 section it relates to, and **one root cause**. Common names that describe the attack, such as clickjacking, become aliases so that people can still find them.
 
@@ -204,6 +204,7 @@ These findings are reported even if no injection flaw is known. Strict validatio
 
 - **Application Available over Unencrypted HTTP** (OAFS-0090, v1.0, vulnerability, ASVS 12.2, 4.1): The application can be used without encryption.
 - **Missing HTTP Strict Transport Security** (OAFS-0091, v1.0, missing defense, ASVS 3.4): The browser is not told to use only encrypted connections. *Also known as: missing HSTS.*
+- **HTTP Strict Transport Security Policy Too Weak** (planned, weakness, ASVS 3.4): A policy exists, but it is too short or does not cover subdomains.
 - **Outdated TLS Version Supported** (OAFS-0092, v1.0, weakness, ASVS 12.1): The server still accepts protocol versions with known weaknesses.
 - **Weak TLS Cipher Suite Supported** (OAFS-0093, v1.0, weakness, ASVS 12.1): The server still accepts weak encryption settings.
 - **Untrusted TLS Certificate** (OAFS-0094, v1.0, weakness, ASVS 12.2): Browsers cannot verify the certificate, for example because it has expired.

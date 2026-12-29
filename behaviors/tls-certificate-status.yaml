@@ -1,7 +1,8 @@
 id: tls-certificate-status
 title: TLS Certificate Status
 question: >-
-  Can clients verify the certificate of the server?
+  Can clients verify the certificate of the server? If several values apply, choose the last
+  one in the list, and record every problem in the details.
 type: cryptography
 targets: [targetScope, interaction]
 status: draft
@@ -13,6 +14,12 @@ values:
     evidence: >-
       The certificate was valid, covered the host name, and led to an authority that
       common clients trust.
+  - id: incomplete-chain
+    meaning: >-
+      An intermediate certificate is missing.
+    evidence: >-
+      The server did not send an intermediate certificate, and some clients could not
+      verify the chain.
   - id: expired
     meaning: >-
       The certificate is outside its period of validity.
@@ -29,12 +36,6 @@ values:
       The issuer is not trusted.
     evidence: >-
       The certificate was self-signed, or its issuer is not trusted by common clients.
-  - id: incomplete-chain
-    meaning: >-
-      An intermediate certificate is missing.
-    evidence: >-
-      The server did not send an intermediate certificate, and some clients could not
-      verify the chain.
   - id: revoked
     meaning: >-
       The certificate was revoked.
@@ -43,7 +44,7 @@ values:
 details:
   - key: certificate
     label: Certificate
-    description: Issuer, names, and period of validity
+    description: Issuer, names, period of validity, and every problem found
 concepts: [transport-layer-security]
 mappings:
   cre: ["430-636"]

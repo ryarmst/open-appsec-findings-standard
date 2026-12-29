@@ -36,7 +36,7 @@ modifiers:
     strength: major
     reason: Even strong passwords are disclosed.
   - id: only-settings-are-low
-    condition: A password hashing function is used, and only its settings are below current guidance.
+    condition: A password hashing function with a salt for each password is used, and only its cost settings are below current guidance.
     direction: lowers
     affects: [likelihood]
     strength: major
@@ -44,7 +44,7 @@ modifiers:
   - id: second-factor-required
 suggested_by:
   - all:
-      password-storage-method: [fast-hash, recoverable, low-cost-settings]
+      password-storage-method: [fast-hash, recoverable, weak-settings]
     confirm: The stored values are passwords of users and not random tokens.
 mappings:
   cre: ["622-203", "078-427"]

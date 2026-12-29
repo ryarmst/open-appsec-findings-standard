@@ -1,7 +1,8 @@
 id: unencrypted-http-response
 title: Response over Unencrypted HTTP
 question: >-
-  What does the application do with a request over unencrypted HTTP?
+  What does the application do with a request over unencrypted HTTP? If several values
+  apply, choose the last one in the list.
 type: cryptography
 targets: [targetScope, interaction]
 status: draft
