@@ -1,0 +1,35 @@
+id: file-path-input
+title: File Path Input
+question: >-
+  Can a value in a request choose which file the server uses?
+type: input-validation
+targets: [interface, interaction]
+status: draft
+revision: 1
+values:
+  - id: not-possible
+    meaning: >-
+      The request cannot choose a file.
+    evidence: >-
+      No value in the request changed which file was used.
+  - id: intended-files-only
+    meaning: >-
+      The request can choose only among intended files.
+    evidence: >-
+      Intended files were returned. Values that lead elsewhere were refused or had no
+      effect.
+  - id: other-files
+    meaning: >-
+      The request can choose files that are not intended.
+    evidence: >-
+      The server read, wrote, or deleted a file outside the intended set.
+details:
+  - key: parameter
+    label: Parameter
+    description: Request value that controls the path
+mappings:
+  cre: ["737-086"]
+  asvs_5_0: ["5.3.2"]
+references:
+  - title: OWASP Input Validation Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html

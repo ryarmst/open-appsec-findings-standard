@@ -1,0 +1,16 @@
+id: tls-setting
+title: TLS Setting
+description: A Transport Layer Security (TLS) setting or certificate of a service.
+wasms_object: targetScope
+columns:
+  - key: host
+    label: Host
+    description: Host name or address
+    required: true
+  - key: port
+    label: Port
+    description: Port number
+  - key: setting
+    label: Setting
+    description: Protocol version, cipher suite, or certificate problem
+    required: true

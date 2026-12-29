@@ -1,0 +1,40 @@
+id: unencrypted-http-response
+title: Response over Unencrypted HTTP
+question: >-
+  What does the application do with a request over unencrypted HTTP?
+type: cryptography
+targets: [targetScope, interaction]
+status: draft
+revision: 1
+values:
+  - id: refused
+    meaning: >-
+      The request is not answered.
+    evidence: >-
+      The connection was refused, or the response was an error without content of the
+      application.
+  - id: redirects-pages
+    meaning: >-
+      Pages are redirected to HTTPS.
+    evidence: >-
+      Requests for pages were answered only with a redirect to HTTPS. Requests to an API
+      were refused, or there is no API.
+  - id: redirects-api-requests
+    meaning: >-
+      API requests are redirected to HTTPS as well.
+    evidence: >-
+      A request to an API was answered with a redirect to HTTPS and not with an error.
+  - id: serves-content
+    meaning: >-
+      The application works without encryption.
+    evidence: >-
+      A response over HTTP contained content of the application, or an action was carried
+      out.
+concepts: [transport-layer-security]
+mappings:
+  cre: ["636-854", "745-045"]
+  asvs_5_0: ["12.2.1", "4.1.2"]
+  wasms: tls
+references:
+  - title: OWASP Transport Layer Security Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html

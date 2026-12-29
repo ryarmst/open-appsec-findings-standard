@@ -1,0 +1,35 @@
+id: server-side-validation
+title: Server-Side Validation
+question: >-
+  Does the server repeat the checks that the page makes?
+type: input-validation
+targets: [interface, interaction]
+status: draft
+revision: 1
+values:
+  - id: repeated
+    meaning: >-
+      The server repeats them.
+    evidence: >-
+      Values that the page refuses were also refused when sent directly to the server.
+  - id: missing-for-some
+    meaning: >-
+      The server repeats some of them.
+    evidence: >-
+      At least one value that the page refuses was accepted by the server, and others were
+      refused.
+  - id: missing-for-all
+    meaning: >-
+      The server repeats none of them.
+    evidence: >-
+      Every tested value that the page refuses was accepted by the server.
+details:
+  - key: fields
+    label: Fields
+    description: Fields for which the server accepted an invalid value
+mappings:
+  cre: ["848-711"]
+  asvs_5_0: ["2.2.2"]
+references:
+  - title: OWASP Input Validation Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html

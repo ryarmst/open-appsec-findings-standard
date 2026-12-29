@@ -53,7 +53,7 @@ references:
 
 - entities defined inside the document that expand to an extreme size, which exhausts resources but loads nothing
 - untrusted input placed into XML that the application creates
-- requests to a URL taken from an ordinary field and not from the XML syntax
+- requests to a URL taken from an ordinary field and not from the XML syntax; use Server Request Destination Not Restricted
 
 ## Summary
 

@@ -1,0 +1,9 @@
+id: response-is-returned
+title: Response Is Returned
+condition: >-
+  The attacker can read the response to the request that the server sent, or a part of it.
+direction: raises
+affects: [impact]
+strength: major
+reason: >-
+  The attacker can read data from systems that only the server can reach.

@@ -1,0 +1,9 @@
+id: internal-systems-unreachable
+title: Internal Systems Unreachable
+condition: >-
+  Network rules prevent the server from reaching internal systems.
+direction: lowers
+affects: [impact]
+strength: major
+reason: >-
+  The attacker can reach only systems that are already public.

@@ -62,7 +62,7 @@ references:
 
 **Excludes:**
 
-- applications that are themselves available without encryption
+- applications that are themselves available without encryption; use Application Available over Unencrypted HTTP
 - a policy that accepts every origin; use CORS Policy Reflects Any Origin
 - unencrypted origins used only in development environments
 
