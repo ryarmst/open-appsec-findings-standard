@@ -465,6 +465,8 @@ The fifth batch (OAFS-0078 to OAFS-0089) completes the data handling and exposur
 
 The sixth batch (OAFS-0090 to OAFS-0100) completes the cryptography and input validation findings of version 1.0. It adds the Transport Layer Security concept, an item type for a TLS setting, and behaviors for encrypted connections, password storage, server requests, and files.
 
+The seventh batch (OAFS-0101 to OAFS-0111) completes the drafts for version 1.0. It adds item types for cloud storage and security events, and behaviors for framing, storage permissions, outgoing connections, administration, debugging, components, limits, and logging. The next step for version 1.0 is a person's review of each draft.
+
 ## Sequence
 
 1. Write the schemas and validator.

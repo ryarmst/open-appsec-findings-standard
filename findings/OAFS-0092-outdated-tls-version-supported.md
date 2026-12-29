@@ -58,7 +58,7 @@ references:
 **Excludes:**
 
 - weak algorithms in a current version; use Weak TLS Cipher Suite Supported
-- outdated TLS software with a known vulnerability
+- outdated TLS software with a known vulnerability; use Component with Known Vulnerability
 - a server that does not yet support TLS 1.3 but has TLS 1.2
 
 ## Summary

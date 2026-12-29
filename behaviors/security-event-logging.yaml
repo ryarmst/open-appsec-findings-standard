@@ -1,0 +1,36 @@
+id: security-event-logging
+title: Security Event Logging
+question: >-
+  Do the logs record events that matter for security?
+type: logging
+targets: [interaction, application]
+status: draft
+revision: 1
+values:
+  - id: recorded
+    meaning: >-
+      Each tested event is recorded in enough detail.
+    evidence: >-
+      For each tested event, the logs showed what happened, when, to what, and by which
+      account or source.
+  - id: incomplete
+    meaning: >-
+      Some events or important details are missing.
+    evidence: >-
+      At least one tested event was missing, or its entry did not show who caused it,
+      when, or what was affected.
+  - id: not-recorded
+    meaning: >-
+      None of the tested events is recorded.
+    evidence: >-
+      The logs contained no entry for any tested event.
+details:
+  - key: events
+    label: Events
+    description: Events that were tested, and what was missing
+mappings:
+  cre: ["184-284", "841-710"]
+  asvs_5_0: ["16.3.1", "16.3.2", "16.3.3", "16.3.4"]
+references:
+  - title: OWASP Logging Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html

@@ -1,0 +1,37 @@
+id: calculated-value-handling
+title: Calculated Value Handling
+question: >-
+  What does the server do with a value from the client that it can determine itself, such
+  as a price or total?
+type: business-logic
+targets: [interaction, workflow]
+status: draft
+revision: 1
+values:
+  - id: not-accepted
+    meaning: >-
+      The value is refused or has no effect.
+    evidence: >-
+      A changed value was refused, or the result was the same as without the change.
+  - id: used-in-part
+    meaning: >-
+      A changed value has some effect.
+    evidence: >-
+      The final result was correct, but the changed value appeared in a record, message,
+      or later step.
+  - id: used
+    meaning: >-
+      The changed value decides the result.
+    evidence: >-
+      The operation was completed with the changed value.
+details:
+  - key: value
+    label: Value
+    description: Name of the value and what it decides
+mappings:
+  cre: ["848-711"]
+  asvs_5_0: ["2.2.2"]
+  wasms: business-logic
+references:
+  - title: OWASP Business Logic Security Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Business_Logic_Security_Cheat_Sheet.html

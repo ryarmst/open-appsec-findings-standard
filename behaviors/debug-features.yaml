@@ -1,0 +1,36 @@
+id: debug-features
+title: Debug Features
+question: >-
+  Which features for development or diagnosis can be used in production? If several values
+  apply, choose the last one in the list.
+type: configuration
+targets: [interface, interaction, technology]
+status: draft
+revision: 1
+values:
+  - id: none-found
+    meaning: >-
+      No such feature was found.
+    evidence: >-
+      Known paths and parameters for the technology in use gave no such feature.
+  - id: shows-internal-state
+    meaning: >-
+      A feature shows the internal state of the application.
+    evidence: >-
+      A response showed settings, variables, memory, recorded requests, or similar data.
+  - id: allows-actions
+    meaning: >-
+      A feature allows actions.
+    evidence: >-
+      The feature could run code or queries, change settings, or skip a check.
+details:
+  - key: feature
+    label: Feature
+    description: Feature and where it was found
+mappings:
+  cre: ["208-805"]
+  asvs_5_0: ["13.4.2", "15.2.3"]
+  wasms: information-disclosure
+references:
+  - title: CWE-489, Active Debug Code
+    url: https://cwe.mitre.org/data/definitions/489.html

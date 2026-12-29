@@ -51,7 +51,8 @@ references:
 
 **Excludes:**
 
-- a component with a known vulnerability, or one without support; that is a finding of its own
+- a component with a known vulnerability; use Component with Known Vulnerability
+- a component without support; use End-of-Life Component
 - versions of libraries that run in the browser, because their code is sent to users in any case
 - versions inside an error that also shows other internal details; use Internal Details in Error Messages
 
@@ -83,6 +84,6 @@ Keep the software up to date. This matters more than hiding the version.
 
 ## Reporting Guidance
 
-Report all versions in one finding. If one of them has a known vulnerability, report that separately and carry the risk there.
+Report all versions in one finding. If one of them has a known vulnerability, report that as Component with Known Vulnerability, which carries the risk.
 
 Some vendors add security fixes to an older version without changing its number. Do not conclude from the version alone that a vulnerability is present.

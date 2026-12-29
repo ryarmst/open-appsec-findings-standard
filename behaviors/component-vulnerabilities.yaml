@@ -1,0 +1,38 @@
+id: component-vulnerabilities
+title: Component Vulnerabilities
+question: >-
+  Is a published vulnerability known for the component in the version that is in use?
+type: components
+targets: [technology]
+status: draft
+revision: 1
+values:
+  - id: none-known
+    meaning: >-
+      No published vulnerability applies.
+    evidence: >-
+      The exact version was compared with a current source of advisories, and none
+      applied.
+  - id: version-affected
+    meaning: >-
+      A published vulnerability covers this version.
+    evidence: >-
+      An advisory lists the version as affected, and no sign of a separate fix was found.
+  - id: confirmed
+    meaning: >-
+      The vulnerability was confirmed in the application.
+    evidence: >-
+      The effect described in the advisory was observed in the application.
+details:
+  - key: component
+    label: Component
+    description: Name and version
+  - key: advisory
+    label: Advisory
+    description: Identifier of the published advisory
+mappings:
+  cre: ["053-751", "007-274"]
+  asvs_5_0: ["15.2.1"]
+references:
+  - title: OWASP Vulnerable Dependency Management Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html

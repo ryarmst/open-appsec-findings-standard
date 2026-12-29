@@ -1,0 +1,13 @@
+id: security-event
+title: Security Event
+description: An event that matters for security and that logs should record.
+wasms_object: interaction
+columns:
+  - key: event
+    label: Event
+    description: What happens, such as a failed sign-in
+    required: true
+  - key: recorded
+    label: Recorded
+    description: What the logs contain about the event
+    required: true

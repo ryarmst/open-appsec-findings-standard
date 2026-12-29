@@ -43,6 +43,7 @@ references:
 - old copies of code or data; use Backup Files Publicly Accessible
 - settings of the server or application; use Configuration Files Publicly Accessible
 - files that belong to other users of the application; use Broken Object Level Authorization
+- files in cloud storage with permissions that are too broad; use Cloud Storage Permissions Allow Public Access
 - a list of files that the server shows for a folder
 
 ## Summary

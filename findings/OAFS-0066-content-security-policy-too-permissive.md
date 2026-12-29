@@ -81,7 +81,7 @@ references:
 
 - pages without an enforced policy; use Web Page Missing Content Security Policy
 - a nonce that is used in more than one response
-- which origins may display the page in a frame
+- which origins may display the page in a frame; use Missing Protection Against Framing by Untrusted Origins
 - script injection itself; use the cross-site scripting finding that fits
 
 ## Summary

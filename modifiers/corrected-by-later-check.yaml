@@ -1,0 +1,9 @@
+id: corrected-by-later-check
+title: Corrected by Later Check
+condition: >-
+  A person or a later step reliably finds and stops such cases before they cause harm.
+direction: lowers
+affects: [impact]
+strength: major
+reason: >-
+  The error is corrected before anyone gains from it.

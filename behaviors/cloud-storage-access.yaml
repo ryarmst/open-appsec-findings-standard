@@ -1,0 +1,41 @@
+id: cloud-storage-access
+title: Cloud Storage Access
+question: >-
+  What can anyone do with a cloud storage location, without permission from its owner? If
+  several values apply, choose the last one in the list.
+type: authorization
+targets: [targetScope, interaction]
+status: draft
+revision: 1
+values:
+  - id: nothing
+    meaning: >-
+      Access is refused.
+    evidence: >-
+      Requests to list, read, and add files were refused.
+  - id: public-files-only
+    meaning: >-
+      Files that are meant to be public can be read.
+    evidence: >-
+      Only files that are published on purpose could be read. Requests to list and add
+      files were refused.
+  - id: more-than-intended
+    meaning: >-
+      Other files can be read, or files can be listed.
+    evidence: >-
+      A file that is not meant to be public could be read, or the storage returned a list
+      of its files.
+  - id: change
+    meaning: >-
+      Files can be added, changed, or deleted.
+    evidence: >-
+      A test file could be added without permission, or the permissions allow this.
+details:
+  - key: location
+    label: Location
+    description: Name of the storage location
+mappings:
+  cre: ["123-124"]
+references:
+  - title: OWASP Secure Cloud Architecture Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Secure_Cloud_Architecture_Cheat_Sheet.html

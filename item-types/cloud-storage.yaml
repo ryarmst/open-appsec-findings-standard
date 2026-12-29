@@ -1,0 +1,16 @@
+id: cloud-storage
+title: Cloud Storage
+description: A storage location at a cloud provider, such as a bucket or container.
+wasms_object: targetScope
+columns:
+  - key: name
+    label: Name
+    description: Name of the storage location
+    required: true
+  - key: provider
+    label: Provider
+    description: Provider or service
+  - key: access
+    label: Access
+    description: What anyone can do, such as list, read, or change files
+    required: true

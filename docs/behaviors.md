@@ -155,7 +155,7 @@ The application in the first section would be recorded as:
 
 ## Links to findings
 
-A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. So far, 62 findings use it.
+A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. So far, 73 findings use it.
 
 For example, CORS Response Missing Vary Header (OAFS-0023) needs two behaviors:
 
@@ -298,7 +298,7 @@ A scan check names the behaviors it can determine and records a value for each. 
 | [`graphql-introspection`](../behaviors/graphql-introspection.yaml) | `disabled`, `signed-in-only`, `public` | OAFS-0035 |
 | [`xml-doctype-handling`](../behaviors/xml-doctype-handling.yaml) | `rejected`, `ignored`, `internal-entities-only`, `external-entities-resolved` | OAFS-0030 |
 | [`redirect-target-handling`](../behaviors/redirect-target-handling.yaml) | `fixed`, `same-origin-only`, `allow-list`, `flawed-check`, `any-target` | OAFS-0028, OAFS-0029 |
-| [`version-disclosure`](../behaviors/version-disclosure.yaml) | `not-shown`, `product-only`, `version-shown` | OAFS-0078 |
+| [`version-disclosure`](../behaviors/version-disclosure.yaml) | `not-shown`, `product-only`, `version-shown` | OAFS-0078, OAFS-0106, OAFS-0107 |
 | [`url-sensitive-data`](../behaviors/url-sensitive-data.yaml) | `none-seen`, `single-use-token-only`, `sensitive-data` | OAFS-0079 |
 | [`local-storage-content`](../behaviors/local-storage-content.yaml) | `nothing-sensitive`, `tokens-only`, `sensitive-data` | OAFS-0081 |
 | [`session-storage-content`](../behaviors/session-storage-content.yaml) | `nothing-sensitive`, `tokens-only`, `sensitive-data` | OAFS-0082 |
@@ -315,13 +315,24 @@ A scan check names the behaviors it can determine and records a value for each. 
 | [`tls-cipher-suites`](../behaviors/tls-cipher-suites.yaml) | `recommended-only`, `older-suites`, `insecure-suites` | OAFS-0093 |
 | [`tls-certificate-status`](../behaviors/tls-certificate-status.yaml) | `trusted`, `incomplete-chain`, `expired`, `wrong-host`, `untrusted-issuer`, `revoked` | OAFS-0094 |
 | [`password-storage-method`](../behaviors/password-storage-method.yaml) | `recommended`, `weak-settings`, `fast-hash`, `recoverable` | OAFS-0095 |
-| [`server-request-destination`](../behaviors/server-request-destination.yaml) | `fixed`, `allow-list`, `any-public-host`, `flawed-check`, `any-destination` | OAFS-0097, OAFS-0098 |
+| [`server-request-destination`](../behaviors/server-request-destination.yaml) | `fixed`, `allow-list`, `any-public-host`, `flawed-check`, `any-destination` | OAFS-0097, OAFS-0098, OAFS-0102 |
 | [`uploaded-file-types`](../behaviors/uploaded-file-types.yaml) | `extension-and-content`, `name-or-declared-type-only`, `any-type` | OAFS-0099 |
 | [`file-path-input`](../behaviors/file-path-input.yaml) | `not-possible`, `intended-files-only`, `other-files` | OAFS-0100 |
 | [`server-side-validation`](../behaviors/server-side-validation.yaml) | `repeated`, `missing-for-some`, `missing-for-all` | OAFS-0096 |
+| [`framing-policy`](../behaviors/framing-policy.yaml) | `no-origin`, `trusted-origins-only`, `any-origin` | OAFS-0103 |
+| [`cloud-storage-access`](../behaviors/cloud-storage-access.yaml) | `nothing`, `public-files-only`, `more-than-intended`, `change` | OAFS-0101 |
+| [`outgoing-connections`](../behaviors/outgoing-connections.yaml) | `needed-systems-only`, `some-limits`, `any-system` | OAFS-0102 |
+| [`administrative-interface-access`](../behaviors/administrative-interface-access.yaml) | `not-reachable`, `additional-access-control`, `sign-in-only`, `no-protection` | OAFS-0068, OAFS-0104 |
+| [`debug-features`](../behaviors/debug-features.yaml) | `none-found`, `shows-internal-state`, `allows-actions` | OAFS-0105 |
+| [`component-vulnerabilities`](../behaviors/component-vulnerabilities.yaml) | `none-known`, `version-affected`, `confirmed` | OAFS-0106 |
+| [`component-support`](../behaviors/component-support.yaml) | `supported`, `extended-support`, `unsupported` | OAFS-0107 |
+| [`repeated-requests`](../behaviors/repeated-requests.yaml) | `limited`, `limit-can-be-avoided`, `no-limit-seen` | OAFS-0108 |
+| [`business-limit-check`](../behaviors/business-limit-check.yaml) | `enforced`, `enforced-in-part`, `not-enforced` | OAFS-0109 |
+| [`calculated-value-handling`](../behaviors/calculated-value-handling.yaml) | `not-accepted`, `used-in-part`, `used` | OAFS-0110 |
+| [`security-event-logging`](../behaviors/security-event-logging.yaml) | `recorded`, `incomplete`, `not-recorded` | OAFS-0111 |
 | [`error-detail`](../behaviors/error-detail.yaml) | `generic`, `names-technology`, `internal-details` | OAFS-0034, OAFS-0078 |
 
-Together these cover 15 of the 20 WASMS finding codes. The others are `bfla`, `bopla`, `injection`, `xss`, and `business-logic`.
+Together these cover 16 of the 20 WASMS finding codes. The others are `bfla`, `bopla`, `injection`, and `xss`.
 
 OpenCRE has no entry for account enumeration or GraphQL introspection, so `login-failure-response` and `graphql-introspection` map only to ASVS. The behaviors for CORS methods, headers, and `Vary` have no ASVS mapping, because requirement 3.4.2 covers only the allowed origin.
 

@@ -1,0 +1,39 @@
+id: component-support
+title: Component Support
+question: >-
+  Does the component still receive security fixes?
+type: components
+targets: [technology]
+status: draft
+revision: 1
+values:
+  - id: supported
+    meaning: >-
+      The version receives security fixes.
+    evidence: >-
+      The publisher lists the version as supported.
+  - id: extended-support
+    meaning: >-
+      Only a separate agreement provides security fixes.
+    evidence: >-
+      The general support has ended, and the organization receives fixes under an
+      agreement or from another provider.
+  - id: unsupported
+    meaning: >-
+      The version receives no security fixes.
+    evidence: >-
+      The publisher states that support has ended or that the project is abandoned, and no
+      other provider supplies fixes.
+details:
+  - key: component
+    label: Component
+    description: Name and version
+  - key: support_end
+    label: End of Support
+    description: Date on which support ended or will end
+mappings:
+  cre: ["053-751"]
+  asvs_5_0: ["15.2.1"]
+references:
+  - title: OWASP Vulnerable Dependency Management Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
