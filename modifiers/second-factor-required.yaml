@@ -1,0 +1,11 @@
+id: second-factor-required
+title: Second Factor Required
+condition: >-
+  An attacker who has the password also needs a second factor to sign in to the affected
+  accounts.
+direction: lowers
+affects: [impact]
+strength: major
+reason: >-
+  The password alone does not give access. The user may still have the same password
+  elsewhere.

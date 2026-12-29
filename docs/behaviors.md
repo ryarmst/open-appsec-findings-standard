@@ -155,7 +155,7 @@ The application in the first section would be recorded as:
 
 ## Links to findings
 
-A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. So far, 29 findings use it.
+A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. So far, 39 findings use it.
 
 For example, CORS Response Missing Vary Header (OAFS-0023) needs two behaviors:
 
@@ -282,6 +282,17 @@ A scan check names the behaviors it can determine and records a value for each. 
 | [`content-type-options`](../behaviors/content-type-options.yaml) | `nosniff`, `absent` | OAFS-0067 |
 | [`sensitive-response-caching`](../behaviors/sensitive-response-caching.yaml) | `no-directive`, `shared-cache-allowed`, `browser-cache-allowed`, `not-stored` | OAFS-0033 |
 | [`logout-session-handling`](../behaviors/logout-session-handling.yaml) | `ended-on-server`, `cleared-in-browser-only`, `unchanged` | OAFS-0032 |
+| [`request-without-sign-in`](../behaviors/request-without-sign-in.yaml) | `refused`, `works-in-part`, `works` | OAFS-0068 |
+| [`repeated-password-failures`](../behaviors/repeated-password-failures.yaml) | `no-change`, `limit-can-be-reset`, `slowed-or-challenged`, `blocked-for-a-time`, `blocked-until-unlocked` | OAFS-0069 |
+| [`password-minimum-length`](../behaviors/password-minimum-length.yaml) | `under-8`, `from-8-to-14`, `15-or-more` | OAFS-0070 |
+| [`common-password-check`](../behaviors/common-password-check.yaml) | `refused`, `common-refused-breached-accepted`, `accepted` | OAFS-0070 |
+| [`default-credentials`](../behaviors/default-credentials.yaml) | `refused`, `accepted` | OAFS-0071 |
+| [`second-factor-requirement`](../behaviors/second-factor-requirement.yaml) | `always`, `for-some-users`, `optional`, `not-offered` | OAFS-0072 |
+| [`access-before-second-factor`](../behaviors/access-before-second-factor.yaml) | `nothing`, `some-functions`, `everything` | OAFS-0073 |
+| [`one-time-code-failures`](../behaviors/one-time-code-failures.yaml) | `code-revoked`, `attempts-limited`, `limit-can-be-reset`, `no-limit` | OAFS-0074 |
+| [`password-reset-host`](../behaviors/password-reset-host.yaml) | `fixed`, `refused`, `follows-request` | OAFS-0075 |
+| [`account-change-check`](../behaviors/account-change-check.yaml) | `reauthentication-for-all`, `missing-for-some`, `missing-for-all` | OAFS-0076 |
+| [`oauth-redirect-uri-check`](../behaviors/oauth-redirect-uri-check.yaml) | `exact-match`, `partial-match`, `any-uri` | OAFS-0077 |
 | [`login-failure-response`](../behaviors/login-failure-response.yaml) | `same-for-all`, `reveals-valid-accounts` | OAFS-0031 |
 | [`other-users-object-response`](../behaviors/other-users-object-response.yaml) | `same-as-missing`, `refused-but-reveals-existence`, `access-allowed` | OAFS-0011 |
 | [`graphql-introspection`](../behaviors/graphql-introspection.yaml) | `disabled`, `signed-in-only`, `public` | OAFS-0035 |
@@ -289,7 +300,7 @@ A scan check names the behaviors it can determine and records a value for each. 
 | [`redirect-target-handling`](../behaviors/redirect-target-handling.yaml) | `fixed`, `same-origin-only`, `allow-list`, `flawed-check`, `any-target` | OAFS-0028, OAFS-0029 |
 | [`error-detail`](../behaviors/error-detail.yaml) | `generic`, `names-technology`, `internal-details` | OAFS-0034 |
 
-Together these cover 12 of the 20 WASMS finding codes. TLS needs several questions of its own and can follow later.
+Together these cover 13 of the 20 WASMS finding codes. TLS needs several questions of its own and can follow later.
 
 OpenCRE has no entry for account enumeration or GraphQL introspection, so `login-failure-response` and `graphql-introspection` map only to ASVS. The behaviors for CORS methods, headers, and `Vary` have no ASVS mapping, because requirement 3.4.2 covers only the allowed origin.
 

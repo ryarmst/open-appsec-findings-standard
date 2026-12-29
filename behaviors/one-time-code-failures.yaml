@@ -1,0 +1,43 @@
+id: one-time-code-failures
+title: One-Time Code Failures
+question: >-
+  What happens after many wrong attempts to enter a one-time code?
+type: authentication
+targets: [interaction, observation]
+status: draft
+revision: 1
+values:
+  - id: code-revoked
+    meaning: >-
+      The code stops working, and further codes are limited.
+    evidence: >-
+      The correct code was refused after a small number of wrong attempts, and only a
+      limited number of new codes could be requested.
+  - id: attempts-limited
+    meaning: >-
+      Attempts are limited for the account, whatever the code.
+    evidence: >-
+      Further attempts were refused or delayed, also with a new code and a new session.
+  - id: limit-can-be-reset
+    meaning: >-
+      A limit exists, but the user can start again.
+    evidence: >-
+      Attempts were refused at first and became possible again with a new code, session,
+      or source address, without a further limit.
+  - id: no-limit
+    meaning: >-
+      Attempts are not limited.
+    evidence: >-
+      The correct code was accepted after the recorded number of wrong attempts.
+details:
+  - key: attempts
+    label: Attempts
+    description: Number of wrong attempts and the time they took
+concepts: [multi-factor-authentication]
+mappings:
+  cre: ["802-056"]
+  asvs_5_0: ["6.6.3"]
+  wasms: rate-limiting
+references:
+  - title: OWASP Multifactor Authentication Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html

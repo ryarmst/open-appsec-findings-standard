@@ -9,7 +9,7 @@ revision: 1
 related:
   - id: OAFS-0036
     reason: Both concern secret values that are too easy to predict. The difference is whether the value is a short code that a user types in.
-concepts: [security-tokens]
+concepts: [multi-factor-authentication, security-tokens]
 item_types: [security-token, http-endpoint, code-location]
 baseline_risk:
   rating: low
@@ -24,11 +24,6 @@ modifiers:
     strength: major
     reason: The missing entropy can be exploited.
   - id: code-is-only-factor
-    condition: The code alone gives access, for example in a password reset or a sign-in without a password.
-    direction: raises
-    affects: [impact]
-    strength: major
-    reason: An attacker needs nothing else to take over the account.
   - id: affects-admin-users
 mappings:
   cre: ["346-640", "206-254"]
@@ -52,7 +47,7 @@ references:
 **Excludes:**
 
 - links and other tokens that a user does not type in; use Insufficient Token Entropy
-- a missing limit on the number of attempts, which is a separate finding even if the code has enough entropy
+- a missing limit on the number of attempts, even if the code has enough entropy; use One-Time Code Attempts Not Limited
 - a code that is accepted again; use One-Time Code Not Revoked After Use
 
 ## Summary

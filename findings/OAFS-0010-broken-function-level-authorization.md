@@ -16,18 +16,12 @@ baseline_risk:
   rating: high
   assumptions: >-
     An authenticated, non-administrative user can use a function that is intended for a
-    more privileged role and that reads or changes non-public data.
+    more privileged role and that reads non-public data.
 modifiers:
-  - id: reachable-without-authentication
   - id: exposes-sensitive-data
   - id: allows-modification
   - id: crosses-tenant-boundary
   - id: function-has-little-value
-    condition: The function reveals no non-public data and changes only settings without security or business effect.
-    direction: lowers
-    affects: [impact]
-    strength: major
-    reason: Using the function gives the user no additional capability.
 mappings:
   cre: ["746-705"]
   cwe:
@@ -53,6 +47,7 @@ references:
 
 - permitted actions performed on someone else's record; use Broken Object Level Authorization
 - skipping a required step in a process that the user may take part in; use Workflow Step Order Not Enforced
+- a function that works for a caller who has not signed in, because nothing checks who the caller is; use Missing Authentication for Sensitive Function
 - functions that are intentionally public
 
 ## Summary

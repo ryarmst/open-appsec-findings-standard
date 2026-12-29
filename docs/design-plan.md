@@ -459,6 +459,8 @@ The second batch (OAFS-0036 to OAFS-0056) completes security tokens and session 
 
 The third batch (OAFS-0057 to OAFS-0067) completes the injection findings of version 1.0. It adds the Cross-Site Scripting concept, item types for a source and sink and for a policy directive, and behaviors for each part of a Content Security Policy.
 
+The fourth batch (OAFS-0068 to OAFS-0077) completes the authentication findings of version 1.0. It adds the Multi-Factor Authentication concept and behaviors for sign-in, passwords, second factors, password reset, and OAuth redirect URIs.
+
 ## Sequence
 
 1. Write the schemas and validator.

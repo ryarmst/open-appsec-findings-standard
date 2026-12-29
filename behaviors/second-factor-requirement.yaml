@@ -1,0 +1,41 @@
+id: second-factor-requirement
+title: Second Factor Requirement
+question: >-
+  When does the application require more than one authentication factor?
+type: authentication
+targets: [authScheme, interaction]
+status: draft
+revision: 1
+values:
+  - id: always
+    meaning: >-
+      Every user needs at least two factors.
+    evidence: >-
+      No tested account or way of signing in gave access with one factor.
+  - id: for-some-users
+    meaning: >-
+      Some users need two factors.
+    evidence: >-
+      Accounts of some roles gave access with one factor, and those of others did not.
+  - id: optional
+    meaning: >-
+      Users can choose to add a second factor.
+    evidence: >-
+      An account without a second factor gave access and could add one.
+  - id: not-offered
+    meaning: >-
+      Only one factor is available.
+    evidence: >-
+      No setting or step for a second factor was found.
+details:
+  - key: roles
+    label: Roles
+    description: Roles that can sign in with one factor
+concepts: [multi-factor-authentication]
+mappings:
+  cre: ["524-446"]
+  asvs_5_0: ["6.3.3"]
+  wasms: authentication
+references:
+  - title: OWASP Multifactor Authentication Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html

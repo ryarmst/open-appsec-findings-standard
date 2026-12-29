@@ -24,6 +24,10 @@ Findings use precise terms so that readers and tools understand them in the same
 | **Application** | The software under test, including its pages, APIs, and server-side parts. |
 | **Endpoint** | One method and path, or one API operation. |
 | **User** | A person or client that uses the application. A **signed-in user** has authenticated. |
+| **Credential** | Something that proves identity, such as a password, a key, or a passkey. For what a browser adds to a request, see the table above. |
+| **Authentication factor** | A kind of evidence of identity: something the user knows, has, or is. A **second factor** is of a different kind than the first. |
+| **One-time code** | A short code that a user types in to prove control of a device or account. |
+| **Authenticate again** | Prove identity during an active session, before a sensitive action. Titles use **Reauthentication**. |
 | **Tenant** | A customer organization whose data must stay separate from that of others. |
 | **Untrusted input** | Any data that someone outside the application can influence, including stored data and headers. |
 | **Encode** | Change characters so that a certain context treats them as data, such as writing `<` as `&lt;` in HTML. The content stays the same. |
@@ -50,7 +54,7 @@ Findings use precise terms so that readers and tools understand them in the same
 | Bypass, as the only description | The check that is missing or incomplete | It describes the result. "Allow-list bypass" is fine, because it names the check. |
 | Attack names in titles, such as clickjacking | The missing or faulty control, with the attack name as an alias | The title should state the root cause. |
 | Anti-forgery token, CSRF token | Request forgery token | One term for one thing. The finding for a missing defense uses the full name, browser-based request forgery, to separate it from server-side request forgery. |
-| Logout, log out | Sign-out, sign out | The text already uses signed-in user. A URL such as `/logout` keeps its name. |
+| Login, logout | Sign-in, sign-out | The text already uses signed-in user. A URL such as `/logout` keeps its name. |
 | Sensitive information | Sensitive data | One term for one thing. |
 | Lacks, in titles | Missing | One term for one thing. |
 | Principal, for a software account | Account or system identity | WASMS uses principal for a test user. |
