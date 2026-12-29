@@ -52,7 +52,7 @@ references:
 
 **Excludes:**
 
-- injection into other query languages, such as those of document databases
+- databases that do not use SQL, such as document databases; use NoSQL Injection
 - database error messages shown to users when no injection is possible
 - excess database privileges; use Overprivileged Database Account
 

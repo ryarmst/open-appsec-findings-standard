@@ -1,0 +1,10 @@
+id: origin-has-little-to-protect
+title: Origin Has Little to Protect
+condition: >-
+  The origin has no signed-in users, no sensitive data, and no function that others rely
+  on.
+direction: lowers
+affects: [impact]
+strength: major
+reason: >-
+  Content that an attacker adds has no session or data to misuse.

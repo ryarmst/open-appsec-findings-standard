@@ -1,0 +1,10 @@
+id: policy-blocks-injected-script
+title: Policy Blocks Injected Script
+condition: >-
+  An enforced Content Security Policy blocks the injected script wherever it appears, and
+  no way around the policy was found.
+direction: lowers
+affects: [likelihood]
+strength: minor
+reason: >-
+  An attacker also needs a way around the policy. One may exist without being known.

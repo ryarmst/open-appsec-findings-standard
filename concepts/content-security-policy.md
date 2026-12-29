@@ -20,17 +20,19 @@ The server sends a `Content-Security-Policy` response header that contains direc
 
 | Directive | Controls |
 | --- | --- |
+| `default-src` | Content whose own directive is missing. It does not cover `base-uri`, `form-action`, `frame-ancestors`, or `sandbox`. |
 | `script-src` | Which scripts may run |
 | `object-src` | Embedded plugin content |
 | `base-uri` | Which base URLs the document may set |
+| `form-action` | Where forms may send data |
 | `frame-ancestors` | Which origins may display the document in a frame |
 | `sandbox` | Whether the document may run scripts, submit forms, or keep its origin |
 
-A strict policy identifies trusted scripts by a random value, called a nonce, or by a hash of their content. The `Content-Security-Policy-Report-Only` header reports violations but does not block them.
+A strict policy identifies trusted scripts by a random value, called a nonce, or by a hash of their content. With `'strict-dynamic'`, scripts that are trusted in this way may load further scripts, and the browser ignores any hosts and schemes on the list. The `Content-Security-Policy-Report-Only` header reports violations but does not block them.
 
 ## What Can Go Wrong
 
-A policy may be missing, may run only in report-only mode, or may allow too much. Permitting `'unsafe-inline'` scripts without a nonce or hash, or permitting broad lists of hosts, can leave little real protection.
+A policy may be missing, may run only in report-only mode, or may allow too much. Permitting `'unsafe-inline'` scripts without a nonce or hash, or permitting broad lists of hosts, can leave little real protection. A trusted host can also serve content that runs an attacker's script.
 
 ## Security Implications
 

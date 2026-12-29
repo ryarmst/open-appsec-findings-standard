@@ -1,0 +1,26 @@
+id: content-type-options
+title: Content Type Options
+question: >-
+  Does the response tell the browser not to guess its content type?
+type: injection
+targets: [interface, interaction, observation]
+status: draft
+revision: 1
+values:
+  - id: nosniff
+    meaning: >-
+      The browser must follow the declared content type.
+    evidence: >-
+      The response had an X-Content-Type-Options header with the value nosniff.
+  - id: absent
+    meaning: >-
+      The browser may guess the content type.
+    evidence: >-
+      The response had no such header, or its value was not nosniff.
+mappings:
+  cre: ["065-388"]
+  asvs_5_0: ["3.4.4"]
+  wasms: security-headers
+references:
+  - title: X-Content-Type-Options header (MDN)
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options

@@ -155,7 +155,7 @@ The application in the first section would be recorded as:
 
 ## Links to findings
 
-A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. So far, 27 findings use it.
+A finding lists the behaviors that suggest it. The link is stored on the finding because the judgment is made there, and because one finding often needs several behaviors together. So far, 29 findings use it.
 
 For example, CORS Response Missing Vary Header (OAFS-0023) needs two behaviors:
 
@@ -272,6 +272,14 @@ A scan check names the behaviors it can determine and records a value for each. 
 | [`session-cookie-samesite`](../behaviors/session-cookie-samesite.yaml) | `absent`, `none`, `lax`, `strict` | OAFS-0025, OAFS-0049, OAFS-0050 |
 | [`session-cookie-httponly`](../behaviors/session-cookie-httponly.yaml) | `present`, `absent` | OAFS-0006 |
 | [`content-security-policy`](../behaviors/content-security-policy.yaml) | `absent`, `report-only`, `enforced` | OAFS-0007 |
+| [`csp-script-sources`](../behaviors/csp-script-sources.yaml) | `no-scripts`, `nonce-or-hash-only`, `own-origin`, `named-hosts`, `broad-sources`, `not-restricted` | OAFS-0066 |
+| [`csp-inline-scripts`](../behaviors/csp-inline-scripts.yaml) | `blocked`, `approved-only`, `allowed` | OAFS-0066 |
+| [`csp-dynamic-code`](../behaviors/csp-dynamic-code.yaml) | `blocked`, `allowed` | OAFS-0066 |
+| [`csp-host-bypass`](../behaviors/csp-host-bypass.yaml) | `none-known`, `known` | OAFS-0066 |
+| [`csp-base-uri`](../behaviors/csp-base-uri.yaml) | `restricted`, `not-restricted` | OAFS-0066 |
+| [`csp-object-sources`](../behaviors/csp-object-sources.yaml) | `restricted`, `not-restricted` | OAFS-0066 |
+| [`csp-form-targets`](../behaviors/csp-form-targets.yaml) | `restricted`, `not-restricted` | OAFS-0066 |
+| [`content-type-options`](../behaviors/content-type-options.yaml) | `nosniff`, `absent` | OAFS-0067 |
 | [`sensitive-response-caching`](../behaviors/sensitive-response-caching.yaml) | `no-directive`, `shared-cache-allowed`, `browser-cache-allowed`, `not-stored` | OAFS-0033 |
 | [`logout-session-handling`](../behaviors/logout-session-handling.yaml) | `ended-on-server`, `cleared-in-browser-only`, `unchanged` | OAFS-0032 |
 | [`login-failure-response`](../behaviors/login-failure-response.yaml) | `same-for-all`, `reveals-valid-accounts` | OAFS-0031 |

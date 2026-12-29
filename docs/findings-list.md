@@ -1,6 +1,6 @@
 # Findings list
 
-This is the planned structure of the catalog: 205 findings, of which 55 are drafted. Titles, root causes, and parents are settled here before a finding is written.
+This is the planned structure of the catalog: 205 findings, of which 66 are drafted. Titles, root causes, and parents are settled here before a finding is written.
 
 **To comment on a finding, comment on its line in a pull request.** Each finding is one line. A finding indented under another is its child. A line gives the title, the ID or "planned", the kind, the ASVS 5.0 section it relates to, and **one root cause**. Common names that describe the attack, such as clickjacking, become aliases so that people can still find them.
 
@@ -99,28 +99,28 @@ These findings are about separation and least privilege, which limit harm when a
 ## Injection
 
 - **SQL Injection** (OAFS-0004, v1.0, vulnerability, ASVS 1.2): Untrusted input becomes part of a SQL query.
-- **NoSQL Injection** (planned, v1.0, vulnerability, ASVS 1.2): Untrusted input changes the structure or operators of a NoSQL query.
+- **NoSQL Injection** (OAFS-0057, v1.0, vulnerability, ASVS 1.2): Untrusted input changes the structure or operators of a NoSQL query.
 - **LDAP Injection** (planned, vulnerability, ASVS 1.2): Untrusted input becomes part of a directory query.
-- **Operating System Command Injection** (planned, v1.0, vulnerability, ASVS 1.2): Untrusted input is interpreted by a system shell, such as Bash or PowerShell.
+- **Operating System Command Injection** (OAFS-0058, v1.0, vulnerability, ASVS 1.2): Untrusted input is interpreted by a system shell, such as Bash or PowerShell.
 - **Operating System Command Argument Injection** (planned, vulnerability, ASVS 1.2): Untrusted input adds options to a fixed command, without a shell.
-- **Untrusted Input Evaluated as Application Code** (planned, v1.0, vulnerability, ASVS 1.3): Input reaches a function that runs code in the application's own language, such as `eval`. The finding names the language. *Also known as: code injection.*
-- **Server-Side Template Injection** (planned, v1.0, vulnerability, ASVS 1.3): Untrusted input becomes part of a template instead of its data.
+- **Untrusted Input Evaluated as Application Code** (OAFS-0059, v1.0, vulnerability, ASVS 1.3): Input reaches a function that runs code in the application's own language, such as `eval`. The finding names the language. *Also known as: code injection.*
+- **Server-Side Template Injection** (OAFS-0060, v1.0, vulnerability, ASVS 1.3): Untrusted input becomes part of a template instead of its data.
 - **XML Parser Resolves External Entities** (OAFS-0030, v1.0, vulnerability, ASVS 1.5): The parser loads files or URLs that the sender of the XML names. *Also known as: XML external entity injection, XXE.*
-- **Deserialization of Untrusted Data** (planned, v1.0, vulnerability, ASVS 1.5): Untrusted data decides which objects the application creates.
-- **Reflected Cross-Site Scripting** (planned, v1.0, vulnerability, ASVS 1.2): Input from the request is placed in the page without encoding for its context.
-- **Stored Cross-Site Scripting** (planned, v1.0, vulnerability, ASVS 1.2, 1.3): Saved input is placed in a page without encoding or sanitizing.
-- **DOM-Based Cross-Site Scripting** (planned, v1.0, vulnerability, ASVS 1.2, 3.2): Browser code passes untrusted input to a function that can run it. The report lists each source, such as a URL fragment, and sink, such as an element property.
-- **HTML Injection** (planned, v1.0, vulnerability, ASVS 1.2, 1.3): Untrusted input adds markup to a page, but scripts cannot be made to run.
+- **Deserialization of Untrusted Data** (OAFS-0061, v1.0, vulnerability, ASVS 1.5): Untrusted data decides which objects the application creates.
+- **Reflected Cross-Site Scripting** (OAFS-0062, v1.0, vulnerability, ASVS 1.2): Input from the request is placed in the page without encoding for its context.
+- **Stored Cross-Site Scripting** (OAFS-0063, v1.0, vulnerability, ASVS 1.2, 1.3): Saved input is placed in a page without encoding or sanitizing.
+- **DOM-Based Cross-Site Scripting** (OAFS-0064, v1.0, vulnerability, ASVS 1.2, 3.2): Browser code passes untrusted input to a function that can run it. The report lists each source, such as a URL fragment, and sink, such as an element property.
+- **HTML Injection** (OAFS-0065, v1.0, vulnerability, ASVS 1.2, 1.3): Untrusted input adds markup to a page, but scripts cannot be made to run.
 - **HTTP Response Header Injection** (planned, vulnerability, ASVS 4.2): Line breaks in untrusted input are written to a response header. *Also known as: CRLF injection, HTTP response splitting.*
 - **Email Header Injection** (planned, vulnerability, ASVS 1.3): Line breaks in untrusted input add recipients or headers to an email.
 - **Spreadsheet Formula Injection** (planned, vulnerability, ASVS 1.2): Exported cells can start a formula that the spreadsheet program runs.
 - **Untrusted Input Not Encoded in Logs** (planned, vulnerability, ASVS 16.4): Input with line breaks can create false log entries. *Also known as: log injection.*
 - **Object Prototype Modifiable by Untrusted Input** (planned, vulnerability, ASVS 15.3): Untrusted property names change the defaults of every JavaScript object. *Also known as: prototype pollution.*
 - **Web Page Missing Content Security Policy** (OAFS-0007, v1.0, missing defense, ASVS 3.4): No second layer limits which scripts can run if one is injected.
-- **Content Security Policy Too Permissive** (planned, v1.0, weakness, ASVS 3.4): The policy allows more than the page needs. Examples are inline scripts, dynamic code, a broad script source, a trusted host with a known bypass, any base URI, plugins, or any form target.
+- **Content Security Policy Too Permissive** (OAFS-0066, v1.0, weakness, ASVS 3.4): The policy allows more than the page needs. Examples are inline scripts, dynamic code, a broad script source, a trusted host with a known bypass, any base URI, plugins, or any form target.
 - **Content Security Policy Nonce Reused** (planned, weakness, ASVS 3.4): The nonce is the same in several responses, so an attacker can include it.
 - **API Response Missing Browser Rendering Protection** (OAFS-0008, v1.0, missing defense, ASVS 3.2): A response meant for programs could run as a page if a browser opens it.
-- **Missing Content Type Sniffing Protection** (planned, v1.0, missing defense, ASVS 3.4): The browser may guess a different content type and treat data as script.
+- **Missing Content Type Sniffing Protection** (OAFS-0067, v1.0, missing defense, ASVS 3.4): The browser may guess a different content type and treat data as script.
 
 ## Input validation
 
@@ -270,7 +270,7 @@ These findings are reported even if no injection flaw is known. Strict validatio
 - **Response splitting is not request smuggling.** Splitting happens when line breaks in input are written to a header, so it is an alias of HTTP Response Header Injection. Smuggling and desync happen when two systems measure a message differently, so they share the parent Inconsistent HTTP Message Boundaries. The two groups are linked as related.
 - **Protections moved to their purpose.** Content Security Policy and content type protections limit injected scripts, so they are under injection. Strict Transport Security is under cryptography. Third-party scripts are under components.
 - **Untrusted destinations are input validation.** Redirects, server requests, and file paths all use a location from untrusted input without checking it.
-- **One finding for a permissive Content Security Policy.** Its directives share one fix, one test, and usually one risk. Each weak directive is an affected item. The finding must describe each kind of weakness, including a trusted host with a known bypass, and behaviors will record them separately.
+- **One finding for a permissive Content Security Policy.** Its directives share one fix, one test, and usually one risk. Each weak directive is an affected item. The finding must describe each kind of weakness, including a trusted host with a known bypass, and behaviors record them separately.
 - **CORS stays split.** Its findings differ in fix and risk: trusting any origin exposes data, while broad methods only weaken a layer.
 - **Session timeouts stay split.** One ends unused sessions and the other limits every session, and an application can lack either.
 - **Local and session storage stay split.** Data in local storage remains after the browser closes, so the risk differs.

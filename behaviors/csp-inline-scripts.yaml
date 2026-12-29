@@ -1,0 +1,37 @@
+id: csp-inline-scripts
+title: CSP Inline Scripts
+question: >-
+  Does an enforced Content Security Policy (CSP) allow scripts that are written in the page
+  itself, including event handler attributes?
+type: injection
+targets: [interface, interaction, observation]
+protocols: [document]
+status: draft
+revision: 1
+values:
+  - id: blocked
+    meaning: >-
+      No inline script runs.
+    evidence: >-
+      Scripts were limited, no nonce or hash was present, and 'unsafe-inline' was either
+      absent or ignored because of 'strict-dynamic'.
+  - id: approved-only
+    meaning: >-
+      Only inline scripts with an approved nonce or hash run.
+    evidence: >-
+      The effective directives had a nonce or hash. The browser then ignores
+      'unsafe-inline'.
+  - id: allowed
+    meaning: >-
+      Any inline script or event handler runs.
+    evidence: >-
+      An effective directive had 'unsafe-inline' without a nonce, hash, or 'strict-dynamic',
+      or the policy did not limit scripts.
+concepts: [content-security-policy]
+mappings:
+  cre: ["257-668"]
+  asvs_5_0: ["3.4.3"]
+  wasms: security-headers
+references:
+  - title: Content-Security-Policy header (MDN)
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy

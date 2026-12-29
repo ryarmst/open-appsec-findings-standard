@@ -1,0 +1,24 @@
+id: source-and-sink
+title: Source and Sink
+description: A path in browser code from untrusted input to a function or property that can run it.
+wasms_object: interface
+protocols: [document]
+columns:
+  - key: page
+    label: Page
+    description: Page on which the code runs
+    required: true
+  - key: source
+    label: Source
+    description: Where the untrusted input comes from, such as location.hash or a message event
+    required: true
+  - key: sink
+    label: Sink
+    description: Function or property that receives the input, such as innerHTML
+    required: true
+  - key: script
+    label: Script
+    description: File and line of the code, if known
+  - key: changes
+    label: Changes on the Way
+    description: Decoding, checks, or encoding applied between source and sink

@@ -50,8 +50,8 @@ references:
 
 **Excludes:**
 
-- a policy that is enforced but too permissive
-- script injection itself
+- a policy that is enforced but too permissive; use Content Security Policy Too Permissive
+- script injection itself; use the cross-site scripting finding that fits
 - responses meant to be read as data; use API Response Missing Browser Rendering Protection
 
 ## Summary

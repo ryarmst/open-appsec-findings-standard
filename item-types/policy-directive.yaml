@@ -1,0 +1,20 @@
+id: policy-directive
+title: Policy Directive
+description: One directive of a policy that a response header sets, such as a Content Security Policy.
+wasms_object: interaction
+columns:
+  - key: directive
+    label: Directive
+    description: Directive name, such as script-src
+    required: true
+  - key: current_value
+    label: Current Value
+    description: Value observed, or 'not set'
+    required: true
+  - key: allows
+    label: Allows
+    description: What the value allows that the page does not need
+    required: true
+  - key: where_set
+    label: Where Set
+    description: Responses that send this value

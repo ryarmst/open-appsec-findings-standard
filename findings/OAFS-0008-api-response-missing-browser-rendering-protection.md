@@ -53,7 +53,7 @@ references:
 
 **Excludes:**
 
-- confirmed script injection through an API response
+- confirmed script injection through an API response; use the cross-site scripting finding that fits
 - responses meant to be displayed as pages; use Web Page Missing Content Security Policy
 - APIs that browsers cannot reach
 

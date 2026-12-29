@@ -1,0 +1,36 @@
+id: csp-host-bypass
+title: CSP Host Bypass
+question: >-
+  Does an enforced Content Security Policy (CSP) trust a host that serves content an attacker
+  can use to run script?
+type: injection
+targets: [interface, interaction, observation]
+protocols: [document]
+status: draft
+revision: 1
+values:
+  - id: none-known
+    meaning: >-
+      No trusted host is known to serve such content.
+    evidence: >-
+      Every host that the policy trusts for scripts was compared with known cases, and none
+      matched. Other cases may exist.
+  - id: known
+    meaning: >-
+      At least one trusted host serves such content.
+    evidence: >-
+      A trusted host served a file or endpoint that can run script chosen by an attacker,
+      such as a public library host or a JSONP endpoint.
+details:
+  - key: hosts
+    label: Hosts
+    description: Trusted hosts that serve such content
+    type: list
+concepts: [content-security-policy]
+mappings:
+  cre: ["257-668"]
+  asvs_5_0: ["3.4.3"]
+  wasms: security-headers
+references:
+  - title: Content-Security-Policy header (MDN)
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy
