@@ -422,7 +422,7 @@ Client and organization names need human review. A public blocklist would reveal
 
 ## Contributions and license
 
-- Content is CC0 and code is MIT-0. Neither requires attribution.
+- Content is [CC0](../LICENSE) and code is [MIT-0](../LICENSE-CODE). Neither requires attribution. The [README](../README.md#license) states which folders each one covers.
 - All text must be new. Contributors confirm that it is their own and does not come from an employer or client.
 - Link to standards by ID and do not copy their text. ASVS, for example, is share-alike.
 - Text and mappings written by a language model stay in draft until a person reviews them.
