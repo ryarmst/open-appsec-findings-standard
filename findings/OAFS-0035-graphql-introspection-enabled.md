@@ -3,7 +3,6 @@ id: OAFS-0035
 title: GraphQL Introspection Enabled
 kind: exposure
 type: configuration
-tags: [graphql]
 protocols: [graphql]
 targets: [targetScope, interface]
 status: draft

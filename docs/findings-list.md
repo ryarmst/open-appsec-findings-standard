@@ -6,7 +6,7 @@ This is the planned structure of the catalog: 205 findings, of which 55 are draf
 
 The list follows the [key principles](principles.md) and the [terminology](terminology.md). A parent exists only for cases that its children do not cover, and its line names such a case.
 
-**v1.0** marks the 100 findings planned for the first release: every finding drafted so far, and a selection of common and high-risk ones. The rest follow in later releases.
+**v1.0** marks the 110 findings planned for the first release: every finding drafted so far, and a selection of common and high-risk ones. A parent and its children are always in the same release, so that no case is left out. The rest follow in later releases.
 
 IDs are assigned when a finding is merged. The ASVS section shows coverage only; the exact requirement is chosen when the finding is written.
 
@@ -17,7 +17,7 @@ IDs are assigned when a finding is merged. The ASVS section shows coverage only;
 - **Improper Authorization to Read Object Properties** (OAFS-0002, v1.0, vulnerability, ASVS 8.2, 15.3): A response includes properties that the user may not see. *Also known as: BOPLA.*
 - **Improper Authorization to Modify Object Properties** (OAFS-0003, v1.0, vulnerability, ASVS 8.2, 15.3): A request can change properties that the user may not change. *Also known as: BOPLA; often miscategorized as mass assignment.*
 - **Contextual Access Rule Not Enforced** (OAFS-0009, v1.0, vulnerability, ASVS 8.2): The server does not enforce a rule that depends on circumstances, such as the time, the location, or the state of a record.
-- **Tenant Identifier Trusted from Request** (planned, v1.0, vulnerability, ASVS 8.4): The application uses a tenant identifier from the request instead of the one tied to the session.
+- **Tenant Identifier Trusted from Request** (planned, vulnerability, ASVS 8.4): The application uses a tenant identifier from the request instead of the one tied to the session.
 - **Permission Changes Not Applied Immediately** (planned, weakness, ASVS 8.3): Access decisions use an old copy of the user's permissions.
 - **Cloud Storage Permissions Allow Public Access** (planned, v1.0, vulnerability, no ASVS section): Storage permissions let anyone read or change files.
 
@@ -34,7 +34,7 @@ These findings are about separation and least privilege, which limit harm when a
   - **Missing Resource Limits per Tenant** (planned, missing defense, ASVS 8.4): No limit applies to each tenant, so one can make the service unavailable to the others.
 - **Separate Applications or Tenants Share an Origin** (planned, missing defense, ASVS 3.5): Content that should be separate is served from one origin, so the same-origin policy does not keep it apart.
 - **Separate Applications or Tenants Share a Site** (planned, missing defense, ASVS 3.5): Origins differ, but share a registrable domain. Browsers treat them as the same site, so SameSite cookies give no protection between them.
-- **Missing Egress Controls** (planned, missing defense, ASVS 13.2): Outgoing connections are not limited to the systems the application needs.
+- **Missing Egress Controls** (planned, v1.0, missing defense, ASVS 13.2): Outgoing connections are not limited to the systems the application needs.
 - **Application Service Has Unnecessary Privileges** (planned, exposure, ASVS 13.2): The application process runs with more operating system or cloud privileges than it needs.
 - **Overprivileged Database Account** (OAFS-0005, v1.0, exposure, ASVS 13.2): The account that the application uses can do more than its purpose needs.
 - **Uploads Stored in Executable Location** (planned, weakness, ASVS 5.3): Uploaded files are stored where the server treats them as code.
@@ -111,7 +111,7 @@ These findings are about separation and least privilege, which limit harm when a
 - **Stored Cross-Site Scripting** (planned, v1.0, vulnerability, ASVS 1.2, 1.3): Saved input is placed in a page without encoding or sanitizing.
 - **DOM-Based Cross-Site Scripting** (planned, v1.0, vulnerability, ASVS 1.2, 3.2): Browser code passes untrusted input to a function that can run it. The report lists each source, such as a URL fragment, and sink, such as an element property.
 - **HTML Injection** (planned, v1.0, vulnerability, ASVS 1.2, 1.3): Untrusted input adds markup to a page, but scripts cannot be made to run.
-- **HTTP Response Header Injection** (planned, v1.0, vulnerability, ASVS 4.2): Line breaks in untrusted input are written to a response header. *Also known as: CRLF injection, HTTP response splitting.*
+- **HTTP Response Header Injection** (planned, vulnerability, ASVS 4.2): Line breaks in untrusted input are written to a response header. *Also known as: CRLF injection, HTTP response splitting.*
 - **Email Header Injection** (planned, vulnerability, ASVS 1.3): Line breaks in untrusted input add recipients or headers to an email.
 - **Spreadsheet Formula Injection** (planned, vulnerability, ASVS 1.2): Exported cells can start a formula that the spreadsheet program runs.
 - **Untrusted Input Not Encoded in Logs** (planned, vulnerability, ASVS 16.4): Input with line breaks can create false log entries. *Also known as: log injection.*
@@ -154,7 +154,7 @@ These findings are reported even if no injection flaw is known. Strict validatio
 - **Request Forgery Token Not Validated** (OAFS-0026, v1.0, vulnerability, ASVS 3.5): A token is sent, but a missing or made-up value is accepted.
 - **Request Forgery Token Not Bound to Session** (OAFS-0027, v1.0, weakness, ASVS 3.5): A token from another session is accepted, or the token only has to match a cookie.
 - **GET Request Changes State** (planned, weakness, ASVS 3.5): A request type meant only for reading changes data, which avoids protections such as SameSite=Lax.
-- **WebSocket Connection Origin Not Validated** (planned, v1.0, vulnerability, ASVS 4.4): The server accepts a connection from any origin with the user's session cookie. *Also known as: cross-site WebSocket hijacking.*
+- **WebSocket Connection Origin Not Validated** (planned, vulnerability, ASVS 4.4): The server accepts a connection from any origin with the user's session cookie. *Also known as: cross-site WebSocket hijacking.*
 - **Missing Protection Against Framing by Untrusted Origins** (planned, v1.0, missing defense, ASVS 3.4): The application does not limit which origins may show its pages in a frame. *Also known as: clickjacking.*
 - **Cross-Window Message Origin Not Validated** (planned, vulnerability, ASVS 3.5): The page acts on messages without checking which origin sent them.
 - **Cross-Window Message Sent Without Target Origin** (planned, vulnerability, ASVS 3.5): The page sends data with the target `*`, so any origin in that window can read it.
@@ -184,9 +184,9 @@ These findings are reported even if no injection flaw is known. Strict validatio
 - **Sensitive Data in URL** (planned, v1.0, exposure, ASVS 14.2): URLs contain secrets or personal data, and URLs are logged and shared.
 - **Missing Referrer Policy** (planned, missing defense, ASVS 3.4): The application does not state how much of its URLs the browser may send to other origins.
 - **Referrer Policy Shares Full URL with Other Origins** (planned, weakness, ASVS 3.4): A policy exists, but it sends the complete URL.
-- **Sensitive Data in Browser Storage** (planned, exposure, ASVS 14.3): Sensitive data is kept in browser storage that no child describes, such as IndexedDB or the Cache API.
-  - **Sensitive Data in Local Storage** (planned, exposure, ASVS 14.3): The data stays after the browser closes, and any script of the origin can read it.
-  - **Sensitive Data in Session Storage** (planned, exposure, ASVS 14.3): Any script of the origin can read the data while the tab is open.
+- **Sensitive Data in Browser Storage** (planned, v1.0, exposure, ASVS 14.3): Sensitive data is kept in browser storage that no child describes, such as IndexedDB or the Cache API.
+  - **Sensitive Data in Local Storage** (planned, v1.0, exposure, ASVS 14.3): The data stays after the browser closes, and any script of the origin can read it.
+  - **Sensitive Data in Session Storage** (planned, v1.0, exposure, ASVS 14.3): Any script of the origin can read the data while the tab is open.
 - **Sensitive Data Not Cleared on Sign-Out** (planned, weakness, ASVS 14.3): Data stays in the browser when the session ends.
 - **Sensitive Data Shown Without Masking** (planned, exposure, ASVS 14.2): Full values are shown where a part would be enough.
 - **Sensitive Data Shared with Third Parties** (planned, exposure, ASVS 14.2): Data is sent to an outside service that does not need it, such as analytics.
@@ -195,18 +195,18 @@ These findings are reported even if no injection flaw is known. Strict validatio
 - **Secret Included in Client-Side Code** (planned, v1.0, vulnerability, ASVS 13.3): A key or password is sent to every visitor.
 - **Secret Stored in Source Code** (planned, v1.0, weakness, ASVS 13.3): Everyone with access to the code also has the secret.
 - **Internal Files Publicly Accessible** (planned, v1.0, vulnerability, ASVS 13.4): Files that no child describes are deployed with the application, such as logs or internal documents.
-  - **Source Maps Publicly Accessible** (planned, exposure, ASVS 13.4): Files made for debugging reveal the original source code of the page.
-  - **Source Control Metadata Publicly Accessible** (planned, vulnerability, ASVS 13.4): A folder such as `.git` lets anyone rebuild the source code and its history.
-  - **Backup Files Publicly Accessible** (planned, vulnerability, ASVS 13.4): Old copies of code or data can be downloaded.
-  - **Configuration Files Publicly Accessible** (planned, vulnerability, ASVS 13.4): Settings, which often include secrets, can be downloaded.
+  - **Source Maps Publicly Accessible** (planned, v1.0, exposure, ASVS 13.4): Files made for debugging reveal the original source code of the page.
+  - **Source Control Metadata Publicly Accessible** (planned, v1.0, vulnerability, ASVS 13.4): A folder such as `.git` lets anyone rebuild the source code and its history.
+  - **Backup Files Publicly Accessible** (planned, v1.0, vulnerability, ASVS 13.4): Old copies of code or data can be downloaded.
+  - **Configuration Files Publicly Accessible** (planned, v1.0, vulnerability, ASVS 13.4): Settings, which often include secrets, can be downloaded.
 
 ## Cryptography
 
 - **Application Available over Unencrypted HTTP** (planned, v1.0, vulnerability, ASVS 12.2): The application can be used without encryption.
 - **Missing HTTP Strict Transport Security** (planned, v1.0, missing defense, ASVS 3.4): The browser is not told to use only encrypted connections.
 - **Outdated TLS Version Supported** (planned, v1.0, weakness, ASVS 12.1): The server still accepts protocol versions with known weaknesses.
-- **Weak TLS Cipher Suite Supported** (planned, weakness, ASVS 12.1): The server still accepts weak encryption settings.
-- **Untrusted TLS Certificate** (planned, weakness, ASVS 12.2): Browsers cannot verify the certificate, for example because it has expired.
+- **Weak TLS Cipher Suite Supported** (planned, v1.0, weakness, ASVS 12.1): The server still accepts weak encryption settings.
+- **Untrusted TLS Certificate** (planned, v1.0, weakness, ASVS 12.2): Browsers cannot verify the certificate, for example because it has expired.
 - **TLS Certificate Not Verified by Application** (planned, vulnerability, ASVS 12.3): The application accepts any certificate when it connects to another service.
 - **Unencrypted Connection Between Internal Services** (planned, missing defense, ASVS 12.3): Traffic inside the network can be read or changed.
 - **Weak Password Hashing** (planned, v1.0, weakness, ASVS 11.4): Passwords are stored with a fast or unsalted hash, or in a form that can be reversed.
@@ -229,7 +229,7 @@ These findings are reported even if no injection flaw is known. Strict validatio
 ## Components
 
 - **Component with Known Vulnerability** (planned, v1.0, vulnerability, ASVS 15.2): A published fix has not been applied.
-- **End-of-Life Component** (planned, weakness, ASVS 15.2): The component no longer receives security fixes.
+- **End-of-Life Component** (planned, v1.0, weakness, ASVS 15.2): The component no longer receives security fixes.
 - **Dependency Source Not Restricted** (planned, vulnerability, ASVS 15.2): The build can fetch a public package in place of an internal one. *Also known as: dependency confusion.*
 - **Untrusted Third-Party Code Loaded in Page** (planned, weakness, ASVS 3.6): The page runs code from an outside party without assurance, in a way that no child describes, such as from a domain that has expired.
   - **Third-Party Script Missing Integrity Check** (planned, missing defense, ASVS 3.6): The file is fixed and could be checked with Subresource Integrity (SRI), but is not.
@@ -250,8 +250,8 @@ These findings are reported even if no injection flaw is known. Strict validatio
 - **Workflow Step Order Not Enforced** (OAFS-0012, v1.0, vulnerability, ASVS 2.3): The server does not check that earlier steps were completed.
 - **Business Operation Not Protected Against Concurrent Requests** (OAFS-0013, v1.0, vulnerability, ASVS 2.3, 15.4): Two requests at the same moment both pass a check that only one should. *Also known as: race condition.*
 - **Missing Concurrency Control on Data Updates** (planned, missing defense, ASVS 2.3, 15.4): Two users who edit the same record are not told of each other, so the later change silently replaces the earlier one. *Also known as: lost update.*
-- **Business Limits Not Enforced** (planned, vulnerability, ASVS 2.3): A documented limit on amount, quantity, or frequency is not checked.
-- **Client-Supplied Value Trusted for Business Decision** (planned, vulnerability, ASVS 2.2): The server believes a value, such as a price, that it should work out itself.
+- **Business Limits Not Enforced** (planned, v1.0, vulnerability, ASVS 2.3): A documented limit on amount, quantity, or frequency is not checked.
+- **Client-Supplied Value Trusted for Business Decision** (planned, v1.0, vulnerability, ASVS 2.2): The server believes a value, such as a price, that it should work out itself.
 - **Business Function Missing Protection Against Automation** (planned, missing defense, ASVS 2.4): Nothing separates scripts from people where that matters, such as limited sales.
 - **High-Value Action Missing Second Approval** (planned, missing defense, ASVS 2.3): One person can complete an action that should need two.
 - **Failed Operation Leaves Inconsistent State** (planned, weakness, ASVS 2.3): Completed steps are not undone when a later step fails.
@@ -270,7 +270,7 @@ These findings are reported even if no injection flaw is known. Strict validatio
 - **Response splitting is not request smuggling.** Splitting happens when line breaks in input are written to a header, so it is an alias of HTTP Response Header Injection. Smuggling and desync happen when two systems measure a message differently, so they share the parent Inconsistent HTTP Message Boundaries. The two groups are linked as related.
 - **Protections moved to their purpose.** Content Security Policy and content type protections limit injected scripts, so they are under injection. Strict Transport Security is under cryptography. Third-party scripts are under components.
 - **Untrusted destinations are input validation.** Redirects, server requests, and file paths all use a location from untrusted input without checking it.
-- **One finding for a permissive Content Security Policy.** Its directives share one fix, one test, and usually one risk. Each weak directive is an affected item. Behaviors can still record each directive separately.
+- **One finding for a permissive Content Security Policy.** Its directives share one fix, one test, and usually one risk. Each weak directive is an affected item. The finding must describe each kind of weakness, including a trusted host with a known bypass, and behaviors will record them separately.
 - **CORS stays split.** Its findings differ in fix and risk: trusting any origin exposes data, while broad methods only weaken a layer.
 - **Session timeouts stay split.** One ends unused sessions and the other limits every session, and an application can lack either.
 - **Local and session storage stay split.** Data in local storage remains after the browser closes, so the risk differs.

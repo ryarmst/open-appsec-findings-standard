@@ -122,7 +122,6 @@
           "cors",
           "csp",
           "files",
-          "graphql",
           "jwt",
           "multi-tenant",
           "oauth",

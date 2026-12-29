@@ -9,7 +9,7 @@ This project gives consultants and internal testers a shared set of application 
 - **The standard:** unique finding names, descriptions, and mappings.
 - **The templates:** report-ready text and structures that a tester completes for an engagement.
 
-The first release covers web pages, web APIs, and the server-side components behind them. Version 1.0 contains 100 findings, which are marked in the [findings list](findings-list.md). They include findings that carry risk without being vulnerabilities. The rest of the list follows in later releases.
+The first release covers web pages, web APIs, and the server-side components behind them. Version 1.0 contains 110 findings, which are marked in the [findings list](findings-list.md). They include findings that carry risk without being vulnerabilities. The rest of the list follows in later releases.
 
 The project does not explain how to test (the OWASP WSTG does that), track remediation, or store engagement data. Every completed example is fictional.
 
@@ -116,13 +116,13 @@ Each finding has exactly one type, which says what went wrong. `configuration` i
 | `business-logic` | Rules of the business process |
 | `logging` | Recording, protecting, and acting on security events |
 
+OpenCRE cannot supply the type because it groups requirements by defense. SQL injection, cross-site scripting, request forgery, and debug mode all sit under "Input and output protection", and a finding with two CREs can fall under two branches.
+
 ### Tags
 
-A subject such as caching or CORS can appear under several types. Optional tags connect those findings for search and filters, so that the type has to answer only one question. The schema holds the fixed list: `administration`, `caching`, `cookies`, `cors`, `csp`, `files`, `graphql`, `jwt`, `multi-tenant`, `oauth`, and `xml`.
+A subject such as caching or CORS can appear under several types. Optional tags connect those findings for search and filters, so that the type has to answer only one question. The schema holds the fixed list: `administration`, `caching`, `cookies`, `cors`, `csp`, `files`, `jwt`, `multi-tenant`, `oauth`, and `xml`.
 
-A tag names a technology or theme, never a cause. Add one only if it would connect findings that a type or protocol does not.
-
-OpenCRE cannot supply the type because it groups requirements by defense. SQL injection, cross-site scripting, request forgery, and debug mode all sit under "Input and output protection", and a finding with two CREs can fall under two branches.
+A tag names a technology or theme, never a cause. Add one only if it would connect findings that a type or protocol does not. GraphQL and SOAP, for example, are protocols and need no tag.
 
 ### Targets and protocols
 
