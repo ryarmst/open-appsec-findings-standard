@@ -30,37 +30,25 @@ STATUS_NOTES = {
 BORDER = "border: 1px solid #808080; padding: 4px 8px; vertical-align: top;"
 MONOSPACE = "font-family: Consolas, 'Courier New', monospace;"
 STYLES = {
-    "table": "border-collapse: collapse;",
-    "th": f"{BORDER} background-color: #e6e6e6; color: #000000; text-align: left;",
+    "table": "border-collapse: collapse; margin-bottom: 12px;",
+    "th": f"{BORDER} background-color: #e6e6e6; color: #000000;",
     "td": BORDER,
     "code": MONOSPACE,
     "pre": f"{MONOSPACE} border: 1px solid #808080; padding: 8px; white-space: pre-wrap;",
     "mark": "background-color: #ffff00; color: #000000;",
 }
+TAG_OR_PLACEHOLDER = re.compile(f"<[^>]*>|(?P<text>{PLACEHOLDER.pattern})")
 STYLED_TAG = re.compile(
     r'<(?P<pre>pre)><code(?: class="[^"]*")?>'
     r'|<(?P<tag>table|th|td|code)(?: style="(?P<style>[^"]*)")?>'
 )
 
 
-def markdown_renderer():
-    """Escape raw HTML, and highlight placeholders if the caller asks for it."""
-    markdown = MarkdownIt("commonmark", {"html": False}).enable("table")
-
-    def highlighted(default):
-        def rule(renderer, tokens, index, options, env):
-            html = default(tokens, index, options, env)
-            return highlight(html) if env.get("placeholders") else html
-
-        return rule
-
-    for name in ("text", "code_inline", "code_block", "fence"):
-        markdown.add_render_rule(name, highlighted(markdown.renderer.rules[name]))
-    return markdown
-
-
 def highlight(html):
-    return PLACEHOLDER.sub(r"<mark>\g<0></mark>", html)
+    """Highlight the placeholders in text, and leave those in attributes alone."""
+    return TAG_OR_PLACEHOLDER.sub(
+        lambda match: f"<mark>{match['text']}</mark>" if match["text"] else match[0], html
+    )
 
 
 def inline(html):
@@ -71,9 +59,13 @@ def inline(html):
 
     def styled(match):
         if match["pre"]:
-            return f'<pre style="{STYLES["pre"]}"><code>'
-        extra = f" {match['style']}" if match["style"] else ""
-        return f'<{match["tag"]} style="{STYLES[match["tag"]]}{extra}">'
+            return f'<pre style="{STYLES["pre"]}"><code style="{STYLES["code"]}">'
+        style = STYLES[match["tag"]]
+        if match["style"]:  # The alignment of a column in a Markdown table.
+            style += f" {match['style'].rstrip(';')};"
+        elif match["tag"] == "th":
+            style += " text-align: left;"
+        return f'<{match["tag"]} style="{style}">'
 
     html = STYLED_TAG.sub(styled, html)
     # Some editors remove the mark element, so use a span.
@@ -97,7 +89,8 @@ def link(url, text):
 class Exporter:
     def __init__(self, catalog):
         self.catalog = catalog
-        self.markdown = markdown_renderer()
+        self.markdown = MarkdownIt("commonmark", {"html": False}).enable("table")
+        self.skipped = 0
         self.data = {
             folder.replace("-", "_"): self.read(folder) for folder in catalog.entries
         }
@@ -116,18 +109,20 @@ class Exporter:
         entries = []
         for path, data in self.catalog.entries[folder]:
             if PLACEHOLDER_ID in (data.get("id"), data.get("finding")):
-                continue  # It has no permanent ID yet, so nothing can refer to it.
+                # It has no permanent ID yet, so nothing can refer to it.
+                self.skipped += 1
+                continue
             entry = dict(data)
             if self.catalog.bodies[path] is not None:
                 entry["page"] = f"{folder}/{path.stem}.html"
-                entry["sections"] = self.sections(self.catalog.bodies[path], folder)
+                entry["sections"] = self.sections(self.catalog.bodies[path])
             if folder == "findings":
                 text = entry["sections"]["technical_details"]["markdown"]
                 entry["placeholders"] = list(dict.fromkeys(PLACEHOLDER.findall(text)))
             entries.append(entry)
         return entries
 
-    def sections(self, body, folder):
+    def sections(self, body):
         """Split a body into its sections, each as Markdown and both kinds of HTML."""
         tokens = self.markdown.parse(body)
         lines = body.splitlines()
@@ -140,9 +135,8 @@ class Exporter:
         for start, end in zip(starts, [*starts[1:], len(tokens)]):
             title = tokens[start + 1].content
             last_line = tokens[end].map[0] if end < len(tokens) else len(lines)
-            fill_in = folder == "findings" and title == "Technical Details"
             html = self.markdown.renderer.render(
-                tokens[start + 3 : end], self.markdown.options, {"placeholders": fill_in}
+                tokens[start + 3 : end], self.markdown.options, {}
             )
             sections[title.lower().replace(" ", "_")] = {
                 "markdown": "\n".join(lines[tokens[start].map[1] : last_line]).strip(),
@@ -161,6 +155,10 @@ class Exporter:
                 {**self.by_id["modifiers"].get(modifier["id"], {}), **modifier}
                 for modifier in finding["modifiers"]
             ]
+            if "suggested_by" in finding:
+                finding["suggested_by"] = [
+                    {"result": "candidate", **rule} for rule in finding["suggested_by"]
+                ]
         stored = [(i, entry) for i, f in findings.items() for entry in f["related"]]
         for identifier, entry in stored:
             if entry["id"] in findings:
@@ -172,8 +170,22 @@ class Exporter:
             if finding.get("parent") in findings:
                 findings[finding["parent"]]["children"].append(identifier)
 
+    def cres(self):
+        """The names of the CREs that the catalog uses."""
+        used = set()
+        for entry in self.data["findings"] + self.data["behaviors"]:
+            cres = entry.get("mappings", {}).get("cre", [])
+            if isinstance(cres, list):
+                used.update(cres)
+        return {cre: {"name": self.catalog.opencre["cres"][cre]["name"]} for cre in sorted(used)}
+
     def json(self):
-        document = {"format": FORMAT, "license": "CC0-1.0", **self.data}
+        document = {
+            "format": FORMAT,
+            "license": "CC0-1.0",
+            **self.data,
+            "cres": self.cres(),
+        }
         return json.dumps(document, indent=2, ensure_ascii=False) + "\n"
 
     # Pages
@@ -235,7 +247,9 @@ class Exporter:
             "Affected Functionality",
             self.groups(example) if example else self.blank_items(finding),
         )
-        add("Technical Details", prose(example or finding, "technical_details"))
+        # Braces in an example are evidence, so highlight them only in a template.
+        details = prose(example or finding, "technical_details")
+        add("Technical Details", details if example else highlight(details))
         add("Recommendation", prose(finding, "recommendation"))
         parts.append(self.references(finding))
         parts.append(self.mappings(finding["mappings"]))
@@ -297,9 +311,12 @@ class Exporter:
             if workflow:
                 headings = ["Step", *headings, "Result"]
                 rows = [
-                    [str(step), *row, "The control fails" if "control_fails" in item else ""]
+                    [str(step), *row, "The control fails" if item.get("control_fails") else ""]
                     for (step, item), row in zip(run, rows)
                 ]
+            if len({item["type"] for _, item in items}) > 1:
+                title = self.by_id["item_types"][identifier]["title"]
+                html += f"<p><strong>{escape(title)}</strong></p>\n"
             html += table(headings, rows)
         return html
 
@@ -393,11 +410,14 @@ def main():
         print("Nothing was exported. Fix the errors first.")
         return 1
     try:
-        count = write(Exporter(catalog), options.output, options.concepts)
+        exporter = Exporter(catalog)
+        count = write(exporter, options.output, options.concepts)
     except FileExistsError as problem:
         print(problem)
         return 1
     print(f"Wrote {JSON_FILE} and {count} pages in each HTML format to {options.output}")
+    if exporter.skipped:
+        print(f"Skipped {exporter.skipped} files that use {PLACEHOLDER_ID}")
     return 0
 
 

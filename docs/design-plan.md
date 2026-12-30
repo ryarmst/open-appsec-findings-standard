@@ -473,5 +473,5 @@ The seventh batch (OAFS-0101 to OAFS-0111) completes the drafts for version 1.0.
 2. Write the pilot findings with the concepts and modifiers they need, then correct the schemas.
 3. Agree the [findings list](findings-list.md) line by line in its pull request, then write the findings in batches.
 4. Build the exports and site.
-5. Review and publish the findings marked v1.0, and tag the first release once all of them are published. Exports and the site do not wait for this. They can use drafts, which carry a badge.
+5. Review and publish the findings marked v1.0, and tag the first release, with the exports attached, once all of them are published. Exports and the site do not wait for this. They can use drafts, which carry a badge.
 6. Write, review, and publish the remaining findings in later releases.

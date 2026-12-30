@@ -35,6 +35,7 @@ Risk is always left for the tester. The baseline is in the source file and in th
 | `format` | Version of this structure. It increases when a change could break a tool. |
 | `license` | License of the content |
 | `findings`, `concepts`, `examples`, `modifiers`, `item_types`, `behaviors` | Lists of entries with the fields of the source files, as the [schemas](../schema) describe them |
+| `cres` | Name of each CRE that the catalog uses |
 
 The export adds or completes these fields:
 
@@ -43,14 +44,19 @@ The export adds or completes these fields:
 | `sections` | Findings, concepts, examples | Each section as `markdown`, `html`, and `html_inline`, under keys such as `technical_details` |
 | `page` | Findings, concepts, examples | Path of the page inside either HTML folder |
 | `placeholders` | Findings | Placeholders to replace in Technical Details |
-| `modifiers` | Findings | Shared modifiers written out in full, together with the finding's own |
+| `modifiers` | Findings | Shared modifiers written out in full, together with the finding's own. Only shared modifiers have a `title`. |
+| `suggested_by` | Findings | Every rule states its `result`, `candidate` or `review` |
 | `related` | Findings | Related links in both directions. The source files store each on one side only. |
 | `children` | Findings | IDs of the findings that name this one as their parent |
 | `risk` | Examples | Highest rating among the groups |
 
-An example's groups keep separate ratings, so a tool can create one ticket for each group if its tracker allows only one rating.
+Other optional fields are left out where the source file has no value.
 
-Findings without a permanent number are not exported.
+To complete Technical Details, replace each placeholder in any of the three forms. Placeholders are highlighted only in the HTML pages, so the values will not be. Escape values for HTML before adding them to `html` or `html_inline`, because evidence often contains markup.
+
+An example's groups refer to their modifiers by ID. They keep separate ratings, so a tool can create one ticket for each group if its tracker allows only one rating.
+
+Findings without a permanent number are not exported. The exporter prints how many files it skipped.
 
 ## Not included yet
 

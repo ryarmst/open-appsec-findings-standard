@@ -73,6 +73,19 @@ def test_example_groups(root):  # noqa: F811
     assert "<tr><td>2</td><td>GET</td><td>/exports/{id}</td><td>The control fails</td></tr>" in html
 
 
+def test_tables_of_different_item_types_are_labeled(root):  # noqa: F811
+    assert "<p><strong>HTTP Endpoint</strong></p>" not in pages(root)[page_of(EXAMPLE)]
+    item = '{type: code-location, values: {repository: shop, file: export.py}}'
+    edit(root, EXAMPLE, "        control_fails: true\n", f"        control_fails: true\n      - {item}\n")
+    html = pages(root)[page_of(EXAMPLE)]
+    assert "</table>\n<p><strong>Code Location</strong></p>\n<table>" in html
+
+
+def test_placeholder_in_attribute_is_left_alone():
+    html = export.highlight('<a href="https://example.com" title="{{a}}">{{b}}</a>')
+    assert html == '<a href="https://example.com" title="{{a}}"><mark>{{b}}</mark></a>'
+
+
 def test_concepts_are_optional(root):  # noqa: F811
     heading = "<h2>Structured Query Language</h2>"
     assert heading not in pages(root)[page_of(SQLI)]
@@ -92,9 +105,9 @@ def test_inline_styles():
         '</table><pre><code class="language-http"><mark>{{a}}</mark></code></pre>'
     )
     assert "class=" not in html and "<mark>" not in html
-    assert "text-align: left; text-align:right" in html
+    assert html.count("text-align") == 1 and "text-align:right;" in html
     assert "&lt;td&gt;" in html
-    assert re.search(r'<pre style="[^"]+"><code><span style="[^"]+">\{\{a\}\}</span>', html)
+    assert re.search(r'<pre style="[^"]+"><code style="[^"]+"><span style="[^"]+">\{\{a\}\}</span>', html)
 
 
 def test_json_completes_references(repository):
@@ -107,6 +120,24 @@ def test_json_completes_references(repository):
             assert findings[child]["parent"] == identifier
         for modifier in finding["modifiers"]:
             assert {"condition", "direction", "reason"} <= modifier.keys()
+
+
+def test_json_is_ready_to_fill_in(repository):
+    data = json.loads(repository.json())
+    for finding in data["findings"]:
+        details = finding["sections"]["technical_details"]
+        for html in (details["html"], details["html_inline"]):
+            assert "<mark>" not in html and export.STYLES["mark"] not in html
+            assert all(placeholder in html for placeholder in finding["placeholders"])
+
+
+def test_json_needs_no_other_file(repository):
+    data = json.loads(repository.json())
+    for entry in data["findings"] + data["behaviors"]:
+        cres = entry.get("mappings", {}).get("cre", [])
+        assert not isinstance(cres, list) or all(data["cres"][cre]["name"] for cre in cres)
+        for rule in entry.get("suggested_by", []):
+            assert rule["result"] in ("candidate", "review")
 
 
 def test_json_keeps_source_text(repository):
@@ -149,6 +180,7 @@ def test_placeholder_ids_are_not_exported(root):  # noqa: F811
         edit(root, new, "OAFS-0001", "OAFS-XXXX")
     edit(root, CHILD, "parent: OAFS-0001\n", "")
     assert not any("sql-injection" in name for name in pages(root))
+    assert exporter(root).skipped == 2
 
 
 def test_write_replaces_only_an_export(root, tmp_path_factory):  # noqa: F811
