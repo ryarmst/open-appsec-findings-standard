@@ -25,8 +25,19 @@ POLICY = (
 )
 
 
+LABELS = {
+    "cors": "CORS",
+    "cross-application-attacks": "Cross-application attacks",
+    "csp": "CSP",
+    "jwt": "JWT",
+    "multi-tenant": "Multi-tenant",
+    "oauth": "OAuth",
+    "xml": "XML",
+}
+
+
 def words(slug):
-    text = slug.replace("-", " ")
+    text = LABELS.get(slug, slug.replace("-", " "))
     return text[0].upper() + text[1:]
 
 
@@ -36,7 +47,8 @@ def badge(entry):
 
 
 def items(lines):
-    return f"<ul>\n{''.join(f'<li>{line}</li>\n' for line in lines)}</ul>\n" if lines else ""
+    body = "".join(f"<li>{line}</li>\n" for line in lines)
+    return f"<ul>\n{body}</ul>\n" if body else ""
 
 
 class Site:
@@ -45,6 +57,8 @@ class Site:
         self.data = exporter.data
         self.findings = exporter.by_id["findings"]
         self.concepts = exporter.by_id["concepts"]
+        # One notice in the list is enough while every finding is a draft.
+        self.all_drafts = all(f["status"] == "draft" for f in self.findings.values())
         self.examples = {example["finding"]: example for example in self.data["examples"]}
         self.titles = {escape(f["title"]): identifier for identifier, f in self.findings.items()}
         longest_first = sorted(self.titles, key=len, reverse=True)
@@ -103,76 +117,76 @@ Catalog as JSON</a> <a href="{REPOSITORY}">GitHub</a></p>
     def index(self):
         total = len(self.findings)
         drafts = sum(finding["status"] == "draft" for finding in self.findings.values())
-        header = f"""<h1>{NAME}</h1>
-<p class="lead">{total} security findings with standard names, mappings, and text to copy into \
-a report.</p>
+        header = f"""<div class="title"><h1>{NAME}</h1>
+<p>{total} finding templates · CC0 1.0</p></div>
 <form id="filters" role="search" hidden>
-<label for="q">Search by name, alias, keyword, or identifier such as CWE-79</label>
-<input id="q" type="search" autocomplete="off" spellcheck="false">
-<div class="selects">
-{self.select("type", "Type", lambda f: [f["type"]])}\
-{self.select("kind", "Kind", lambda f: [f["kind"]])}\
-{self.select("risk", "Baseline risk", lambda f: [f["baseline_risk"]["rating"]], RISKS[::-1])}\
-{self.select("tag", "Tag", lambda f: f.get("tags", []))}\
-{self.select("status", "Status", lambda f: [f["status"]])}\
-<button id="clear" type="button">Clear</button>
-</div>
+<input id="q" type="search" autocomplete="off" spellcheck="false" \
+aria-label="Search findings" aria-keyshortcuts="/" \
+placeholder="Search title, alias, CWE-79, ASVS, or OAFS ID">
+<button id="clear" type="button">Reset</button>
+{self.select("type", lambda f: [f["type"]])}\
+{self.select("kind", lambda f: [f["kind"]])}\
+{self.select("risk", lambda f: [f["baseline_risk"]["rating"]], RISKS[::-1])}\
+{self.select("tag", lambda f: f.get("tags", []))}\
+{self.select("status", lambda f: [f["status"]])}\
 </form>
 """
         notice = ""
-        if drafts:
-            count = "All findings are drafts" if drafts == total else f"Drafts: {drafts} of {total}"
-            notice = (
-                f'<p class="notice">{count}. A person has not yet reviewed the text and mappings '
-                "of drafts for publication.</p>\n"
-            )
+        if self.all_drafts:
+            notice = "<p>All findings are unreviewed drafts.</p>\n"
+        elif drafts:
+            notice = f"<p>{drafts} of {total} findings are unreviewed drafts.</p>\n"
         rows = "".join(self.row(finding) for finding in self.findings.values())
         concepts = items(
             f'<a href="concepts/{identifier}.html">{escape(concept["title"])}</a>'
             for identifier, concept in self.concepts.items()
         )
-        content = f"""{notice}<p id="count" role="status">{total} findings</p>
+        content = f"""<div class="status"><p id="count" role="status">{total} findings</p>
+{notice}</div>
 <table class="findings">
 <thead>
-<tr><th>Finding</th><th>Type</th><th>Kind</th><th>Baseline risk</th></tr>
+<tr><th>Finding</th><th>Type</th><th>Kind</th><th>Risk</th></tr>
 </thead>
 <tbody id="findings">
 {rows}</tbody>
 </table>
 <section class="concepts">
 <h2>Concepts</h2>
-<p>Explanations of the technologies behind several findings.</p>
 {concepts}</section>
 """
         description = "Names, mappings, and report templates for application security findings."
         return self.page(NAME, description, header, content, base="")
 
-    def select(self, key, label, values, order=None):
+    def select(self, key, values, order=None):
+        """A filter, or nothing if every finding has the same value."""
         counts = {}
         for finding in self.findings.values():
             for value in values(finding):
                 counts[value] = counts.get(value, 0) + 1
+        if len(counts) < 2:
+            return ""
         options = "".join(
             f'<option value="{value}">{words(value)} ({counts[value]})</option>'
             for value in sorted(counts, key=order.index if order else None)
         )
         return (
-            f'<label>{label}<select id="{key}"><option value="">Any</option>{options}'
-            "</select></label>\n"
+            f'<select id="{key}" aria-label="{words(key)}">'
+            f'<option value="">Any {key}</option>{options}</select>\n'
         )
 
     def row(self, finding):
         mappings = finding["mappings"]
-        codes = [finding["id"], *finding.get("tags", [])]
+        codes = [finding["id"]]
         if isinstance(mappings["cre"], list):
-            codes += mappings["cre"]
+            codes += [f"CRE-{cre}" for cre in mappings["cre"]]
         if "id" in mappings["cwe"]:
             codes.append(f"CWE-{mappings['cwe']['id']}")
-        for key in ("asvs_5_0", "wstg", "owasp_top10_2025", "owasp_api_top10_2023"):
+        codes += [f"ASVS-{number}" for number in mappings.get("asvs_5_0", [])]
+        for key in ("wstg", "owasp_top10_2025", "owasp_api_top10_2023"):
             codes += mappings.get(key, [])
         aliases = finding.get("aliases", [])
         summary = " ".join(finding["sections"]["summary"]["markdown"].split())
-        also = f'<p class="also">Also: {escape(", ".join(aliases))}</p>\n' if aliases else ""
+        also = f'<b>{escape(", ".join(aliases))}</b> · ' if aliases else ""
         text = " ".join(
             finding["sections"][key]["markdown"].lower()
             for key in ("scope", "background", "technical_details", "recommendation")
@@ -184,8 +198,8 @@ data-codes="{escape(" ".join(codes))}" data-type="{finding["type"]}" \
 data-kind="{finding["kind"]}" data-risk="{risk}" data-status="{finding["status"]}" \
 data-tag="{" ".join(finding.get("tags", []))}" data-text="{escape(text)}">
 <td><a href="findings/{finding["id"]}.html">{escape(finding["title"])}</a> \
-<span class="id">{finding["id"]}</span>{badge(finding)}
-{also}<p class="summary">{escape(summary)}</p></td>
+<span class="id">{finding["id"]}</span>{"" if self.all_drafts else badge(finding)}
+<p class="summary">{also}{escape(summary)}</p></td>
 <td>{words(finding["type"])}</td><td>{words(finding["kind"])}</td>
 <td><span class="risk {risk}">{words(risk)}</span></td>
 </tr>
@@ -194,14 +208,16 @@ data-tag="{" ".join(finding.get("tags", []))}" data-text="{escape(text)}">
     # Findings and examples
 
     def heading(self, finding, extra=""):
-        also = finding.get("aliases")
-        also = f'<p class="lead">Also: {escape(", ".join(also))}</p>\n' if also else ""
+        aliases = finding.get("aliases")
+        also = f"<span>Also: {escape(', '.join(aliases))}</span>\n" if aliases else ""
         risk = finding["baseline_risk"]["rating"]
         return f"""<p><a href="../index.html">All findings</a></p>
 <h1>{escape(finding["title"])}</h1>
-{also}<p class="facts"><span>{finding["id"]}{badge(finding)}{extra}</span> \
-<span>{words(finding["type"])}</span> <span>{words(finding["kind"])}</span> \
-<span>Baseline risk: {risk}</span></p>
+<p class="facts"><span>{finding["id"]}{badge(finding)}{extra}</span>
+<span>{words(finding["type"])}</span>
+<span>{words(finding["kind"])}</span>
+<span>Baseline risk: {risk}</span>
+{also}</p>
 """
 
     def finding(self, finding):
@@ -223,21 +239,17 @@ data-copy="{part.key}" aria-label="Copy {escape(part.title)}" hidden>Copy</butto
         copies = json.dumps({"title": title, "parts": copies}).replace("<", "\\u003c")
         example = ""
         if finding["id"] in self.examples:
-            example = f' <a href="../examples/{finding["id"]}.html">See a completed example</a>'
-        content = f"""<section class="scope">
-<h2>Is this the right finding?</h2>
-{self.link_titles(finding["sections"]["scope"]["html"], finding)}</section>
-<div class="columns">
+            example = f'<a href="../examples/{finding["id"]}.html">Completed example</a>\n'
+        content = f"""<div class="columns">
 <article class="sheet">
 <div class="tools">
-<p>Report text. Replace everything highlighted.{example}</p>
 <fieldset id="format" hidden><legend>Copy as</legend>
-<label><input type="radio" name="format" value="formatted" checked>Formatted text</label>
+<label><input type="radio" name="format" value="formatted" checked>Formatted</label>
 <label><input type="radio" name="format" value="html">HTML</label>
 <label><input type="radio" name="format" value="markdown">Markdown</label>
-<button type="button" data-copy="">Copy everything</button>
+<button type="button" data-copy="">Copy all</button>
 </fieldset>
-</div>
+{example}</div>
 {sections}</article>
 {self.notes(finding)}</div>
 <p id="copied" role="status"></p>
@@ -252,29 +264,34 @@ data-copy="{part.key}" aria-label="Copy {escape(part.title)}" hidden>Copy</butto
         """What a tester needs and a report does not."""
         parts = []
 
-        def add(title, html):
+        def add(title, html, closed=False):
+            if html and closed:
+                html = f"<details>\n<summary><h3>{title}</h3></summary>\n{html}</details>\n"
+            elif html:
+                html = f"<h3>{title}</h3>\n{html}"
             if html:
-                parts.append(f"<section>\n<h3>{title}</h3>\n{html}</section>\n")
+                parts.append(f"<section>\n{html}</section>\n")
 
+        add("Scope", self.link_titles(finding["sections"]["scope"]["html"], finding))
         baseline = finding["baseline_risk"]
         add(
             f"Baseline risk: {baseline['rating']}",
             f"<p>{escape(baseline['assumptions'])}</p>\n",
         )
-        add("What changes the risk", items(map(self.modifier, finding["modifiers"])))
+        add("Risk modifiers", "".join(map(self.modifier, finding["modifiers"])))
         guidance = finding["sections"].get("reporting_guidance")
         add("Reporting guidance", guidance and self.link_titles(guidance["html"], finding))
-        links = []
-        if finding.get("parent") in self.findings:
-            links.append(f"{self.to(finding['parent'])}. Use it only if no finding below it fits.")
-        links += [f"{self.to(child)}. A more specific case." for child in finding["children"]]
-        links += [
-            f"{self.to(entry['id'])}. {escape(entry['reason'])}"
-            for entry in finding["related"]
-            if entry["id"] in self.findings
-        ]
-        add("See also", items(links))
-        add("Suggested by", self.rules(finding.get("suggested_by", [])))
+        parent = finding.get("parent")
+        add("Parent", items([self.to(parent)] if parent in self.findings else []))
+        add("More specific", items(map(self.to, finding["children"])))
+        add(
+            "Related",
+            items(
+                f"{self.to(entry['id'])}. {escape(entry['reason'])}"
+                for entry in finding["related"]
+                if entry["id"] in self.findings
+            ),
+        )
         add(
             "Concepts",
             items(
@@ -283,6 +300,7 @@ data-copy="{part.key}" aria-label="Copy {escape(part.title)}" hidden>Copy</butto
                 for identifier in finding.get("concepts", [])
             ),
         )
+        add("Suggested by", self.rules(finding.get("suggested_by", [])), closed=True)
         mappings = finding["mappings"]
         about = []
         for name, entry in (("OpenCRE", mappings["cre"]), ("CWE", mappings["cwe"])):
@@ -293,7 +311,7 @@ data-copy="{part.key}" aria-label="Copy {escape(part.title)}" hidden>Copy</butto
                 f"CWE-{mappings['cwe']['id']} is {mappings['cwe']['fit']} than this finding. "
                 f"{escape(mappings['cwe']['note'])}"
             )
-        add("About the mappings", items(about))
+        add("About the mappings", items(about), closed=True)
         source = finding["page"].replace(".html", ".md")
         issue = f"{REPOSITORY}/issues/new?title={quote(finding['id'] + ': ')}"
         add(
@@ -306,8 +324,8 @@ data-copy="{part.key}" aria-label="Copy {escape(part.title)}" hidden>Copy</butto
             ),
         )
         return (
-            '<aside aria-labelledby="notes">\n<h2 id="notes">Notes for the tester</h2>\n'
-            f"<p>Not part of the report.</p>\n{''.join(parts)}</aside>\n"
+            '<aside aria-labelledby="notes">\n<h2 id="notes">Tester notes</h2>\n'
+            f"{''.join(parts)}</aside>\n"
         )
 
     def to(self, identifier):
@@ -315,12 +333,17 @@ data-copy="{part.key}" aria-label="Copy {escape(part.title)}" hidden>Copy</butto
         return f'<a href="{identifier}.html">{title}</a>'
 
     def modifier(self, modifier):
-        effect = f"{words(modifier['direction'])} {' and '.join(modifier['affects'])}"
+        """The effect and condition, with the reason one click away."""
+        arrow = "↑" if modifier["direction"] == "raises" else "↓"
+        affects = words(" and ".join(modifier["affects"]))
         note = f" {escape(modifier['note'])}" if "note" in modifier else ""
-        return (
-            f"{escape(modifier['condition'])} <strong>{effect} ({modifier['strength']}).</strong> "
-            f"{escape(modifier['reason'])}{note}"
-        )
+        return f"""<details>
+<summary><b><span aria-hidden="true">{arrow}</span> \
+<span class="unseen">{words(modifier["direction"])}</span> \
+{affects} · {words(modifier["strength"])}</b> {escape(modifier["condition"])}</summary>
+<p>{escape(modifier["reason"])}{note}</p>
+</details>
+"""
 
     def rules(self, rules):
         """Behaviors that suggest the finding. Rules that differ only in these are combined."""
@@ -331,27 +354,27 @@ data-copy="{part.key}" aria-label="Copy {escape(part.title)}" hidden>Copy</butto
             groups.setdefault(key, []).append(rule["all"])
         html = ""
         for (result, unless, confirm), alternatives in groups.items():
-            intro = "A candidate" if result == "candidate" else "Consider it"
-            several = "any of these apply" if len(alternatives) > 1 else "this applies"
-            html += f"<p>{intro} if {several}:</p>\n"
+            several = " any of" if len(alternatives) > 1 else ""
+            html += f"<h4>{words(result)} when{several}</h4>\n"
             html += items(
-                " <strong>And</strong> ".join(map(self.condition, conditions.items()))
+                "\n<b>and</b> ".join(map(self.condition, conditions.items()))
                 for conditions in alternatives
             )
             if unless:
-                html += f"<p>Unless:</p>\n{items(map(self.condition, unless))}"
+                html += f"<h4>Unless</h4>\n{items(map(self.condition, unless))}"
             if confirm:
-                html += f"<p>To confirm: {escape(confirm)}</p>\n"
+                html += f"<p><b>Confirm:</b> {escape(confirm)}</p>\n"
         return html
 
     def condition(self, condition):
+        """A behavior with its value, or with a list of which any one is enough."""
         identifier, values = condition
         behavior = self.exporter.by_id["behaviors"][identifier]
         meanings = {value["id"]: value["meaning"] for value in behavior["values"]}
-        source = f"{REPOSITORY}/blob/main/behaviors/{identifier}.yaml"
-        return f"{link(source, behavior['title'])}: " + " <strong>Or</strong> ".join(
-            escape(meanings[value]) for value in values
-        )
+        source = link(f"{REPOSITORY}/blob/main/behaviors/{identifier}.yaml", behavior["title"])
+        if len(values) == 1:
+            return f"{source}: {escape(meanings[values[0]])}"
+        return f"{source}, any of:\n{items(escape(meanings[value]) for value in values)}"
 
     def example(self, example):
         finding = self.findings[example["finding"]]
@@ -361,8 +384,7 @@ data-copy="{part.key}" aria-label="Copy {escape(part.title)}" hidden>Copy</butto
         )
         content = f"""<article class="sheet">
 <div class="tools">
-<p>Fictional example of a completed finding. \
-<a href="../findings/{finding["id"]}.html">Open the template</a></p>
+<p>Fictional example · <a href="../findings/{finding["id"]}.html">Open template</a></p>
 </div>
 {sections}</article>
 """
@@ -392,7 +414,7 @@ data-copy="{part.key}" aria-label="Copy {escape(part.title)}" hidden>Copy</butto
 <article class="sheet">
 {sections}{references}</article>
 <aside aria-labelledby="notes">
-<h2 id="notes">Findings that use it</h2>
+<h2 id="notes">Used by</h2>
 {used}</aside>
 </div>
 """

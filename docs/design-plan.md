@@ -433,10 +433,11 @@ Client and organization names need human review. A public blocklist would reveal
 
 A static [GitHub Pages site](https://ryarmst.github.io/open-appsec-findings-standard/) shows the catalog. `python tools/build_site.py` builds it in `_site/`, and every change to `main` publishes it.
 
-- **List:** search and filters. A search looks at names, aliases, identifiers, and summaries. If nothing matches, it looks at the full text. The URL of a search can be shared.
+- **List:** search and filters. A search looks at names, aliases, identifiers, and summaries. If nothing matches, it looks at the full text. An identifier matches in full, so `CWE-79` does not find `CWE-798`. The URL of a search can be shared.
 - **Findings:** the report text, with a button to copy each section or all of them as formatted text, HTML, or Markdown. What only the tester needs is shown apart from it.
 - **Other pages:** a completed example for each finding, and the concepts.
-- **Drafts** carry a visible badge.
+- **Drafts** carry a visible badge. While every finding is a draft, one notice replaces the badges in the list.
+- **Content comes first.** Headers stay small, and labels replace explanations. Long notes open on request.
 - **URLs use IDs**, such as `findings/OAFS-0112.html`, so a new title does not break a link.
 - **Nothing loads from other hosts.** A Content Security Policy enforces this, and the site collects no data. The browser stores only the chosen copy format.
 - `oafs.json` is published with the site, at a fixed URL that tools can use.

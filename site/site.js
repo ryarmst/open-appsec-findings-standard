@@ -10,26 +10,46 @@ if (filters) {
   const rows = [...body.rows].map((row) => ({
     row,
     name: row.dataset.name.toLowerCase(),
-    rest: `${row.dataset.codes} ${row.querySelector(".summary").textContent}`.toLowerCase(),
+    // "CWE-79" can also be found as "79", but never as a part of "CWE-798".
+    codes: row.dataset.codes.toLowerCase().split(" ").flatMap((code) => [code, code.replace(/^[a-z]+-/, "")]),
+    rest: `${row.dataset.tag} ${row.querySelector(".summary").textContent}`.toLowerCase(),
   }));
 
-  // Where every word was found: 0 in the name, 1 in the codes or summary, 2 in the full text.
-  const rank = (entry, words) => {
-    const texts = [entry.name, `${entry.name} ${entry.rest}`];
-    texts.push(`${texts[1]} ${entry.row.dataset.text}`);
-    return texts.findIndex((text) => words.every((word) => text.includes(word)));
+  // "cwe 79", "CWE79", and "asvs v3.4.3" are identifiers that belong together.
+  const split = (text) =>
+    text
+      .toLowerCase()
+      .replace(/\b(cwe|oafs|asvs|cre)[\s:-]*v?(?=\d)/g, "$1-")
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((text) => ({
+        text,
+        exact: rows.some((entry) => entry.codes.includes(text)),
+        number: /\d/.test(text),
+      }));
+
+  // An identifier matches in full. The start of one matches only while no full one does.
+  const hasCode = (entry, { text, exact, number }) =>
+    exact
+      ? entry.codes.includes(text)
+      : number && entry.codes.some((code) => code.startsWith(text));
+
+  // Where a word was found: 0 in the name or codes, 1 in the summary, 2 in the full text.
+  const place = (entry, word) => {
+    if (entry.name.includes(word.text) || hasCode(entry, word)) return 0;
+    if (entry.rest.includes(word.text)) return 1;
+    return entry.row.dataset.text.includes(word.text) ? 2 : 3;
   };
 
   const update = () => {
-    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
-    const groups = [[], [], []];
+    const words = split(search.value);
+    const groups = [[], [], [], []];
     for (const entry of rows) {
       const matches = selects.every(
         (select) => !select.value || entry.row.dataset[select.id].split(" ").includes(select.value)
       );
-      const group = matches ? rank(entry, words) : -1;
       entry.row.hidden = true;
-      if (group >= 0) groups[group].push(entry.row);
+      if (matches) groups[Math.max(0, ...words.map((word) => place(entry, word)))].push(entry.row);
     }
     // A mention in the full text says little, so show those only if nothing else matches.
     const mentions = !groups[0].length && !groups[1].length;
@@ -37,8 +57,8 @@ if (filters) {
     for (const row of shown) row.hidden = false;
     body.append(...shown);
     const found = `${shown.length} finding${shown.length === 1 ? "" : "s"}`;
-    if (!shown.length) count.textContent = "No findings match. Try fewer words, or clear the filters.";
-    else count.textContent = mentions ? `${found} with these words in the text` : found;
+    if (!shown.length) count.textContent = "No matching findings.";
+    else count.textContent = mentions ? `${found} in full text` : found;
     const query = new URLSearchParams();
     for (const field of [search, ...selects]) if (field.value) query.set(field.id, field.value);
     history.replaceState(null, "", query.size ? `?${query}` : location.pathname);
@@ -54,6 +74,19 @@ if (filters) {
     for (const field of [search, ...selects]) field.value = "";
     update();
     search.focus();
+  });
+  document.addEventListener("keydown", (event) => {
+    const typing = event.target.closest("input, select, textarea");
+    if (event.key === "/" && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      event.preventDefault();
+      search.focus();
+      search.select();
+    } else if (event.key === "Escape" && event.target === search) {
+      event.preventDefault();
+      if (!search.value) return search.blur();
+      search.value = "";
+      update();
+    }
   });
   filters.hidden = false;
   update();
@@ -101,7 +134,7 @@ if (copies) {
       }
       return `${name} copied.`;
     } catch {
-      return "The browser did not allow copying. Select the text and copy it instead.";
+      return "Clipboard unavailable. Select and copy manually.";
     }
   };
 
