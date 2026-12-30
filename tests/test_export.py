@@ -99,6 +99,24 @@ def test_missing_mapping_is_left_out(root):  # noqa: F811
     assert "CWE-89" in html
 
 
+@pytest.mark.parametrize(
+    "entry,expected",
+    [
+        ("", ["WSTG-INPV-05"]),
+        ("  wstg_4_2: [WSTG-INPV-11, WSTG-INPV-12]\n", ["WSTG-INPV-11", "WSTG-INPV-12"]),
+        ("  wstg_4_2: {none: No test fits.}\n", []),
+    ],
+)
+def test_wstg_tests_come_from_opencre_or_the_finding(root, entry, expected):  # noqa: F811
+    edit(root, SQLI, "  wasms:", f"{entry}  wasms:")
+    html = pages(root)[page_of(SQLI)]
+    assert re.findall(r">(WSTG-[A-Z]+-\d+)</a>", html) == expected
+    assert ("OWASP WSTG 4.2" in html) == bool(expected)
+    assert html.count('<a href="https://wstg.owasp.org/v4.2/') == len(expected)
+    finding = exporter(root).by_id["findings"]["OAFS-0001"]
+    assert finding["mappings"]["wstg_4_2"] == (expected or {"none": "No test fits."})
+
+
 def test_inline_styles():
     html = export.inline(
         '<table><tr><th style="text-align:right">A</th><td><code>&lt;td&gt;</code></td></tr>'

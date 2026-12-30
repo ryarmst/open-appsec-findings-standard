@@ -26,6 +26,7 @@ mappings:
     fit: narrower
     note: Expression languages have their own entry, CWE-917, which this finding also covers.
   asvs_5_0: ["1.3.2"]
+  wstg_4_2: [WSTG-INPV-11]
   owasp_top10_2025: [A05]
   wasms: injection
 references:

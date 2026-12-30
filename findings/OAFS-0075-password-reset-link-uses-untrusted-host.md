@@ -40,6 +40,7 @@ mappings:
     fit: broader
     note: Covers every weakness in the recovery of a password.
   asvs_5_0: ["6.4.3"]
+  wstg_4_2: [WSTG-INPV-17]
   owasp_top10_2025: [A07]
   owasp_api_top10_2023: [API2]
   wasms: authentication

@@ -42,6 +42,7 @@ mappings:
     fit: broader
     note: Covers every value that the application wrongly assumes to be fixed, and not only those for business decisions.
   asvs_5_0: ["2.2.2"]
+  wstg_4_2: [WSTG-BUSL-03]
   owasp_top10_2025: [A06]
   wasms: business-logic
 references:

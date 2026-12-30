@@ -36,6 +36,7 @@ mappings:
   cre: ["065-183"]
   cwe: {id: 1392, fit: exact}
   asvs_5_0: ["6.3.2", "13.2.3"]
+  wstg_4_2: [WSTG-ATHN-02]
   owasp_top10_2025: [A07]
   owasp_api_top10_2023: [API2]
   wasms: authentication

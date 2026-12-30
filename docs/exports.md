@@ -50,6 +50,7 @@ The export adds or completes these fields:
 | `suggested_by` | Findings | Every rule states its `result`, `candidate` or `review` |
 | `related` | Findings | Related links in both directions. The source files store each on one side only. |
 | `children` | Findings | IDs of the findings that name this one as their parent |
+| `mappings.wstg_4_2` | Findings | WSTG tests, from OpenCRE unless the finding has its own entry. An object with `none` gives the reason why no test fits. |
 | `risk` | Examples | Highest rating among the groups |
 
 Other optional fields are left out where the source file has no value.
@@ -62,4 +63,4 @@ Findings without a permanent number are not exported. The exporter prints how ma
 
 ## Not included yet
 
-Mappings are those that a finding states. Mappings derived from OpenCRE, such as WSTG tests, need more of its data than `data/opencre.json` holds.
+Apart from WSTG tests, mappings are those that a finding states. Others that OpenCRE could supply, such as older editions of standards, are not derived.

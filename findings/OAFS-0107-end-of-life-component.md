@@ -46,6 +46,7 @@ mappings:
   cre: ["053-751"]
   cwe: {id: 1104, fit: exact}
   asvs_5_0: ["15.2.1"]
+  wstg_4_2: [WSTG-CONF-01]
   owasp_top10_2025: [A03]
   owasp_api_top10_2023: [API8]
 references:

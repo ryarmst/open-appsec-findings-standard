@@ -37,6 +37,7 @@ mappings:
     fit: broader
     note: Covers every kind of system information, and not only versions.
   asvs_5_0: ["13.4.6"]
+  wstg_4_2: [WSTG-INFO-02, WSTG-INFO-08]
   owasp_top10_2025: [A01]
   owasp_api_top10_2023: [API8]
   wasms: information-disclosure

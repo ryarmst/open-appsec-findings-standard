@@ -44,6 +44,7 @@ mappings:
     fit: broader
     note: Covers every form of cross-site scripting.
   asvs_5_0: ["1.2.2", "3.2.2"]
+  wstg_4_2: [WSTG-CLNT-01]
   owasp_top10_2025: [A05]
   wasms: xss
 references:

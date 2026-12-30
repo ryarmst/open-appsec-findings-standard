@@ -38,6 +38,7 @@ mappings:
     fit: narrower
     note: Covers requests that set several properties at once. This finding also covers operations that set a single property.
   asvs_5_0: ["8.2.3", "15.3.3"]
+  wstg_4_2: [WSTG-ATHZ-03]
   owasp_top10_2025: [A01]
   owasp_api_top10_2023: [API3]
   wasms: bopla

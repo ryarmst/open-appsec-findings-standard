@@ -36,6 +36,7 @@ mappings:
     fit: broader
     note: Covers credentials in any code, and not only in code that is sent to users.
   asvs_5_0: ["13.3.1"]
+  wstg_4_2: [WSTG-INFO-05]
   owasp_top10_2025: [A07]
   owasp_api_top10_2023: [API8]
   wasms: information-disclosure

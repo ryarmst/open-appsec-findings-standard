@@ -36,6 +36,7 @@ mappings:
     fit: broader
     note: Covers any value that needs entropy, and not only tokens.
   asvs_5_0: ["7.2.3", "11.5.1"]
+  wstg_4_2: [WSTG-SESS-01]
   owasp_top10_2025: [A04]
   owasp_api_top10_2023: [API2]
   wasms: session-management

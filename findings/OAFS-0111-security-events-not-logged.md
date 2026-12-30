@@ -33,6 +33,7 @@ mappings:
   cre: ["184-284", "841-710"]
   cwe: {id: 778, fit: exact}
   asvs_5_0: ["16.3.1", "16.3.2", "16.3.3", "16.3.4"]
+  wstg_4_2: [WSTG-CONF-02]
   owasp_top10_2025: [A09]
 references:
   - title: OWASP Logging Cheat Sheet

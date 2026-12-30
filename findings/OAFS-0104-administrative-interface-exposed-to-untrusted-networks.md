@@ -41,6 +41,7 @@ mappings:
     fit: broader
     note: Covers every administration channel that is not protected properly, including one without a sign-in.
   asvs_5_0: ["8.4.2"]
+  wstg_4_2: [WSTG-CONF-05]
   owasp_top10_2025: [A06]
 references:
   - title: OWASP Web Security Testing Guide 4.2, Enumerate Infrastructure and Application Admin Interfaces

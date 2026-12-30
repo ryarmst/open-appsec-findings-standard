@@ -37,6 +37,7 @@ mappings:
     fit: broader
     note: Covers every protection that relies on the client, and not only input validation.
   asvs_5_0: ["2.2.2"]
+  wstg_4_2: [WSTG-BUSL-01]
   owasp_top10_2025: [A06]
 references:
   - title: OWASP Input Validation Cheat Sheet

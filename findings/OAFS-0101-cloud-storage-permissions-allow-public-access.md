@@ -41,6 +41,7 @@ mappings:
     id: 732
     fit: broader
     note: Covers wrong permissions for every kind of resource, and not only for cloud storage.
+  wstg_4_2: [WSTG-CONF-11]
   owasp_top10_2025: [A01]
   wasms: information-disclosure
 references:

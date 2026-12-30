@@ -46,7 +46,7 @@ Errors must be fixed. Warnings need a decision: for example, a CWE that OpenCRE 
 
 `python tools/check_links.py` checks the URLs of the references. See [reference links](docs/design-plan.md#reference-links) for the results.
 
-`python tools/refresh_data.py` updates the pinned OpenCRE, ASVS, and WASMS terms. Review the changes before committing them.
+`python tools/refresh_data.py` updates the pinned OpenCRE, ASVS, WSTG, and WASMS terms. Review the changes before committing them.
 
 ## License
 
@@ -57,6 +57,6 @@ You may use, change, and share everything here for any purpose, including in com
 | Findings, examples, behaviors, concepts, modifiers, item types, and documentation | [CC0 1.0](LICENSE) |
 | Code in `tools/`, `tests/`, `schema/`, `site/`, and `.github/`, and configuration files such as `requirements.txt` | [MIT-0](LICENSE-CODE) |
 
-The names and identifiers in `data/` refer to other projects, such as OpenCRE, ASVS, and CWE. This project claims no rights in them.
+The names and identifiers in `data/` refer to other projects, such as OpenCRE, ASVS, WSTG, and CWE. This project claims no rights in them.
 
 By contributing, you agree that your contribution is published under these licenses. Contributions must be your own work, and you must have the right to publish them. Do not contribute material that belongs to an employer or client.

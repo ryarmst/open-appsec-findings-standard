@@ -31,6 +31,7 @@ mappings:
   cre: ["534-605"]
   cwe: {id: 841, fit: exact}
   asvs_5_0: ["2.3.1"]
+  wstg_4_2: [WSTG-BUSL-06]
   owasp_top10_2025: [A06]
   wasms: business-logic
 references:

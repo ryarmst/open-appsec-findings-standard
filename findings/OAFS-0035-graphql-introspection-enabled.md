@@ -44,6 +44,7 @@ mappings:
       The matching entry, CWE-200, is one that MITRE discourages for mapping, and no more
       specific entry describes a readable API schema.
   asvs_5_0: ["4.3.2"]
+  wstg_4_2: [WSTG-APIT-01]
   owasp_top10_2025: [A02]
   owasp_api_top10_2023: [API8]
   wasms: graphql-introspection

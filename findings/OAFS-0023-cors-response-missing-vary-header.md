@@ -46,6 +46,7 @@ mappings:
   cwe:
     none: >-
       No entry describes a response that is stored without everything it depends on.
+  wstg_4_2: [WSTG-CLNT-07]
   owasp_top10_2025: [A02]
   owasp_api_top10_2023: [API8]
   wasms: cors

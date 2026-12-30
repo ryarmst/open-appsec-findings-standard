@@ -27,6 +27,7 @@ mappings:
     none: >-
       No entry describes an application that does not let users manage their sessions.
   asvs_5_0: ["7.5.2"]
+  wstg_4_2: {none: No test covers a list of active sessions.}
   owasp_top10_2025: [A07]
   wasms: session-management
 references:

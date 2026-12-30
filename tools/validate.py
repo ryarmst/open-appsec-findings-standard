@@ -104,6 +104,7 @@ class Catalog:
         self.placeholders = {}
         self.opencre = json.loads((ROOT / "data/opencre.json").read_text("utf-8"))
         self.asvs = json.loads((ROOT / "data/asvs-5.0.json").read_text("utf-8"))
+        self.wstg = json.loads((ROOT / "data/wstg-4.2.json").read_text("utf-8"))
         self.wasms = json.loads((ROOT / "data/wasms.json").read_text("utf-8"))
 
     def error(self, path, message):
@@ -386,6 +387,7 @@ class Catalog:
                 self.error(path, f"suggested_by: {identifier} is in both all and unless")
         self.check_requirements(path, finding["mappings"])
         self.check_cwe(path, finding["mappings"])
+        self.check_wstg(path, finding["mappings"])
 
     def check_suggestion(self, path, conditions, behaviors):
         self.check_known(path, "suggested_by", conditions, behaviors)
@@ -431,6 +433,19 @@ class Catalog:
             automatic = any(cwe in c["cwe_automatic"] for c in linked)
             how = "only automatically links" if automatic else "does not link"
             self.warn(path, f"OpenCRE {how} CWE-{cwe} to CRE {', '.join(cres)}")
+
+    def linked_tests(self, mappings):
+        """The WSTG tests that OpenCRE links to the CREs of a finding."""
+        cres = mappings["cre"] if isinstance(mappings["cre"], list) else []
+        known = self.opencre["cres"]
+        return sorted({test for cre in cres if cre in known for test in known[cre]["wstg"]})
+
+    def check_wstg(self, path, mappings):
+        tests = mappings.get("wstg_4_2")
+        if isinstance(tests, list):
+            self.check_known(path, "WSTG 4.2", tests, self.wstg["tests"])
+            if sorted(tests) == self.linked_tests(mappings):
+                self.warn(path, "wstg_4_2 is not needed, because OpenCRE links the same tests")
 
     def check_loops(self, entries, field):
         reported = set()

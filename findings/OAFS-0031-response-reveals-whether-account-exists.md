@@ -45,6 +45,7 @@ mappings:
     fit: broader
     note: Covers any difference in behavior that reveals information, and not only the existence of accounts.
   asvs_5_0: ["6.3.8"]
+  wstg_4_2: [WSTG-IDNT-04]
   owasp_top10_2025: [A07]
   wasms: authentication
 references:
