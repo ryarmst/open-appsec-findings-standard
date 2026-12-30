@@ -1,0 +1,38 @@
+name: Links
+
+# Separate from Validate, because another site can break a link at any time.
+on:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "findings/**"
+      - "concepts/**"
+      - "behaviors/**"
+      - "tools/check_links.py"
+      - ".github/workflows/links.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      # A pull request checks the entries it changes, or all of them if it changes none.
+      - if: github.event_name == 'pull_request'
+        run: >-
+          git diff -z --name-only --diff-filter=d HEAD^1 -- findings concepts behaviors
+          | xargs -0 python tools/check_links.py
+      - if: github.event_name != 'pull_request'
+        run: python tools/check_links.py

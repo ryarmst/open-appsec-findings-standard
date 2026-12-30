@@ -44,6 +44,8 @@ A new finding uses `OAFS-XXXX` until a maintainer assigns its number. Add `--all
 
 Errors must be fixed. Warnings need a decision: for example, a CWE that OpenCRE does not link to the chosen CRE is either a mapping mistake or a gap to report to OpenCRE.
 
+`python tools/check_links.py` checks the URLs of the references. See [reference links](docs/design-plan.md#reference-links) for the results.
+
 `python tools/refresh_data.py` updates the pinned OpenCRE, ASVS, and WASMS terms. Review the changes before committing them.
 
 ## License
