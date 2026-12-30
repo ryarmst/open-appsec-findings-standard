@@ -20,6 +20,7 @@ REPLIES = {
     "/temporary": (302, "/ok"),
     "/moved-then-temporary": (301, "/temporary"),
     "/moved-to-missing": (301, "/missing"),
+    "/moved-to-blocked": (301, "/blocked"),
     "/loop": (302, "/loop"),
     "/file": (302, "file:///etc/passwd"),
 }
@@ -62,6 +63,7 @@ def server():
         ("/temporary", "ok", ""),
         ("/moved-then-temporary", "moved", "moved to {server}/temporary"),
         ("/moved-to-missing", "broken", "HTTP 404"),
+        ("/moved-to-blocked", "unclear", "redirects to {server}/blocked: HTTP 403"),
         ("/loop", "unclear", "too many redirects"),
         ("/file", "unclear", "redirects to file:///etc/passwd"),
     ],

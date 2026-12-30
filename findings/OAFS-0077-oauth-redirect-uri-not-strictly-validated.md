@@ -50,7 +50,7 @@ references:
   - title: OWASP OAuth 2.0 Protocol Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/OAuth2_Cheat_Sheet.html
   - title: Best Current Practice for OAuth 2.0 Security (RFC 9700)
-    url: https://www.rfc-editor.org/rfc/rfc9700
+    url: https://www.rfc-editor.org/info/rfc9700/
 ---
 
 ## Scope

@@ -418,6 +418,8 @@ Every pull request is checked for:
 - unknown CRE, CWE, and ASVS 5.0 identifiers, and CRE/CWE pairs that OpenCRE does not link (warning)
 - likely secrets
 
+Client and organization names need human review. A public blocklist would reveal the names it is meant to protect.
+
 ### Reference links
 
 The Links workflow checks the URLs in `references` every week and when a pull request changes them. It is separate from the validator, because another site can break a link at any time. URLs in the text are never requested, because many are fictional or part of an attack.
@@ -429,8 +431,6 @@ The Links workflow checks the URLs in `references` every week and when a pull re
 | Unclear | The site refused the request, failed, or did not answer | Open it in a browser |
 
 GitHub turns off weekly runs after 60 days without activity in the repository. They can be turned on again on the Actions page.
-
-Client and organization names need human review. A public blocklist would reveal the names it is meant to protect.
 
 ## Contributions and license
 

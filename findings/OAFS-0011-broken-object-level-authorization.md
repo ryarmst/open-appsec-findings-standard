@@ -42,7 +42,7 @@ references:
   - title: OWASP Insecure Direct Object Reference Prevention Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html
   - title: "OWASP API1:2023 Broken Object Level Authorization"
-    url: https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/
+    url: https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization
 ---
 
 ## Scope

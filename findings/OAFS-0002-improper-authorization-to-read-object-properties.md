@@ -43,7 +43,7 @@ mappings:
   wasms: bopla
 references:
   - title: "OWASP API3:2023 Broken Object Property Level Authorization"
-    url: https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/
+    url: https://api-security.owasp.org/editions/2023/en/0xa3-broken-object-property-level-authorization
 ---
 
 ## Scope

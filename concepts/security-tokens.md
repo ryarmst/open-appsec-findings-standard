@@ -5,7 +5,7 @@ status: draft
 revision: 1
 references:
   - title: JSON Web Token Best Current Practices (RFC 8725)
-    url: https://www.rfc-editor.org/rfc/rfc8725
+    url: https://www.rfc-editor.org/info/rfc8725/
   - title: OWASP Session Management Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
 ---

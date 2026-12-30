@@ -49,7 +49,12 @@ def request(url, timeout):
 
 
 def check(url, timeout=20):
+    """Follow the redirects of a URL. If the last page is unclear, say which one it was."""
     current = url
+
+    def unclear(detail):
+        return Result("unclear", detail if current == url else f"redirects to {current}: {detail}")
+
     moved = None
     permanent = True
     for _ in range(MAX_REDIRECTS):
@@ -59,19 +64,19 @@ def check(url, timeout=20):
             reason = problem.reason
             if isinstance(reason, socket.gaierror) and reason.errno == socket.EAI_NONAME:
                 return Result("broken", "the host does not exist")
-            return Result("unclear", str(reason))
+            return unclear(str(reason))
         except (OSError, ValueError) as problem:
-            return Result("unclear", str(problem) or type(problem).__name__)
+            return unclear(str(problem) or type(problem).__name__)
         if target:
             if urlsplit(target).scheme not in ("http", "https"):
-                return Result("unclear", f"redirects to {target}")
+                return unclear(f"redirects to {target}")
             permanent = permanent and code in PERMANENT
             moved = target if permanent else moved
             current = target
         elif code in (404, 410):
             return Result("broken", f"HTTP {code}")
         elif code != 200:
-            return Result("unclear", f"HTTP {code}")
+            return unclear(f"HTTP {code}")
         elif moved:
             return Result("moved", f"moved to {moved}")
         else:
