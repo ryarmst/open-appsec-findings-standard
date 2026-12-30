@@ -12,6 +12,7 @@ import pathlib
 import re
 import shutil
 import sys
+from collections import namedtuple
 from html import escape
 
 from markdown_it import MarkdownIt
@@ -26,6 +27,9 @@ STATUS_NOTES = {
     "published": "Published.",
     "deprecated": "Deprecated.",
 }
+
+# One section of a report. The key names it for tools, and the title is its heading.
+Part = namedtuple("Part", "key title html markdown")
 
 BORDER = "border: 1px solid #808080; padding: 4px 8px; vertical-align: top;"
 MONOSPACE = "font-family: Consolas, 'Courier New', monospace;"
@@ -80,6 +84,11 @@ def table(headings, rows):
     for row in rows:
         lines.append(f"<tr>{''.join(f'<td>{cell}</td>' for cell in row)}</tr>")
     return "\n".join([*lines, "</tbody>", "</table>"]) + "\n"
+
+
+def markdown_table(headings, rows):
+    lines = [headings, ["---"] * len(headings), *rows]
+    return "\n".join(f"| {' | '.join(line)} |" for line in lines)
 
 
 def link(url, text):
@@ -214,7 +223,9 @@ class Exporter:
                 self.note(concept),
                 f"<h1>{escape(concept['title'])}</h1>\n"
                 + self.concept(concept, "h2")
-                + self.references(concept),
+                + "".join(
+                    f"<h2>{part.title}</h2>\n{part.html}" for part in self.references(concept)
+                ),
             )
 
     def note(self, entry):
@@ -225,35 +236,49 @@ class Exporter:
 
     def report(self, finding, example, concepts):
         """Build the report text of a finding, blank or completed."""
-        parts = [f"<h1>{escape(finding['title'])}</h1>\n"]
+        return f"<h1>{escape(finding['title'])}</h1>\n" + "".join(
+            f"<h2>{escape(part.title)}</h2>\n{part.html}"
+            for part in self.parts(finding, example, concepts)
+        )
 
-        def add(title, html):
-            parts.append(f"<h2>{title}</h2>\n{html}")
+    def parts(self, finding, example=None, concepts=False):
+        """The sections of a report. Those of an example have no Markdown."""
+        parts = []
 
-        def prose(entry, key):
-            return entry["sections"][key]["html"]
+        def prose(key):
+            section = finding["sections"][key]
+            title = key.replace("_", " ").title()
+            parts.append(Part(key, title, section["html"], section["markdown"]))
 
         if example:
-            add("Risk", f"<p>{example['risk'].capitalize()}</p>\n")
+            parts.append(Part("risk", "Risk", f"<p>{example['risk'].capitalize()}</p>\n", None))
         else:
-            add("Risk", highlight("<p>{{risk}}: {{risk_rationale}}</p>\n"))
-        add("Summary", prose(finding, "summary"))
-        if concepts:
-            for identifier in finding.get("concepts", []):
-                concept = self.by_id["concepts"][identifier]
-                add(escape(concept["title"]), self.concept(concept, "h3"))
-        add("Background", prose(finding, "background"))
-        add(
-            "Affected Functionality",
-            self.groups(example) if example else self.blank_items(finding),
-        )
+            risk = "{{risk}}: {{risk_rationale}}"
+            parts.append(Part("risk", "Risk", highlight(f"<p>{risk}</p>\n"), risk))
+        prose("summary")
+        for identifier in finding.get("concepts", []) if concepts else []:
+            concept = self.by_id["concepts"][identifier]
+            text = "\n\n".join(
+                f"### {title}\n\n{section['markdown']}"
+                for title, section in zip(CONCEPT_SECTIONS, concept["sections"].values())
+            )
+            parts.append(Part(identifier, concept["title"], self.concept(concept, "h3"), text))
+        prose("background")
+        affected = (self.groups(example), None) if example else self.blank_items(finding)
+        parts.append(Part("affected_functionality", "Affected Functionality", *affected))
         # Braces in an example are evidence, so highlight them only in a template.
-        details = prose(example or finding, "technical_details")
-        add("Technical Details", details if example else highlight(details))
-        add("Recommendation", prose(finding, "recommendation"))
-        parts.append(self.references(finding))
-        parts.append(self.mappings(finding["mappings"]))
-        return "".join(parts)
+        details = (example or finding)["sections"]["technical_details"]
+        parts.append(
+            Part(
+                "technical_details",
+                "Technical Details",
+                details["html"] if example else highlight(details["html"]),
+                details["markdown"],
+            )
+        )
+        prose("recommendation")
+        parts += self.references(finding) + self.mappings(finding["mappings"])
+        return parts
 
     def concept(self, concept, heading):
         return "".join(
@@ -264,13 +289,15 @@ class Exporter:
     def blank_items(self, finding):
         """One table to fill in for each item type that suits the finding."""
         html = ""
+        markdown = []
         for identifier in finding["item_types"]:
             item_type = self.by_id["item_types"][identifier]
-            columns = item_type["columns"]
-            cells = [highlight(f"{{{{{column['key']}}}}}") for column in columns]
+            headings = [column["label"] for column in item_type["columns"]]
+            cells = [f"{{{{{column['key']}}}}}" for column in item_type["columns"]]
             html += f"<h3>{escape(item_type['title'])}</h3>\n"
-            html += table([column["label"] for column in columns], [cells])
-        return html
+            html += table(headings, [map(highlight, cells)])
+            markdown += [f"### {item_type['title']}", markdown_table(headings, [cells])]
+        return html, "\n\n".join(markdown)
 
     def groups(self, example):
         html = ""
@@ -321,25 +348,28 @@ class Exporter:
         return html
 
     def references(self, entry):
-        if not entry.get("references"):
-            return ""
-        lines = [f"<li>{link(r['url'], r['title'])}</li>\n" for r in entry["references"]]
-        return f"<h2>References</h2>\n<ul>\n{''.join(lines)}</ul>\n"
+        """A part with the references, or nothing if there are none."""
+        links = [(r["url"], r["title"]) for r in entry.get("references", [])]
+        if not links:
+            return []
+        html = "".join(f"<li>{link(url, title)}</li>\n" for url, title in links)
+        markdown = "\n".join(f"- [{title}]({url})" for url, title in links)
+        return [Part("references", "References", f"<ul>\n{html}</ul>\n", markdown)]
 
     def mappings(self, mappings):
-        """The mappings that the finding states. A missing mapping is left out."""
+        """A part with the mappings that the finding states. One without an entry is left out."""
         rows = []
         if isinstance(mappings["cre"], list):
             names = self.catalog.opencre["cres"]
             links = [
-                link(f"https://www.opencre.org/cre/{cre}", f"{cre} {names[cre]['name']}")
+                (f"https://www.opencre.org/cre/{cre}", f"{cre} {names[cre]['name']}")
                 for cre in mappings["cre"]
             ]
-            rows.append(["OpenCRE", "<br>".join(links)])
+            rows.append(("OpenCRE", links))
         if "id" in mappings["cwe"]:
             number = mappings["cwe"]["id"]
             url = f"https://cwe.mitre.org/data/definitions/{number}.html"
-            rows.append(["CWE", link(url, f"CWE-{number}")])
+            rows.append(("CWE", [(url, f"CWE-{number}")]))
         for key, name in (
             ("asvs_5_0", "OWASP ASVS 5.0"),
             ("wstg", "OWASP WSTG"),
@@ -347,10 +377,21 @@ class Exporter:
             ("owasp_api_top10_2023", "OWASP API Security Top 10 2023"),
         ):
             if key in mappings:
-                rows.append([name, escape(", ".join(mappings[key]))])
+                rows.append((name, ", ".join(mappings[key])))
         if not rows:
-            return ""
-        return f"<h2>Mappings</h2>\n{table(['Standard', 'Entry'], rows)}"
+            return []
+        html, markdown = [], []
+        for name, entry in rows:
+            if isinstance(entry, str):
+                html.append([name, escape(entry)])
+                markdown.append([name, entry])
+            else:
+                html.append([name, "<br>".join(link(*pair) for pair in entry)])
+                markdown.append([name, ", ".join(f"[{text}]({url})" for url, text in entry)])
+        headings = ["Standard", "Entry"]
+        return [
+            Part("mappings", "Mappings", table(headings, html), markdown_table(headings, markdown))
+        ]
 
 
 def page(title, note, content):
@@ -373,15 +414,19 @@ def page(title, note, content):
 """
 
 
-def write(exporter, output, concepts):
-    """Replace an earlier export, and nothing else."""
+def prepare(exporter, output, folders):
+    """Write the JSON file, and remove these folders if an earlier run made them."""
     if output.exists() and any(output.iterdir()) and not (output / JSON_FILE).is_file():
         raise FileExistsError(f"{output} contains other files; choose another folder")
-    for folder in ("html", "html-inline"):
+    for folder in folders:
         if (output / folder).exists():
             shutil.rmtree(output / folder)
     output.mkdir(parents=True, exist_ok=True)
     (output / JSON_FILE).write_text(exporter.json(), encoding="utf-8")
+
+
+def write(exporter, output, concepts):
+    prepare(exporter, output, ("html", "html-inline"))
     count = 0
     for name, title, note, content in exporter.pages(concepts):
         for folder, html in (("html", content), ("html-inline", inline(content))):
