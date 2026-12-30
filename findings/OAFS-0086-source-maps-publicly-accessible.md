@@ -38,7 +38,7 @@ mappings:
   wasms: information-disclosure
 references:
   - title: OWASP Web Security Testing Guide 4.2, Old Backup and Unreferenced Files
-    url: https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/04-Review_Old_Backup_and_Unreferenced_Files_for_Sensitive_Information
+    url: https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/04-Review_Old_Backup_and_Unreferenced_Files_for_Sensitive_Information/
 ---
 
 ## Scope

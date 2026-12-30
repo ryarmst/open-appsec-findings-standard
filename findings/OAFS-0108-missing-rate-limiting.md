@@ -48,7 +48,7 @@ references:
   - title: OWASP Denial of Service Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html
   - title: OWASP API4 2023, Unrestricted Resource Consumption
-    url: https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption
+    url: https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/
 ---
 
 ## Scope

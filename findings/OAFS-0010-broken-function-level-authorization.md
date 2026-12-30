@@ -36,7 +36,7 @@ references:
   - title: OWASP Authorization Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
   - title: "OWASP API5:2023 Broken Function Level Authorization"
-    url: https://api-security.owasp.org/editions/2023/en/0xa5-broken-function-level-authorization
+    url: https://api-security.owasp.org/editions/2023/en/0xa5-broken-function-level-authorization/
 ---
 
 ## Scope

@@ -35,7 +35,7 @@ mappings:
   wasms: business-logic
 references:
   - title: "OWASP Top 10 A06:2025 Insecure Design"
-    url: https://top10.owasp.org/2025/A06_2025-Insecure_Design
+    url: https://top10.owasp.org/2025/A06_2025-Insecure_Design/
 ---
 
 ## Scope

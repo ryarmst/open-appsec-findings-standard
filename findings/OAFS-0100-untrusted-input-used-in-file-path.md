@@ -39,7 +39,7 @@ mappings:
   owasp_top10_2025: [A01]
 references:
   - title: OWASP Web Security Testing Guide 4.2, Directory Traversal and File Include
-    url: https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/05-Authorization_Testing/01-Testing_Directory_Traversal_File_Include
+    url: https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/05-Authorization_Testing/01-Testing_Directory_Traversal_File_Include/
   - title: OWASP Input Validation Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html
 ---
