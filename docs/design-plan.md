@@ -27,7 +27,7 @@ The [key principles](principles.md) behind these decisions are kept in one short
 | `behaviors/` | Neutral questions about how an application behaves, with fixed answers |
 | `schema/` | JSON Schemas for all of the above |
 | `data/` | Pinned CRE, CWE, ASVS, and WASMS terms |
-| `tools/` | The validator, the exporter, the site builder, and the script that refreshes the pinned data |
+| `tools/` | The validator, the exporter, the site builder, the link checker, and the script that refreshes the pinned data |
 | `site/` | Styles and scripts of the site |
 
 ## Identifiers
@@ -417,9 +417,20 @@ Every pull request is checked for:
 - item types that do not match the finding's targets or protocols
 - unknown CRE, CWE, and ASVS 5.0 identifiers, and CRE/CWE pairs that OpenCRE does not link (warning)
 - likely secrets
-- broken reference links (reported separately; does not block a merge)
 
 Client and organization names need human review. A public blocklist would reveal the names it is meant to protect.
+
+### Reference links
+
+The Links workflow checks the URLs in `references` every week and when a pull request changes them. It is separate from the validator, because another site can break a link at any time. URLs in the text are never requested, because many are fictional or part of an attack. References and redirects to a host with a private IP address are not requested either, because people also run the checker inside company networks.
+
+| Result | Meaning | Action |
+| --- | --- | --- |
+| Broken | The page or host does not exist | Fix it. Only this result makes the check fail. |
+| Moved | The site permanently redirects to a new URL | Use the new URL |
+| Unclear | The site refused the request, failed, or did not answer | Open it in a browser |
+
+GitHub turns off weekly runs after 60 days without activity in the repository. They can be turned on again on the Actions page.
 
 ## Contributions and license
 

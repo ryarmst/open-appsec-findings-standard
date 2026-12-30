@@ -36,7 +36,7 @@ mappings:
   wasms: authentication
 references:
   - title: JSON Web Token Best Current Practices (RFC 8725)
-    url: https://www.rfc-editor.org/rfc/rfc8725
+    url: https://www.rfc-editor.org/info/rfc8725/
   - title: OWASP OAuth 2.0 Protocol Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/OAuth2_Cheat_Sheet.html
 ---

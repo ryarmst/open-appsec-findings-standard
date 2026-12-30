@@ -7,7 +7,7 @@ references:
   - title: OWASP Transport Layer Security Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html
   - title: Recommendations for Secure Use of TLS and DTLS (RFC 9325)
-    url: https://www.rfc-editor.org/rfc/rfc9325
+    url: https://www.rfc-editor.org/info/rfc9325/
 ---
 
 ## What It Is
