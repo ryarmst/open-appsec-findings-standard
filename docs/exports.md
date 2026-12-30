@@ -2,6 +2,8 @@
 
 `python tools/export.py` turns the catalog into formats that reports and tools can use. It writes to `dist/`, which is not part of the repository. It exports nothing if the catalog has errors.
 
+To copy a single finding, the [site](https://ryarmst.github.io/open-appsec-findings-standard/) is easier. It also publishes the current [`oafs.json`](https://ryarmst.github.io/open-appsec-findings-standard/oafs.json).
+
 | Output | Use |
 | --- | --- |
 | `dist/html/` | Clean HTML with no styling, for editors that apply their own |

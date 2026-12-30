@@ -12,12 +12,18 @@ Content must stay generic. Never submit client data, engagement evidence, or tex
 
 ## Use the templates
 
-Each finding can be exported as an HTML page that contains only report text, with every place to fill in highlighted. A JSON file holds the whole catalog for tools.
+The [site](https://ryarmst.github.io/open-appsec-findings-standard/) has search, filters, and buttons to copy the text of each finding as formatted text, HTML, or Markdown.
 
-Every change to `main` produces an `oafs-exports` download. To get it, open the newest successful run on the [Validate page](https://github.com/ryarmst/open-appsec-findings-standard/actions/workflows/validate.yml?query=branch%3Amain) while signed in to GitHub. You can also create the exports yourself, after installing the requirements below:
+Each finding can also be exported as an HTML page that contains only report text, with every place to fill in highlighted. A JSON file holds the whole catalog for tools.
+
+Every change to `main` produces an `oafs-exports` download. To get it, open the newest successful run on the [Validate page](https://github.com/ryarmst/open-appsec-findings-standard/actions/workflows/validate.yml?query=branch%3Amain) while signed in to GitHub. You can also create the exports and the site yourself, after installing the requirements below:
 
 ```bash
 python tools/export.py
+```
+
+```bash
+python tools/build_site.py
 ```
 
 See [exports](docs/exports.md) for the formats.
@@ -47,7 +53,7 @@ You may use, change, and share everything here for any purpose, including in com
 | Part | License |
 | --- | --- |
 | Findings, examples, behaviors, concepts, modifiers, item types, and documentation | [CC0 1.0](LICENSE) |
-| Code in `tools/`, `tests/`, `schema/`, and `.github/`, and configuration files such as `requirements.txt` | [MIT-0](LICENSE-CODE) |
+| Code in `tools/`, `tests/`, `schema/`, `site/`, and `.github/`, and configuration files such as `requirements.txt` | [MIT-0](LICENSE-CODE) |
 
 The names and identifiers in `data/` refer to other projects, such as OpenCRE, ASVS, and CWE. This project claims no rights in them.
 

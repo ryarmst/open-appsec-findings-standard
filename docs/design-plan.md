@@ -1,6 +1,6 @@
 # Open AppSec Findings Standard: design plan
 
-Status: **revision 7, with fewer types, clearer kinds, and a v1.0 subset**. The schemas and validator exist and the pilot findings are in draft. The exports are built, and the site is not.
+Status: **revision 7, with fewer types, clearer kinds, and a v1.0 subset**. The schemas and validator exist and the pilot findings are in draft. The exports and the site are built.
 
 ## Purpose
 
@@ -27,7 +27,8 @@ The [key principles](principles.md) behind these decisions are kept in one short
 | `behaviors/` | Neutral questions about how an application behaves, with fixed answers |
 | `schema/` | JSON Schemas for all of the above |
 | `data/` | Pinned CRE, CWE, ASVS, and WASMS terms |
-| `tools/` | The validator, the exporter, and the script that refreshes the pinned data |
+| `tools/` | The validator, the exporter, the site builder, and the script that refreshes the pinned data |
+| `site/` | Styles and scripts of the site |
 
 ## Identifiers
 
@@ -229,7 +230,7 @@ A related link is stored on one side only, and the reverse link is generated. It
 
 A concept explains a technology once: what it is, how it works, what can go wrong, and the security implications. A CORS concept can then serve every CORS finding. The finding's own Background covers only the specific issue.
 
-Exports can place concept text before Background or omit it. Linking to it needs the site.
+Exports can place concept text before Background or omit it. The site links to it.
 
 ## Risk
 
@@ -430,7 +431,18 @@ Client and organization names need human review. A public blocklist would reveal
 
 ## Site
 
-A static GitHub Pages site will offer search, filters, and a page for each finding, with buttons to copy each section. Drafts carry a visible badge. A custom editor is deferred. Common editors can apply the JSON Schemas to the YAML files, and the validator checks the Markdown files from the command line.
+A static [GitHub Pages site](https://ryarmst.github.io/open-appsec-findings-standard/) shows the catalog. `python tools/build_site.py` builds it in `_site/`, and every change to `main` publishes it.
+
+- **List:** search and filters. A search looks at names, aliases, identifiers, and summaries. If nothing matches, it looks at the full text. An identifier matches in full, so `CWE-79` does not find `CWE-798`. The URL of a search can be shared.
+- **Findings:** the report text, with a button to copy each section or all of them as formatted text, HTML, or Markdown. What only the tester needs is shown apart from it.
+- **Other pages:** a completed example for each finding, and the concepts.
+- **Drafts** carry a visible badge. While every finding is a draft, one notice replaces the badges in the list.
+- **Content comes first.** Headers stay small, and labels replace explanations. Long notes open on request.
+- **URLs use IDs**, such as `findings/OAFS-0112.html`, so a new title does not break a link.
+- **Nothing loads from other hosts.** A Content Security Policy enforces this, and the site collects no data. The browser stores only the chosen copy format.
+- `oafs.json` is published with the site, at a fixed URL that tools can use.
+
+A custom editor is deferred. Common editors can apply the JSON Schemas to the YAML files, and the validator checks the Markdown files from the command line.
 
 ## Pilot
 
