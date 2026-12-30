@@ -492,6 +492,12 @@ def test_placeholder_example_validated(root):
 WARNINGS = [
     (SQLI, "id: 89", "id: 79", "does not link CWE-79"),
     (SQLI, "  wasms:", "  wstg_4_2: [WSTG-INPV-05]\n  wasms:", "OpenCRE links the same tests"),
+    (
+        SQLI,
+        'cre: ["732-873"]',
+        "cre: {none: Text.}\n  wstg_4_2: {none: Text.}",
+        "OpenCRE links no tests",
+    ),
     (SQLI, "id: 89", "id: 564", "only automatically links CWE-564"),
     (CHILD, "`{{file}}`", "a file", "no placeholders"),
     (SQLI, "status: draft", "status: deprecated", "parent OAFS-0001 is deprecated"),

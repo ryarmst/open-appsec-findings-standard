@@ -154,6 +154,8 @@ def test_json_needs_no_other_file(repository):
     for entry in data["findings"] + data["behaviors"]:
         cres = entry.get("mappings", {}).get("cre", [])
         assert not isinstance(cres, list) or all(data["cres"][cre]["name"] for cre in cres)
+        tests = entry.get("mappings", {}).get("wstg_4_2", [])
+        assert not isinstance(tests, list) or all(data["wstg_4_2"][test]["url"] for test in tests)
         for rule in entry.get("suggested_by", []):
             assert rule["result"] in ("candidate", "review")
 

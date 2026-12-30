@@ -442,9 +442,12 @@ class Catalog:
 
     def check_wstg(self, path, mappings):
         tests = mappings.get("wstg_4_2")
+        linked = self.linked_tests(mappings)
+        if isinstance(tests, dict) and not linked:
+            self.warn(path, "wstg_4_2 is not needed, because OpenCRE links no tests")
         if isinstance(tests, list):
             self.check_known(path, "WSTG 4.2", tests, self.wstg["tests"])
-            if sorted(tests) == self.linked_tests(mappings):
+            if sorted(tests) == linked:
                 self.warn(path, "wstg_4_2 is not needed, because OpenCRE links the same tests")
 
     def check_loops(self, entries, field):

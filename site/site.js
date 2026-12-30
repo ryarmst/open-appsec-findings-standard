@@ -20,7 +20,7 @@ if (filters) {
     text
       .toLowerCase()
       .replace(/\b(cwe|oafs|asvs|cre)[\s:-]*v?(?=\d)/g, "$1-")
-      .replace(/\bwstg[\s-]+(?:v4\.?2-)?(?=[a-z]{4}-\d)/g, "wstg-")
+      .replace(/\bwstg[\s-]+(?:v4\.?2[\s-]+)?(?=[a-z]{4}-\d)/g, "wstg-")
       .split(/\s+/)
       .filter(Boolean)
       .map((text) => ({

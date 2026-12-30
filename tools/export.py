@@ -191,12 +191,19 @@ class Exporter:
                 used.update(cres)
         return {cre: {"name": self.catalog.opencre["cres"][cre]["name"]} for cre in sorted(used)}
 
+    def tests(self):
+        """The pages of the WSTG tests that the findings use."""
+        entries = [finding["mappings"].get("wstg_4_2") for finding in self.data["findings"]]
+        used = {test for entry in entries if isinstance(entry, list) for test in entry}
+        return {test: {"url": self.catalog.wstg["tests"][test]} for test in sorted(used)}
+
     def json(self):
         document = {
             "format": FORMAT,
             "license": "CC0-1.0",
             **self.data,
             "cres": self.cres(),
+            "wstg_4_2": self.tests(),
         }
         return json.dumps(document, indent=2, ensure_ascii=False) + "\n"
 

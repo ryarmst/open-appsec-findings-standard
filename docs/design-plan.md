@@ -320,11 +320,11 @@ A finding takes the tests that OpenCRE links to its CREs. A finding with its own
 - a list of tests, when the derived ones are wrong, too broad, or missing
 - `none` with a reason, when the derived ones are wrong and no test fits
 
-The validator warns when a finding lists the same tests as OpenCRE. That entry can then be removed.
+The validator warns when a finding lists the same tests as OpenCRE, or has `none` where OpenCRE links no tests. That entry can then be removed.
 
 The version is part of the field name because later versions of WSTG give some IDs to other tests. In version 4.2, `WSTG-CONF-07` is about HTTP Strict Transport Security. In the draft of the next version, it is about file permissions.
 
-On 2026-12-30, OpenCRE gave suitable tests for 44 of 111 findings. Another 42 list their own, 13 state why none fits, and 12 have no test in either source.
+On 2026-12-30, OpenCRE gave suitable tests for 43 of 111 findings. Another 39 list their own, 13 state why none fits, and 16 have no test in either source.
 
 ### Why CWE stays direct
 
@@ -429,7 +429,7 @@ Every pull request is checked for:
 - unknown WASMS protocols, object types, and finding codes
 - item types that do not match the finding's targets or protocols
 - unknown CRE, CWE, ASVS 5.0, and WSTG 4.2 identifiers
-- CRE/CWE pairs that OpenCRE does not link, and WSTG entries that repeat what it links (warnings)
+- CRE/CWE pairs that OpenCRE does not link, and WSTG entries that are not needed (warnings)
 - likely secrets
 
 Client and organization names need human review. A public blocklist would reveal the names it is meant to protect.

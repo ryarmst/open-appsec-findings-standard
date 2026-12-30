@@ -38,6 +38,7 @@ Risk is always left for the tester. The baseline is in the source file and in th
 | `license` | License of the content |
 | `findings`, `concepts`, `examples`, `modifiers`, `item_types`, `behaviors` | Lists of entries with the fields of the source files, as the [schemas](../schema) describe them |
 | `cres` | Name of each CRE that the catalog uses |
+| `wstg_4_2` | Page URL of each WSTG test that the findings use |
 
 The export adds or completes these fields:
 

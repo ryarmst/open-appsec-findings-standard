@@ -62,7 +62,7 @@ def wstg():
     tests = {}
     with tarfile.open(fileobj=io.BytesIO(download(WSTG))) as archive:
         for member in sorted(archive, key=lambda member: member.name):
-            page = re.search(r"/document/(4-.+)\.md$", member.name)
+            page = re.search(r"/document/(4-.+)\.md$", member.name) if member.isfile() else None
             text = archive.extractfile(member).read().decode("utf-8") if page else ""
             test = re.search(r"^\|\s*(WSTG-[A-Z]{4}-\d\d)\s*\|", text, re.MULTILINE)
             # A test that was merged into another one keeps its ID but has no content.
