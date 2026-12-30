@@ -10,6 +10,18 @@ The project is at an **early stage**: 111 findings and 72 behaviors are in draft
 
 Content must stay generic. Never submit client data, engagement evidence, or text that belongs to an employer or client.
 
+## Use the templates
+
+Each finding can be exported as an HTML page that contains only report text, with every place to fill in highlighted. A JSON file holds the whole catalog for tools.
+
+Every change to `main` produces an `oafs-exports` download. To get it, open the newest successful run on the [Validate page](https://github.com/ryarmst/open-appsec-findings-standard/actions/workflows/validate.yml?query=branch%3Amain) while signed in to GitHub. You can also create the exports yourself, after installing the requirements below:
+
+```bash
+python tools/export.py
+```
+
+See [exports](docs/exports.md) for the formats.
+
 ## Validate the catalog
 
 Tested with Python 3.13.
