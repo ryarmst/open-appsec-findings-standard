@@ -6,6 +6,7 @@ See docs/design-plan.md#reference-links.
 """
 
 import argparse
+import ipaddress
 import os
 import pathlib
 import socket
@@ -37,46 +38,71 @@ class NoRedirects(urllib.request.HTTPRedirectHandler):
 OPENER = urllib.request.build_opener(NoRedirects)
 
 
+def is_private(host):
+    """Tell whether a name or IP address leads to a private network or to this computer."""
+    try:
+        found = socket.getaddrinfo(host, None, type=socket.SOCK_STREAM)
+    except socket.gaierror:
+        return False  # The request reports this, unless a proxy can resolve the name.
+    for *_, address in found:
+        ip = ipaddress.ip_address(address[0].partition("%")[0])
+        if not (getattr(ip, "ipv4_mapped", None) or ip).is_global:
+            return True
+    return False
+
+
+def join(url, target):
+    """Resolve a redirect. It keeps the fragment of the URL unless it has its own."""
+    target = urljoin(url, target)
+    fragment = urlsplit(url).fragment
+    return f"{target}#{fragment}" if fragment and not urlsplit(target).fragment else target
+
+
 def request(url, timeout):
     """Return the HTTP status and, for a redirect, its target."""
+    message = urllib.request.Request(url, headers=HEADERS)
+    # Read the host from the request, because urllib decodes it: 127%2e0%2e0%2e1 is 127.0.0.1.
+    host = urlsplit(f"//{message.host}").hostname
+    if not host or is_private(host):
+        raise ValueError("the host is not on the public internet")
     try:
-        with OPENER.open(urllib.request.Request(url, headers=HEADERS), timeout=timeout) as reply:
+        with OPENER.open(message, timeout=timeout) as reply:
             return reply.status, None
     except urllib.error.HTTPError as reply:
         with reply:
             target = reply.headers.get("Location") if reply.code in REDIRECTS else None
-            return reply.code, target and urljoin(url, target)
+            return reply.code, target and join(url, target)
 
 
 def check(url, timeout=20):
-    """Follow the redirects of a URL. If the last page is unclear, say which one it was."""
+    """Follow the redirects of a URL. If the last page has a problem, say which one it was."""
     current = url
 
-    def unclear(detail):
-        return Result("unclear", detail if current == url else f"redirects to {current}: {detail}")
+    def problem(status, detail):
+        return Result(status, detail if current == url else f"redirects to {current}: {detail}")
 
     moved = None
     permanent = True
     for _ in range(MAX_REDIRECTS):
         try:
             code, target = request(current, timeout)
-        except urllib.error.URLError as problem:
-            reason = problem.reason
+        except urllib.error.URLError as error:
+            reason = error.reason
             if isinstance(reason, socket.gaierror) and reason.errno == socket.EAI_NONAME:
-                return Result("broken", "the host does not exist")
-            return unclear(str(reason))
-        except (OSError, ValueError) as problem:
-            return unclear(str(problem) or type(problem).__name__)
+                return problem("broken", "the host does not exist")
+            return problem("unclear", str(reason))
+        except (OSError, ValueError) as error:
+            return problem("unclear", str(error) or type(error).__name__)
         if target:
             if urlsplit(target).scheme not in ("http", "https"):
-                return unclear(f"redirects to {target}")
+                return problem("unclear", f"redirects to {target}")
             permanent = permanent and code in PERMANENT
             moved = target if permanent else moved
             current = target
         elif code in (404, 410):
-            return Result("broken", f"HTTP {code}")
+            return problem("broken", f"HTTP {code}")
         elif code != 200:
-            return unclear(f"HTTP {code}")
+            return problem("unclear", f"HTTP {code}")
         elif moved:
             return Result("moved", f"moved to {moved}")
         else:
@@ -102,7 +128,7 @@ def check_host(urls, delay):
 def check_all(urls, delay=0.25):
     hosts = defaultdict(list)
     for url in urls:
-        hosts[urlsplit(url).netloc].append(url)
+        hosts[urlsplit(url).netloc.lower()].append(url)
     results = {}
     with ThreadPoolExecutor(max_workers=8) as pool:
         for part in pool.map(lambda group: check_host(group, delay), hosts.values()):
@@ -112,7 +138,7 @@ def check_all(urls, delay=0.25):
 
 def references(catalog, paths=()):
     """Map each URL to the files and lines that refer to it."""
-    wanted = {pathlib.Path(path).resolve() for path in paths}
+    wanted = {(catalog.root / path).resolve() for path in paths}
     places = defaultdict(list)
     for folder in FOLDERS:
         for path, entry in catalog.entries[folder]:
@@ -137,8 +163,11 @@ def annotation(level, places, message):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", default=ROOT, help="catalog folder")
-    parser.add_argument("files", nargs="*", help="check only the references of these files")
+    parser.add_argument("files", nargs="*", help="check only these files (relative to the root)")
     options = parser.parse_args()
+    for path in options.files:
+        if not pathlib.Path(options.root, path).is_file():
+            parser.error(f"no such file: {path}")
     catalog = Catalog(options.root, allow_placeholder_ids=True)
     catalog.load()
     if catalog.errors:

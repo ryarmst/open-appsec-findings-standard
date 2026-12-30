@@ -33,6 +33,6 @@ jobs:
       - if: github.event_name == 'pull_request'
         run: >-
           git diff -z --name-only --diff-filter=d HEAD^1 -- findings concepts behaviors
-          | xargs -0 python tools/check_links.py
+          | xargs -0 python tools/check_links.py --
       - if: github.event_name != 'pull_request'
         run: python tools/check_links.py

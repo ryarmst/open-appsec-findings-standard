@@ -422,7 +422,7 @@ Client and organization names need human review. A public blocklist would reveal
 
 ### Reference links
 
-The Links workflow checks the URLs in `references` every week and when a pull request changes them. It is separate from the validator, because another site can break a link at any time. URLs in the text are never requested, because many are fictional or part of an attack.
+The Links workflow checks the URLs in `references` every week and when a pull request changes them. It is separate from the validator, because another site can break a link at any time. URLs in the text are never requested, because many are fictional or part of an attack. References and redirects to a host with a private IP address are not requested either, because people also run the checker inside company networks.
 
 | Result | Meaning | Action |
 | --- | --- | --- |
