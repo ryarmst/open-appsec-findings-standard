@@ -33,6 +33,7 @@ mappings:
     fit: broader
     note: Covers every kind of file, and not only source maps.
   asvs_5_0: ["13.4.7", "15.2.3"]
+  wstg_4_2: [WSTG-INFO-05]
   owasp_top10_2025: [A01]
   owasp_api_top10_2023: [API8]
   wasms: information-disclosure

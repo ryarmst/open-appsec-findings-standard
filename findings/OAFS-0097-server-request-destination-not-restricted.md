@@ -35,6 +35,7 @@ mappings:
   cre: ["657-084", "814-322"]
   cwe: {id: 918, fit: exact}
   asvs_5_0: ["1.3.6"]
+  wstg_4_2: [WSTG-INPV-19]
   owasp_top10_2025: [A01]
   owasp_api_top10_2023: [API7]
   wasms: ssrf

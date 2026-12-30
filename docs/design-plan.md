@@ -26,7 +26,7 @@ The [key principles](principles.md) behind these decisions are kept in one short
 | `examples/` | Fictional completed findings |
 | `behaviors/` | Neutral questions about how an application behaves, with fixed answers |
 | `schema/` | JSON Schemas for all of the above |
-| `data/` | Pinned CRE, CWE, ASVS, and WASMS terms |
+| `data/` | Pinned CRE, CWE, ASVS, WSTG, and WASMS terms |
 | `tools/` | The validator, the exporter, the site builder, the link checker, and the script that refreshes the pinned data |
 | `site/` | Styles and scripts of the site |
 
@@ -304,7 +304,7 @@ OpenCRE is the hub. A finding stores a small number of hand-chosen mappings, and
 | OpenCRE | Direct, required | Requirement the finding violates |
 | CWE | Direct, one primary entry | The weakness; marked exact, broader, or narrower, with a note unless exact |
 | ASVS 5.0 | Direct for now; derived once available in OpenCRE | Requirement the finding violates |
-| WSTG | Derived | How to test for it |
+| WSTG 4.2 | Derived; direct where the derived tests are wrong or missing | How to test for it |
 | OWASP Top 10 2025, API Top 10 2023 | Direct until available in OpenCRE | Category |
 | Older editions and other standards | Derived | Shown for reference |
 | WASMS | Direct, optional | Matching WASMS finding code |
@@ -312,6 +312,19 @@ OpenCRE is the hub. A finding stores a small number of hand-chosen mappings, and
 Direct ASVS 5.0 mappings are temporary. When OpenCRE publishes its own, compare the two, resolve any differences, and remove the direct entries that are no longer needed.
 
 If a derived set is too broad, a finding can pin the exact item. If nothing fits a required mapping, the finding says so and gives a reason.
+
+### WSTG
+
+A finding takes the tests that OpenCRE links to its CREs. A finding with its own `wstg_4_2` entry uses only that entry:
+
+- a list of tests, when the derived ones are wrong, too broad, or missing
+- `none` with a reason, when the derived ones are wrong and no test fits
+
+The validator warns when a finding lists the same tests as OpenCRE, or has `none` where OpenCRE links no tests. That entry can then be removed.
+
+The version is part of the field name because later versions of WSTG give some IDs to other tests. In version 4.2, `WSTG-CONF-07` is about HTTP Strict Transport Security. In the draft of the next version, it is about file permissions.
+
+On 2026-12-30, OpenCRE gave suitable tests for 43 of 111 findings. Another 39 list their own, 13 state why none fits, and 16 have no test in either source.
 
 ### Why CWE stays direct
 
@@ -415,7 +428,8 @@ Every pull request is checked for:
 - parent loops, and children whose type differs from their parent's
 - unknown WASMS protocols, object types, and finding codes
 - item types that do not match the finding's targets or protocols
-- unknown CRE, CWE, and ASVS 5.0 identifiers, and CRE/CWE pairs that OpenCRE does not link (warning)
+- unknown CRE, CWE, ASVS 5.0, and WSTG 4.2 identifiers
+- CRE/CWE pairs that OpenCRE does not link, and WSTG entries that are not needed (warnings)
 - likely secrets
 
 Client and organization names need human review. A public blocklist would reveal the names it is meant to protect.

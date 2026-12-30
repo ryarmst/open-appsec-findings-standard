@@ -308,6 +308,9 @@ ERRORS = [
     (SQLI, "732-873", "999-999", "CRE: 999-999 does not exist"),
     (SQLI, "id: 89", "id: 99999", "CWE: 99999 does not exist"),
     (SQLI, "1.2.4", "1.2.99", "ASVS 5.0: 1.2.99 does not exist"),
+    (SQLI, "  wasms:", "  wstg_4_2: [WSTG-INPV-99]\n  wasms:", "WSTG 4.2: WSTG-INPV-99 does not"),
+    (SQLI, "  wasms:", "  wstg_4_2: [INPV-05]\n  wasms:", "does not match"),
+    (SQLI, "  wasms:", "  wstg_4_2: {}\n  wasms:", "'none' is a required property"),
     (SQLI, "[A05]", "[A11]", "'A11' is not one of"),
     (SQLI, "fit: exact", "fit: broader", "'note' is a required property"),
     # Behaviors
@@ -488,6 +491,13 @@ def test_placeholder_example_validated(root):
 
 WARNINGS = [
     (SQLI, "id: 89", "id: 79", "does not link CWE-79"),
+    (SQLI, "  wasms:", "  wstg_4_2: [WSTG-INPV-05]\n  wasms:", "OpenCRE links the same tests"),
+    (
+        SQLI,
+        'cre: ["732-873"]',
+        "cre: {none: Text.}\n  wstg_4_2: {none: Text.}",
+        "OpenCRE links no tests",
+    ),
     (SQLI, "id: 89", "id: 564", "only automatically links CWE-564"),
     (CHILD, "`{{file}}`", "a file", "no placeholders"),
     (SQLI, "status: draft", "status: deprecated", "parent OAFS-0001 is deprecated"),

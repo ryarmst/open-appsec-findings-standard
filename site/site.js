@@ -15,11 +15,12 @@ if (filters) {
     rest: `${row.dataset.tag} ${row.querySelector(".summary").textContent}`.toLowerCase(),
   }));
 
-  // "cwe 79", "CWE79", and "asvs v3.4.3" are identifiers that belong together.
+  // "cwe 79", "CWE79", "asvs v3.4.3", and "WSTG-v42-INPV-05" are identifiers that belong together.
   const split = (text) =>
     text
       .toLowerCase()
       .replace(/\b(cwe|oafs|asvs|cre)[\s:-]*v?(?=\d)/g, "$1-")
+      .replace(/\bwstg[\s-]+(?:v4\.?2[\s-]+)?(?=[a-z]{4}-\d)/g, "wstg-")
       .split(/\s+/)
       .filter(Boolean)
       .map((text) => ({

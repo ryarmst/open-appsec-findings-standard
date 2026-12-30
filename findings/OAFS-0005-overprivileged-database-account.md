@@ -41,6 +41,7 @@ mappings:
     fit: broader
     note: Covers any operation that runs with unnecessary privileges, not only database access.
   asvs_5_0: ["13.2.2"]
+  wstg_4_2: {none: No test covers the privileges of a database account.}
   owasp_top10_2025: [A01]
 references:
   - title: OWASP Database Security Cheat Sheet

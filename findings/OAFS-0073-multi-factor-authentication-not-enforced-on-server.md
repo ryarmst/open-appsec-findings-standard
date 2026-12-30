@@ -37,6 +37,7 @@ mappings:
     fit: broader
     note: Covers any step of authentication that is left out.
   asvs_5_0: ["6.3.3", "6.3.4"]
+  wstg_4_2: [WSTG-ATHN-04]
   owasp_top10_2025: [A07]
   owasp_api_top10_2023: [API2]
   wasms: authentication

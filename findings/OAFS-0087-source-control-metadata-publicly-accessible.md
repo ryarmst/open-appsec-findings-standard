@@ -25,6 +25,7 @@ mappings:
   cre: ["314-701"]
   cwe: {id: 527, fit: exact}
   asvs_5_0: ["13.4.1"]
+  wstg_4_2: [WSTG-CONF-04]
   owasp_top10_2025: [A01]
   owasp_api_top10_2023: [API8]
   wasms: information-disclosure

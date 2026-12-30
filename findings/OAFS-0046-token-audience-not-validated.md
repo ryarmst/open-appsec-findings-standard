@@ -31,6 +31,7 @@ mappings:
       No entry describes a genuine token that is accepted outside its audience. CWE-345
       covers data whose authenticity is not verified, and this token is authentic.
   asvs_5_0: ["9.2.3", "10.3.1"]
+  wstg_4_2: {none: No test covers the validation of signed tokens.}
   owasp_top10_2025: [A07]
   owasp_api_top10_2023: [API2]
   wasms: authentication

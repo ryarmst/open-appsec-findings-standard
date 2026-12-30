@@ -311,15 +311,23 @@
         "asvs_5_0": {
           "$ref": "common.schema.json#/$defs/asvs_5_0"
         },
-        "wstg": {
-          "description": "Only to pin an exact test when the derived set is too broad.",
-          "type": "array",
-          "items": {
-            "type": "string",
-            "pattern": "^WSTG-[A-Z]{4}-[0-9]{2}$"
+        "wstg_4_2": {
+          "description": "Only where the tests that OpenCRE links are wrong or missing. Replaces them all.",
+          "if": {
+            "type": "object"
           },
-          "minItems": 1,
-          "uniqueItems": true
+          "then": {
+            "$ref": "common.schema.json#/$defs/no_mapping"
+          },
+          "else": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^WSTG-[A-Z]{4}-[0-9]{2}$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
         },
         "owasp_top10_2025": {
           "type": "array",

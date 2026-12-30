@@ -37,6 +37,7 @@ mappings:
       The usual choice, CWE-693, is a pillar that MITRE discourages for mapping, and
       CWE-1021 covers only framing.
   asvs_5_0: ["3.4.3"]
+  wstg_4_2: {none: No test covers a content security policy.}
   owasp_top10_2025: [A02]
   wasms: security-headers
 references:

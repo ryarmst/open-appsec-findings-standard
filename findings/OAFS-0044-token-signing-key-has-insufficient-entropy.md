@@ -42,6 +42,7 @@ mappings:
     fit: broader
     note: Covers every kind of weak credential, such as passwords and default keys.
   asvs_5_0: ["11.2.3"]
+  wstg_4_2: {none: No test covers the keys that sign tokens.}
   owasp_top10_2025: [A07]
   owasp_api_top10_2023: [API2]
   wasms: authentication

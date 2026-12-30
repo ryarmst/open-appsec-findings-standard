@@ -64,6 +64,7 @@ mappings:
       covers only policies that trust hosts they should not, and most permissive values,
       such as inline scripts, do not concern hosts.
   asvs_5_0: ["3.4.3"]
+  wstg_4_2: {none: No test covers a content security policy.}
   owasp_top10_2025: [A02]
   wasms: security-headers
 references:

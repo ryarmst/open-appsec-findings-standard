@@ -182,8 +182,9 @@ placeholder="Search title, alias, CWE-79, ASVS, or OAFS ID">
         if "id" in mappings["cwe"]:
             codes.append(f"CWE-{mappings['cwe']['id']}")
         codes += [f"ASVS-{number}" for number in mappings.get("asvs_5_0", [])]
-        for key in ("wstg", "owasp_top10_2025", "owasp_api_top10_2023"):
-            codes += mappings.get(key, [])
+        for key in ("wstg_4_2", "owasp_top10_2025", "owasp_api_top10_2023"):
+            entry = mappings.get(key)
+            codes += entry if isinstance(entry, list) else []
         aliases = finding.get("aliases", [])
         summary = " ".join(finding["sections"]["summary"]["markdown"].split())
         also = f'<b>{escape(", ".join(aliases))}</b> · ' if aliases else ""
@@ -303,7 +304,8 @@ data-copy="{part.key}" aria-label="Copy {escape(part.title)}" hidden>Copy</butto
         add("Suggested by", self.rules(finding.get("suggested_by", [])), closed=True)
         mappings = finding["mappings"]
         about = []
-        for name, entry in (("OpenCRE", mappings["cre"]), ("CWE", mappings["cwe"])):
+        for name, key in (("OpenCRE", "cre"), ("CWE", "cwe"), ("WSTG 4.2", "wstg_4_2")):
+            entry = mappings.get(key)
             if isinstance(entry, dict) and "none" in entry:
                 about.append(f"No {name} mapping: {escape(entry['none'])}")
         if "note" in mappings["cwe"]:

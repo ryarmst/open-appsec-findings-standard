@@ -53,6 +53,7 @@ mappings:
     fit: narrower
     note: Covers hashes that are too fast, but not passwords in plain text or with reversible encryption.
   asvs_5_0: ["11.4.2"]
+  wstg_4_2: [WSTG-CRYP-04]
   owasp_top10_2025: [A04]
   owasp_api_top10_2023: [API2]
   wasms: authentication

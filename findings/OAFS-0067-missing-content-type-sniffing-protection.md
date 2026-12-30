@@ -40,6 +40,7 @@ mappings:
       The usual choice, CWE-693, is a pillar that MITRE discourages for mapping, and no
       entry describes content type sniffing.
   asvs_5_0: ["3.4.4"]
+  wstg_4_2: {none: No test covers this header.}
   owasp_top10_2025: [A02]
   wasms: security-headers
 references:

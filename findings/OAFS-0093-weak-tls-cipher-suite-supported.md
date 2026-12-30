@@ -41,6 +41,7 @@ mappings:
     fit: broader
     note: Covers weak algorithms for every purpose, and not only for TLS.
   asvs_5_0: ["12.1.2"]
+  wstg_4_2: [WSTG-CRYP-01]
   owasp_top10_2025: [A04]
   owasp_api_top10_2023: [API8]
   wasms: tls

@@ -44,6 +44,7 @@ mappings:
     fit: narrower
     note: Covers a quantity in the input, but not a total or a number of uses.
   asvs_5_0: ["2.3.2"]
+  wstg_4_2: [WSTG-BUSL-01, WSTG-BUSL-05]
   owasp_top10_2025: [A06]
   owasp_api_top10_2023: [API6]
   wasms: business-logic

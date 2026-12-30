@@ -34,6 +34,7 @@ mappings:
     fit: broader
     note: Covers every session that stays valid too long, including missing timeouts.
   asvs_5_0: ["9.2.1"]
+  wstg_4_2: {none: No test covers the validation of signed tokens.}
   owasp_top10_2025: [A07]
   owasp_api_top10_2023: [API2]
   wasms: authentication

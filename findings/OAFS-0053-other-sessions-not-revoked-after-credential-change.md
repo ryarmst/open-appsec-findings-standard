@@ -31,6 +31,7 @@ mappings:
     fit: broader
     note: Covers every session that stays valid too long, including missing timeouts.
   asvs_5_0: ["7.4.3"]
+  wstg_4_2: {none: No test covers sessions after a change of credentials.}
   owasp_top10_2025: [A07]
   owasp_api_top10_2023: [API2]
   wasms: session-management

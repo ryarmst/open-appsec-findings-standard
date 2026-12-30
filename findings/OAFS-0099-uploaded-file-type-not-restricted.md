@@ -41,6 +41,7 @@ mappings:
   cre: ["175-235", "545-243"]
   cwe: {id: 434, fit: exact}
   asvs_5_0: ["5.2.2", "5.3.1"]
+  wstg_4_2: [WSTG-BUSL-08, WSTG-BUSL-09]
   owasp_top10_2025: [A06]
 references:
   - title: OWASP File Upload Cheat Sheet

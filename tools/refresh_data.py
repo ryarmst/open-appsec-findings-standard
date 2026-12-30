@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Refresh the pinned identifier data that the validator uses.
 
-Writes data/opencre.json (CRE names and their CWE links), data/asvs-5.0.json
-(requirement IDs only; ASVS text is share-alike and must not be copied here), and
-data/wasms.json (protocols, object types, and finding codes).
+Writes data/opencre.json (CRE names and their CWE and WSTG links), data/asvs-5.0.json and
+data/wstg-4.2.json (IDs and page URLs only; the text of both is share-alike and must not be
+copied here), and data/wasms.json (protocols, object types, and finding codes).
 Review the diff before committing it.
 """
 
 import datetime
+import io
 import json
 import pathlib
 import re
+import tarfile
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
@@ -19,6 +21,9 @@ ASVS = (
     "https://raw.githubusercontent.com/OWASP/ASVS/v5.0.0/5.0/docs_en/"
     "OWASP_Application_Security_Verification_Standard_5.0.0_en.flat.json"
 )
+# Later WSTG versions give some of the same IDs to other tests, so a new one needs a new file.
+WSTG = "https://codeload.github.com/OWASP/wstg/tar.gz/refs/tags/v4.2"
+WSTG_PAGES = "https://wstg.owasp.org/v4.2/"
 # WASMS has no release tags yet, so this names a commit. Change it on purpose.
 WASMS = (
     "https://raw.githubusercontent.com/ryarmst/"
@@ -28,11 +33,15 @@ WASMS = (
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
 
 
-def fetch(url):
+def download(url):
     # OpenCRE refuses Python's default client name.
     request = urllib.request.Request(url, headers={"User-Agent": "data-refresh/1.0"})
     with urllib.request.urlopen(request, timeout=60) as response:
-        return json.load(response)
+        return response.read()
+
+
+def fetch(url):
+    return json.loads(download(url))
 
 
 def fetch_pages(url, key):
@@ -49,20 +58,39 @@ def cwe_number(document):
     return int(match.group(1)) if match else int(document["sectionID"])
 
 
-def opencre():
+def wstg():
+    tests = {}
+    with tarfile.open(fileobj=io.BytesIO(download(WSTG))) as archive:
+        for member in sorted(archive, key=lambda member: member.name):
+            page = re.search(r"/document/(4-.+)\.md$", member.name) if member.isfile() else None
+            text = archive.extractfile(member).read().decode("utf-8") if page else ""
+            test = re.search(r"^\|\s*(WSTG-[A-Z]{4}-\d\d)\s*\|", text, re.MULTILINE)
+            # A test that was merged into another one keeps its ID but has no content.
+            if test and "This content has been merged into" not in text:
+                tests.setdefault(test[1], f"{WSTG_PAGES}{page[1]}/")
+    if len(tests) < 90:
+        raise SystemExit("WSTG returned too little data; nothing was written")
+    return {"source": WSTG, "tests": dict(sorted(tests.items()))}
+
+
+def opencre(tests):
     cres = {}
     for cre in fetch_pages(f"{OPENCRE}/all_cres?per_page=100&", "data"):
         links = {}
+        guides = set()
         for link in cre.get("links", []):
             document = link["document"]
             if document["doctype"] == "Standard" and document["name"] == "CWE":
                 manual = link["ltype"] == "Linked To"
                 number = cwe_number(document)
                 links[number] = links.get(number, False) or manual
+            elif document.get("section") in tests and link["ltype"] == "Linked To":
+                guides.add(document["section"])
         cres[cre["id"]] = {
             "name": cre["name"],
             "cwe": sorted(n for n, manual in links.items() if manual),
             "cwe_automatic": sorted(n for n, manual in links.items() if not manual),
+            "wstg": sorted(guides),
         }
     cwes = {cwe_number(d) for d in fetch_pages(f"{OPENCRE}/standard/CWE?", "standards")}
     if len(cres) < 100 or len(cwes) < 100:
@@ -95,17 +123,19 @@ def wasms():
 
 def write(name, data):
     text = json.dumps(data, indent=1, ensure_ascii=False)
-    # Keep lists of numbers on one line so diffs stay readable.
-    text = re.sub(r"\[[\d,\s]*\]", lambda m: re.sub(r"\s+", " ", m.group()), text)
+    # Keep lists of numbers and tests on one line so diffs stay readable.
+    text = re.sub(r"\[(?:[\d,\s]|\"WSTG-[A-Z]{4}-\d\d\")*\]", lambda m: re.sub(r"\s+", " ", m.group()), text)
     (DATA / name).write_text(text + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    new_opencre, new_asvs, new_wasms = opencre(), asvs(), wasms()
+    new_wstg = wstg()
+    new_opencre, new_asvs, new_wasms = opencre(new_wstg["tests"]), asvs(), wasms()
     write("opencre.json", new_opencre)
     write("asvs-5.0.json", new_asvs)
+    write("wstg-4.2.json", new_wstg)
     write("wasms.json", new_wasms)
     print(
         f"{len(new_opencre['cres'])} CREs, {len(new_opencre['cwes'])} CWEs, "
-        f"{len(new_asvs['ids'])} ASVS requirements"
+        f"{len(new_asvs['ids'])} ASVS requirements, {len(new_wstg['tests'])} WSTG tests"
     )

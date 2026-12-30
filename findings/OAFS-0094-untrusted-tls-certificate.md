@@ -39,6 +39,7 @@ mappings:
       CWE-295 and its more specific entries describe a client that does not check a
       certificate properly, and not a server that presents one that cannot be verified.
   asvs_5_0: ["12.2.2"]
+  wstg_4_2: [WSTG-CRYP-01]
   owasp_top10_2025: [A02]
   owasp_api_top10_2023: [API8]
   wasms: tls

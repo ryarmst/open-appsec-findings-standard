@@ -36,6 +36,7 @@ mappings:
     fit: narrower
     note: Covers only a change of the password, and not of other sign-in details.
   asvs_5_0: ["6.2.3", "7.5.1"]
+  wstg_4_2: [WSTG-ATHN-09]
   owasp_top10_2025: [A07]
   owasp_api_top10_2023: [API2]
   wasms: authentication

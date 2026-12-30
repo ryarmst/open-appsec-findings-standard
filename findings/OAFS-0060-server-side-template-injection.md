@@ -32,6 +32,7 @@ mappings:
   cre: ["422-005", "646-462"]
   cwe: {id: 1336, fit: exact}
   asvs_5_0: ["1.3.7"]
+  wstg_4_2: [WSTG-INPV-18]
   owasp_top10_2025: [A05]
   wasms: injection
 references:

@@ -126,6 +126,9 @@ class Exporter:
                 entry["page"] = f"{folder}/{path.stem}.html"
                 entry["sections"] = self.sections(self.catalog.bodies[path])
             if folder == "findings":
+                linked = self.catalog.linked_tests(data["mappings"])
+                if linked:
+                    entry["mappings"] = {"wstg_4_2": linked, **data["mappings"]}
                 text = entry["sections"]["technical_details"]["markdown"]
                 entry["placeholders"] = list(dict.fromkeys(PLACEHOLDER.findall(text)))
             entries.append(entry)
@@ -188,12 +191,19 @@ class Exporter:
                 used.update(cres)
         return {cre: {"name": self.catalog.opencre["cres"][cre]["name"]} for cre in sorted(used)}
 
+    def tests(self):
+        """The pages of the WSTG tests that the findings use."""
+        entries = [finding["mappings"].get("wstg_4_2") for finding in self.data["findings"]]
+        used = {test for entry in entries if isinstance(entry, list) for test in entry}
+        return {test: {"url": self.catalog.wstg["tests"][test]} for test in sorted(used)}
+
     def json(self):
         document = {
             "format": FORMAT,
             "license": "CC0-1.0",
             **self.data,
             "cres": self.cres(),
+            "wstg_4_2": self.tests(),
         }
         return json.dumps(document, indent=2, ensure_ascii=False) + "\n"
 
@@ -357,7 +367,7 @@ class Exporter:
         return [Part("references", "References", f"<ul>\n{html}</ul>\n", markdown)]
 
     def mappings(self, mappings):
-        """A part with the mappings that the finding states. One without an entry is left out."""
+        """A part with the mappings of a finding. A standard without an entry is left out."""
         rows = []
         if isinstance(mappings["cre"], list):
             names = self.catalog.opencre["cres"]
@@ -372,12 +382,15 @@ class Exporter:
             rows.append(("CWE", [(url, f"CWE-{number}")]))
         for key, name in (
             ("asvs_5_0", "OWASP ASVS 5.0"),
-            ("wstg", "OWASP WSTG"),
+            ("wstg_4_2", "OWASP WSTG 4.2"),
             ("owasp_top10_2025", "OWASP Top 10 2025"),
             ("owasp_api_top10_2023", "OWASP API Security Top 10 2023"),
         ):
-            if key in mappings:
-                rows.append((name, ", ".join(mappings[key])))
+            entry = mappings.get(key)
+            if key == "wstg_4_2" and isinstance(entry, list):
+                rows.append((name, [(self.catalog.wstg["tests"][test], test) for test in entry]))
+            elif isinstance(entry, list):
+                rows.append((name, ", ".join(entry)))
         if not rows:
             return []
         html, markdown = [], []

@@ -36,6 +36,7 @@ mappings:
     fit: broader
     note: Covers signatures on any data, and signatures that are not verified at all.
   asvs_5_0: ["9.1.2"]
+  wstg_4_2: {none: No test covers the validation of signed tokens.}
   owasp_top10_2025: [A04]
   owasp_api_top10_2023: [API2]
   wasms: authentication
