@@ -25,7 +25,7 @@ details:
     label: URL
     description: URL and what it contained
 mappings:
-  cre: ["314-701"]
+  cre: ["314-701", "462-245"]
   asvs_5_0: ["13.4.7"]
   wasms: information-disclosure
 references:

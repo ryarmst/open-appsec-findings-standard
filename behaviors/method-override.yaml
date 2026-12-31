@@ -32,7 +32,7 @@ details:
     label: Methods
     description: Methods that could be stated
 mappings:
-  cre: ["532-878"]
+  cre: ["532-878", "483-715"]
   asvs_5_0: ["4.1.4"]
 references:
   - title: OWASP Web Security Testing Guide 4.2, Test HTTP Methods

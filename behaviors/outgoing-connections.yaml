@@ -30,7 +30,7 @@ details:
     label: Destinations
     description: Systems and ports that were reached
 mappings:
-  cre: ["515-021"]
+  cre: ["515-021", "814-322"]
   asvs_5_0: ["13.2.4", "13.2.5"]
 references:
   - title: OWASP Secure Cloud Architecture Cheat Sheet

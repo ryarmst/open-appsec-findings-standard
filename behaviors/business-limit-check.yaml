@@ -30,7 +30,7 @@ details:
     label: Limit
     description: Limit as documented or stated by the business
 mappings:
-  cre: ["660-867"]
+  cre: ["660-867", "746-705"]
   asvs_5_0: ["2.3.2"]
   wasms: business-logic
 references:
