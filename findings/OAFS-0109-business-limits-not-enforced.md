@@ -38,7 +38,7 @@ suggested_by:
       business-limit-check: [not-enforced, enforced-in-part]
     confirm: The business has defined the limit.
 mappings:
-  cre: ["660-867"]
+  cre: ["660-867", "746-705"]
   cwe:
     id: 1284
     fit: narrower

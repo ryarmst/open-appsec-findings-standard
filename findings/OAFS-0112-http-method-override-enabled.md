@@ -42,13 +42,12 @@ suggested_by:
       method-override: [post-only]
     confirm: The application does not need the override, or a control considers only the method that was sent.
 mappings:
-  cre: ["532-878"]
+  cre: ["532-878", "483-715"]
   cwe:
     id: 650
     fit: narrower
     note: Covers only protection that assumes that GET requests change nothing, and not other controls that an override avoids.
   asvs_5_0: ["4.1.4"]
-  wstg_4_2: [WSTG-CONF-06]
   owasp_top10_2025: [A02]
   owasp_api_top10_2023: [API8]
 references:

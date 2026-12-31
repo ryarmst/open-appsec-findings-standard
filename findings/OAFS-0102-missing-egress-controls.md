@@ -43,12 +43,13 @@ suggested_by:
       server-request-destination: [any-public-host, any-destination]
     confirm: The network does not limit the server to the destinations and ports that the application needs.
 mappings:
-  cre: ["515-021"]
+  cre: ["515-021", "814-322"]
   cwe:
     none: >-
       No entry describes missing limits on outgoing connections. CWE-923 is close, but
       concerns a channel that does not verify that its other end is the intended one.
   asvs_5_0: ["13.2.4", "13.2.5"]
+  wstg_4_2: {none: No test covers limits on outgoing connections.}
   owasp_top10_2025: [A02]
 references:
   - title: OWASP Secure Cloud Architecture Cheat Sheet

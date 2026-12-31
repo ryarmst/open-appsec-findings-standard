@@ -30,7 +30,7 @@ modifiers:
     strength: major
     reason: The rule serves convenience and not protection.
 mappings:
-  cre: ["724-770"]
+  cre: ["801-310"]
   cwe:
     none: >-
       The matching entry, CWE-285, is one that MITRE discourages for mapping. Its more
