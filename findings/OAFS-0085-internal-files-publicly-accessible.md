@@ -21,7 +21,7 @@ suggested_by:
       internal-file-access: [readable]
     confirm: The file is not meant for users.
 mappings:
-  cre: ["314-701", "154-031"]
+  cre: ["314-701", "462-245"]
   cwe: {id: 552, fit: exact}
   asvs_5_0: ["13.4.7", "15.2.3"]
   wstg_4_2: [WSTG-CONF-04]

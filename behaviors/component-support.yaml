@@ -32,7 +32,7 @@ details:
     label: End of Support
     description: Date on which support ended or will end
 mappings:
-  cre: ["053-751"]
+  cre: ["715-334", "053-751"]
   asvs_5_0: ["15.2.1"]
 references:
   - title: OWASP Vulnerable Dependency Management Cheat Sheet

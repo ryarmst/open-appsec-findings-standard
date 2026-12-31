@@ -30,7 +30,7 @@ suggested_by:
       client-side-secrets: [possible-secret]
     confirm: The value gives access to something that users are not meant to have.
 mappings:
-  cre: ["774-888"]
+  cre: ["774-888", "232-325"]
   cwe:
     id: 798
     fit: broader

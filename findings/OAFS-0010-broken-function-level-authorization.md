@@ -23,7 +23,7 @@ modifiers:
   - id: crosses-tenant-boundary
   - id: function-has-little-value
 mappings:
-  cre: ["746-705"]
+  cre: ["650-560", "368-633"]
   cwe:
     id: 862
     fit: broader

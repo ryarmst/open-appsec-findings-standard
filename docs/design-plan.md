@@ -324,7 +324,7 @@ The validator warns when a finding lists the same tests as OpenCRE, or has `none
 
 The version is part of the field name because later versions of WSTG give some IDs to other tests. In version 4.2, `WSTG-CONF-07` is about HTTP Strict Transport Security. In the draft of the next version, it is about file permissions.
 
-On 2026-12-30, OpenCRE gave suitable tests for 43 of 111 findings. Another 39 list their own, 13 state why none fits, and 16 have no test in either source.
+On 2026-12-31, OpenCRE gave suitable tests for 44 of 111 findings. Another 38 list their own, 14 state why none fits, and 15 have no test in either source.
 
 ### Why CWE stays direct
 

@@ -31,7 +31,7 @@ details:
     label: Advisory
     description: Identifier of the published advisory
 mappings:
-  cre: ["053-751", "007-274"]
+  cre: ["715-334", "053-751", "007-274"]
   asvs_5_0: ["15.2.1"]
 references:
   - title: OWASP Vulnerable Dependency Management Cheat Sheet

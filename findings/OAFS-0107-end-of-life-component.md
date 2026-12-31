@@ -43,7 +43,7 @@ suggested_by:
       component-vulnerabilities: [version-affected, confirmed]
     confirm: Support for the version that is shown has ended.
 mappings:
-  cre: ["053-751"]
+  cre: ["715-334", "053-751"]
   cwe: {id: 1104, fit: exact}
   asvs_5_0: ["15.2.1"]
   owasp_top10_2025: [A03]
