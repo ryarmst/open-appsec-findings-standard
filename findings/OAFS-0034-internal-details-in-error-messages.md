@@ -20,7 +20,7 @@ suggested_by:
       error-detail: [internal-details]
     confirm: The errors are visible to people outside the development team.
 mappings:
-  cre: ["743-110"]
+  cre: ["612-435"]
   cwe: {id: 209, fit: exact}
   asvs_5_0: ["16.5.1"]
   wstg_4_2: [WSTG-ERRH-01]

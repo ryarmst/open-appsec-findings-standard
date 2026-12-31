@@ -23,13 +23,12 @@ modifiers:
   - id: crosses-tenant-boundary
   - id: function-has-little-value
 mappings:
-  cre: ["746-705"]
+  cre: ["650-560"]
   cwe:
     id: 862
     fit: broader
     note: Covers missing checks at every level. If a check exists but is wrong, CWE-863 describes that case better.
   asvs_5_0: ["8.2.1"]
-  wstg_4_2: [WSTG-ATHZ-02]
   owasp_top10_2025: [A01]
   owasp_api_top10_2023: [API5]
   wasms: bfla
