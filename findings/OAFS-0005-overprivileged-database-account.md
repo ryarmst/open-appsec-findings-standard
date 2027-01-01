@@ -68,25 +68,17 @@ An application connects to its database through an account, which may be a login
 
 Excess privileges are not exploitable by themselves. They determine how much harm follows when something else fails, such as an injection flaw, a leaked credential, or a compromised server. A limited account can contain such an incident. An overprivileged one may allow an attacker to alter the database structure, reach other databases, or take control of the server.
 
-## Technical Details
-
-The `{{account_name}}` account is used by `{{component}}` to `{{purpose}}`. Review of `{{evidence_source}}` showed that it held the following privileges:
-
-```text
-{{privileges_held}}
-```
-
-Based on its purpose, the account needed only `{{privileges_needed}}`.
-
 ## Recommendation
 
-Grant the account only the privileges that its purpose requires. Remove administrative roles, ownership of database objects, and access to unrelated databases.
+The account must have only the privileges that its purpose requires. Remove administrative roles, ownership of database objects, and access to unrelated databases.
 
 Use a separate account for schema changes and maintenance, and make its credentials available only while that work runs. Where components have different needs, such as reporting and order processing, give each its own account.
 
 Test the reduced privileges outside production before applying them.
 
 ## Reporting Guidance
+
+**Evidence:** the privileges held, the privileges needed, and the source of both.
 
 Establish the purpose of the account before stating what it needs. Mark any assumption for the client to confirm.
 

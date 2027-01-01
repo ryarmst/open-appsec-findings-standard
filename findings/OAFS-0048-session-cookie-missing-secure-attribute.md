@@ -59,27 +59,17 @@ The application set a session cookie without the Secure attribute, so browsers c
 
 The `Secure` attribute tells the browser to send a cookie only over HTTPS. Without it, the browser also attaches the cookie to unencrypted HTTP requests to the same host. This can happen even if the application redirects HTTP to HTTPS, because the first request is sent before the redirect.
 
-An attacker with access to the network path can read the session token from such a request and use the session. The attacker does not have to wait for the user to make one, because a page or resource that the attacker controls can cause it. The attribute also prevents pages loaded over HTTP from overwriting the cookie in current browsers.
-
-## Technical Details
-
-The application set the `{{cookie_name}}` cookie without the `Secure` attribute in the response from `{{affected_endpoint}}`:
-
-```http
-{{set_cookie_header}}
-```
-
-The cookie identified the user's session. This was confirmed by `{{confirmation_method}}`.
-
-HTTP Strict Transport Security (HSTS) `{{did_or_did_not_cover}}` the host.
+An attacker with access to the network path may be able to read the session token from such a request and use the session. The attacker does not have to wait for the user to make one, because a page or resource that the attacker controls can cause it. The attribute also prevents pages loaded over HTTP from overwriting the cookie in current browsers.
 
 ## Recommendation
 
-Set the `Secure` attribute on every cookie that identifies or authenticates a session. Most frameworks provide a setting that applies it to all session cookies.
+Every cookie that identifies or authenticates a session must have the `Secure` attribute. Most frameworks provide a setting that applies it to all session cookies.
 
 Give the cookie the `__Host-` prefix where possible. Browsers then reject it unless `Secure` is set and the cookie is limited to the host that set it. Use the `__Secure-` prefix if other hosts must receive the cookie.
 
 ## Reporting Guidance
+
+**Evidence:** the `Set-Cookie` header, how it was confirmed that the cookie controls the session, and whether HTTP Strict Transport Security (HSTS) covers the host.
 
 Confirm that the cookie controls the session, for example by removing it and checking that the user is signed out.
 

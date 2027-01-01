@@ -54,21 +54,17 @@ The application allowed sessions to continue without a maximum lifetime.
 
 An inactivity timeout ends a session that is not used. It does not end one that an attacker keeps in use. An absolute lifetime sets the longest time that a session can last before the user must authenticate again.
 
-Without it, an attacker who obtains a session token can keep access indefinitely by using it regularly. Sessions based on refresh tokens can have the same problem, if each renewal also extends the time in which the next one is possible.
-
-## Technical Details
-
-A session was kept in use for `{{test_period}}`. The server accepted it throughout and did not require the user to authenticate again.
-
-The session was extended by `{{how_session_was_extended}}`. The application's documented maximum lifetime was `{{documented_lifetime_or_none}}`.
+Without it, an attacker who obtains a session token may be able to keep access indefinitely by using it regularly. Sessions based on refresh tokens can have the same problem, if each renewal also extends the time in which the next one is possible.
 
 ## Recommendation
 
-Set a maximum lifetime for every session, count it from the moment the user authenticated, and enforce it on the server. Choose the period by risk, and document it together with the reasons.
+Every session must have a maximum lifetime that is counted from the moment the user authenticated and enforced on the server. Choose the period by risk, and document it together with the reasons.
 
 For refresh tokens, store when the user authenticated, and refuse renewal once the maximum is reached.
 
 ## Reporting Guidance
+
+**Evidence:** the time the session stayed in use, how it was extended, and the documented maximum if there is one.
 
 Use configuration or source code as evidence where possible, because a test may not run long enough. State which evidence was used.
 

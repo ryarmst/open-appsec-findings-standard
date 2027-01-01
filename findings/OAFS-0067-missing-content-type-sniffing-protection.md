@@ -66,23 +66,13 @@ The application did not tell browsers to follow the declared content type of its
 
 The `Content-Type` header states what a response contains. If the header is missing or does not match the use of the response, browsers may guess the type from the content or ignore a mismatch. This is called content type sniffing.
 
-An attacker who can place content in a response can use this. For example, a file that the application stores as plain text can load as a script on a page, even if the page trusts only scripts from its own origin. A response without a declared type can be displayed as a page and run script.
+An attacker who can place content in a response may be able to use this. For example, a file that the application stores as plain text can load as a script on a page, even if the page trusts only scripts from its own origin. A response without a declared type can be displayed as a page and run script.
 
 With the value `nosniff`, browsers refuse scripts and styles with the wrong type, and do not guess the type of a document. The header adds a layer. It does not replace a correct content type.
 
-## Technical Details
-
-Responses from `{{affected_components}}` did not contain the header. For example, `{{affected_endpoint}}` returned these headers:
-
-```http
-{{response_headers}}
-```
-
-`{{number_reviewed}}` responses were reviewed, and `{{number_affected}}` lacked the header. The application `{{did_or_did_not}}` serve content supplied by users from the same origin.
-
 ## Recommendation
 
-Send this header with every response:
+Every response must contain this header:
 
 ```http
 X-Content-Type-Options: nosniff
@@ -91,6 +81,8 @@ X-Content-Type-Options: nosniff
 Set it in one shared place, such as the web server or gateway, so that it also covers error pages and static files. Declare the correct `Content-Type` for every response, including the character encoding for text. Check before release that all scripts and styles have the right type, because browsers will refuse the others.
 
 ## Reporting Guidance
+
+**Evidence:** the headers of a representative response, the number of responses reviewed and affected, and whether the same origin serves content supplied by users.
 
 Check different kinds of response, such as pages, static files, downloads, and errors. Different components often serve them.
 

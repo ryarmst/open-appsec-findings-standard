@@ -58,31 +58,19 @@ The application created objects from untrusted data without restricting their ty
 
 Serialization turns an object into data that can be stored or sent, and deserialization turns the data back into an object. Some formats record the type of each object. When the application reads them, it creates whatever types the data names.
 
-Creating an object can run code that belongs to its type. An attacker can choose types that are already present in the application or its libraries, and combine them so that their code does something harmful. The result can be denial of service, access to files or internal systems, or full control of the application. The code can run before the application has a chance to check the object.
-
-## Technical Details
-
-The `{{parameter}}` value in `{{affected_endpoint}}` contained serialized data in the `{{format}}` format. The application deserialized it without restricting the types.
-
-A request was sent with an object of the type `{{test_type}}`, which the application does not use for this purpose:
-
-```http
-{{request}}
-```
-
-The following showed that the application created the object: `{{evidence}}`.
-
-The application contained `{{known_dangerous_components}}`.
+Creating an object can run code that belongs to its type. An attacker may be able to choose types that are already present in the application or its libraries, and combine them so that their code does something harmful. The result can be denial of service, access to files or internal systems, or full control of the application. The code can run before the application has a chance to check the object.
 
 ## Recommendation
 
-Exchange data in a format that holds only simple values, such as JSON, and read it into types that the application chooses. Turn off features that read type names from the data.
+The application must read untrusted data only into types that it chooses. Use a format that holds only simple values, such as JSON, and turn off features that read type names from the data.
 
 If the format cannot be replaced, permit only a fixed list of types, and check each type before the object is created. Protect data that passes through the browser with a signature or a message authentication code (MAC), and verify it before deserialization. This helps only while the key stays secret, so it does not replace the list of types.
 
 Remove libraries that the application does not need. Do not rely on a list of blocked types, because new ones are found regularly.
 
 ## Reporting Guidance
+
+**Evidence:** the serialization format, the type that was sent, proof that the object was created, and any known dangerous types that are available.
 
 Prove the issue with an object that does no harm, such as one that causes a name lookup. Agree with the client before testing anything that runs code.
 

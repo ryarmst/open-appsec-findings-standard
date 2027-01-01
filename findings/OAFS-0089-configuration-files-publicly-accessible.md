@@ -68,31 +68,17 @@ Applications read settings such as database names, internal hosts, and credentia
 
 The names are usually the same for every application that uses a certain framework, so attackers search for them automatically. The settings show how the application is connected to other systems. If they contain credentials or keys, an attacker may be able to access these systems or create valid session tokens.
 
-## Technical Details
-
-The following files could be downloaded without `{{required_access}}`:
-
-| URL | Content |
-| --- | --- |
-| `{{url}}` | `{{content}}` |
-
-For example:
-
-```http
-{{request_and_response}}
-```
-
-The files contained `{{kinds_of_settings}}`. The credentials `{{could_or_could_not}}` be used from `{{network_location}}`.
-
 ## Recommendation
 
-Remove the files from the published folder. Revoke all credentials and keys that they contained, and check the logs of the affected systems for their use.
+The files must be removed from the published folder, and all credentials and keys that they contained must be revoked. Check the logs of the affected systems for their use.
 
 Deploy only the files that the application needs, from a build that creates a clean folder. Keep all other files outside the folder that the web server publishes. Refuse requests for hidden files in the web server.
 
 Keep secrets in a secrets management system and not in configuration files. A file that becomes public then reveals less.
 
 ## Reporting Guidance
+
+**Evidence:** the kinds of settings in each file, and whether any credentials could be used and from where.
 
 Never include credentials in the report. Name their kind, and tell the client at once if they work.
 

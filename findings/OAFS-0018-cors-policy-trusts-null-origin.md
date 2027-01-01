@@ -66,26 +66,14 @@ Browsers normally state the origin that a request comes from. Some pages have no
 
 Developers sometimes trust `null` to support local testing or a mobile application. It does not identify anyone, because a page from any origin can place its script in a sandboxed frame and send the same value. If the response also allows credentials, a page on a malicious origin may be able to read a visitor's data from the application. Data that the server protects only by network location, such as an internal network or an IP address allow-list, can be read even without credentials.
 
-## Technical Details
-
-The `{{affected_endpoint}}` endpoint accepted `null` as a trusted origin:
-
-```http
-{{request}}
-```
-
-```http
-{{response}}
-```
-
-Unrelated origins were refused. The response `{{did_or_did_not}}` allow credentials. The session cookie had the `SameSite` value `{{samesite_value}}`.
-
 ## Recommendation
 
-Remove `null` from the trusted origins. List each origin that needs access exactly.
+The policy must not trust the `null` origin. List each origin that needs access exactly.
 
 Serve development copies from a named local origin, and trust that origin only in development environments. Native mobile applications do not need CORS, because only browsers enforce it.
 
 ## Reporting Guidance
+
+**Evidence:** a request with the `null` origin and its response, the result for an unrelated origin, whether credentials are allowed, and the `SameSite` value of the session cookie.
 
 Report this finding only if `null` is trusted by name. A policy that reflects every origin also returns `null`, and one finding is enough for both.

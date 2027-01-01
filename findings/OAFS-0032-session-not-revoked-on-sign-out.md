@@ -68,25 +68,15 @@ Users sign out to end access, for example on a shared computer or when they susp
 
 Otherwise, anyone who has obtained the token can use the session until the token expires or is revoked in another way. The user may assume that the session has ended. The issue can affect any type of session. Self-contained tokens need particular care, because a server that validates them without consulting any stored state cannot tell that one was revoked.
 
-## Technical Details
-
-The server did not revoke the session token after sign-out through `{{sign_out_endpoint}}`.
-
-A request to `{{test_endpoint}}` was sent before and after sign-out with the same token. Both requests succeeded:
-
-```http
-{{request_and_response_after_sign_out}}
-```
-
-The token remained valid for `{{remaining_lifetime}}`.
-
 ## Recommendation
 
-Revoke the session on the server when the user signs out, and refuse every later request that uses it. For sessions stored on the server, delete the stored session.
+The server must revoke the session when the user signs out, and refuse every later request that uses it. For sessions stored on the server, delete the stored session.
 
 For self-contained tokens, keep a list of revoked tokens until they expire, or store the time before which a user's tokens are no longer accepted. Give access tokens a short lifetime, and revoke the refresh token at sign-out.
 
 ## Reporting Guidance
+
+**Evidence:** the request and response after sign-out, and how long the token remained valid.
 
 Use a request that needs a signed-in user, and confirm that it fails without the token. Otherwise, the result shows nothing about the session.
 

@@ -57,9 +57,13 @@ def test_text_is_escaped(root):  # noqa: F811
 
 def test_placeholders_are_highlighted(root):  # noqa: F811
     html = pages(root)
-    assert "<code><mark>{{parameter}}</mark></code>" in html[page_of(SQLI)]
-    assert "<td><mark>{{method}}</mark></td>" in html[page_of(SQLI)]
-    assert "<mark>{{risk}}</mark>" in html[page_of(SQLI)]
+    for name in (SQLI, CHILD):
+        assert re.findall("<mark>(.*?)</mark>", html[page_of(name)]) == [
+            "{{risk}}",
+            "{{technical_details}}",
+        ]
+    assert "<th>Parameter</th><th>Result</th>" in html[page_of(SQLI)].replace("\n", "")
+    assert not any("<td></td>" in content for content in html.values())
     # Braces in an example are evidence, such as a template injection payload.
     edit(root, EXAMPLE, "## Technical Details\n", "## Technical Details\n\nSent `{{config}}`.\n")
     assert "<code>{{config}}</code>" in pages(root)[page_of(EXAMPLE)]
@@ -69,8 +73,11 @@ def test_example_groups(root):  # noqa: F811
     result = exporter(root)
     assert result.data["examples"][0]["risk"] == "critical"
     html = pages(root)[page_of(EXAMPLE)]
-    assert "<p><strong>Medium:</strong> Limited data.</p>" in html
-    assert "<tr><td>2</td><td>GET</td><td>/exports/{id}</td><td>The control fails</td></tr>" in html
+    medium = '<td class="risk medium">Medium</td>'
+    assert f"<tr>{medium}<td>" in html and "<td>Limited data.</td></tr>" in html
+    assert html.index('class="risk critical"') < html.index(medium)
+    step = "<td>2</td><td>GET</td><td>/exports/{id}</td><td>The control fails</td></tr>"
+    assert f"<tr>{medium}{step}" in html
 
 
 def test_tables_of_different_item_types_are_labeled(root):  # noqa: F811
@@ -79,11 +86,6 @@ def test_tables_of_different_item_types_are_labeled(root):  # noqa: F811
     edit(root, EXAMPLE, "        control_fails: true\n", f"        control_fails: true\n      - {item}\n")
     html = pages(root)[page_of(EXAMPLE)]
     assert "</table>\n<p><strong>Code Location</strong></p>\n<table>" in html
-
-
-def test_placeholder_in_attribute_is_left_alone():
-    html = export.highlight('<a href="https://example.com" title="{{a}}">{{b}}</a>')
-    assert html == '<a href="https://example.com" title="{{a}}"><mark>{{b}}</mark></a>'
 
 
 def test_concepts_are_optional(root):  # noqa: F811
@@ -140,13 +142,20 @@ def test_json_completes_references(repository):
             assert {"condition", "direction", "reason"} <= modifier.keys()
 
 
-def test_json_is_ready_to_fill_in(repository):
-    data = json.loads(repository.json())
-    for finding in data["findings"]:
-        details = finding["sections"]["technical_details"]
-        for html in (details["html"], details["html_inline"]):
-            assert "<mark>" not in html and export.STYLES["mark"] not in html
-            assert all(placeholder in html for placeholder in finding["placeholders"])
+def test_risk_cells_look_the_same_everywhere():
+    css = (ROOT / "site/style.css").read_text(encoding="utf-8")
+    for risk in export.RISKS:
+        background, color = export.RISK_COLORS[risk]
+        assert f"td.{risk} {{ background: {background}; color: {color}; }}" in css
+        cell = export.inline(export.risk_cell(risk))
+        assert f"background-color: {background}; color: {color};" in cell
+        assert "class=" not in cell and f">{risk.capitalize()}</td>" in cell
+
+
+def test_templates_leave_the_writing_to_the_tester(repository):
+    for finding in json.loads(repository.json())["findings"]:
+        for section in finding["sections"].values():
+            assert not re.search(r"\{\{[a-z_]+\}\}", section["markdown"])
 
 
 def test_json_needs_no_other_file(repository):

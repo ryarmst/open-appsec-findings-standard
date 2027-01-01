@@ -62,25 +62,17 @@ Browsers can store structured data and complete responses for an application. Ap
 
 Every script that runs in the origin can read this storage. If an attacker finds a way to run script in the page, they can copy all stored data, including data that the current page does not show. The data usually stays on the device after the browser is closed, so other people who use the device may also be able to read it.
 
-## Technical Details
-
-The application stored the following data in `{{storage}}` of the origin `{{origin}}`:
-
-| Key | Data |
-| --- | --- |
-| `{{key}}` | `{{kind_of_data}}` |
-
-The data was still present after `{{event}}`.
-
 ## Recommendation
 
-Do not store sensitive data in the browser unless the function cannot work without it. Keep it on the server, and request it when a page needs it.
+Sensitive data must not be stored in the browser unless the function cannot work without it. Keep it on the server, and request it when a page needs it.
 
 If the application must work without a connection, limit the stored data to what is needed for that time. Do not let a service worker store responses with sensitive data by default.
 
 If some data must stay in the browser, store the smallest part that is needed. Delete it as soon as it is no longer used, and when the user signs out.
 
 ## Reporting Guidance
+
+**Evidence:** the kind of data, and the events after which it was still present.
 
 Describe the kind of data, and do not include real values.
 

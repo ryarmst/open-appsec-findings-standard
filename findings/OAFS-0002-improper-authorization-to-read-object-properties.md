@@ -58,33 +58,25 @@ references:
 
 ## Summary
 
-The application returned record properties that the user was not authorized to read.
+The application returned object properties that the user was not authorized to read.
 
 ## Background
 
-This is the reading half of Broken Object Property Level Authorization (BOPLA). The user may read the record, but not every property of it.
+This is the reading half of Broken Object Property Level Authorization (BOPLA). The user may read the object, but not every property of it.
 
-Applications often retrieve a complete record and send all of it to the client, leaving the interface to display only the relevant parts. The complete response is still sent to the user, whatever the interface displays.
+Applications often retrieve a complete object and send all of it to the client, leaving the interface to display only the relevant parts. The complete response is still sent to the user, whatever the interface displays.
 
-Properties intended for staff or for internal processing can therefore reach users who should not have them. These may include personal information about other people, internal notes, or values used in business decisions. New properties added to the record later can be exposed in the same way .
-
-## Technical Details
-
-A user with the `{{role}}` role was able to read the `{{properties}}` properties of the `{{object_name}}` object through `{{affected_endpoint}}`. According to `{{source_of_access_rule}}`, this role should not have access to them.
-
-The interface `{{did_or_did_not}}` display these properties. The following request and response show the behavior:
-
-```http
-{{request_and_response}}
-```
+Properties intended for staff or for internal processing can therefore reach users who should not have them. These may include personal information about other people, internal notes, or values used in business decisions. New properties added to the object later can be exposed in the same way .
 
 ## Recommendation
 
-Return only the properties that the user is authorized to read. Build each response from an explicit list of permitted properties for the role and operation, and do not serialize the stored object directly.
+For each object, the application must return only the properties that the requesting user is authorized to read. Build each response from an explicit list of permitted properties for the role and operation, and do not serialize the stored object directly.
 
 Apply the same rules to every route that returns the object, including lists, searches, exports, and nested objects. Automated tests that compare each response with an approved schema help to detect properties added later.
 
 ## Reporting Guidance
+
+**Evidence:** the role, the properties it should not see, and the source of the access rule. State whether the interface displays them.
 
 Confirm the access rule before reporting. Useful evidence includes documentation, a role that sees fewer properties elsewhere in the application, or confirmation from the client.
 

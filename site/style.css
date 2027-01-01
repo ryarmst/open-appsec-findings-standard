@@ -97,7 +97,7 @@ button { cursor: pointer; }
 .id, .summary { color: var(--quiet); font-size: 14px; }
 .summary b { font-weight: 600; }
 .findings .badge { background: none; color: var(--quiet); border-color: var(--line); }
-.risk::before {
+span.risk::before {
   content: "";
   display: inline-block;
   width: 10px;
@@ -111,6 +111,12 @@ button { cursor: pointer; }
 .medium { --dot: #e39a00; }
 .high { --dot: #d9480f; }
 .critical { --dot: #a3123a; }
+td.risk { width: 1%; font-weight: 600; white-space: nowrap; }
+td.info { background: #dddcd5; color: #000000; }
+td.low { background: #a9d3f2; color: #000000; }
+td.medium { background: #ffc53d; color: #000000; }
+td.high { background: #c2410c; color: #ffffff; }
+td.critical { background: #8f1031; color: #ffffff; }
 .concepts { margin-top: 28px; }
 .concepts ul { columns: 260px; padding: 0; list-style: none; }
 

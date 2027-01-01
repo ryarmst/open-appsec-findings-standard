@@ -76,31 +76,17 @@ Some sinks insert text as HTML, such as `innerHTML`. Others run text as script, 
 
 The flaw is in the browser code, so the response of the server can be free of problems. Some sources never reach the server at all, such as the fragment at the end of a URL, and server logs and filters then do not show the attack. The script can act as the affected user in the same way as with other forms of XSS.
 
-## Technical Details
-
-The script on `{{affected_page}}` read untrusted input from `{{source}}` and passed it to `{{sink}}`:
-
-```javascript
-{{code_excerpt}}
-```
-
-The following URL or input caused script to run:
-
-```text
-{{input}}
-```
-
-The script ran in `{{browser}}` in the origin `{{origin}}`. The user had to `{{required_action}}`.
-
 ## Recommendation
 
-Use functions that treat input as text, such as `textContent` or `createTextNode`. In a framework, use its normal output functions, and review every use of the ones that insert raw HTML.
+Untrusted input must be inserted into the page only as text, with functions such as `textContent` or `createTextNode`. In a framework, use its normal output functions, and review every use of the ones that insert raw HTML.
 
 If markup is needed, sanitize it with a maintained library immediately before inserting it. Before using input as a URL, check that its scheme is expected, such as `https`. Do not pass input to functions that run text as code.
 
 Enforce Trusted Types through a Content Security Policy where browsers support it. The browser then refuses plain text in many dangerous functions. Check the origin of each message from another window.
 
 ## Reporting Guidance
+
+**Evidence:** the code that connects the source and the sink, the URL or input that runs script, the browser and origin, and any action that the user must take.
 
 List each source and sink as an affected item, because each path needs its own fix. If one shared function causes several of them, name that function.
 

@@ -45,8 +45,12 @@ These are the goals and rules behind the project's decisions. When a new case is
 20. **Name the real mechanism.** Describe how a flaw works in practice, such as a check that only looks at the end of a domain, and not how it looks.
 21. **Cover every case the finding includes.** Do not describe one form of an issue as if it were the only one. Request forgery, for example, can need only a link, and does not always rely on a session. Give a single case as an example, and check words such as "only", "must", "always", and "because".
 22. **State facts, not filler.** Remove words that add no information, such as "data that matters to the user". Say what is affected and how. The site and tools follow this too: use a label where it is enough, and put the content before any explanation.
-23. **Do not teach testing.** The OWASP WSTG does that. State what must be seen, not how to look for it. The evidence lines in behaviors do this.
-24. **Everything is new and generic.** Never include client data, or text from an employer, client, or share-alike source.
-25. **OpenCRE is the hub for mappings.** Choose a requirement by the text of the standards it links to, because its name can mislead. Map directly only where it has gaps, state why when nothing fits, and report the gaps.
-26. **Drafts need a person.** Text written with a language model stays in draft until a person has reviewed it.
-27. **IDs are permanent.** They never change meaning and are never reused.
+23. **Leave the writing to the tester.** Technical Details is written from scratch for each report, which is faster than replacing many small highlighted parts. Supply a structure only where every report needs the same one, such as a table of tokens before and after sign-in, and leave its cells blank. The evidence to include is listed in Reporting Guidance.
+24. **Show risk in a table.** Use one table with a colored risk cell for each rating, and give each affected item its rating in the same way. Do not divide a section by risk.
+25. **State recommendations as requirements.** Begin with what the application "must" do. Name the way that the platform or framework recommends, then a design that prevents the flaw everywhere, such as one central authorization mechanism. Add what to log where refused requests can reveal an attack.
+26. **Write "may be able to" where success is not certain.** An attacker "can" do something only if nothing else has to be true.
+27. **Do not teach testing.** The OWASP WSTG does that. State what must be seen, not how to look for it. The evidence lines in behaviors do this.
+28. **Everything is new and generic.** Never include client data, or text from an employer, client, or share-alike source.
+29. **OpenCRE is the hub for mappings.** Choose a requirement by the text of the standards it links to, because its name can mislead. Map directly only where it has gaps, state why when nothing fits, and report the gaps.
+30. **Drafts need a person.** Text written with a language model stays in draft until a person has reviewed it.
+31. **IDs are permanent.** They never change meaning and are never reused.

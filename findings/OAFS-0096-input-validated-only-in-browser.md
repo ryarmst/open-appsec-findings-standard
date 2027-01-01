@@ -69,27 +69,19 @@ If the server accepts a value because the page would have refused it, invalid da
 
 ## Technical Details
 
-The page refused certain values for the following fields. The server accepted them when they were sent directly:
-
-| Endpoint | Field | Rule in the page | Accepted value |
-| --- | --- | --- | --- |
-| `{{affected_endpoint}}` | `{{field}}` | `{{rule}}` | `{{accepted_value}}` |
-
-For example:
-
-```http
-{{request_and_response}}
-```
-
-The value had the following effect: `{{effect}}`.
+| Field | Rule in the page | Accepted value |
+| --- | --- | --- |
+|  |  |  |
 
 ## Recommendation
 
-Validate all input on the server, before it is used. Check the type, the length, the range, and the permitted values of each field, and check whether related fields fit together. Refuse invalid requests with a clear error.
+The server must validate all input before using it. Use the validation features of the framework where they exist. Check the type, the length, the range, and the permitted values of each field, and check whether related fields fit together. Refuse invalid requests with a clear error.
 
 Define the rules in one place, for example in a schema, and use them in both the page and the server. Keep the checks in the page for the convenience of users.
 
 ## Reporting Guidance
+
+**Evidence:** a request that the server accepted, and the effect of the value.
 
 List a few fields that show the pattern, and state whether other functions behave in the same way.
 

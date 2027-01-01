@@ -65,27 +65,17 @@ A self-contained token carries information about the user, such as an identifier
 
 If the application does not verify the signature, anyone can write a token with any contents. An attacker may be able to act as any user, including an administrator, without a password. The cause is often a library function that decodes a token but does not verify it. Another is a service that expects the gateway in front of it to have done so.
 
-## Technical Details
-
-The application accepted a token whose signature was not valid. The following contents were changed: `{{changed_contents}}`. The signature was `{{signature_change}}`.
-
-```http
-{{request}}
-```
-
-The application treated the request as coming from `{{resulting_identity}}`:
-
-```http
-{{response}}
-```
-
 ## Recommendation
 
-Verify the signature of every token on the server before using any of its contents, and refuse the token if verification fails. Use an established library, and call the function that verifies the token and not one that only decodes it.
+The server must verify the signature of every token before using any of its contents, and refuse the token if verification fails. Use an established library, and call the function that verifies the token and not one that only decodes it.
 
 Verify the token in every service that relies on it, even if a gateway verifies it as well. Set the permitted algorithm and key in the configuration of the application. Add automated tests that send an altered token and one without a signature.
 
+Log refused tokens, because they can show an attack.
+
 ## Reporting Guidance
+
+**Evidence:** the changed contents, the change to the signature, and the response.
 
 Show that the changed contents had an effect, such as access to another test account. A successful response alone does not prove it, because the application may ignore the token.
 

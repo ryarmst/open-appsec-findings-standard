@@ -65,31 +65,17 @@ A session shows that a user signed in at some earlier time. It does not show tha
 
 Access through a session normally ends when the session ends. If the session is enough to change the password or the email address, the attacker can turn this short access into lasting control. The real user may then be unable to sign in or recover the account. A request for the current password or another factor prevents this step.
 
-## Technical Details
-
-The following changes succeeded with an active session alone:
-
-| Change | Endpoint |
-| --- | --- |
-| `{{change}}` | `{{affected_endpoint}}` |
-
-For example:
-
-```http
-{{request_and_response}}
-```
-
-After the change, `{{effect}}`.
-
 ## Recommendation
 
-Require users to authenticate again immediately before each change that affects sign-in or recovery. Ask for the current password, a second factor, or a passkey, and check it on the server in the same operation as the change.
+The application must require users to authenticate again immediately before each change that affects sign-in or recovery. Ask for the current password, a second factor, or a passkey, and check it on the server in the same operation as the change.
 
 Apply the requirement to every such change, because one unprotected change is enough. A new email address, for example, allows a password reset. If the application uses a central sign-in service, ask that service for a new sign-in.
 
 Notify the user through an existing contact address when such a detail changes. Offer to revoke other sessions at the same time.
 
 ## Reporting Guidance
+
+**Evidence:** each change, one request with its response, and the effect of the change.
 
 Check every change that can lead to control of the account, including those in APIs and mobile applications.
 

@@ -60,29 +60,17 @@ The application accepted security tokens that were issued for a different servic
 
 One sign-in service often issues tokens for many applications. The audience states which of them a token is for. In a JSON Web Token (JWT), the `aud` claim holds this value. The signature is valid for all of them, so it does not show whether the token was meant for the application that receives it.
 
-If the application does not check the audience, a token issued for one service can be used at another. The operator of a less trusted application, or an attacker who has compromised it, can then use the tokens of its users to act as them elsewhere. A user may also be able to use their own token for a service that they were not meant to reach.
-
-## Technical Details
-
-The `{{accepting_service}}` service accepted a token that was issued for `{{intended_audience}}`:
-
-```json
-{{token_claims}}
-```
-
-The token was obtained by `{{how_token_was_obtained}}`.
-
-```http
-{{request_and_response}}
-```
+If the application does not check the audience, a token issued for one service can be used at another. The operator of a less trusted application, or an attacker who has compromised it, may then be able to use the tokens of its users to act as them elsewhere. A user may also be able to use their own token for a service that they were not meant to reach.
 
 ## Recommendation
 
-Check that the audience of every token names the service that receives it, and refuse the token otherwise. Compare the complete value with the one set in the configuration of the service.
+Every service must check that the audience of a token names it, and refuse the token otherwise. Compare the complete value with the one set in the configuration of the service.
 
 Make sure that the issuer includes an audience in every token and uses a separate value for each service. If tokens cannot carry an audience, ask the issuer about the token through its introspection endpoint, and check the same information there.
 
 ## Reporting Guidance
+
+**Evidence:** the audience in the token, the service that accepted it, and how the token was obtained.
 
 Explain who can obtain a token for the other service, because this decides the risk. It is highest if outside parties can register applications with the same issuer.
 

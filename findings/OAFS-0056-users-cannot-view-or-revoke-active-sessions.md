@@ -57,17 +57,15 @@ Without these, unauthorized access can remain unnoticed. A user who loses a devi
 
 ## Technical Details
 
-Two sessions were established for the same account from different browsers. The account pages were reviewed for a way to manage them:
-
 | Function | Available |
 | --- | --- |
-| View active sessions | `{{view_available}}` |
-| Revoke one other session | `{{revoke_one_available}}` |
-| Revoke all other sessions | `{{revoke_all_available}}` |
+| View active sessions |  |
+| Revoke one other session |  |
+| Revoke all other sessions |  |
 
 ## Recommendation
 
-Show users their active sessions with enough detail to recognize each one, such as the device, approximate location, and time of last use. Let them revoke any session or all of them, after they authenticate again.
+Users must be able to view their active sessions, and to revoke any or all of them after they authenticate again. Show enough detail to recognize each session, such as the device, approximate location, and time of last use.
 
 Include sessions of mobile applications and access granted to connected services.
 

@@ -67,25 +67,17 @@ If attempts are not limited, an attacker can send many requests until one is cor
 
 If the code is a second factor, the attacker also needs the password. If the code alone resets a password, no other knowledge is needed.
 
-## Technical Details
-
-The `{{affected_endpoint}}` function checked a code of `{{code_format}}`, which was valid for `{{lifetime}}`. It accepted `{{number_of_attempts}}` wrong attempts within `{{period}}`. The correct code was then still accepted:
-
-```http
-{{request_and_response}}
-```
-
-A new code could be requested `{{limit_on_new_codes}}`. At the measured rate, the chance to guess a code was about `{{chance_per_code}}` for each code.
-
 ## Recommendation
 
-Revoke the code after a small number of wrong attempts, such as five. Also limit the attempts and the number of new codes for each account over a longer period, so that a new code does not start the count again.
+The server must revoke the code after a small number of wrong attempts, such as five. Also limit the attempts and the number of new codes for each account over a longer period, so that a new code does not start the count again.
 
 Count attempts on the server and for the account, not only for the session or source address. Make sure that requests sent at the same time are all counted. Notify the user when many attempts fail.
 
 Consider longer codes, or a method that cannot be guessed, such as a passkey.
 
 ## Reporting Guidance
+
+**Evidence:** the format and lifetime of the code, the number of wrong attempts, the period, the limit on new codes, and proof that the correct code still worked.
 
 Calculate the chance of success from the number of possible values, the measured rate, and the lifetime. Include what a new code adds. This shows whether the attack is practical.
 

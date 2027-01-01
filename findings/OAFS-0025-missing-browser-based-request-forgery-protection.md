@@ -75,29 +75,15 @@ The application did not verify that requests originated from a trusted or intend
 
 Browsers send requests that other origins cause, for example through links, forms, images, redirects, and scripts. They attach cookies and some other credentials automatically, and the requests come from the network location of the user. A valid session or a permitted IP address therefore does not show that the user intended the request.
 
-An attacker can use this to make a victim's browser send a request that the application accepts. If the request needs only a URL, a link in an email or an image in another application can be enough. Other requests need a page that submits a form or runs a script. This is browser-based request forgery, commonly known as cross-site request forgery (CSRF).
+An attacker may be able to use this to make a victim's browser send a request that the application accepts. If the request needs only a URL, a link in an email or an image in another application can be enough. Other requests need a page that submits a form or runs a script. This is browser-based request forgery, commonly known as cross-site request forgery (CSRF).
 
 The attacker can usually not read the response, but the action still takes effect. Depending on the function, an attacker may be able to change account details or permissions, start transactions, or sign the victim in to an account that the attacker controls.
 
 The `SameSite` cookie attribute prevents some of these requests from carrying a cookie. It does not cover requests from other origins on the same site, such as other subdomains. The value `Lax` still allows the cookie when a link opens a page with `GET`. The attribute has no effect if the server does not rely on a cookie.
 
-## Technical Details
-
-The request to `{{affected_endpoint}}` performed the following action: `{{action}}`. The server accepted it based on `{{basis_for_accepting}}` and did not verify where it originated.
-
-A browser sent the following request, which was caused by `{{request_source}}` and not by the application's own workflow:
-
-```http
-{{request}}
-```
-
-The application `{{observed_result}}`.
-
-The relevant cookie had the `SameSite` value `{{samesite_value}}`.
-
 ## Recommendation
 
-Verify on the server that every request that changes data or performs an action originated from the intended workflow. Use the protection built into the framework where there is one.
+The server must verify that every request that changes data or performs an action originated from the intended workflow. Use the protection built into the framework where there is one.
 
 A common method is a random token that is bound to the user's session and required in each such request. For requests sent by script, the server can instead require a custom header, provided that the CORS policy does not let untrusted origins send it. The server can also check the `Origin` or `Sec-Fetch-Site` request header.
 
@@ -105,6 +91,8 @@ Apply the protection to sign-in requests and to functions that rely on network l
 
 ## Reporting Guidance
 
+**Evidence:** the forged request and where it came from, its effect, what the server relied on to accept it, and the `SameSite` value if that is a cookie.
+
 Confirm the result in a current browser, with a request that another origin or a link outside the application caused. A missing token alone does not prove the issue, because another check may apply.
 
-If only `SameSite` prevents the request, report the finding at a lower risk. The application then depends on a single browser feature that does not separate subdomains. Remove the sentence about `SameSite` if the server does not rely on a cookie.
+If only `SameSite` prevents the request, report the finding at a lower risk. The application then depends on a single browser feature that does not separate subdomains.

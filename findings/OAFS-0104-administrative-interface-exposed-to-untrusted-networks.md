@@ -67,29 +67,21 @@ An administrative interface could be reached from an untrusted network.
 
 An administrative interface controls a complete system. Usually, only a few people need it, and they are known. If anyone on the internet can reach it, the sign-in is the only protection.
 
-An attacker can then try passwords that were stolen elsewhere, and can use any flaw in the interface that needs no account. Such flaws are found regularly in administration products, and attackers search for exposed interfaces as soon as a flaw becomes known. If the interface cannot be reached, the organization has more time to install the fix.
+An attacker can then try passwords that were stolen elsewhere, and may be able to use any flaw in the interface that needs no account. Such flaws are found regularly in administration products, and attackers search for exposed interfaces as soon as a flaw becomes known. If the interface cannot be reached, the organization has more time to install the fix.
 
 A limit by network is a layer and not a replacement for the sign-in. An attacker can also be inside a trusted network.
 
-## Technical Details
-
-The following administrative interfaces could be reached from `{{source_network}}`:
-
-| Interface | Purpose | Sign-in |
-| --- | --- | --- |
-| `{{url_or_host_and_port}}` | `{{purpose}}` | `{{sign_in_method}}` |
-
-No other control had to be passed before the sign-in page appeared.
-
 ## Recommendation
 
-Make the interface available only through a separate access control, such as a private network connection or a proxy that checks the user and the device first. Block all other sources before their requests reach the interface.
+The interface must be available only through a separate access control, such as a private network connection or a proxy that checks the user and the device first. Block all other sources before their requests reach the interface.
 
 Keep the sign-in of the interface, and require a second factor. Give each administrator an individual account.
 
 Also check whether the interface is needed at all, and turn it off if it is not. If a product serves its administration and its public pages on the same host, restrict the path at the web server or proxy.
 
 ## Reporting Guidance
+
+**Evidence:** the network from which the interface could be reached, its purpose, and how users sign in.
 
 Do not try passwords unless this was agreed. The sign-in page is sufficient evidence.
 

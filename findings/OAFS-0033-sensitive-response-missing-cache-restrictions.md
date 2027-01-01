@@ -67,23 +67,15 @@ Caches keep copies of responses so that they can be reused. Every browser has on
 
 A copy in the browser can be read later by anyone with access to the device. A copy in a shared cache is more serious, because the cache may give one user's response to another user. The value `no-store` tells all caches not to keep the response. The value `no-cache` does not do this, despite its name. It allows a cache to store the response, but requires a check before each reuse.
 
-## Technical Details
-
-The response from `{{affected_endpoint}}` contained `{{sensitive_data}}`. It had the following caching headers:
-
-```http
-{{caching_headers}}
-```
-
-This allowed the response to be stored by `{{caches}}`.
-
 ## Recommendation
 
-Send `Cache-Control: no-store` with every response that contains sensitive data. Set it as the default for signed-in users and for APIs, and allow caching only for responses that are known to be public.
+Every response that contains sensitive data must be sent with `Cache-Control: no-store`. Set it as the default for signed-in users and for APIs, and allow caching only for responses that are known to be public.
 
 Check that proxies and content delivery networks follow the header and are not configured to override it.
 
 ## Reporting Guidance
+
+**Evidence:** the kind of sensitive data, the caching headers, and the caches that could store the response.
 
 Limit the finding to responses with sensitive data. Not every page for signed-in users needs `no-store`.
 

@@ -75,24 +75,22 @@ A list of valid accounts makes password guessing and targeted phishing more effe
 
 ## Technical Details
 
-The response from `{{affected_endpoint}}` differed between accounts that existed and accounts that did not:
-
 | Account | Response |
 | --- | --- |
-| Exists | `{{response_existing}}` |
-| Does not exist | `{{response_unknown}}` |
-
-The difference was confirmed with `{{number_of_attempts}}` attempts for each case.
+| Exists |  |
+| Does not exist |  |
 
 ## Recommendation
 
-Return the same response whether or not the account exists. Use the same message, status code, and amount of work in sign-in, registration, and password reset.
+The application must return the same response whether or not the account exists. Use the same message, status code, and amount of work in sign-in, registration, and password reset.
 
 For sign-in, verify a password hash even if the account is unknown, so that the response time does not differ. For registration and password reset, confirm the request on the page in neutral terms, and send the details through a channel that only the account owner can read, such as email.
 
 Limit the number of attempts from one source, so that any remaining difference is slow to use.
 
 ## Reporting Guidance
+
+**Evidence:** the number of attempts for each case.
 
 Check every function that accepts an account name, because one is often missed. List each in the same finding.
 

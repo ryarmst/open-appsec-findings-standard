@@ -68,21 +68,17 @@ The application issued a security token that remained valid for longer than its 
 
 An expiration time limits how long a token can be misused after it is disclosed. Tokens can be disclosed in many ways, for example through email accounts, browser history, logs, or a lost device. The application often cannot detect this.
 
-A token needs to be valid only for as long as its purpose takes. A password reset takes minutes, and a one-time code even less. If the token stays valid for days, an attacker who later gains access to an old email or log entry can still use it. Long lifetimes carry the most risk for self-contained tokens, because these are harder to revoke.
-
-## Technical Details
-
-The `{{token_purpose}}` token issued by `{{issuing_component}}` was valid for `{{lifetime}}`. This was established by `{{evidence}}`.
-
-Its purpose required only `{{needed_lifetime}}`, because `{{reason}}`.
+A token needs to be valid only for as long as its purpose takes. A password reset takes minutes, and a one-time code even less. If the token stays valid for days, an attacker who later gains access to an old email or log entry may still be able to use it. Long lifetimes carry the most risk for self-contained tokens, because these are harder to revoke.
 
 ## Recommendation
 
-Give each type of token the shortest lifetime that its purpose allows, and enforce it on the server. Common values are 10 minutes or less for one-time codes, an hour or less for password reset links, and minutes for access tokens that can be renewed.
+Each type of token must have the shortest lifetime that its purpose allows, enforced on the server. Common values are 10 minutes or less for one-time codes, an hour or less for password reset links, and minutes for access tokens that can be renewed.
 
 Revoke tokens as soon as they are used, replaced, or no longer needed. Requesting a new password reset link, for example, must revoke the earlier one.
 
 ## Reporting Guidance
+
+**Evidence:** the purpose of each token, its lifetime, and how the lifetime was established.
 
 Explain why the lifetime is too long for this purpose. The same period can be right for one type of token and wrong for another.
 

@@ -47,50 +47,36 @@ references:
 
 ## Scope
 
-**Includes:** reading, changing, deleting, or otherwise acting on a record that the user has no right to access. The record is usually selected by an identifier in the request.
+**Includes:** reading, changing, deleting, or otherwise acting on a record, file, or other object that the user has no right to access. The object is usually selected by an identifier in the request.
 
 **Excludes:**
 
 - actions that the user's role does not permit at all; use Broken Function Level Authorization
-- restricted properties of a record that the user may access; use Improper Authorization to Read Object Properties or Improper Authorization to Modify Object Properties
-- records that are intentionally public or shared
+- restricted properties of an object that the user may access; use Improper Authorization to Read Object Properties or Improper Authorization to Modify Object Properties
+- objects that are intentionally public or shared
 
 ## Summary
 
-The application allowed users to access records that they were not authorized to access.
+The application allowed users to access records or other objects that they were not authorized to access.
 
 ## Background
 
-Applications commonly identify a record by a value in the request, such as an order number. Broken object level authorization occurs when the application uses that value to find the record and does not check whether the user has a right to it. The flaw is also known as insecure direct object reference.
+Applications commonly identify an object, such as a record or a file, by a value in the request. Broken object level authorization occurs when the application uses that value to find the object and does not check whether the user has a right to it. The flaw is traditionally known as insecure direct object reference (IDOR).
 
-An attacker can replace the identifier with that of another record. Sequential identifiers make this easy to repeat across a whole collection. Random identifiers make guessing harder, but they often appear in links, logs, and other responses, so they do not replace an authorization check. Users may be able to read, change, or delete information that belongs to others or is restricted for another reason.
-
-## Technical Details
-
-The application did not check whether the user was authorized to access the `{{object_name}}` object identified by the `{{parameter}}` parameter of `{{affected_endpoint}}`.
-
-Two accounts were used. `{{first_account}}` requested a record that belonged to `{{second_account}}`:
-
-```http
-{{request}}
-```
-
-The application returned or changed the other account's record:
-
-```http
-{{response}}
-```
-
-Identifiers were `{{identifier_format}}`.
+An attacker may be able to replace the identifier with that of another object. Sequential identifiers make this easy to repeat across a whole collection. Random identifiers make guessing harder, but they often appear in links, logs, and other responses, so they do not replace an authorization check. Users may be able to read, change, or delete information that belongs to others or is restricted for another reason.
 
 ## Recommendation
 
-Check on the server that the user has a right to the specific record before performing any operation on it. Base the check on the identity that the server has established and the stored relationship to the record, not on values supplied in the request.
+For each record or other object, the application must validate that the requesting user has sufficient authorization before performing any operation on it. The check must use the identity that the server has established and the stored relationship to the object, not values supplied in the request.
 
-Where possible, include the user or tenant in the database query so that other users' records are never retrieved. Apply the same check to nested records, bulk operations, exports, and files.
+Implement the check in one central authorization mechanism, with the features of the framework where they exist. Tie each object to the identifier of the user or tenant that owns it, and include that identifier in the database query, so that other users' objects are never retrieved. Apply the same check to nested objects, bulk operations, exports, and files.
+
+Log every refused request with the user and the object. Create an alert when one user is refused many times, because this can show an attempt to find other users' objects.
 
 ## Reporting Guidance
 
-Use two accounts that you control, so that testing does not expose real users' data. State which account owned the record.
+**Evidence:** the account used, the account that owned the object, the request and response, and the format of the identifiers.
 
-A read and a change to the same kind of record usually share a fix. Report them together, and place them in separate risk groups if their impact differs.
+Use two accounts that you control, so that testing does not expose real users' data.
+
+A read and a change to the same kind of object usually share a fix. Report them together, and place them in separate risk groups if their impact differs.

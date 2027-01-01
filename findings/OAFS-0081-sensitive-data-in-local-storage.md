@@ -63,27 +63,19 @@ The application stored sensitive data in Local Storage, where scripts of the ori
 
 Local Storage keeps values for an origin until the application, the user, or the browser deletes them. All tabs of the origin share it. The values stay when the browser is closed, and signing out does not remove them unless the application does so.
 
-Every script that runs in the origin can read all of it. An attacker who can run script in the page can copy the values and use them elsewhere. This includes tokens, which then give access from another device until they expire or are revoked. People who use the same device may also be able to read the values.
-
-## Technical Details
-
-The application stored the following data in `{{storage}}` of the origin `{{origin}}`:
-
-| Key | Data |
-| --- | --- |
-| `{{key}}` | `{{kind_of_data}}` |
-
-The data was still present after `{{event}}`.
+Every script that runs in the origin can read all of it. An attacker who can run script in the page may be able to copy the values and use them elsewhere. This includes tokens, which then give access from another device until they expire or are revoked. People who use the same device may also be able to read the values.
 
 ## Recommendation
 
-Do not store sensitive data in the browser unless the function cannot work without it. Keep it on the server, and request it when a page needs it.
+Sensitive data must not be stored in the browser unless the function cannot work without it. Keep it on the server, and request it when a page needs it.
 
 Keep session tokens in a cookie with the `HttpOnly` attribute, so that scripts cannot read them. A page that calls APIs of other services can use a server component that holds the access tokens.
 
 If some data must stay in the browser, store the smallest part that is needed. Delete it as soon as it is no longer used, and when the user signs out.
 
 ## Reporting Guidance
+
+**Evidence:** the kind of data, and the events after which it was still present.
 
 Describe the kind of data, and do not include real values.
 

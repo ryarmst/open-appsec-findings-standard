@@ -69,29 +69,21 @@ Every trusted origin can read the responses to requests that it makes through a 
 
 ## Technical Details
 
-The CORS policy of `{{affected_component}}` was broader than needed in the following ways:
-
 | Setting | Value | Why it is too broad |
 | --- | --- | --- |
-| {{setting}} | `{{value}}` | {{reason}} |
-
-The following request and response show one case:
-
-```http
-{{request_and_response}}
-```
-
-The response `{{did_or_did_not}}` allow credentials.
+|  |  |  |
 
 ## Recommendation
 
-Allow only the exact origins that need to read the application's responses, and only on the endpoints they use. Compare the complete origin, including scheme, host, and port, with a fixed list, and send no CORS headers when there is no match.
+The policy must allow only the exact origins that need to read the application's responses, and only on the endpoints they use. Compare the complete origin, including scheme, host, and port, with a fixed list, and send no CORS headers when there is no match.
 
 Allow only the methods and headers those origins use, and allow credentials only where they are needed. Define the policy in one place, and remove origins when they are no longer used.
 
 Add `Vary: Origin` to responses that name an origin, so that a cache does not give one origin a response prepared for another.
 
 ## Reporting Guidance
+
+**Evidence:** a request and response for one case, and whether credentials are allowed.
 
 Prefer a specific finding when one fault explains the evidence. For the same evidence, report either this finding or a finding below it, never both.
 

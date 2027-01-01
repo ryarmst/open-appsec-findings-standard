@@ -62,37 +62,25 @@ references:
 
 ## Summary
 
-The application accepted changes to record properties that the user was not authorized to modify.
+The application accepted changes to object properties that the user was not authorized to modify.
 
 ## Background
 
-This is the modifying half of Broken Object Property Level Authorization (BOPLA). The user may change the record, but the application does not check whether they may change each property of it.
+This is the modifying half of Broken Object Property Level Authorization (BOPLA). The user may change the object, but the application does not check whether they may change each property of it.
 
 The missing check can take several forms. An operation may be written to change one specific property without checking who may use it. A framework may also copy every field of a request into an object, so that a user can add a property that the interface never offers. Users may be able to bypass approval steps, change controlled values such as prices, or gain additional privileges.
 
-## Technical Details
-
-A user with the `{{role}}` role was able to change the `{{properties}}` properties of the `{{object_name}}` object through `{{affected_endpoint}}`. The interface did not offer this change to the role.
-
-The following request added or altered the property:
-
-```http
-{{modification_request}}
-```
-
-A later request confirmed that the application stored the new value:
-
-```http
-{{confirmation_request_and_response}}
-```
-
 ## Recommendation
 
-Accept changes only to the properties that the user is authorized to modify. Define an explicit list of permitted properties for each role and operation, and reject or ignore all others.
+For each object, the application must accept changes only to the properties that the requesting user is authorized to modify. Define an explicit list of permitted properties for each role and operation, and reject or ignore all others.
 
 Where a framework copies request fields into objects, bind the request to a dedicated input type that contains only the permitted properties. Set values such as owner, role, status, and price in server code.
 
+Log requests that contain properties that the interface never sends, because they can show an attack.
+
 ## Reporting Guidance
+
+**Evidence:** the role, the changed properties, and a later response that shows the stored value.
 
 This issue is often reported as mass assignment. Use that term only when a framework copies request fields into an object automatically, a mechanism best known from Ruby on Rails and similar frameworks. The root cause is the missing authorization check, whichever way the property is set.
 

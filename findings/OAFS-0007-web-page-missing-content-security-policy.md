@@ -63,21 +63,11 @@ The application served web pages without an enforced Content Security Policy, wh
 
 A CSP restricts the scripts and other content that a page may load and run. Applications should prevent script injection by handling untrusted input safely. A CSP limits the damage when that handling fails. It can also restrict which origins may frame a page and where its forms may send data.
 
-Without a policy, the browser runs any script that reaches the page. An attacker who finds an injection flaw can then act as the affected user, read the page's content, and send data to other origins. The missing policy does not create such a flaw.
-
-## Technical Details
-
-The application did not send an enforced `Content-Security-Policy` header with the pages reviewed. For example, `{{affected_page}}` returned these headers:
-
-```http
-{{response_headers}}
-```
-
-The pages `{{did_or_did_not}}` define a policy in a `<meta>` element. `{{number_reviewed}}` pages were reviewed.
+Without a policy, the browser runs any script that reaches the page. An attacker who finds an injection flaw may then be able to act as the affected user, read the page's content, and send data to other origins. The missing policy does not create such a flaw.
 
 ## Recommendation
 
-Send an enforced Content Security Policy with every web page. Base it on nonces or hashes so that only approved scripts run. For example:
+Every web page must be sent with an enforced Content Security Policy. Base it on nonces or hashes so that only approved scripts run. For example:
 
 ```http
 Content-Security-Policy: script-src 'nonce-{RANDOM}'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'
@@ -88,6 +78,8 @@ Generate a new, unpredictable nonce for each response. Change `frame-ancestors` 
 Deploy the policy with the `Content-Security-Policy-Report-Only` header first, correct the scripts that it reports, and then enforce it.
 
 ## Reporting Guidance
+
+**Evidence:** the headers of a representative page, and the number and types of pages reviewed.
 
 Check several page types, including error and sign-in pages, because different components may set headers.
 

@@ -65,27 +65,15 @@ Before a script sends a request such as `DELETE` to another origin, the browser 
 
 The check therefore stops other origins from sending certain requests at all, which also helps against forged requests. Allowing methods without need weakens this defense. If the origin check can be bypassed or a trusted origin is compromised, an attacker may be able to change or delete data and not only read it.
 
-## Technical Details
-
-The preflight response of `{{affected_endpoint}}` allowed the methods `{{allowed_methods}}`:
-
-```http
-{{preflight_request}}
-```
-
-```http
-{{preflight_response}}
-```
-
-Trusted origins used only `{{needed_methods}}`.
-
 ## Recommendation
 
-List only the methods that trusted origins use on each endpoint. Do not use a wildcard, and do not copy the requested method into the response.
+The policy must list only the methods that trusted origins use on each endpoint. Do not use a wildcard, and do not copy the requested method into the response.
 
 Remove the CORS headers from endpoints that no other origin uses. Continue to check authorization for every method, because CORS applies only to browsers.
 
 ## Reporting Guidance
+
+**Evidence:** the preflight response, and the methods that trusted origins use.
 
 Browsers treat a wildcard as a literal name when a request carries credentials, so it has less effect there. It is still too broad for other requests.
 

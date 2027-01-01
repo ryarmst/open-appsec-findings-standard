@@ -67,15 +67,9 @@ A password can be guessed, disclosed in a breach, or entered on a page that imit
 
 If a second factor is not required, one disclosed password can be enough to take over an account. An optional second factor protects only the users who add it, and these are often not the ones at highest risk. Accounts with administrative access need it most, because they give an attacker the most.
 
-## Technical Details
-
-Accounts with the `{{role}}` role could sign in to `{{application_or_function}}` with `{{single_factor}}` alone. The application `{{did_or_did_not}}` offer a second factor.
-
-The accounts gave access to `{{data_and_functions}}`. Sign-in was possible from `{{network_location}}`.
-
 ## Recommendation
 
-Require a second factor for all users, and begin with accounts that have administrative access or can reach sensitive data. Apply the requirement to every way of signing in, including APIs and older clients.
+The application must require a second factor for all users. Begin with accounts that have administrative access or can reach sensitive data. Apply the requirement to every way of signing in, including APIs and older clients.
 
 Prefer methods that are bound to the origin of the application, such as passkeys and security keys, because they also protect against pages that imitate it. Codes from an authenticator application are better than codes sent by text message.
 
@@ -83,6 +77,8 @@ Plan how users can recover access if they lose a factor. The recovery must need 
 
 ## Reporting Guidance
 
-State which roles were affected. If administrators must use a second factor and ordinary users need not, the risk differs from an application without any.
+**Evidence:** the affected roles, what they can access, whether a second factor is offered, and the networks from which sign-in is possible.
+
+If administrators must use a second factor and ordinary users need not, the risk differs from an application without any.
 
 Some applications hold little that is worth protecting. The client may accept the risk for them, and the finding records this decision.

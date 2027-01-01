@@ -26,6 +26,7 @@ Findings use precise terms so that readers and tools understand them in the same
 | --- | --- |
 | **Application** | The software under test, including its pages, APIs, and server-side parts. |
 | **Endpoint** | One method and path, or one API operation. |
+| **Object** | A record, file, or other item that the application stores and a request can refer to. |
 | **User** | A person or client that uses the application. A **signed-in user** has authenticated. |
 | **Credential** | Something that proves identity, such as a password, a key, or a passkey. For what a browser adds to a request, see the table above. |
 | **Authentication factor** | A kind of evidence of identity: something the user knows, has, or is. A **second factor** is of a different kind than the first. |

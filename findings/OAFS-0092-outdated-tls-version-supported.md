@@ -73,23 +73,15 @@ A client and a server normally choose the newest version that both support. Curr
 
 Support for old versions also keeps old clients in use without anyone noticing. Some rules, such as those for payment cards, do not permit these versions.
 
-## Technical Details
-
-The following services accepted outdated versions:
-
-| Host and port | Versions |
-| --- | --- |
-| `{{host}}:{{port}}` | `{{versions}}` |
-
-The services `{{did_or_did_not}}` also support TLS 1.2 or 1.3.
-
 ## Recommendation
 
-Accept only TLS 1.2 and 1.3, and turn off all older versions. Apply the setting to every service that ends a TLS connection, such as load balancers and content delivery networks.
+Every service that ends a TLS connection must accept only TLS 1.2 and 1.3. This includes load balancers and content delivery networks.
 
 Before the change, use the server logs to find clients that still need an old version, and update them. If a few of them cannot be updated, give them a separate service with limited access until they are replaced.
 
 ## Reporting Guidance
+
+**Evidence:** the versions that each service accepts, including current ones.
 
 Report all services in one finding, with an item for each. If a service supports no current version, state this, because then every client is affected.
 

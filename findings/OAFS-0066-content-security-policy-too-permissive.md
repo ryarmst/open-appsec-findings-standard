@@ -106,21 +106,9 @@ A CSP limits the damage when untrusted input reaches a page. It can do this only
 
 These weaknesses do not create an injection flaw. They decide how much an attacker can do with one.
 
-## Technical Details
-
-The application sent the following policy with `{{affected_pages}}`:
-
-```http
-{{policy}}
-```
-
-The affected directives are listed with this finding. Together they allowed `{{effect}}`.
-
-`{{test_result}}`
-
 ## Recommendation
 
-Limit scripts with a nonce or hash, and set every directive that `default-src` does not cover. For example:
+The policy must limit scripts with a nonce or hash, and set every directive that `default-src` does not cover. For example:
 
 ```http
 Content-Security-Policy: default-src 'self'; script-src 'nonce-{RANDOM}' 'strict-dynamic'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
@@ -131,6 +119,8 @@ Generate a new, unpredictable nonce for each response. Remove `'unsafe-inline'` 
 Test each change with the `Content-Security-Policy-Report-Only` header first, and then enforce it.
 
 ## Reporting Guidance
+
+**Evidence:** the complete policy, and proof of what it allows.
 
 List each permissive directive as an affected item, and state what it allows. Use separate risk groups only if the risk differs.
 

@@ -84,25 +84,17 @@ General hash functions are built to be fast. If the stored values are disclosed,
 
 The passwords can then be used to sign in to the application, and also to other services where users have the same password.
 
-## Technical Details
-
-Passwords were stored with `{{method_and_settings}}`. This was determined from `{{source_of_evidence}}`:
-
-```text
-{{example_of_stored_value_or_code}}
-```
-
-A salt `{{was_or_was_not}}` used. The storage contained about `{{number_of_accounts}}` accounts.
-
 ## Recommendation
 
-Use a password hashing function with current settings. The OWASP Password Storage Cheat Sheet recommends Argon2id with at least 19 MiB of memory, 2 iterations, and 1 degree of parallelism. If certified algorithms are required, use PBKDF2 with HMAC-SHA-256 and at least 600,000 iterations. Use a maintained library, which also creates the salt.
+Passwords must be stored with a password hashing function and current settings. The OWASP Password Storage Cheat Sheet recommends Argon2id with at least 19 MiB of memory, 2 iterations, and 1 degree of parallelism. If certified algorithms are required, use PBKDF2 with HMAC-SHA-256 and at least 600,000 iterations. Use a maintained library, which also creates the salt.
 
 Protect existing passwords at once, and do not wait until each user signs in. Apply the new function to the stored hashes, and replace the result with a direct hash at the next sign-in. Delete the old values, also in backups where possible.
 
 Review the settings regularly, because hardware becomes faster.
 
 ## Reporting Guidance
+
+**Evidence:** the function and its settings, how they were determined, whether a salt is used, and the approximate number of accounts.
 
 Never include hashes of real users in the report. Use the value of a test account.
 

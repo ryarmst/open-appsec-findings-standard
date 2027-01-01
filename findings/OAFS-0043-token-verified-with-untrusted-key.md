@@ -67,27 +67,17 @@ The header of a token can carry information about the key, such as the key itsel
 
 An application that accepts tokens from several issuers has a related risk. If it does not tie each key to its issuer, one issuer can create tokens in the name of another.
 
-## Technical Details
-
-The application selected the verification key by `{{key_selection_method}}`. It accepted a token that was signed with a key created for this test:
-
-```text
-{{token_header}}
-```
-
-The following contents were changed: `{{changed_contents}}`.
-
-```http
-{{request_and_response}}
-```
-
 ## Recommendation
 
-Verify tokens only with keys from sources that are set in the configuration of the application. Ignore keys and URLs in the token, or compare them with a fixed list before using them.
+Tokens must be verified only with keys from sources that are set in the configuration of the application. Ignore keys and URLs in the token, or compare them with a fixed list before using them.
 
 Treat a key identifier as untrusted input, and use it only to select one of the trusted keys. If there are several issuers, look up the keys by issuer, and refuse a token whose issuer does not match the key.
 
+Log refused tokens, because they can show an attack.
+
 ## Reporting Guidance
+
+**Evidence:** how the application selected the key, the header of the token, and the changed contents.
 
 Name the field that led the application to the key, because it shows where the fix belongs.
 

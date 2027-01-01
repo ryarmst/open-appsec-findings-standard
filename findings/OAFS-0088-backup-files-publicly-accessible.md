@@ -54,29 +54,17 @@ Copies are often made before a change, or by an editor or tool without notice. I
 
 A copy can disclose more than the original. A web server runs a script and sends only its result, but it may send the copy as text because it does not recognize the ending. The source code then becomes visible. An archive or database export can contain all code, credentials, or user data at once.
 
-## Technical Details
-
-The following files could be downloaded without `{{required_access}}`:
-
-| URL | Content |
-| --- | --- |
-| `{{url}}` | `{{content}}` |
-
-For example:
-
-```http
-{{request_and_response}}
-```
-
 ## Recommendation
 
-Remove the files from the server. If they contained credentials, revoke these. If they contained personal data, check the server logs to learn whether others downloaded them.
+The files must be removed from the server. If they contained credentials, revoke these. If they contained personal data, check the server logs to learn whether others downloaded them.
 
 Deploy only the files that the application needs, from a build that creates a clean folder. Keep all other files outside the folder that the web server publishes.
 
 Store backups in a separate place with their own access control. Do not edit files on the live server. Configure the web server to refuse files with endings that the application does not use.
 
 ## Reporting Guidance
+
+**Evidence:** what each file contains, and the access that should be required.
 
 Request only the first part of a large file, or its headers, if this is enough to show what it contains.
 

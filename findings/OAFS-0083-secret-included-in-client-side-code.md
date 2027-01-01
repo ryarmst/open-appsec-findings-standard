@@ -65,21 +65,17 @@ Applications use secrets such as API keys to identify themselves to other servic
 
 Anyone who can open the application can copy the secret and use the service directly. They then have all rights that the secret grants, without the checks that the application makes. They may be able to read or change data, cause costs, or act in the name of the organization.
 
-## Technical Details
-
-The file `{{file_or_package}}` contained `{{kind_of_secret}}`. The file could be read by `{{who_can_read}}`.
-
-The secret was confirmed to give access to `{{service}}`. It allowed `{{permitted_actions}}`.
-
 ## Recommendation
 
-Revoke the secret and create a new one. Assume that the old one is known to others, and check the logs of the service for its use.
+The secret must be revoked and replaced. Assume that the old one is known to others, and check the logs of the service for its use.
 
 Move calls that need a secret to the server. The server holds the secret, checks what the user may do, and calls the service. If the device must call the service directly, issue a token for each user that expires soon and allows only what that user needs.
 
 For keys that are public by design, set the limits that the provider offers, such as allowed origins and functions. Scan each build for secrets before it is released.
 
 ## Reporting Guidance
+
+**Evidence:** the kind of secret, the file, who can read it, and what the secret permits.
 
 Tell the client at once if the secret still works, and do not wait for the report.
 

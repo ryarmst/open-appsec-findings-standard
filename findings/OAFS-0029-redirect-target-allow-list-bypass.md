@@ -73,27 +73,15 @@ An application that takes a redirect destination from untrusted input should che
 
 An attacker can then create a link that starts with the genuine URL of the application and ends at a destination they control. This can be used, for example, for a copy of the sign-in page or as one step in a larger attack. The check makes the redirect appear safe, so the flaw can remain unnoticed.
 
-## Technical Details
-
-The `{{parameter}}` parameter of `{{affected_endpoint}}` controlled the destination of a redirect. The application refused `{{refused_value}}`, but accepted `{{accepted_value}}`.
-
-```http
-{{request}}
-```
-
-```http
-{{response}}
-```
-
-The browser opened `{{final_address}}`. The check failed because `{{reason}}`.
-
 ## Recommendation
 
-Compare the complete origin of the destination with a list of exact values. Parse the URL with a standard URL library first, and redirect to the parsed result instead of the original text.
+The application must compare the complete origin of the destination with a list of exact values. Parse the URL with a standard URL library first, and redirect to the parsed result instead of the original text.
 
 Do not search for expected text at the start, end, or middle of the URL, and do not try to remove dangerous characters. Where possible, accept an identifier and look up the URL on the server.
 
 ## Reporting Guidance
+
+**Evidence:** a value that was refused, a value that was accepted, the destination that the browser opened, and why the check failed.
 
 Confirm the final destination in a browser. The value of the `Location` header may be read differently by a browser than by a testing tool.
 

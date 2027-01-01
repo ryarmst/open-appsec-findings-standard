@@ -64,31 +64,17 @@ A check is easily missed when functions are added one by one, or when a request 
 
 Without the check, everyone who can reach the application can use the function. They may be able to read or change protected data or control parts of the application. Actions also cannot be traced to a person.
 
-## Technical Details
-
-The `{{affected_function}}` function is intended for `{{intended_users}}`. It worked for a request without credentials:
-
-```http
-{{request}}
-```
-
-The response showed that the function succeeded:
-
-```http
-{{response}}
-```
-
-The function allowed `{{effect}}`. It could be reached from `{{network_location}}`.
-
 ## Recommendation
 
-Require authentication for every function by default, in one shared mechanism that runs before the function. List the few functions that are public, and treat all others as protected.
+Every function must require authentication by default, in one central mechanism that runs before the function. Use the authentication features of the framework where they exist. List the few functions that are public, and treat all others as protected.
 
-Cover every method, path, and older version that leads to the same function. Add automated tests that send each request without credentials and expect it to be refused.
+Cover every method, path, and older version that leads to the same function. Add automated tests that send each request without credentials and expect it to be refused. Log refused requests.
 
 Check the role of the user as well. Authentication alone does not show that the user may use the function.
 
 ## Reporting Guidance
+
+**Evidence:** the request without credentials, proof that the function took effect, its intended users, and the networks from which it can be reached.
 
 Send the request without any cookies, tokens, or client certificates, to rule out a session that remained in the browser.
 

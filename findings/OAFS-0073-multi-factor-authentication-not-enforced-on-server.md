@@ -65,33 +65,19 @@ The application gave access to accounts without confirming that the required sec
 
 Sign-in with several factors takes more than one request. Between them, the server must remember which steps are complete and allow nothing except the next one.
 
-If the server does not check this, the second factor exists only in the interface. An attacker who knows the password can skip the page that asks for the code and use the application directly. The user and the owner of the application believe that the account is protected, so a disclosed password may not be treated as urgent.
-
-## Technical Details
-
-Accounts with the `{{role}}` role are required to provide `{{second_factor}}`. After the password was accepted, the second step was avoided by `{{method}}`.
-
-The following request succeeded although no second factor had been provided:
-
-```http
-{{request}}
-```
-
-```http
-{{response}}
-```
-
-The access was the same as after a complete sign-in, `{{with_or_without_exceptions}}`.
+If the server does not check this, the second factor exists only in the interface. An attacker who knows the password may be able to skip the page that asks for the code and use the application directly. The user and the owner of the application believe that the account is protected, so a disclosed password may not be treated as urgent.
 
 ## Recommendation
 
-Record the state of each sign-in on the server, and create the session only after every required factor has been verified. Until then, permit only the requests that complete the sign-in.
+The server must record the state of each sign-in, and create the session only after every required factor has been verified. Until then, permit only the requests that complete the sign-in.
 
 Check the state in one shared mechanism that every protected function uses. Bind each code to the account and the sign-in attempt for which it was issued. Do not accept information from the client about which steps are complete.
 
 Apply the same requirement to every way of signing in, such as mobile applications, APIs, and older versions.
 
 ## Reporting Guidance
+
+**Evidence:** the required factor, how the step was avoided, the request that succeeded, and any difference from a complete sign-in.
 
 Use an account that has a second factor set up, and confirm that the normal sign-in asks for it.
 

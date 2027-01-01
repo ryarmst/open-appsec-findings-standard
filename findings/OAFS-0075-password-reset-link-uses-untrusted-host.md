@@ -67,33 +67,19 @@ The application created password reset links with a host that the sender of the 
 
 A password reset link contains a token that lets its holder set a new password. The link must lead to the application. To create the link, the application needs its own host name. Some applications take it from the request, because this works in every environment without configuration.
 
-The sender of the request controls that value. An attacker can request a reset for another user and supply their own host. The user then receives a genuine email from the application with a link to the attacker. When the link is opened, the token is sent to the attacker, who can set a new password. Some mail systems open links automatically to check them, and the user then does not have to do anything.
-
-## Technical Details
-
-A password reset was requested for a test account through `{{affected_endpoint}}`, with a different host in `{{header_or_parameter}}`:
-
-```http
-{{request}}
-```
-
-The email contained a link to that host together with the reset token:
-
-```text
-{{link_in_email}}
-```
-
-The token `{{was_or_was_not}}` valid when it was used on the correct host.
+The sender of the request controls that value. An attacker may be able to request a reset for another user and supply their own host. The user then receives a genuine email from the application with a link to the attacker. When the link is opened, the token is sent to the attacker, who can set a new password. Some mail systems open links automatically to check them, and the user then does not have to do anything.
 
 ## Recommendation
 
-Set the public URL of the application in its configuration, and use only this value to create links. If several hosts are needed, choose one from a fixed list.
+The public URL of the application must be set in its configuration, and the application must use only this value to create links. If several hosts are needed, choose one from a fixed list.
 
 Configure the web server or proxy to refuse requests for unknown hosts. Accept forwarded headers only from the application's own proxies, and remove them from all other requests.
 
 Check other emails and pages that contain complete links, such as invitations, account activation, and sign-in by email.
 
 ## Reporting Guidance
+
+**Evidence:** the request with the changed host, the link in the email, and whether the token works on the correct host.
 
 Use an account and a mailbox that belong to the test. Never request a reset for a real user with a changed host.
 

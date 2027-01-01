@@ -59,30 +59,24 @@ The application sent a token to protect requests against forgery, but did not va
 
 A request forgery token is a random value that the application places in its own pages and expects in each request that changes data. A page from another origin cannot read the token, so it cannot build a valid request.
 
-The protection exists only if the server refuses requests without the correct value. If it does not, an attacker can forge requests as if there were no token. This is browser-based request forgery, commonly known as cross-site request forgery (CSRF). Genuine requests still contain a token, so the missing validation is not visible in normal use.
+The protection exists only if the server refuses requests without the correct value. If it does not, an attacker may be able to forge requests as if there were no token. This is browser-based request forgery, commonly known as cross-site request forgery (CSRF). Genuine requests still contain a token, so the missing validation is not visible in normal use.
 
 ## Technical Details
 
-Requests to `{{affected_endpoint}}` contained a request forgery token in `{{token_location}}`. The server handled changed tokens as follows:
-
 | Token in the request | Result |
 | --- | --- |
-| Missing | `{{result_missing}}` |
-| Made-up value | `{{result_invalid}}` |
-
-The following request succeeded without a valid token:
-
-```http
-{{request}}
-```
+| Missing |  |
+| Made-up value |  |
 
 ## Recommendation
 
-Refuse every request that changes data if the token is missing or does not match the value issued to the session. Apply the check in one shared place, so that new endpoints are covered by default.
+The server must refuse every request that changes data if the token is missing or does not match the value issued to the session. Apply the check in one shared place, so that new endpoints are covered by default.
 
 Use the protection built into the framework where there is one, and check that it is enabled for every method that changes data. Add automated tests that send each request without a token and with a wrong one.
 
 ## Reporting Guidance
+
+**Evidence:** a request that succeeded without a valid token, and its effect.
 
 State which cases were accepted, because they point to different faults. A token that may be missing often means that the check runs only when the field is present.
 

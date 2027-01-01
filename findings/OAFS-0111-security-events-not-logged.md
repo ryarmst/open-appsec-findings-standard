@@ -64,23 +64,21 @@ Missing records do not make an attack easier. They let it continue for longer an
 
 ## Technical Details
 
-The following events were caused during the test and compared with the logs:
-
 | Event | Time | Record |
 | --- | --- | --- |
-| `{{event}}` | `{{time}}` | `{{record_or_missing}}` |
-
-The logs were checked in `{{log_system}}` together with `{{who_checked}}`.
+|  |  |  |
 
 ## Recommendation
 
-Record at least the following events: successful and failed authentication, refused access, changes to accounts, credentials, and permissions, administrative actions, and errors in security controls. Also record access to sensitive data where its protection requires it.
+The application must record at least the following events: successful and failed authentication, refused access, changes to accounts, credentials, and permissions, administrative actions, and errors in security controls. Also record access to sensitive data where its protection requires it.
 
 For each event, record the time with its time zone, the account, the source, the action, the affected object, and the result. Do not record passwords, session tokens, or the sensitive data itself.
 
 Use the same format in all parts of the application. Send the logs to a separate system, so that an attacker who controls the application cannot remove them. Create alerts for the most important events, and test regularly whether events arrive.
 
 ## Reporting Guidance
+
+**Evidence:** where the logs were checked, and with whom.
 
 This finding needs access to the logs or the help of the client. A response of the application does not show whether an event was recorded.
 

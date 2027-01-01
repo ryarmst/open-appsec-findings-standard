@@ -70,29 +70,19 @@ Applications often keep uploads, exports, and backups in cloud storage. The prov
 
 Public access is often turned on for one purpose, such as showing images, and then also applies to files that are added later. The names of storage locations are often easy to guess or appear in pages, and attackers search for them automatically.
 
-If files can be read, their content is disclosed. If the storage also returns a list of its files, an attacker does not need to know any names. If files can be changed, an attacker can replace documents or scripts that others rely on, or delete data.
+If files can be read, their content is disclosed. If the storage also returns a list of its files, an attacker does not need to know any names. If files can be changed, an attacker may be able to replace documents or scripts that others rely on, or delete data.
 
 ## Technical Details
 
-The storage location `{{storage_name}}` at `{{provider}}` allowed the following without permission from its owner:
-
 | Action | Result |
 | --- | --- |
-| List files | `{{list_result}}` |
-| Read files | `{{read_result}}` |
-| Add, change, or delete files | `{{change_result}}` |
-
-For example:
-
-```http
-{{request_and_response}}
-```
-
-The storage contained `{{kind_of_data}}`, and is used for `{{purpose}}`.
+| List files |  |
+| Read files |  |
+| Add, change, or delete files |  |
 
 ## Recommendation
 
-Remove public access from the storage location, and allow only the identities that need it. Turn on the setting that blocks public access for the whole account, if the provider offers one.
+The storage location must allow access only to the identities that need it, and no public access. Turn on the setting that blocks public access for the whole account, if the provider offers one.
 
 Keep files that are meant to be public in a separate location that contains nothing else. Allow the public only to read them, and not to list them.
 
@@ -101,6 +91,8 @@ If users need access to private files, let the application check each request. I
 Use the access logs to find out whether others have read or changed files. If files contained secrets, replace those secrets.
 
 ## Reporting Guidance
+
+**Evidence:** the kind of data, the purpose of the storage, and a request without credentials with its response.
 
 Open only as many files as needed to show the kind of data, and do not download the complete content. Test write access with a harmless new file, and remove it afterwards. Never change or delete existing files.
 

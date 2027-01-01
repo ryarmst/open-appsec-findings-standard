@@ -71,23 +71,15 @@ Many self-contained tokens are signed with a shared secret. The same secret crea
 
 Anyone who holds one valid token can try to find the secret on their own computer. They calculate the signature with many possible secrets until one matches. The application does not notice this and cannot limit it. A secret that a person chose, or one that appears in public lists, can be found quickly. Signatures that use a key pair have the same problem if the key is too small, because the private key can then be calculated from the public one. In either case, an attacker may be able to act as any user until the key is changed.
 
-## Technical Details
-
-Tokens issued by `{{issuing_component}}` were signed with `{{algorithm}}`. The signing key was found by `{{method}}` within `{{time_needed}}`. It was `{{description_of_key}}`.
-
-To confirm this, a token with `{{changed_contents}}` was signed with the key, and the application accepted it:
-
-```http
-{{request_and_response}}
-```
-
 ## Recommendation
 
-Replace the key with a value from a cryptographically secure random number generator. For signatures based on a shared secret, use a key at least as long as the output of the hash function, such as 256 bits for HS256. For RSA, use at least 3072 bits. The change also makes all tokens signed with the old key invalid, which is necessary.
+The key must be replaced with a value from a cryptographically secure random number generator. For signatures based on a shared secret, use a key at least as long as the output of the hash function, such as 256 bits for HS256. For RSA, use at least 3072 bits. The change also makes all tokens signed with the old key invalid, which is necessary.
 
 Use a different key for each environment and purpose, and store it in a secrets management system. Consider signatures with a key pair if several services verify tokens, so that only the issuer can create them.
 
 ## Reporting Guidance
+
+**Evidence:** the algorithm, how the key was found and in what time, and proof that a token signed with it was accepted.
 
 Do not include the key in the report. Describe it, for example as a dictionary word, and give it to the client through a secure channel.
 

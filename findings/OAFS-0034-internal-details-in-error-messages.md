@@ -54,25 +54,15 @@ When something goes wrong, developers need to know what happened. Many framework
 
 Details such as file paths, queries, and library names help an attacker understand the application and prepare a more precise attack. In some cases, errors contain secrets or the data of other users. The errors rarely cause harm alone, but they make other flaws easier to find and use.
 
-## Technical Details
-
-Errors from `{{affected_endpoint}}` contained `{{revealed_details}}`. The following request caused such an error:
-
-```http
-{{request}}
-```
-
-```http
-{{response}}
-```
-
 ## Recommendation
 
-Return a general message when an unexpected error occurs, and write the details to a log that only authorized staff can read. Include a random reference in both, so that support staff can find the entry.
+When an unexpected error occurs, the application must return only a general message, and write the details to a log that only authorized staff can read. Include a random reference in both, so that support staff can find the entry.
 
 Handle errors in one shared place, including errors raised by the framework, web server, and gateway. Turn off detailed error pages in the live environment.
 
 ## Reporting Guidance
+
+**Evidence:** the request that caused the error, and the details it revealed.
 
 Include only the part of the error that supports the finding, and remove secrets. If the error contains a working credential, tell the client at once instead of waiting for the report.
 

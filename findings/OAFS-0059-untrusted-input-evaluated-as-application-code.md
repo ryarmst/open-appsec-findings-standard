@@ -57,31 +57,17 @@ Most programming languages and many frameworks can run text as code while the ap
 
 If untrusted input reaches such a function, it runs with the same access as the application. An attacker may be able to read memory, files, and secrets, change data, and start other programs. A filter that looks for dangerous words is seldom enough, because most languages offer many ways to express the same action. Limits inside the same process, such as a reduced set of functions, have often been avoided for the same reason.
 
-## Technical Details
-
-The `{{parameter}}` parameter of `{{affected_endpoint}}` was evaluated as `{{language}}` code. The following request ran a harmless expression:
-
-```http
-{{request}}
-```
-
-The response contained the result, which only the server could calculate:
-
-```http
-{{response}}
-```
-
-The code ran as the `{{system_account}}` account. Restrictions on the evaluated code: `{{restrictions}}`.
-
 ## Recommendation
 
-Do not run untrusted input as code. For formulas, filters, and rules, use a parser that supports only the operations that the feature needs and has no access to the application's objects.
+The application must not run untrusted input as code. For formulas, filters, and rules, use a parser that supports only the operations that the feature needs and has no access to the application's objects.
 
 Replace dynamic function or class names with a fixed list of permitted values. To read structured data, use a parser for that format and not a function that evaluates it.
 
 If users must be able to run code, do so in a separate environment without secrets, network access to internal systems, or data of other users. Set limits on time and memory.
 
 ## Reporting Guidance
+
+**Evidence:** the language, the expression, its result, the account under which it ran, and any restrictions on the code.
 
 Name the language or expression language, because the fix and the impact depend on it.
 

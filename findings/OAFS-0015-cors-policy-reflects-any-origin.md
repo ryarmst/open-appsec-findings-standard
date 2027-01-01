@@ -65,29 +65,17 @@ Browsers name the requesting origin in the `Origin` header. Cross-Origin Resourc
 
 This is more serious than a wildcard. Browsers refuse a wildcard when a request carries credentials, but they accept a reflected origin if the response also allows credentials. A page on a malicious origin may then be able to read a visitor's data from the application, including values, such as request forgery tokens, that allow it to act in the visitor's name. Data that the server protects only by network location, such as an internal network or an IP address allow-list, can be read even without credentials.
 
-## Technical Details
-
-The `{{affected_endpoint}}` endpoint returned the value of the `Origin` request header in `Access-Control-Allow-Origin`. An origin with no relationship to the application was accepted:
-
-```http
-{{request}}
-```
-
-```http
-{{response}}
-```
-
-The response `{{did_or_did_not}}` allow credentials. The session cookie had the `SameSite` value `{{samesite_value}}`.
-
 ## Recommendation
 
-Compare the `Origin` header with a fixed list of trusted origins, and name an origin in the response only if it matches exactly. Send no CORS headers for any other origin.
+The application must compare the `Origin` header with a fixed list of trusted origins, and name an origin in the response only if it matches exactly. Send no CORS headers for any other origin.
 
 Allow credentials only where a trusted origin needs them. If no other origin needs to read the response, remove the CORS headers.
 
 Add `Vary: Origin` to responses that name an origin, so that a cache does not give one origin a response prepared for another.
 
 ## Reporting Guidance
+
+**Evidence:** a request from an unrelated origin with its response, whether credentials are allowed, and the `SameSite` value of the session cookie.
 
 State whether the browser would send the session. Reflection with credentials is still worth reporting when a `SameSite` cookie prevents this, because the cookie setting does not stop an attacker who controls a subdomain of the same site.
 

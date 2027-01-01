@@ -81,23 +81,21 @@ Users often choose passwords that are easy to remember. The application is the o
 
 ## Technical Details
 
-The `{{affected_function}}` function accepted the following passwords for a test account:
-
 | Password | Why it is weak |
 | --- | --- |
-| `{{example_password}}` | `{{reason}}` |
-
-The shortest password that was accepted had `{{minimum_length}}` characters. The application `{{did_or_did_not}}` compare passwords with a list of common or breached passwords.
+|  |  |
 
 ## Recommendation
 
-Require at least 8 characters, and preferably 15. Compare each new password with a list of common passwords and of passwords from known breaches, and refuse those that match. Also refuse passwords based on the name of the organization or product.
+Passwords must have at least 8 characters, and preferably 15. The application must compare each new password with a list of common passwords and of passwords from known breaches, and refuse those that match. Also refuse passwords based on the name of the organization or product.
 
 Do not require certain kinds of characters. Such rules lead to predictable patterns. Allow long passwords, all characters, and pasting, so that password managers work.
 
 Apply the check on the server wherever a password can be set, including registration, change, and reset.
 
 ## Reporting Guidance
+
+**Evidence:** the shortest password that was accepted, and whether passwords are compared with a list of common or breached ones.
 
 Use invented passwords and those on public lists. Never include the password of a real user.
 

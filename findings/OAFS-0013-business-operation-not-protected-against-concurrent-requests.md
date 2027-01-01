@@ -61,25 +61,15 @@ Many operations check a condition and then act on the result. For example, an ap
 
 If two requests arrive within that interval, both can pass the check before either records its change. Attackers can send requests at almost the same moment to make this likely. They may be able to use a single-use item several times, withdraw more than a balance, or book more places than exist. The requests can come from one account or from several.
 
-## Technical Details
-
-The application did not protect `{{operation}}` against simultaneous requests. The operation is meant to enforce this rule: `{{business_rule}}`.
-
-`{{number_of_requests}}` copies of the following request were sent at the same time by `{{accounts_used}}`:
-
-```http
-{{request}}
-```
-
-`{{number_successful}}` requests succeeded, although only `{{number_expected}}` should have. The final state was `{{observed_final_state}}`. The result was reproduced in `{{successful_attempts}}` of `{{total_attempts}}` attempts.
-
 ## Recommendation
 
-Make the check and the change a single operation that cannot be interrupted. Suitable methods include a database update that succeeds only while the condition still holds, a uniqueness constraint, or a lock on the affected record within a transaction.
+The check and the change must be a single operation that cannot be interrupted. Suitable methods include a database update that succeeds only while the condition still holds, a uniqueness constraint, or a lock on the affected record within a transaction.
 
 Enforce the rule where the data is stored. A lock held in the memory of one application server does not protect an application that runs on several servers.
 
 ## Reporting Guidance
+
+**Evidence:** the business rule, the number of simultaneous requests, how many succeeded, the final state, and how often the result could be repeated.
 
 Compare the result with the same requests sent one after another, to show that timing is the cause.
 

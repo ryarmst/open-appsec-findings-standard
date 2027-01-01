@@ -85,30 +85,20 @@ Request headers can carry an access token, change the request method, or show th
 
 ## Technical Details
 
-The policy of `{{affected_endpoint}}` allowed more headers than trusted origins needed:
-
 | Setting | Allowed | Needed |
 | --- | --- | --- |
-| Request headers | `{{allowed_request_headers}}` | `{{needed_request_headers}}` |
-| Exposed response headers | `{{exposed_response_headers}}` | `{{needed_response_headers}}` |
-
-```http
-{{request}}
-```
-
-```http
-{{response}}
-```
-
-The `{{excess_header}}` header had an effect because `{{reason}}`.
+| Request headers |  |  |
+| Exposed response headers |  |  |
 
 ## Recommendation
 
-List only the headers that trusted origins send to and read from each endpoint. Do not use a wildcard, and do not copy the requested headers into the response.
+The policy must list only the headers that trusted origins send to and read from each endpoint. Do not use a wildcard, and do not copy the requested headers into the response.
 
 Do not treat the presence of a custom header as the only defense against forged requests if the policy allows other origins to send it. Do not send tokens or internal details in response headers unless a client needs them.
 
 ## Reporting Guidance
+
+**Evidence:** the preflight request and response, and the effect of each unnecessary header.
 
 Delete the table row that does not apply.
 

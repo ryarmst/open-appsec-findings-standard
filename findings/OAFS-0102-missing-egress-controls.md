@@ -82,23 +82,21 @@ Egress controls permit only the connections that are needed. They do not prevent
 
 ## Technical Details
 
-The following systems could open connections that the application does not need:
-
 | Source | Destination and port | Result |
 | --- | --- | --- |
-| `{{source_system}}` | `{{destination_and_port}}` | `{{result}}` |
-
-This was determined by `{{method}}`. According to `{{source_of_information}}`, the application needs connections only to `{{needed_systems}}`.
+|  |  |  |
 
 ## Recommendation
 
-Block outgoing connections by default, and permit only the systems and ports that the application needs. Apply this to internal and external destinations, and to both IPv4 and IPv6.
+Outgoing connections must be blocked by default. Permit only the systems and ports that the application needs. Apply this to internal and external destinations, and to both IPv4 and IPv6.
 
 If a destination has changing addresses, send the traffic through a proxy that decides by host name. Use an internal name server, and limit which names it resolves for servers that need no public names.
 
 Begin by logging the connections that would be blocked, so that needed ones are found first. Then block them, and create an alert for unexpected attempts.
 
 ## Reporting Guidance
+
+**Evidence:** how the connections were tested, the connections that the application needs, and the source of that information.
 
 Report this finding even if no flaw is known that would let an attacker use the connections. It describes a layer that limits flaws that have not been found.
 

@@ -75,19 +75,9 @@ Without a limit, one client can slow down the application for everyone, cause hi
 
 A rate limit restricts the number of requests for each client in a period. It also gives the organization time to notice misuse.
 
-## Technical Details
-
-The function `{{affected_endpoint}}` accepted `{{number_of_requests}}` requests in `{{period}}` from one client. All of them were processed, and no response showed a limit:
-
-```http
-{{example_request_and_last_response}}
-```
-
-Repeated use had the following effect: `{{effect}}`. The test was stopped after this number, so a higher limit may exist.
-
 ## Recommendation
 
-Limit how often a client can use each function. Choose the limit by what normal use needs and by what a request costs. Functions that send messages or call paid services need a much lower limit than ordinary pages.
+The application must limit how often a client can use each function. Choose the limit by what normal use needs and by what a request costs. Functions that send messages or call paid services need a much lower limit than ordinary pages.
 
 Count by account for signed-in users, and also by source address for others. Do not take the source address from a header that the client can set. Add a total limit for expensive functions, so that many accounts together cannot exceed it.
 
@@ -95,6 +85,8 @@ Refuse further requests with status code 429, and state in the `Retry-After` hea
 
 ## Reporting Guidance
 
+**Evidence:** the number of requests, the period, the last response, and the effect of repeated use. State that a higher limit may exist.
+
 Agree the number and speed of requests with the client before the test. Use your own address or number for functions that send messages.
 
-State the number and the period, and not only that a limit is missing. Report the functions with the most important effect, and do not list every endpoint.
+Report the functions with the most important effect, and do not list every endpoint.

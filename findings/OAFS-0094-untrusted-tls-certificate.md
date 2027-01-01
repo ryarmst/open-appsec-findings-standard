@@ -72,18 +72,16 @@ If HTTP Strict Transport Security (HSTS) is active, browsers do not let the user
 
 ## Technical Details
 
-The service `{{host}}:{{port}}` presented a certificate that could not be verified:
-
 | Property | Value |
 | --- | --- |
-| Names | `{{certificate_names}}` |
-| Issuer | `{{issuer}}` |
-| Valid | `{{valid_from_and_to}}` |
-| Problem | `{{problem}}` |
+| Names |  |
+| Issuer |  |
+| Valid |  |
+| Problem |  |
 
 ## Recommendation
 
-Install a certificate from an issuer that the clients trust. It must cover every host name in use and must be sent together with the intermediate certificates.
+The service must use a certificate from an issuer that the clients trust. It must cover every host name in use and must be sent together with the intermediate certificates.
 
 Renew certificates automatically, and monitor their end dates from outside. For internal services, use a private issuer and install its root certificate on the clients.
 

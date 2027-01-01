@@ -68,31 +68,17 @@ The part after the `#` sign is an exception. The browser does not send it in req
 
 Most of these places are not designed to protect secrets. People who may read the logs are often not allowed to see the data itself. If the URL contains a session token or API key, anyone who finds it can use the access until the token expires or is revoked. HTTPS protects the URL on the way to the server, but not in these places.
 
-## Technical Details
-
-The following URLs contained sensitive data:
-
-| Endpoint | Parameter or path | Data |
-| --- | --- | --- |
-| `{{affected_endpoint}}` | `{{parameter}}` | `{{kind_of_data}}` |
-
-For example:
-
-```http
-{{request}}
-```
-
-The URL was also recorded in or sent to `{{observed_places}}`.
-
 ## Recommendation
 
-Send sensitive data in the body of a request or in a header. Send tokens in the `Authorization` header or in a cookie. For a search with personal data, use a `POST` request, or save the search on the server and place only a random identifier in the URL.
+Sensitive data must be sent in the body of a request or in a header, and not in the URL. Send tokens in the `Authorization` header or in a cookie. For a search with personal data, use a `POST` request, or save the search on the server and place only a random identifier in the URL.
 
 If a connection cannot carry a header, such as some WebSocket connections from browsers, use a token that works once and expires within seconds.
 
 Replace tokens and keys that were already sent this way. Remove the data from existing logs as far as possible.
 
 ## Reporting Guidance
+
+**Evidence:** the kind of data in each URL, and the places where the URL was recorded or sent.
 
 Remove tokens and personal data from the URLs in the report.
 

@@ -54,19 +54,15 @@ Users often leave an application without signing out. An inactivity timeout ends
 
 Without one, an abandoned session remains available. Someone with access to the device can continue it, and a session token that was disclosed earlier stays useful. The right period depends on what the application protects. Minutes can be suitable for a banking application and weeks for a news service.
 
-## Technical Details
-
-A session was left unused for `{{idle_period}}` and was then used in a request to `{{test_endpoint}}`. The server still accepted it.
-
-The application's documented inactivity period was `{{documented_period_or_none}}`. The page `{{did_or_did_not}}` send requests in the background.
-
 ## Recommendation
 
-Revoke sessions on the server after a period of inactivity that matches the risk of the application. Document the period and the reasons for it.
+The server must revoke sessions after a period of inactivity that matches the risk of the application. Document the period and the reasons for it.
 
 Do not count requests that the page sends by itself, such as checks for new messages, as activity. A warning shortly before the timeout helps users to avoid losing work.
 
 ## Reporting Guidance
+
+**Evidence:** the time without activity, the request that was still accepted, and the documented period if there is one.
 
 Compare the result with the client's documented decision, and state why the period is too long for this application. There is no single correct value.
 

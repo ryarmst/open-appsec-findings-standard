@@ -50,8 +50,8 @@ references:
 **Excludes:**
 
 - a function that the user's role should not reach; use Broken Function Level Authorization
-- a record that the user should not reach; use Broken Object Level Authorization
-- individual properties of a record; use Improper Authorization to Read Object Properties or Improper Authorization to Modify Object Properties
+- a record or other object that the user should not reach; use Broken Object Level Authorization
+- individual properties of an object; use Improper Authorization to Read Object Properties or Improper Authorization to Modify Object Properties
 - failure to establish who the user is (authentication)
 - excess privileges held by software; use Overprivileged Database Account for databases
 
@@ -65,25 +65,15 @@ Authorization determines what a user may do, including a user who has not signed
 
 These rules are easy to miss because the user is otherwise allowed to use the function and reach the record. If the server does not enforce them, a user can act outside the permitted conditions. The effect depends on what the rule protected, such as approvals, separation of duties, or confidential information.
 
-## Technical Details
-
-The application limited `{{action}}` to cases where `{{condition}}`. The server did not enforce this limit in `{{affected_endpoint}}`.
-
-A user with the `{{role}}` role sent the following request while the condition was not met:
-
-```http
-{{request_and_response}}
-```
-
-The application `{{observed_result}}`.
-
 ## Recommendation
 
-Enforce every condition of an access rule on the server, at the moment the action is performed. Hiding or disabling the action in the interface is not enough.
+The server must enforce every condition of an access rule at the moment the action is performed. Hiding or disabling the action in the interface is not enough.
 
-Write down the conditions together with the roles they apply to, and check them in one shared place. Add automated tests that attempt each action when its condition is not met.
+Write down the conditions together with the roles they apply to, and check them in one shared place. Log refused attempts. Add automated tests that attempt each action when its condition is not met.
 
 ## Reporting Guidance
+
+**Evidence:** the intended rule, its source, and a request that succeeded while the condition was not met.
 
 If checks on functions, records, or properties failed as well, report the specific finding for each, because their fixes differ.
 

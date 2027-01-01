@@ -62,25 +62,15 @@ Users often change a password because they suspect that someone else has access 
 
 An attacker who is already signed in then keeps access, even though the user has done what they were told to do. The same applies to long-lived tokens, such as those of mobile applications and connected services.
 
-## Technical Details
-
-Two sessions were established for the same account. The `{{credential}}` was then changed in the first session through `{{affected_endpoint}}`.
-
-The second session remained valid. It was still accepted `{{time_after_change}}` after the change:
-
-```http
-{{request_and_response}}
-```
-
-The application `{{did_or_did_not}}` offer to revoke other sessions.
-
 ## Recommendation
 
-Revoke all other sessions of the account when a password or second factor is changed, removed, or reset. At the least, offer this to the user as part of the change.
+When a password or second factor is changed, removed, or reset, the application must revoke all other sessions of the account, or at least offer this to the user as part of the change.
 
 Include refresh tokens, remembered sign-ins, and tokens of mobile applications. For self-contained tokens, store the time of the change for each user and refuse tokens that were issued earlier.
 
 ## Reporting Guidance
+
+**Evidence:** the changed credential, the response to the second session after the change, and whether the application offers to revoke other sessions.
 
 Check a password reset as well as an ordinary change, because they often use different code. A reset is the case in which an attacker is most likely to have access already.
 

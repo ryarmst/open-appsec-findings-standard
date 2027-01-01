@@ -25,8 +25,19 @@ Each HTML folder has a page for every finding, example, and concept.
 
 Before a page goes into a report:
 
-- Replace everything that is highlighted, such as `{{risk}}`.
-- Affected Functionality has one table for each item type that suits the finding. Keep those that apply, and delete the rest. Repeat the table for each risk group.
+- Replace `{{risk}}` and `{{technical_details}}`, which are highlighted. Reporting Guidance lists the evidence to include.
+- Add a row to the Risk table for each rating.
+- Affected Functionality has one blank table for each item type that suits the finding. Keep those that apply, and delete the rest. Add a row for each item.
+
+In the inline HTML, risk cells have the following colors. In the clean HTML, they have the classes `risk` and the rating, such as `risk high`.
+
+| Rating | Background | Text |
+| --- | --- | --- |
+| Critical | `#8f1031` | White |
+| High | `#c2410c` | White |
+| Medium | `#ffc53d` | Black |
+| Low | `#a9d3f2` | Black |
+| Info | `#dddcd5` | Black |
 
 Risk is always left for the tester. The baseline is in the source file and in the JSON.
 
@@ -46,7 +57,6 @@ The export adds or completes these fields:
 | --- | --- | --- |
 | `sections` | Findings, concepts, examples | Each section as `markdown`, `html`, and `html_inline`, under keys such as `technical_details` |
 | `page` | Findings, concepts, examples | Path of the page inside either HTML folder |
-| `placeholders` | Findings | Placeholders to replace in Technical Details |
 | `modifiers` | Findings | Shared modifiers written out in full, together with the finding's own. Only shared modifiers have a `title`. |
 | `suggested_by` | Findings | Every rule states its `result`, `candidate` or `review` |
 | `related` | Findings | Related links in both directions. The source files store each on one side only. |
@@ -56,7 +66,7 @@ The export adds or completes these fields:
 
 Other optional fields are left out where the source file has no value.
 
-To complete Technical Details, replace each placeholder in any of the three forms. Placeholders are highlighted only in the HTML pages, so the values will not be. Escape values for HTML before adding them to `html` or `html_inline`, because evidence often contains markup.
+`technical_details` is missing from a finding that has no blank table. Escape evidence for HTML before adding it to `html` or `html_inline`, because it often contains markup.
 
 An example's groups refer to their modifiers by ID. They keep separate ratings, so a tool can create one ticket for each group if its tracker allows only one rating.
 

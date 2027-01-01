@@ -59,35 +59,21 @@ The application displayed saved input without suitable encoding or sanitization,
 
 ## Background
 
-In stored cross-site scripting (XSS), the application saves the script and later includes it in a page. The script runs for everyone who views that page.
+In stored cross-site scripting (XSS), the application saves the script and later includes it in a page. Depending on where it is displayed, it can run for every user who views that page.
 
 Users do not have to follow a link from the attacker, because normal use of the application is enough. The script can act as each user who views it, and may add itself to further pages. Input can also reach users with more privileges, for example if support staff read a message from a customer. The page that saves the input and the page that displays it can belong to different applications.
 
-## Technical Details
-
-Input that was saved through `{{parameter}}` of `{{saving_endpoint}}` was later displayed on `{{displaying_page}}`, within `{{context}}`. The application `{{encoding_or_sanitization_applied}}`. The following request saved the input:
-
-```http
-{{request}}
-```
-
-The page contained the script unchanged:
-
-```html
-{{page_excerpt}}
-```
-
-The script ran when `{{affected_users}}` opened the page.
-
 ## Recommendation
 
-Encode untrusted input for the exact place where it appears, at the moment it is written to the page. Use a template system that does this by default, and review every place where the default is turned off.
+Untrusted input must be encoded for the exact place where it appears, at the moment it is written to the page. Use the output functions that the framework recommends, which usually do this by default, and review every place where the default is turned off.
 
 Treat saved data as untrusted, whatever its source. Encoding or filtering it only when it is saved is not enough, because the right treatment depends on where it is displayed, and data can arrive in other ways.
 
 If users may format text, sanitize the markup with a maintained library that permits only a fixed list of elements and attributes. Serve files from users from a separate origin or as downloads. Add an effective Content Security Policy as a further layer.
 
 ## Reporting Guidance
+
+**Evidence:** the request that saved the input, the part of the page with the script and its context, the encoding or filtering applied, and the users who open the page.
 
 Name both the place where the input is saved and every place where it runs. Testers often miss the second, such as an administration page, an export, or a different application.
 

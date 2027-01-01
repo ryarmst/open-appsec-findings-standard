@@ -62,23 +62,15 @@ The `SameSite` attribute states whether the browser may attach a cookie to reque
 
 If the attribute is missing, the result depends on the browser. Some browsers treat the cookie as `Lax`, although with an exception for recently set cookies. Others attach it to every cross-site request. The application then has no reliable second layer against attacks that depend on the user's session being sent, such as request forgery, framing, and cross-site leaks.
 
-## Technical Details
-
-The application set the `{{cookie_name}}` cookie without a valid `SameSite` attribute in the response from `{{affected_endpoint}}`:
-
-```http
-{{set_cookie_header}}
-```
-
-The cookie identified the user's session. This was confirmed by `{{confirmation_method}}`.
-
 ## Recommendation
 
-Set `SameSite` explicitly on every cookie that identifies or authenticates a session. Use `Strict` if users do not need to arrive with an active session from links on other sites, and `Lax` otherwise.
+Every cookie that identifies or authenticates a session must have an explicit `SameSite` attribute. Use `Strict` if users do not need to arrive with an active session from links on other sites, and `Lax` otherwise.
 
 Keep the protection against request forgery on the server. `SameSite` does not cover requests from other origins on the same site, such as other subdomains.
 
 ## Reporting Guidance
+
+**Evidence:** the `Set-Cookie` header, and how it was confirmed that the cookie controls the session.
 
 Confirm that the cookie controls the session, for example by removing it and checking that the user is signed out.
 

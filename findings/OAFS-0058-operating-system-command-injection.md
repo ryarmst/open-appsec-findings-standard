@@ -48,27 +48,11 @@ The application included untrusted input in an operating system command in a way
 
 Applications sometimes start other programs, for example to convert a file or test a network connection. If they do this through a shell, the shell first interprets the text of the command. Certain characters have a special meaning. They can end one command and start another, or insert the output of a second command.
 
-If untrusted input is part of that text, it can use these characters. An attacker can then run commands with the privileges of the application. They may be able to read its files and secrets, change its behavior, and reach other systems that trust the host.
-
-## Technical Details
-
-The `{{parameter}}` parameter of `{{affected_endpoint}}` was included in a command that a shell interpreted. The following request ran an additional command:
-
-```http
-{{request}}
-```
-
-The additional command was `{{injected_command}}`. Its effect was visible in `{{evidence}}`:
-
-```text
-{{output}}
-```
-
-Commands ran as the `{{system_account}}` account on `{{host}}`.
+If untrusted input is part of that text, it can use these characters. An attacker may then be able to run commands with the privileges of the application. They may be able to read its files and secrets, change its behavior, and reach other systems that trust the host.
 
 ## Recommendation
 
-Avoid starting operating system commands with untrusted input. A library or a function of the platform can often do the same task.
+Untrusted input must never be interpreted as part of a command. Where possible, do not start a command at all, because a library or a function of the platform can often do the same task.
 
 If a program is necessary, start it directly and without a shell. Pass each argument as a separate value, so that no part of the input is interpreted as command text. Accept only expected values, for example from a fixed list. Make sure that a value cannot be read as an option, because this can cause harm even without a shell.
 
@@ -76,6 +60,6 @@ Run the application with an account that has only the privileges it needs. Do no
 
 ## Reporting Guidance
 
-Prove the issue with a command that changes nothing, such as one that prints the current account. If there is no output, a delay or a network request to a host under the tester's control can serve as evidence.
+**Evidence:** the command that ran, its output or other effect, and the account and host on which it ran.
 
-State the account and host on which commands ran, because they decide the impact.
+Prove the issue with a command that changes nothing, such as one that prints the current account. If there is no output, a delay or a network request to a host under the tester's control can serve as evidence.

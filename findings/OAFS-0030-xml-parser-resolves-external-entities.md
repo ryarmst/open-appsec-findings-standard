@@ -67,27 +67,17 @@ If the parser handles untrusted XML, the sender decides what the server loads. A
 
 XML can arrive in less obvious places, such as office documents, SVG images, and SAML sign-in messages.
 
-## Technical Details
-
-The application parsed XML received through `{{affected_endpoint}}` and resolved an external entity. The entity referred to `{{entity_target}}`.
-
-```http
-{{request}}
-```
-
-The result was `{{observed_result}}`.
-
-The XML was processed by `{{parser}}`.
-
 ## Recommendation
 
-Disable document type definitions in every XML parser that handles untrusted input. This removes external entities and most related features at once.
+Document type definitions must be disabled in every XML parser that handles untrusted input. This removes external entities and most related features at once.
 
 If a definition is required, disable external entities, parameter entities, and the loading of external definitions separately. Disable XInclude as well. The settings differ between libraries, so follow the documentation of the parser in use and test the result.
 
 Limit the files the application can read and the systems it can connect to, so that a missed parser causes less harm.
 
 ## Reporting Guidance
+
+**Evidence:** the document that was sent, what the entity referred to, the result, and the parser if it is known.
 
 Use a file without sensitive content or a host under the tester's control as evidence. Remove any secrets from the output before including it.
 

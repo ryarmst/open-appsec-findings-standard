@@ -69,23 +69,15 @@ A request forgery token shows that a request came from the application's own pag
 
 Some applications compare the token with a cookie instead of the session. An attacker who can set cookies for the application, for example from a compromised subdomain or over an unencrypted connection, can then choose both values. In either case, a forged request passes the validation.
 
-## Technical Details
-
-Requests to `{{affected_endpoint}}` contained a request forgery token in `{{token_location}}`. The server accepted a token that did not belong to the session: `{{how_token_was_chosen}}`.
-
-```http
-{{request}}
-```
-
-The application `{{observed_result}}`.
-
 ## Recommendation
 
-Bind each token to the user's session, and refuse a token that was issued to any other session. Store the expected value with the session, or create the token with a keyed hash that includes the session identifier.
+Each token must be bound to the user's session, and the server must refuse a token that was issued to any other session. Store the expected value with the session, or create the token with a keyed hash that includes the session identifier.
 
 If the token is compared with a cookie, do not rely on the match alone. Sign the value together with the session identifier, and give the cookie the `__Host-` prefix so that other subdomains cannot set it.
 
 ## Reporting Guidance
+
+**Evidence:** where the token came from, the request in which it was accepted, and its effect.
 
 State what an attacker needs. A token from any account is easier to obtain than control over the victim's cookies, so the two cases often have different risks.
 

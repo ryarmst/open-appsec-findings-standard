@@ -64,25 +64,9 @@ The two are mixed if the application adds untrusted input to the template itself
 
 The effect depends on the engine and its configuration. An expression may only reach the values that were passed to the template. Many engines also give access to objects of the application or the programming language, through which an attacker may be able to read files or run code on the server.
 
-## Technical Details
-
-The `{{parameter}}` parameter of `{{affected_endpoint}}` was evaluated by the `{{template_engine}}` template engine. The following request contained an expression:
-
-```http
-{{request}}
-```
-
-The output contained the result of the expression and not its text:
-
-```http
-{{response}}
-```
-
-The expressions could reach `{{accessible_objects}}`.
-
 ## Recommendation
 
-Use fixed templates and pass untrusted input to them only as values. Never build a template by joining text with input.
+Templates must be fixed, and untrusted input must be passed to them only as values. Never build a template by joining text with input.
 
 If users must write templates, choose a language without access to the application's code, or one that supports only simple replacement of named values. Pass only the values that the template needs.
 
@@ -90,8 +74,10 @@ If the engine has a restricted mode, enable it as a further layer. Run it in a s
 
 ## Reporting Guidance
 
+**Evidence:** the template engine, the expression, its result in the raw response, and the objects that expressions can reach.
+
 Confirm that the server evaluated the expression and not a script in the browser. The raw response shows the difference.
 
-State what the expressions could reach. A result of a calculation proves the injection but not its impact.
+A result of a calculation proves the injection but not its impact.
 
 If the input also reaches the page without encoding, check for cross-site scripting. It has a different fix and is a separate finding.
