@@ -57,24 +57,20 @@ Anyone who knew the token before the user signed in then has access to the accou
 
 ## Technical Details
 
-The `{{token_name}}` session token did not change when the user authenticated through `{{affected_endpoint}}`:
-
 | Moment | Token |
 | --- | --- |
-| Before | `{{token_before}}` |
-| After | `{{token_after}}` |
-
-A second browser that held only the token from before authentication then had access to `{{authenticated_function}}`.
-
-An attacker could obtain or set the token in advance by `{{method_or_none_found}}`.
+| Before |  |
+| After |  |
 
 ## Recommendation
 
-Issue a new session token when a user authenticates, and revoke the previous one. Most frameworks provide a function for this.
+The application must issue a new session token when a user authenticates, and revoke the previous one. Most frameworks provide a function for this.
 
 Do the same whenever the access of a session increases, such as after a second factor or when an administrator function is unlocked. Accept only tokens that the server has issued, and never take a session token from a URL.
 
 ## Reporting Guidance
+
+**Evidence:** access to the authenticated session with the old token alone, and any way to obtain or set the token in advance.
 
 Show that the old token gives access to the authenticated session. An unchanged cookie alone is not proof, because the application may use another value to identify the user.
 

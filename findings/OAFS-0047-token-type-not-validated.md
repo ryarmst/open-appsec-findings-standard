@@ -59,27 +59,15 @@ Applications use several types of token, and each has its own purpose, lifetime,
 
 These tokens often share a format and a signing key, so a valid signature does not show the type. If the application does not check it, a token with few restrictions can replace one with many. An attacker may be able to skip a second factor, keep access after an access token has expired, or turn a link for a minor purpose into a full session.
 
-## Technical Details
-
-The `{{affected_endpoint}}` endpoint is meant to accept only `{{expected_type}}`. It also accepted `{{accepted_type}}`, which is issued for `{{intended_purpose}}`:
-
-```json
-{{token_claims}}
-```
-
-```http
-{{request_and_response}}
-```
-
-This allowed a user to `{{effect}}`.
-
 ## Recommendation
 
-State the type in every token, and check it wherever a token is received. Refuse tokens with a missing or unexpected type. For JSON Web Tokens (JWT), the `typ` header field or a separate claim can hold this value.
+Every token must state its type, and the server must check it wherever a token is received. Refuse tokens with a missing or unexpected type. For JSON Web Tokens (JWT), the `typ` header field or a separate claim can hold this value.
 
 Use a separate signing key or audience for each type where possible, so that a missed check does not lead to acceptance. Keep tokens for unfinished sign-ins distinct from session tokens.
 
 ## Reporting Guidance
+
+**Evidence:** the expected type, the accepted type and its purpose, and what the exchange made possible.
 
 Describe what the exchange of tokens made possible. Acceptance alone may have little effect if both types grant the same access.
 

@@ -73,19 +73,9 @@ HSTS prevents this. It is a response header that tells the browser to use only H
 
 The browser learns the policy during the first visit over HTTPS. A preload list in the browser can protect the first visit as well.
 
-## Technical Details
-
-The responses of `{{host}}` did not contain an effective `Strict-Transport-Security` header:
-
-```http
-{{response_headers}}
-```
-
-A request over HTTP was answered with `{{http_behavior}}`.
-
 ## Recommendation
 
-Send the following header with every HTTPS response, including errors and redirects:
+Every HTTPS response, including errors and redirects, must contain the following header:
 
 ```http
 Strict-Transport-Security: max-age=31536000; includeSubDomains
@@ -96,6 +86,8 @@ First confirm that every subdomain works over HTTPS. Begin with a short time, su
 When the policy is stable, consider the preload list. Removal from that list takes months.
 
 ## Reporting Guidance
+
+**Evidence:** the response headers, and how the host answers a request over HTTP.
 
 Check the responses that users receive first, such as the main page and the redirect from the bare domain. Each host needs its own policy, unless a parent domain covers it with `includeSubDomains`.
 

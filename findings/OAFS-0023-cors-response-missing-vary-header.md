@@ -77,27 +77,15 @@ An application that trusts several origins names the one that made the request i
 
 Without it, a cache can give one origin a response prepared for another, or one with no CORS headers at all. The browser then refuses to let the trusted origin read it. An attacker who can cause such a response to be stored in a shared cache may be able to block a feature for other users.
 
-## Technical Details
-
-The CORS headers of `{{affected_endpoint}}` depended on the `Origin` request header. `Vary: Origin` was missing from `{{which_responses}}`:
-
-```http
-{{request}}
-```
-
-```http
-{{response}}
-```
-
-The response could be stored by `{{cache}}` for `{{duration}}`.
-
 ## Recommendation
 
-Send `Vary: Origin` on every response from an endpoint whose CORS headers depend on the request. Include responses to requests that have no `Origin` header or an origin that is not trusted.
+Every response from an endpoint whose CORS headers depend on the request must contain `Vary: Origin`. This includes responses to requests that have no `Origin` header or an origin that is not trusted.
 
 If only one origin is trusted, name it in every response. `Vary` is then not needed. Send `Cache-Control: no-store` for sensitive responses.
 
 ## Reporting Guidance
+
+**Evidence:** the responses without the header, which cache could store them, and for how long.
 
 Check a request without an `Origin` header. Applications often add `Vary` only when the origin is trusted, which leaves the problem in place.
 

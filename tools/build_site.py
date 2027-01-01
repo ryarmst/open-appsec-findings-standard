@@ -11,7 +11,7 @@ from html import escape
 from urllib.parse import quote
 
 from export import RISKS, Exporter, inline, link, prepare
-from validate import CONCEPT_SECTIONS, PLACEHOLDER, PLACEHOLDER_ID, ROOT, Catalog
+from validate import CONCEPT_SECTIONS, PLACEHOLDER_ID, ROOT, Catalog
 
 REPOSITORY = "https://github.com/ryarmst/open-appsec-findings-standard"
 NAME = "Open AppSec Findings Standard"
@@ -190,9 +190,9 @@ placeholder="Search title, alias, CWE-79, ASVS, or OAFS ID">
         also = f'<b>{escape(", ".join(aliases))}</b> · ' if aliases else ""
         text = " ".join(
             finding["sections"][key]["markdown"].lower()
-            for key in ("scope", "background", "technical_details", "recommendation")
+            for key in ("scope", "background", "recommendation")
         )
-        text = " ".join(sorted(set(SEARCH_WORD.findall(PLACEHOLDER.sub("", text)))))
+        text = " ".join(sorted(set(SEARCH_WORD.findall(text))))
         risk = finding["baseline_risk"]["rating"]
         return f"""<tr data-name="{escape(" ".join([finding["title"], *aliases]))}" \
 data-codes="{escape(" ".join(codes))}" data-type="{finding["type"]}" \

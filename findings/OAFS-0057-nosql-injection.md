@@ -63,31 +63,17 @@ Injection occurs when untrusted input can supply those other parts. For example,
 
 An attacker may be able to read or change data, avoid a check that depends on the query, or slow down the database. Some databases can also run script as part of a query, which may allow more.
 
-## Technical Details
-
-The `{{parameter}}` parameter of `{{affected_endpoint}}` was included in a `{{database_product}}` query. The following request changed the `{{operator_or_structure}}` of the query:
-
-```http
-{{request}}
-```
-
-The response showed that the database processed the changed query:
-
-```http
-{{response}}
-```
-
-Testing was limited to `{{extent_of_testing}}`.
-
 ## Recommendation
 
-Pass untrusted input to the database only as values. Use the query functions of the database driver, and use parameters where the query language supports them. Do not build queries by joining text.
+Untrusted input must reach the database only as values. Use the query functions that the database driver or framework recommends, and use parameters where the query language supports them. Do not build queries by joining text.
 
 Check the type of each value before using it. If a text value is expected, refuse objects and lists. Validate request bodies against a schema that does not allow unknown properties.
 
 Choose operators and field names from a fixed list in server code. Disable script execution in the database if the application does not need it, and restrict the privileges of the database account.
 
 ## Reporting Guidance
+
+**Evidence:** the database product, two requests that differ only in the injected part, both responses, and the extent of testing.
 
 Show that the result changed because of the injected operator or syntax, for example by comparing two requests that differ only in that part. An error message alone does not prove injection.
 

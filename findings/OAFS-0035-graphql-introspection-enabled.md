@@ -73,25 +73,17 @@ GraphQL has a built-in feature called introspection. It lets a client ask which 
 
 In a live environment, the same feature gives an attacker a map of the API. This can include internal operations, old fields, and functions that the interface never uses. Introspection does not give access to data. It makes missing authorization and other flaws faster to find.
 
-## Technical Details
-
-The GraphQL API at `{{graphql_endpoint}}` answered introspection queries sent by `{{role}}`:
-
-```http
-{{request}}
-```
-
-The schema described `{{number_of_operations}}` operations, including `{{example_operations}}`, which `{{why_not_public}}`.
-
 ## Recommendation
 
-Disable introspection in the live environment unless outside parties need the schema. If some users need it, allow it only for them.
+Introspection must be disabled in the live environment unless outside parties need the schema. If some users need it, allow it only for them.
 
 Turn off suggestions in error messages as well, because these can reveal field names one at a time. Remove operations and fields that are no longer used.
 
 Do not rely on a hidden schema for protection. Every operation must check authorization, because names can be guessed or found in the client's code.
 
 ## Reporting Guidance
+
+**Evidence:** the role that could send the query, the number of operations, and examples that are not meant to be public.
 
 Ask the client whether the schema is meant to be public before reporting this finding.
 

@@ -64,33 +64,19 @@ The application included untrusted input in a database query in a way that allow
 
 Applications use Structured Query Language (SQL) to read and change data in relational databases. SQL injection occurs when an application builds a query by combining SQL text with untrusted input. The database cannot tell which parts the developer wrote, so input that contains SQL syntax becomes part of the command.
 
-An attacker can use this to change the meaning of the query. The effect depends on the query, the database, and the privileges of the account that runs it. Possible results include reading or changing data, bypassing sign-in or authorization checks, and disrupting the application. Some database configurations also allow commands to run on the host.
-
-## Technical Details
-
-The `{{parameter}}` parameter of `{{affected_endpoint}}` was included in a SQL query without parameterization. The following request changed the structure of the query:
-
-```http
-{{request}}
-```
-
-The response showed that the database processed the injected syntax:
-
-```http
-{{response}}
-```
-
-The query ran as the `{{database_account}}` database account. Testing was limited to `{{extent_of_testing}}`.
+An attacker may be able to use this to change the meaning of the query. The effect depends on the query, the database, and the privileges of the account that runs it. Possible results include reading or changing data, bypassing sign-in or authorization checks, and disrupting the application. Some database configurations also allow commands to run on the host.
 
 ## Recommendation
 
-Use parameterized queries for all database access that involves variable data. The query text must be fixed, with values passed separately so that the database never treats them as SQL.
+Every query that contains variable data must be parameterized, in the way that the platform or framework recommends. The query text must be fixed, with values passed separately so that the database never treats them as SQL.
 
 Parameters cannot represent table names, column names, or sort direction. Where these must vary, choose them from a fixed list in server code. Review raw query features in object-relational mappers and dynamic SQL in stored procedures, because both can reintroduce the problem.
 
-Input validation and restricted database privileges are useful additional layers, but they do not replace parameterization.
+Input validation and restricted database privileges are useful additional layers, but they do not replace parameterization. Log queries that the database rejects as invalid, because they can show attempted injection.
 
 ## Reporting Guidance
+
+**Evidence:** the request that changed the query, the response that proves it, the database account, and the extent of testing.
 
 Demonstrate the issue with the least intrusive evidence that proves it, such as a database version or a conditional response. Do not extract more data than the engagement requires.
 

@@ -65,9 +65,9 @@ Structured fields are YAML at the top of the file. Prose fields are Markdown sec
 | Scope | Prose | Yes | No | What belongs here and what belongs elsewhere |
 | Summary | Prose | Yes | Yes | One or two plain-text sentences |
 | Background | Prose | Yes | Yes | The issue, why it matters, and its potential impact |
-| Technical Details | Prose | Yes | Yes | Fill-in text for what the tester observed |
+| Technical Details | Prose | No | Yes | What the tester observed. A finding holds at most a blank table, where every report needs the same one. |
 | Recommendation | Prose | Yes | Yes | Generic fix; the first sentence must stand alone |
-| Reporting Guidance | Prose | No | No | Notes on rating, false positives, and wording |
+| Reporting Guidance | Prose | No | No | Evidence to include, and notes on rating, false positives, and wording |
 
 Potential impact sits in Background and stays general. Impact on the tested application belongs in Technical Details and in the risk rationale.
 
@@ -291,6 +291,8 @@ Use **one finding with risk groups**. Each group holds items that share a rating
 | B | Medium | `GET /reports/{id}` | Exposes internal business data |
 | C | Low | `GET /admin/theme` | Reveals display settings only |
 
+A report shows the ratings in one table with colored risk cells, and each affected item carries its rating. The groups are never separate sections.
+
 This keeps one cause and one recommendation together, avoids repeating text, and stops low-risk items from inheriting a high rating.
 
 Report separate findings instead when the fixes differ, or when different teams must track them separately. Exports can produce one ticket per group for trackers that allow only one rating. As groups are fixed, the overall risk falls to the highest group still open.
@@ -358,7 +360,7 @@ Markdown is the source and HTML is the output.
 - **Allowed:** paragraphs, lists, links, code, simple tables, bold, and italic.
 - **Not allowed:** raw HTML. Payloads always appear as text.
 - **Plain text only:** title and summary.
-- **Placeholders:** `{{affected_endpoint}}`. HTML output highlights them so they are not missed.
+- **Placeholders:** none in the source files. Exports add two, `{{risk}}` and `{{technical_details}}`, and highlight them. Cells that the tester fills in are blank.
 - **Exports:** JSON, clean HTML, and HTML with inline styles for editors that remove CSS classes. See [exports](exports.md).
 
 ## Example source file
@@ -402,15 +404,13 @@ mappings:
 ## Summary
 ## Background
 
-## Technical Details
-
-The `{{parameter}}` parameter of `{{affected_endpoint}}` was included in a SQL query without parameterization.
-
 ## Recommendation
 
-Use parameterized queries for all database access.
+Every query that contains variable data must be parameterized, in the way that the platform or framework recommends.
 
 ## Reporting Guidance
+
+**Evidence:** the request that changed the query, and the response that proves it.
 ```
 
 ## Versions

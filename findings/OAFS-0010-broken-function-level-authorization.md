@@ -61,29 +61,17 @@ Applications usually offer different functions to different roles, such as custo
 
 Interfaces often hide functions that a user may not use. This does not protect them, because a user can find and send the underlying request. Users may then be able to view restricted information, change settings or accounts, or gain administrative control.
 
-## Technical Details
-
-A user with the `{{role}}` role was able to use `{{affected_function}}`, which is intended for the `{{required_role}}` role. The interface `{{did_or_did_not}}` offer this function to the user.
-
-The following request was sent with the session of the `{{role}}` user:
-
-```http
-{{request}}
-```
-
-The response showed that the action succeeded:
-
-```http
-{{response}}
-```
-
 ## Recommendation
 
-Check on the server that the user's role permits each function before performing it. Deny access by default, so that a function without a defined rule cannot be used.
+Before performing a function, the server must validate that the role of the requesting user permits it. Access must be denied by default, so that a function without a defined rule cannot be used.
 
-Apply the checks in one shared mechanism and not separately in each function. Cover every method and route that leads to the same function, including older API versions.
+Apply the checks in one central mechanism and not separately in each function. Use the authorization features of the framework where they exist. Cover every method and route that leads to the same function, including older API versions.
+
+Log refused requests, and create an alert when one user causes many.
 
 ## Reporting Guidance
+
+**Evidence:** the role used, the role intended for the function, and proof that the action took effect. State whether the interface offers the function to the role used.
 
 Group affected functions by the harm each one allows, because the difference between functions is often large.
 

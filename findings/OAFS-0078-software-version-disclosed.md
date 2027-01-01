@@ -67,16 +67,6 @@ Many products add their name and version to responses by default. Users do not n
 
 Hiding the version does not remove a vulnerability, and there are other ways to identify software. It does make automated searches less effective, and it gives the owner a little more time when a new vulnerability becomes known.
 
-## Technical Details
-
-The following responses disclosed the version of a component:
-
-| Location | Disclosed value |
-| --- | --- |
-| `{{location}}` | `{{disclosed_value}}` |
-
-No vulnerability is reported here for these versions.
-
 ## Recommendation
 
 Configure each product to leave its version out of headers, pages, and error messages. If a product has no such setting, remove the header at the proxy or gateway.
@@ -84,6 +74,8 @@ Configure each product to leave its version out of headers, pages, and error mes
 Keep the software up to date. This matters more than hiding the version.
 
 ## Reporting Guidance
+
+**Evidence:** the place and the value of each disclosed version.
 
 Report all versions in one finding. If one of them has a known vulnerability, report that as Component with Known Vulnerability, which carries the risk.
 

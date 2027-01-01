@@ -62,23 +62,15 @@ The `SameSite` attribute states whether the browser may attach a cookie to reque
 
 For other applications, the value removes a layer of protection that many browsers now apply by default. Any site can then cause requests that carry the user's session. This supports attacks such as request forgery, framing, and cross-site leaks, and makes a fault in the application's cross-origin policy more serious.
 
-## Technical Details
-
-The application set the `{{cookie_name}}` cookie with `SameSite=None` in the response from `{{affected_endpoint}}`:
-
-```http
-{{set_cookie_header}}
-```
-
-The cookie identified the user's session. The application did not need it in cross-site requests because `{{reason}}`.
-
 ## Recommendation
 
-Set `SameSite` to `Strict` or `Lax` on the session cookie. If one function needs a cookie in cross-site requests, issue a separate cookie for it that grants access only to that function.
+The session cookie must have `SameSite` set to `Strict` or `Lax`. If one function needs a cookie in cross-site requests, issue a separate cookie for it that grants access only to that function.
 
 Keep the protection against request forgery on the server. It is the main defense wherever `SameSite=None` is required.
 
 ## Reporting Guidance
+
+**Evidence:** the `Set-Cookie` header, and why the cookie is not needed in cross-site requests.
 
 Ask the client whether the application is embedded in other sites or takes part in a sign-in process that posts data across sites. These are common reasons for the value.
 

@@ -67,19 +67,9 @@ An Application Programming Interface (API) returns data for a program to process
 
 If the response contains untrusted content and the browser treats it as a document, that content may run as script in the API's origin. A correct content type is the main protection. Additional headers prevent script from running if the content type is missing or wrong. Policies written for web pages are a poor fit, because an API response has no scripts or styles to permit.
 
-## Technical Details
-
-Responses from the API did not include a control that prevents display as a document. For example, `{{affected_endpoint}}` returned these headers when opened directly in a browser:
-
-```http
-{{response_headers}}
-```
-
-The response declared the `{{content_type}}` content type. It `{{did_or_did_not}}` contain content supplied by users.
-
 ## Recommendation
 
-Prevent browsers from displaying API responses as active documents. Send these headers with every API response:
+The application must prevent browsers from displaying API responses as active documents. Send these headers with every API response:
 
 ```http
 Content-Type: application/json
@@ -92,6 +82,8 @@ Set `Content-Type` to match the data actually returned. Where responses are neve
 These headers do not affect programs that read the response as data, including scripts that use `fetch`.
 
 ## Reporting Guidance
+
+**Evidence:** the response headers, and whether the response contains content supplied by users.
 
 Confirm that a browser can reach the endpoint directly. An endpoint that needs a custom header, such as a bearer token, cannot be opened directly by a browser, so the finding usually does not apply.
 

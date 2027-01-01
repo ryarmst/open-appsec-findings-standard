@@ -70,25 +70,15 @@ The application allowed any origin to display its pages in a frame.
 
 A page can display another page inside a frame. The user interacts with the framed page directly, and the browser may send the user's session with it.
 
-A page on a malicious origin can make the frame transparent and place it over something harmless, such as a button in a game. The user believes that they click the button, but actually clicks in the framed page. In this way, an attacker can make a signed-in user carry out an action. A request forgery token does not help, because the request comes from the real page. This is commonly called clickjacking.
+A page on a malicious origin can make the frame transparent and place it over something harmless, such as a button in a game. The user believes that they click the button, but actually clicks in the framed page. In this way, an attacker may be able to make a signed-in user carry out an action. A request forgery token does not help, because the request comes from the real page. This is commonly called clickjacking.
 
 The `frame-ancestors` directive of a Content Security Policy (CSP) tells the browser which origins may display the page. The older `X-Frame-Options` header does something similar. If a policy with `frame-ancestors` is present, browsers ignore the older header.
 
 Browsers do not send cookies with the attribute `SameSite=Lax` or `SameSite=Strict` to a frame on another site. The page then appears as it does without a session. This limits the attack but does not cover origins on the same site.
 
-## Technical Details
-
-The following pages could be displayed in a frame on an unrelated origin:
-
-| Page | Header |
-| --- | --- |
-| `{{affected_page}}` | `{{header_or_missing}}` |
-
-The session `{{was_or_was_not}}` sent to the frame. A user can perform the following actions there with clicks alone: `{{actions}}`.
-
 ## Recommendation
 
-Send the following header with every page, including error pages:
+Every page, including error pages, must be sent with the following header:
 
 ```http
 Content-Security-Policy: frame-ancestors 'none'
@@ -101,6 +91,8 @@ Set the directive in the header. Browsers ignore it in a `meta` element, and `de
 Set the `SameSite` attribute on session cookies as a further layer.
 
 ## Reporting Guidance
+
+**Evidence:** the response header of each page, whether the session is sent to the frame, and the actions that are possible with clicks alone.
 
 Report one finding for the application, and list the pages with the most important actions. State what a user could be tricked into doing, or that no such action is known.
 

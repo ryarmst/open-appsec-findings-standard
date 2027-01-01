@@ -62,25 +62,19 @@ The application did not revoke a single-use token after it was used.
 
 Some tokens stand for one action, such as setting a new password. Once the action is complete, the token has no further purpose, and the server must revoke it.
 
-If it does not, everyone who can obtain a copy can repeat the action until the token expires. Copies remain in places such as mailboxes, browser history, and logs. For a password reset link, this means that an attacker can set another password after the user has finished. For tokens such as OAuth authorization codes, a second use is also a sign that the token was stolen. An application that accepts it misses this signal.
-
-## Technical Details
-
-The `{{token_purpose}}` token was used successfully at `{{affected_endpoint}}`. The same token was then sent again after `{{time_between_uses}}`, and the server accepted it:
-
-```http
-{{second_request_and_response}}
-```
-
-The token remained valid for `{{remaining_lifetime}}` after its first use.
+If it does not, everyone who can obtain a copy can repeat the action until the token expires. Copies remain in places such as mailboxes, browser history, and logs. For a password reset link, this means that an attacker may be able to set another password after the user has finished. For tokens such as OAuth authorization codes, a second use is also a sign that the token was stolen. An application that accepts it misses this signal.
 
 ## Recommendation
 
-Revoke the token on the server in the same operation that performs the action. Two requests that arrive at the same time must not both succeed.
+The server must revoke the token in the same operation that performs the action. Two requests that arrive at the same time must not both succeed.
 
 If the token is self-contained, store its identifier when it is used and refuse it from then on. Revoke all other unused tokens for the same purpose and account as well. For OAuth authorization codes and refresh tokens, treat a second use as theft and also revoke the tokens that were issued from the first.
 
+Log every attempt to use a revoked token.
+
 ## Reporting Guidance
+
+**Evidence:** the second request and response, the time between the uses, and how long the token remained valid.
 
 Confirm that the second use had an effect, such as a second change of the password. A page that merely opens again does not prove it.
 

@@ -17,9 +17,9 @@ from html import escape
 
 from markdown_it import MarkdownIt
 
-from validate import CONCEPT_SECTIONS, PLACEHOLDER, PLACEHOLDER_ID, ROOT, Catalog
+from validate import CONCEPT_SECTIONS, PLACEHOLDER_ID, ROOT, Catalog
 
-FORMAT = 1
+FORMAT = 2
 JSON_FILE = "oafs.json"
 RISKS = ["info", "low", "medium", "high", "critical"]
 STATUS_NOTES = {
@@ -41,18 +41,23 @@ STYLES = {
     "pre": f"{MONOSPACE} border: 1px solid #808080; padding: 8px; white-space: pre-wrap;",
     "mark": "background-color: #ffff00; color: #000000;",
 }
-TAG_OR_PLACEHOLDER = re.compile(f"<[^>]*>|(?P<text>{PLACEHOLDER.pattern})")
+RISK_COLORS = {
+    "critical": ("#8f1031", "#ffffff"),
+    "high": ("#c2410c", "#ffffff"),
+    "medium": ("#ffc53d", "#000000"),
+    "low": ("#a9d3f2", "#000000"),
+    "info": ("#dddcd5", "#000000"),
+}
 STYLED_TAG = re.compile(
     r'<(?P<pre>pre)><code(?: class="[^"]*")?>'
+    r'|<td class="risk (?P<risk>[a-z]+)">'
     r'|<(?P<tag>table|th|td|code)(?: style="(?P<style>[^"]*)")?>'
 )
 
 
-def highlight(html):
-    """Highlight the placeholders in text, and leave those in attributes alone."""
-    return TAG_OR_PLACEHOLDER.sub(
-        lambda match: f"<mark>{match['text']}</mark>" if match["text"] else match[0], html
-    )
+def fill_in(name):
+    """A highlighted text that the tester replaces."""
+    return f"<mark>{{{{{name}}}}}</mark>"
 
 
 def inline(html):
@@ -64,6 +69,12 @@ def inline(html):
     def styled(match):
         if match["pre"]:
             return f'<pre style="{STYLES["pre"]}"><code style="{STYLES["code"]}">'
+        if match["risk"]:
+            background, color = RISK_COLORS[match["risk"]]
+            return (
+                f'<td style="{BORDER} background-color: {background}; color: {color}; '
+                'font-weight: bold;">'
+            )
         style = STYLES[match["tag"]]
         if match["style"]:  # The alignment of a column in a Markdown table.
             style += f" {match['style'].rstrip(';')};"
@@ -78,12 +89,22 @@ def inline(html):
 
 
 def table(headings, rows):
-    """Build a table. The cells are HTML."""
+    """Build a table. The cells are HTML, and may include their own td element."""
     head = "".join(f"<th>{escape(heading)}</th>" for heading in headings)
     lines = ["<table>", "<thead>", f"<tr>{head}</tr>", "</thead>", "<tbody>"]
     for row in rows:
-        lines.append(f"<tr>{''.join(f'<td>{cell}</td>' for cell in row)}</tr>")
-    return "\n".join([*lines, "</tbody>", "</table>"]) + "\n"
+        cells = (cell if cell.startswith("<td") else f"<td>{cell}</td>" for cell in row)
+        lines.append(f"<tr>{''.join(cells)}</tr>")
+    return open_cells("\n".join([*lines, "</tbody>", "</table>"]) + "\n")
+
+
+def open_cells(html):
+    """Give blank cells a space, because editors collapse empty ones."""
+    return html.replace("<td></td>", "<td>&nbsp;</td>")
+
+
+def risk_cell(risk):
+    return f'<td class="risk {risk}">{risk.capitalize()}</td>'
 
 
 def markdown_table(headings, rows):
@@ -129,8 +150,6 @@ class Exporter:
                 linked = self.catalog.linked_tests(data["mappings"])
                 if linked:
                     entry["mappings"] = {"wstg_4_2": linked, **data["mappings"]}
-                text = entry["sections"]["technical_details"]["markdown"]
-                entry["placeholders"] = list(dict.fromkeys(PLACEHOLDER.findall(text)))
             entries.append(entry)
         return entries
 
@@ -260,11 +279,17 @@ class Exporter:
             title = key.replace("_", " ").title()
             parts.append(Part(key, title, section["html"], section["markdown"]))
 
+        headings = ["Risk", "Applies to", "Rationale"]
         if example:
-            parts.append(Part("risk", "Risk", f"<p>{example['risk'].capitalize()}</p>\n", None))
+            rows = [
+                [risk_cell(group["risk"]), escape(group["name"]), escape(group["rationale"])]
+                for group in self.groups(example)
+            ]
+            parts.append(Part("risk", "Risk", table(headings, rows), None))
         else:
-            risk = "{{risk}}: {{risk_rationale}}"
-            parts.append(Part("risk", "Risk", highlight(f"<p>{risk}</p>\n"), risk))
+            html = table(headings, [[fill_in("risk"), "", ""]])
+            markdown = markdown_table(headings, [["{{risk}}", "", ""]])
+            parts.append(Part("risk", "Risk", html, markdown))
         prose("summary")
         for identifier in finding.get("concepts", []) if concepts else []:
             concept = self.by_id["concepts"][identifier]
@@ -274,18 +299,14 @@ class Exporter:
             )
             parts.append(Part(identifier, concept["title"], self.concept(concept, "h3"), text))
         prose("background")
-        affected = (self.groups(example), None) if example else self.blank_items(finding)
+        affected = (self.items(example), None) if example else self.blank_items(finding)
         parts.append(Part("affected_functionality", "Affected Functionality", *affected))
-        # Braces in an example are evidence, so highlight them only in a template.
-        details = (example or finding)["sections"]["technical_details"]
-        parts.append(
-            Part(
-                "technical_details",
-                "Technical Details",
-                details["html"] if example else highlight(details["html"]),
-                details["markdown"],
-            )
-        )
+        details = (example or finding)["sections"].get("technical_details")
+        html, markdown = (details["html"], details["markdown"]) if details else ("", "")
+        if not example:
+            html = f"<p>{fill_in('technical_details')}</p>\n{open_cells(html)}"
+            markdown = f"{{{{technical_details}}}}\n\n{markdown}".strip()
+        parts.append(Part("technical_details", "Technical Details", html, markdown))
         prose("recommendation")
         parts += self.references(finding) + self.mappings(finding["mappings"])
         return parts
@@ -302,60 +323,79 @@ class Exporter:
         markdown = []
         for identifier in finding["item_types"]:
             item_type = self.by_id["item_types"][identifier]
-            headings = [column["label"] for column in item_type["columns"]]
-            cells = [f"{{{{{column['key']}}}}}" for column in item_type["columns"]]
+            headings = ["Risk", *(column["label"] for column in item_type["columns"])]
+            cells = [""] * len(headings)
             html += f"<h3>{escape(item_type['title'])}</h3>\n"
-            html += table(headings, [map(highlight, cells)])
+            html += table(headings, [cells])
             markdown += [f"### {item_type['title']}", markdown_table(headings, [cells])]
         return html, "\n\n".join(markdown)
 
     def groups(self, example):
+        """The risk groups of an example, highest risk first."""
+        return sorted(
+            example["groups"], key=lambda group: RISKS.index(group["risk"]), reverse=True
+        )
+
+    def items(self, example):
+        """One table for each item type. The steps of a workflow stay in order, in their own."""
         html = ""
-        for group in example["groups"]:
-            html += f"<h3>{escape(group['name'])}</h3>\n"
-            html += (
-                f"<p><strong>{group['risk'].capitalize()}:</strong> "
-                f"{escape(group['rationale'])}</p>\n"
+        loose = []
+        for group in self.groups(example):
+            if group["arrangement"] == "workflow":
+                html += f"<h3>{escape(group['name'])}</h3>\n" + self.steps(group)
+            else:
+                loose += [(group["risk"], item) for item in group["items"]]
+        types = list(dict.fromkeys(item["type"] for _, item in loose))
+        for identifier in types:
+            headings, rows = self.cells(
+                identifier, [item for _, item in loose if item["type"] == identifier]
             )
-            html += self.items(group)
+            risks = [risk_cell(risk) for risk, item in loose if item["type"] == identifier]
+            if len(types) > 1:
+                html += f"<h3>{escape(self.by_id['item_types'][identifier]['title'])}</h3>\n"
+            html += table(
+                ["Risk", *headings], [[risk, *row] for risk, row in zip(risks, rows)]
+            )
         return html
 
-    def items(self, group):
-        """Tables of affected items. The steps of a workflow stay in order."""
-        workflow = group["arrangement"] == "workflow"
-        items = list(enumerate(group["items"], start=1))
-        if not workflow:
-            order = list(dict.fromkeys(item["type"] for _, item in items))
-            items.sort(key=lambda entry: order.index(entry[1]["type"]))
+    def steps(self, group):
+        """Tables of the steps of a workflow. Only the step that fails has a risk."""
         html = ""
-        for identifier, run in itertools.groupby(items, lambda entry: entry[1]["type"]):
+        steps = enumerate(group["items"], start=1)
+        for identifier, run in itertools.groupby(steps, lambda entry: entry[1]["type"]):
             run = list(run)
-            columns = [
-                column
-                for column in self.by_id["item_types"][identifier]["columns"]
-                if any(column["key"] in item["values"] for _, item in run)
-            ]
-            headings = [column["label"] for column in columns]
+            headings, rows = self.cells(identifier, [item for _, item in run])
             rows = [
-                [escape(item["values"].get(column["key"], "")) for column in columns]
-                for _, item in run
+                [
+                    risk_cell(group["risk"]) if item.get("control_fails") else "",
+                    str(step),
+                    *row,
+                    "The control fails" if item.get("control_fails") else "",
+                ]
+                for (step, item), row in zip(run, rows)
             ]
-            if any("notes" in item for _, item in run):
-                headings.append("Notes")
-                rows = [
-                    [*row, escape(item.get("notes", ""))] for (_, item), row in zip(run, rows)
-                ]
-            if workflow:
-                headings = ["Step", *headings, "Result"]
-                rows = [
-                    [str(step), *row, "The control fails" if item.get("control_fails") else ""]
-                    for (step, item), row in zip(run, rows)
-                ]
-            if len({item["type"] for _, item in items}) > 1:
+            if len({item["type"] for item in group["items"]}) > 1:
                 title = self.by_id["item_types"][identifier]["title"]
                 html += f"<p><strong>{escape(title)}</strong></p>\n"
-            html += table(headings, rows)
+            html += table(["Risk", "Step", *headings, "Result"], rows)
         return html
+
+    def cells(self, identifier, items):
+        """The headings and rows of items of one type, without columns that are empty."""
+        columns = [
+            column
+            for column in self.by_id["item_types"][identifier]["columns"]
+            if any(column["key"] in item["values"] for item in items)
+        ]
+        headings = [column["label"] for column in columns]
+        rows = [
+            [escape(item["values"].get(column["key"], "")) for column in columns]
+            for item in items
+        ]
+        if any("notes" in item for item in items):
+            headings.append("Notes")
+            rows = [[*row, escape(item.get("notes", ""))] for item, row in zip(items, rows)]
+        return headings, rows
 
     def references(self, entry):
         """A part with the references, or nothing if there are none."""

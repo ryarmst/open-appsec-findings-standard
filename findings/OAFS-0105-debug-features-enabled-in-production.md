@@ -71,31 +71,17 @@ If such a feature stays active in the live environment, an attacker can use it t
 
 The paths and parameters of a framework are usually the same in every application that uses it, so attackers can search for them automatically.
 
-## Technical Details
-
-The following features were available in the live environment:
-
-| Location | Feature | Effect |
-| --- | --- | --- |
-| `{{affected_endpoint}}` | `{{feature}}` | `{{effect}}` |
-
-For example:
-
-```http
-{{request_and_response}}
-```
-
-An account `{{was_or_was_not}}` needed.
-
 ## Recommendation
 
-Turn off debug features in the live environment. Use the production setting of the framework, and leave development packages, test functions, and sample applications out of the release.
+Debug features must be turned off in the live environment. Use the production setting of the framework, and leave development packages, test functions, and sample applications out of the release.
 
 If operators need a feature for diagnosis, make it available only on an internal interface, and require a sign-in. Permit only the parts that are needed.
 
 Make the secure setting the default, so that a missing configuration value does not turn on debugging. Check the released application automatically for known debug paths. Replace every secret that a feature has shown.
 
 ## Reporting Guidance
+
+**Evidence:** what each feature showed or allowed, and whether an account was needed.
 
 Use a harmless action to show that a feature can run code, such as a simple calculation. Do not download a complete copy of memory, because it can contain data of other users.
 

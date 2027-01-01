@@ -83,27 +83,17 @@ The request now has two methods, the one it was sent with and the one it states.
 
 Common frameworks accept an override only in `POST` requests by default. Some can be configured to accept it in every request, and then a link is enough to change data.
 
-## Technical Details
-
-The application handled requests by the method stated in `{{parameter_or_header}}`. The following request was sent as `{{sent_method}}` and handled as `{{stated_method}}`:
-
-```http
-{{request_and_response}}
-```
-
-The following methods could be stated: `{{accepted_methods}}`. Without the override, the same request `{{result_without_override}}`.
-
-The override avoided the following control: `{{control_or_none}}`.
-
 ## Recommendation
 
-Turn off the override if the application does not need it. Check each parameter and header that the framework supports, because they may be configured separately.
+The override must be turned off if the application does not need it. Check each parameter and header that the framework supports, because they may be configured separately.
 
 If forms need it, accept the override only in `POST` requests, and permit only the methods that the forms use, such as `PUT` and `DELETE`. Never permit an override to a method that should change nothing, such as `GET` or `HEAD`, and never accept an override in such a request.
 
 Apply the override before access checks and request forgery protection, so that these controls see the method that is used. Remove override headers at the proxy if its rules depend on the method.
 
 ## Reporting Guidance
+
+**Evidence:** the method that was sent, the method that was applied, the result without the override, and any control that was avoided.
 
 Compare the result with the same request without the override. Some applications handle all methods in the same way, and the override then has no effect.
 

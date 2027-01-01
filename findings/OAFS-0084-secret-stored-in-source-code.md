@@ -63,21 +63,17 @@ Source code is made to be shared and copied. Developers, build systems, and code
 
 The secret also becomes hard to change, because this needs a new release. Deleting it from the current version is not enough, because the repository keeps earlier versions. If the code is ever disclosed, all secrets in it are disclosed as well.
 
-## Technical Details
-
-The file `{{file}}` in the repository `{{repository}}` contained `{{kind_of_secret}}`. It was added in commit `{{commit}}` and `{{is_or_is_not}}` present in the current version.
-
-The repository could be read by `{{who_can_read}}`. The secret `{{was_or_was_not_confirmed}}` to work, and is used for `{{purpose}}`.
-
 ## Recommendation
 
-Revoke the secret and create a new one. Do this even if the secret was already removed from the code.
+The secret must be revoked and replaced. Do this even if the secret was already removed from the code.
 
 Store secrets in a secrets management system, and give them to the application when it starts or when it needs them. Allow each application to read only its own secrets, and use different ones for each environment.
 
 Scan new changes for secrets before they are accepted, and scan the existing history once. Where the platform offers it, use an identity that needs no stored secret.
 
 ## Reporting Guidance
+
+**Evidence:** the kind of secret, its purpose, who can read the repository, whether the current version still contains it, and whether it was confirmed to work.
 
 Never include the secret in the report. Give the file, line, and commit, so that the client can find it.
 

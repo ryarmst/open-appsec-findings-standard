@@ -71,35 +71,21 @@ The authorization server sent authorization responses to redirect URIs that the 
 
 With OAuth, users sign in at an authorization server, which then sends them back to the application, called the client. The response goes to a redirect URI and contains an authorization code or, in older flows, a token. Each client registers its redirect URIs in advance, so that the response reaches only that client.
 
-The request for authorization passes through the browser, so an attacker can create a link with a redirect URI of their choice. If the server accepts it, the code or token is sent there. The user sees the genuine sign-in page, or no page at all if already signed in. The attacker may then be able to act as the user.
+The request for authorization passes through the browser, so an attacker may be able to create a link with a redirect URI of their choice. If the server accepts it, the code or token is sent there. The user sees the genuine sign-in page, or no page at all if already signed in. The attacker may then be able to act as the user.
 
 A check that compares only a part is often not enough. A host pattern can include a host that an attacker controls. A different path on the right host can lead to a page that passes the code on.
 
-## Technical Details
-
-The client `{{client_id}}` had registered `{{registered_uri}}`. The authorization server also accepted `{{accepted_uri}}`:
-
-```http
-{{request}}
-```
-
-The server sent the authorization response to that URI:
-
-```http
-{{response}}
-```
-
-The code or token could `{{result_of_use}}`.
-
 ## Recommendation
 
-Compare the redirect URI with the complete registered values, character by character, and refuse the request if none matches. Do not use wildcards, patterns, or comparisons of a part. Show an error page and do not redirect the user.
+The authorization server must compare the redirect URI with the complete registered values, character by character, and refuse the request if none matches. Do not use wildcards, patterns, or comparisons of a part. Show an error page and do not redirect the user.
 
 Register the complete URI of each environment, and remove those that are no longer used. For native applications that use a loopback address, only the port may vary.
 
 Require Proof Key for Code Exchange (PKCE) for all clients, and turn off flows that return tokens through the browser. These measures limit the harm if a response is disclosed.
 
 ## Reporting Guidance
+
+**Evidence:** the registered URI, the accepted URI, the response, and whether the code or token can be used.
 
 Report the finding for the authorization server. If the flaw comes from an entry of one client, such as a wildcard, name that client.
 

@@ -60,27 +60,19 @@ The application stored sensitive data in Session Storage, where scripts of the o
 
 Session Storage keeps values for one origin in one tab. The browser deletes them when the tab is closed. They survive a reload, and a page that is opened by script can receive a copy. Signing out does not remove them unless the application does so.
 
-This limits how long data stays on the device, but not who can read it in the meantime. Every script that runs in the origin in that tab can read all values. An attacker who can run script in the page can copy them. A copied token gives access from another device until it expires or is revoked.
-
-## Technical Details
-
-The application stored the following data in `{{storage}}` of the origin `{{origin}}`:
-
-| Key | Data |
-| --- | --- |
-| `{{key}}` | `{{kind_of_data}}` |
-
-The data was still present after `{{event}}`.
+This limits how long data stays on the device, but not who can read it in the meantime. Every script that runs in the origin in that tab can read all values. An attacker who can run script in the page may be able to copy them. A copied token gives access from another device until it expires or is revoked.
 
 ## Recommendation
 
-Do not store sensitive data in the browser unless the function cannot work without it. Keep it on the server, and request it when a page needs it.
+Sensitive data must not be stored in the browser unless the function cannot work without it. Keep it on the server, and request it when a page needs it.
 
 Keep session tokens in a cookie with the `HttpOnly` attribute, so that scripts cannot read them. A page that calls APIs of other services can use a server component that holds the access tokens.
 
 If some data must stay in the browser, store the smallest part that is needed. Delete it as soon as it is no longer used, and when the user signs out.
 
 ## Reporting Guidance
+
+**Evidence:** the kind of data, and the events after which it was still present.
 
 Describe the kind of data, and do not include real values.
 

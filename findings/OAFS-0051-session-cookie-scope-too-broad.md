@@ -67,27 +67,19 @@ The application's session cookie was sent to hosts that did not need it.
 
 A cookie set without a `Domain` attribute is sent only to the host that set it. If the attribute names a domain, the browser also sends the cookie to every subdomain of it. This includes hosts run by other teams or suppliers, and hosts that are created later.
 
-Each host that receives the session token can use the session. The application is then only as secure as the weakest of these hosts. An attacker who controls one of them can read the token from incoming requests, and the `HttpOnly` attribute does not prevent this.
-
-## Technical Details
-
-The application at `{{application_host}}` set the `{{cookie_name}}` cookie with a scope that included other hosts:
-
-```http
-{{set_cookie_header}}
-```
-
-Browsers therefore sent the session token to other hosts, such as `{{other_hosts}}`. These did not need it because `{{reason}}`.
+Each host that receives the session token can use the session. The application is then only as secure as the weakest of these hosts. An attacker who controls one of them may be able to read the token from incoming requests, and the `HttpOnly` attribute does not prevent this.
 
 ## Recommendation
 
-Remove the `Domain` attribute so that the browser sends the cookie only to the host that set it. Give the cookie the `__Host-` prefix, which makes browsers reject it if the attribute is present.
+The `Domain` attribute must be removed so that the browser sends the cookie only to the host that set it. Give the cookie the `__Host-` prefix, which makes browsers reject it if the attribute is present.
 
 If several applications share a sign-in, let each one have its own session, and use a sign-in service to establish them.
 
 Do not rely on the `Path` attribute to separate applications on one host. Pages under one path can often reach content under another, because both have the same origin.
 
 ## Reporting Guidance
+
+**Evidence:** the `Set-Cookie` header, the other hosts that receive the cookie, and why they do not need it.
 
 Name the hosts that receive the cookie and who operates them, where this is known. The risk depends mainly on the least trusted one.
 

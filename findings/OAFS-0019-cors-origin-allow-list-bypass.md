@@ -75,27 +75,15 @@ These mistakes are common when the trusted origin is `https://shop.example`:
 
 If the response also allows credentials, the attacker's origin may be able to read the data of any signed-in user whose browser loads a page from it. Data that the server protects only by network location, such as an internal network or an IP address allow-list, can be read even without credentials. The policy appears restrictive, so the flaw can remain unnoticed.
 
-## Technical Details
-
-The `{{affected_endpoint}}` endpoint was meant to trust `{{intended_origin}}`. The check could be bypassed by `{{bypass_method}}`. For example, it accepted `{{bypass_origin}}`, which an attacker could control:
-
-```http
-{{request}}
-```
-
-```http
-{{response}}
-```
-
-Unrelated origins were refused. The response `{{did_or_did_not}}` allow credentials. The session cookie had the `SameSite` value `{{samesite_value}}`.
-
 ## Recommendation
 
-Compare the complete origin with each entry in a fixed list, and accept only an exact match. Do not check only the start or end of the value, or whether it contains a trusted name.
+The application must compare the complete origin with each entry in a fixed list, and accept only an exact match. Do not check only the start or end of the value, or whether it contains a trusted name.
 
 Avoid regular expressions for this check. If one is unavoidable, escape every dot and match the value from start to end. Prefer the tested CORS support of the web framework over custom code.
 
 ## Reporting Guidance
+
+**Evidence:** the origin that was meant to be trusted, the origin that passed the check, whether credentials are allowed, and the `SameSite` value of the session cookie.
 
 Name the way the check was bypassed, because it points to the cause. Show an origin that an attacker could obtain, but do not register a domain only to prove the point.
 

@@ -58,25 +58,17 @@ The application set a session cookie without the HttpOnly attribute, so scripts 
 
 The `HttpOnly` attribute tells the browser not to reveal a cookie to scripts. Session cookies rarely need to be read by scripts, because the browser sends them automatically.
 
-Without the attribute, a script injection flaw anywhere in the cookie's scope can be used to copy the session token. The attacker can then use the session from another device, even after the victim closes the page. The attribute does not prevent script injection, and injected script can still send requests from the victim's browser. It prevents script from reading the session token directly.
-
-## Technical Details
-
-The application set the `{{cookie_name}}` cookie without the `HttpOnly` attribute in the response from `{{affected_endpoint}}`:
-
-```http
-{{set_cookie_header}}
-```
-
-The cookie identified the user's session. This was confirmed by `{{confirmation_method}}`.
+Without the attribute, a script injection flaw anywhere in the cookie's scope can be used to copy the session token. The attacker may then be able to use the session from another device, even after the victim closes the page. The attribute does not prevent script injection, and injected script can still send requests from the victim's browser. It prevents script from reading the session token directly.
 
 ## Recommendation
 
-Set the `HttpOnly` attribute on every cookie that identifies or authenticates a session. Most frameworks provide a setting that applies it to all session cookies.
+Every cookie that identifies or authenticates a session must have the `HttpOnly` attribute. Most frameworks provide a setting that applies it to all session cookies.
 
 If a script currently reads the cookie, change the design so that the script does not need the token.
 
 ## Reporting Guidance
+
+**Evidence:** the `Set-Cookie` header, and how it was confirmed that the cookie controls the session.
 
 Confirm that the cookie controls the session, for example by removing it and checking that the user is signed out. Do not report cookies that hold no sensitive value.
 

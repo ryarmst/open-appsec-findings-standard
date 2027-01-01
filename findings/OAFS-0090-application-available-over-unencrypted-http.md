@@ -66,25 +66,17 @@ An attacker in this position can obtain passwords and session tokens and then us
 
 An API that redirects from HTTP to HTTPS hides the problem. The client has already sent its token or data without encryption when it receives the redirect, and the developer may not notice, because the request succeeds in the end.
 
-## Technical Details
-
-The application answered requests over unencrypted HTTP at `{{url}}`:
-
-```http
-{{request_and_response}}
-```
-
-The following data was sent without encryption: `{{data_sent}}`. The application `{{was_or_was_not}}` also available over HTTPS.
-
 ## Recommendation
 
-Serve the complete application only over HTTPS. For pages, answer requests over HTTP with a permanent redirect to HTTPS, and set HTTP Strict Transport Security (HSTS).
+The complete application must be served only over HTTPS. For pages, answer requests over HTTP with a permanent redirect to HTTPS, and set HTTP Strict Transport Security (HSTS).
 
 For APIs, refuse requests over HTTP and do not redirect them, so that a wrong configuration of a client is noticed. Revoke tokens and keys that were sent without encryption.
 
 Change all links and settings that still use `http://`.
 
 ## Reporting Guidance
+
+**Evidence:** the request and response, the data that is sent without encryption, and whether HTTPS is also available.
 
 State what a user sends over the unencrypted connection in normal use. A page that is available over HTTP but that nothing links to is less likely to be used.
 

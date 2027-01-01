@@ -71,27 +71,19 @@ If other types are accepted, the effect depends on where the file is stored and 
 
 ## Technical Details
 
-The `{{affected_endpoint}}` function is meant for `{{intended_types}}`. It accepted the following files:
-
 | File | Content | Result |
 | --- | --- | --- |
-| `{{file_name}}` | `{{actual_content}}` | `{{result}}` |
-
-For example:
-
-```http
-{{request_and_response}}
-```
-
-The files were stored at `{{storage_location}}` and could be opened by `{{who_can_open}}`.
+|  |  |  |
 
 ## Recommendation
 
-Define the types that each function needs, and refuse all others. Check the extension against this list, and check that the content matches it. Convert images to a new file, which also removes unexpected content.
+Each function must accept only the file types that it needs. Check the extension against a list of these types, and check that the content matches it. Convert images to a new file, which also removes unexpected content.
 
 Store files outside the folder that the web server publishes, under a name that the server creates. Make sure that the server cannot run them. Serve them from a separate origin, with the correct `Content-Type`, with `X-Content-Type-Options: nosniff`, and as a download where they need not be displayed.
 
 ## Reporting Guidance
+
+**Evidence:** the types that the function is meant for, where the files are stored, and who can open them.
 
 Use harmless files. To show that the server runs an uploaded file, a script that prints a fixed text is enough. Remove test files, or list them in the report so that the client can do so.
 

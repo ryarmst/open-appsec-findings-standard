@@ -76,27 +76,17 @@ Such limits are often checked in only one place. The page may refuse a high amou
 
 Each request may look normal, and general security tools do not know the rule. A loss can therefore stay unnoticed for a long time.
 
-## Technical Details
-
-The application did not enforce the following limit: `{{limit}}`. The limit is defined in `{{source_of_limit}}`.
-
-The limit was exceeded through `{{affected_endpoint}}` in the following way:
-
-```http
-{{request_and_response}}
-```
-
-As a result, `{{effect}}`.
-
 ## Recommendation
 
-Check the limit on the server each time an operation could exceed it. Use the stored total of all relevant operations, and not only the current request. Refuse negative values and zero where they have no meaning.
+The server must check the limit each time an operation could exceed it. Use the stored total of all relevant operations, and not only the current request. Refuse negative values and zero where they have no meaning.
 
 Apply the same check in every function that leads to the same result, including APIs, mobile applications, and imports. Perform the check and the change in one transaction, so that requests at the same time cannot both pass.
 
 Write down all business limits, and create automated tests for each one. Create an alert when a user reaches a limit unusually often.
 
 ## Reporting Guidance
+
+**Evidence:** the limit and its source, the request that exceeded it, and the effect.
 
 Name the source of the limit. If none is documented, confirm the expected behavior with the client before reporting.
 

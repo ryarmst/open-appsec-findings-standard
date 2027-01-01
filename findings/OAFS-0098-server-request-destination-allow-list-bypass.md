@@ -65,27 +65,17 @@ An application that connects to a destination from untrusted input should check 
 
 An attacker who finds one of these ways can make the server contact systems that the check was meant to protect. The effect is the same as without a check. The check can also give the impression that the function is safe.
 
-## Technical Details
-
-The `{{parameter}}` parameter of `{{affected_endpoint}}` controlled where the server connected. The application refused `{{refused_value}}`, but accepted `{{accepted_value}}`:
-
-```http
-{{request}}
-```
-
-The server then contacted `{{destination}}`. This was confirmed by `{{evidence}}`. The response `{{was_or_was_not}}` returned to the user.
-
-The check failed because `{{reason}}`.
-
 ## Recommendation
 
-Parse the URL with the same library that sends the request. Compare the complete scheme, host, and port with a list of exact values.
+The application must parse the URL with the same library that sends the request, and compare the complete scheme, host, and port with a list of exact values.
 
 If any public host must be allowed, resolve the name once, check every resulting address against all internal, local, and reserved ranges, and connect to the checked address. Cover IPv4 and IPv6. Do not follow redirects, or repeat the complete check for each one.
 
-Do not try to block known bad values only. Send the requests from a separate system that cannot reach internal services, so that a flaw in the check has less effect.
+Do not try to block known bad values only. Send the requests from a separate system that cannot reach internal services, so that a flaw in the check has less effect. Log refused destinations.
 
 ## Reporting Guidance
+
+**Evidence:** a value that was refused, a value that was accepted, the destination that the server contacted, and why the check failed.
 
 Give the reason for the bypass and not only the value that worked. Otherwise, the fix may block that value alone.
 

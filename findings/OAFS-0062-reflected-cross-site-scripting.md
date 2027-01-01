@@ -58,25 +58,9 @@ In reflected cross-site scripting (XSS), the script is part of the request, and 
 
 An attacker must cause the user's browser to send the request. This can be done with a link, or with a page on another origin that submits a form or redirects the browser. The script can then use the application as the affected user. It can read and change what that user can access, or display false content under the genuine URL.
 
-## Technical Details
-
-The `{{parameter}}` parameter of `{{affected_endpoint}}` was included in the response within `{{context}}`. The application `{{encoding_applied}}`. The following request contained script:
-
-```http
-{{request}}
-```
-
-The response contained the script unchanged:
-
-```http
-{{response}}
-```
-
-The script ran in `{{browser}}` in the origin `{{origin}}`.
-
 ## Recommendation
 
-Encode untrusted input for the exact place where it appears, at the moment it is written to the page. Use a template system that does this by default, and review every place where the default is turned off.
+Untrusted input must be encoded for the exact place where it appears, at the moment it is written to the page. Use the output functions that the framework recommends, which usually do this by default, and review every place where the default is turned off.
 
 Some places cannot be made safe by encoding for HTML alone. Do not place input directly in script or event handler attributes. Pass it to script as data instead. For links, permit only expected schemes, such as `https`.
 
@@ -84,6 +68,8 @@ Send data responses with the correct content type, so that browsers do not displ
 
 ## Reporting Guidance
 
+**Evidence:** the request, the part of the response with the script and its context, the encoding or filtering applied, and the browser and origin in which the script ran.
+
 Show that the script runs in a current browser. Input that appears unencoded in a response does not prove it, because the content type or the context can prevent it.
 
-State the context, such as an element, attribute, or script string, because it decides the fix. If one shared component causes several affected pages, list them as items of one finding.
+The context, such as an element, attribute, or script string, decides the fix. If one shared component causes several affected pages, list them as items of one finding.

@@ -67,21 +67,17 @@ Many products contain an account for the first setup. Its name and password are 
 
 If this does not happen, anyone who can reach the sign-in function can use it. No guessing is needed, and a limit on failed attempts does not help. Such accounts often have full administrative access. An attacker may be able to read or change data, change the configuration, or use the component to reach other systems.
 
-## Technical Details
-
-The `{{component}}` component on `{{host_or_url}}` accepted the default credentials of the `{{account_name}}` account. The password is published in `{{source_of_default}}`.
-
-The account allowed `{{privileges}}`. The component could be reached from `{{network_location}}`.
-
 ## Recommendation
 
-Disable the default account and create individual accounts for the people and systems that need access. If the account cannot be disabled, set a unique password from a cryptographically secure random generator, and store it in a secrets management system.
+The default account must be disabled, and the people and systems that need access must have individual accounts. If the account cannot be disabled, set a unique password from a cryptographically secure random generator, and store it in a secrets management system.
 
 Review the logs of the component for use of the account, because others may have found it earlier. Check other installations of the same product.
 
 Make the change of default credentials part of the installation, and test for them automatically before a system goes into use. Limit access to administration functions to the networks that need it.
 
 ## Reporting Guidance
+
+**Evidence:** the source of the published password, the privileges of the account, and the networks from which the component can be reached.
 
 Tell the client at once if the component can be reached from the internet.
 

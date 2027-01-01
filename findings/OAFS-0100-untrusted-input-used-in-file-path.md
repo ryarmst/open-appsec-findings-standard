@@ -69,29 +69,17 @@ Removing `../` from the input is often not enough. The sequence can be encoded, 
 
 This is commonly called path traversal or directory traversal.
 
-## Technical Details
-
-The `{{parameter}}` parameter of `{{affected_endpoint}}` became part of a file path. The following request accessed `{{accessed_file}}`:
-
-```http
-{{request}}
-```
-
-```http
-{{response}}
-```
-
-The function allowed files to be `{{read_written_or_deleted}}`, with the rights of `{{system_account}}`.
-
 ## Recommendation
 
-Do not use input in file paths. Give each file an identifier, and look up the path on the server.
+Untrusted input must not decide which path is opened. Give each file an identifier, and look up the path on the server.
 
 If a name from input is needed, accept only expected characters or a fixed list of names. Then build the path, resolve it to its final form, and confirm that it is inside the intended folder. Compare whole folder names, because `/data/files-private` also begins with `/data/files`.
 
 Create the names of uploaded files on the server. Run the application with an account that can access only the files it needs.
 
 ## Reporting Guidance
+
+**Evidence:** the request and response, the file that was accessed, whether files can also be written or deleted, and the account of the application.
 
 Read a file that shows the issue and contains no secrets, such as a public file of the operating system. Do not write or delete files unless this was agreed.
 

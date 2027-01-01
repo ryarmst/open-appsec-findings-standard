@@ -76,27 +76,15 @@ HTTPS prevents others on the network from reading or changing a page. A page loa
 
 If the application trusts that origin through Cross-Origin Resource Sharing (CORS), the script may be able to read responses that HTTPS was meant to protect. The trusted host does not need to exist. The attacker can answer in its place when the user's browser requests it.
 
-## Technical Details
-
-The `{{affected_endpoint}}` endpoint was available over HTTPS and accepted the unencrypted origin `{{unencrypted_origin}}`:
-
-```http
-{{request}}
-```
-
-```http
-{{response}}
-```
-
-The response `{{did_or_did_not}}` allow credentials. HTTP Strict Transport Security (HSTS) `{{did_or_did_not_cover}}` the trusted host.
-
 ## Recommendation
 
-Trust only origins that start with `https://`. Compare the scheme as part of the complete origin.
+Every trusted origin must start with `https://`. Compare the scheme as part of the complete origin.
 
 Move any trusted origin that still uses plain HTTP to HTTPS before it is given access. Enable HTTP Strict Transport Security (HSTS) for the whole domain so that browsers do not make unencrypted requests to it.
 
 ## Reporting Guidance
+
+**Evidence:** the unencrypted origin with the response, whether credentials are allowed, and whether HTTP Strict Transport Security (HSTS) covers the host.
 
 Browsers differ in whether they treat the HTTP and HTTPS versions of a site as the same site. This affects whether a `SameSite` cookie is sent, so state which browser was used.
 

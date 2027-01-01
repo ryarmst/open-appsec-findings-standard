@@ -61,25 +61,17 @@ The application accepted a security token after its expiration time.
 
 A self-contained token usually states when it expires. In a JSON Web Token (JWT), the `exp` claim holds this time, and `nbf` can state when the token becomes valid. The information has no effect unless each application that accepts the token checks it.
 
-If the check is missing, a token stays valid for as long as its signing key is in use. An attacker who finds an old token, for example in a log or a backup, can use it like a new one. The issuer and the user believe that the token has expired, so nobody has a reason to revoke it.
-
-## Technical Details
-
-The token stated that it expired at `{{expiration_time}}`. It was sent to `{{affected_endpoint}}` at `{{time_of_request}}`, and the application accepted it:
-
-```http
-{{request_and_response}}
-```
-
-The oldest token that was accepted had expired `{{longest_time_after_expiry}}` earlier.
+If the check is missing, a token stays valid for as long as its signing key is in use. An attacker who finds an old token, for example in a log or a backup, may be able to use it like a new one. The issuer and the user believe that the token has expired, so nobody has a reason to revoke it.
 
 ## Recommendation
 
-Check the period of validity each time a token is received, and refuse the token if it has expired or is not yet valid. Most libraries do this when they verify the token, unless the check is disabled or only the signature is verified.
+The application must check the period of validity each time a token is received, and refuse the token if it has expired or is not yet valid. Most libraries do this when they verify the token, unless the check is disabled or only the signature is verified.
 
 Refuse tokens that have no expiration time. Allow no more than a few minutes for differences between clocks. Check every service that accepts the token, because each one must enforce the limit itself.
 
 ## Reporting Guidance
+
+**Evidence:** the expiration time in the token, the time of the request, and the response. State how long after expiration a token was still accepted.
 
 Compare the time in the token with the clock of the server, for example from the `Date` response header.
 

@@ -71,27 +71,19 @@ An application often shows a value to the user and needs it again in a later ste
 
 Every part of a request can be changed, including hidden fields, read-only fields, cookies, and values that a script calculates. The same applies to messages that the browser passes on from another system, such as the result of a payment.
 
-An attacker can buy at a lower price, receive something without payment, or obtain a result that the rules do not allow. The records may look normal, because the changed value is stored as if it were correct.
-
-## Technical Details
-
-The server used the value `{{parameter}}` in the request to `{{affected_endpoint}}` to decide `{{decision}}`. The application normally sent `{{original_value}}`. The following request contained `{{changed_value}}`:
-
-```http
-{{request_and_response}}
-```
-
-As a result, `{{effect}}`.
+An attacker may be able to buy at a lower price, receive something without payment, or obtain a result that the rules do not allow. The records may look normal, because the changed value is stored as if it were correct.
 
 ## Recommendation
 
-Determine the value on the server. Accept only what the user really chooses, such as a product and a quantity, and look up or calculate everything else from stored data.
+The server must determine the value itself. Accept only what the user really chooses, such as a product and a quantity, and look up or calculate everything else from stored data.
 
 If a value must pass through the browser, protect it with a signature that the server verifies. Include everything it depends on, such as the user, the order, and the time, so that it cannot be used elsewhere.
 
 Obtain the result of a payment or similar step directly from the system that provides it. Compare the amount, the currency, and the order before the operation is completed.
 
 ## Reporting Guidance
+
+**Evidence:** the original value, the changed value, the decision that depends on it, and the final effect.
 
 Follow the operation to its end. A changed price that appears on one page may be corrected before payment, and then shows less risk.
 

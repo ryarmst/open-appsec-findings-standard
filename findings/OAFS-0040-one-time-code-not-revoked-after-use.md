@@ -57,25 +57,17 @@ The application did not revoke a one-time code after it was used.
 
 A one-time code proves that the user controls a device or an account at that moment. The proof holds only if each code works once. Codes from an authenticator application change every 30 seconds, but the server must still refuse a code that it has already accepted.
 
-If it does not, an attacker who observes a code can use it as well while it is valid. This can happen on a page that imitates the sign-in page, on a device that the attacker monitors, or over the user's shoulder. The attacker usually needs the password too, which the same observation often reveals.
-
-## Technical Details
-
-`{{code_description}}` was used to sign in through `{{affected_endpoint}}`. The same code was then used in a second, separate sign-in after `{{time_between_uses}}`, and the server accepted it:
-
-```http
-{{second_request_and_response}}
-```
-
-The code could be used again for `{{period}}`.
+If it does not, an attacker who observes a code may be able to use it as well while it is valid. This can happen on a page that imitates the sign-in page, on a device that the attacker monitors, or over the user's shoulder. The attacker usually needs the password too, which the same observation often reveals.
 
 ## Recommendation
 
-Revoke each code when it is used successfully. For codes from an authenticator application, store the time step of the last accepted code for each user, and refuse that step and all earlier ones.
+The server must revoke each code when it is used successfully. For codes from an authenticator application, store the time step of the last accepted code for each user, and refuse that step and all earlier ones.
 
 Bind codes that the application sends to the sign-in attempt for which they were requested, and revoke earlier codes when a new one is sent. Make sure that two requests with the same code at the same time cannot both succeed.
 
 ## Reporting Guidance
+
+**Evidence:** the second request and response, and the time between the uses.
 
 Use separate browser sessions for the two attempts, to show that the second sign-in did not depend on the first.
 

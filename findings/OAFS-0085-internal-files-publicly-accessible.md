@@ -57,29 +57,17 @@ A web server usually publishes every file in a certain folder. Files can end up 
 
 Such files are often not linked from any page. This does not protect them, because many have common names that can be guessed. Search engines and archives may also record them. An attacker may learn how the application works, or find personal data and credentials.
 
-## Technical Details
-
-The following files could be downloaded without `{{required_access}}`:
-
-| URL | Content |
-| --- | --- |
-| `{{url}}` | `{{content}}` |
-
-For example:
-
-```http
-{{request_and_response}}
-```
-
 ## Recommendation
 
-Deploy only the files that the application needs, from a build that creates a clean folder. Keep all other files outside the folder that the web server publishes.
+The web server must publish only the files that the application needs. Deploy them from a build that creates a clean folder, and keep all other files outside the folder that the web server publishes.
 
 Remove the files that were found. If they contained credentials, revoke these, because others may have downloaded the files earlier. Check the server logs for such requests.
 
 Configure the web server to publish only the types of files that the application uses, and to refuse all others. Test each release for files that should not be there.
 
 ## Reporting Guidance
+
+**Evidence:** what each file contains, and the access that should be required.
 
 Confirm that the content is really internal. Some applications return a general page with a success status for every URL.
 

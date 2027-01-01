@@ -70,31 +70,17 @@ An attacker may be able to add text, links, and images that appear to come from 
 
 The filter that stops script today may miss a case that is found later. The flaw would then become cross-site scripting.
 
-## Technical Details
-
-The `{{parameter}}` parameter of `{{affected_endpoint}}` was included in `{{page_or_email}}`, within `{{context}}`. The following request added markup:
-
-```http
-{{request}}
-```
-
-The output contained the markup unchanged:
-
-```html
-{{output}}
-```
-
-Script did not run, because `{{reason}}`. The markup allowed `{{effect}}`.
-
 ## Recommendation
 
-Encode untrusted input for the place where it appears, at the moment it is written to the page or email. Use a template system that does this by default. Email templates often need this to be turned on separately.
+Untrusted input must be encoded for the place where it appears, at the moment it is written to the page or email. Use a template system that does this by default. Email templates often need this to be turned on separately.
 
 If users may format text, sanitize the markup with a maintained library that permits only the elements and attributes that the feature needs. Leave out forms, frames, and styles.
 
 As a further layer, limit where forms can send data through the `form-action` directive of a Content Security Policy.
 
 ## Reporting Guidance
+
+**Evidence:** the request, the part of the output with the markup, what the markup made possible, and why script did not run.
 
 Describe what the markup made possible, such as a working form or a link in a genuine email. Changed text in the browser of the same user has little effect by itself.
 

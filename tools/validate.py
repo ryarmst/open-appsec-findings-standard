@@ -23,6 +23,7 @@ FINDING_SECTIONS = [
     "Background",
     "Technical Details",
     "Recommendation",
+    "Reporting Guidance",
 ]
 CONCEPT_SECTIONS = [
     "What It Is",
@@ -31,9 +32,9 @@ CONCEPT_SECTIONS = [
     "Security Implications",
 ]
 KINDS = {
-    "findings": ("finding", ".md", FINDING_SECTIONS, "Reporting Guidance"),
-    "concepts": ("concept", ".md", CONCEPT_SECTIONS, None),
-    "examples": ("example", ".md", ["Technical Details"], None),
+    "findings": ("finding", ".md", FINDING_SECTIONS, {"Technical Details", "Reporting Guidance"}),
+    "concepts": ("concept", ".md", CONCEPT_SECTIONS, set()),
+    "examples": ("example", ".md", ["Technical Details"], set()),
     "modifiers": ("modifier", ".yaml", None, None),
     "item-types": ("item-type", ".yaml", None, None),
     "behaviors": ("behavior", ".yaml", None, None),
@@ -43,7 +44,6 @@ ALLOWED_TOKENS = set(
     "paragraph bullet_list ordered_list list_item link strong em table thead tbody "
     "tr th td inline text code_inline code_block fence softbreak hardbreak".split()
 )
-PLACEHOLDER = re.compile(r"\{\{[a-z][a-z0-9]*(?:_[a-z0-9]+)*\}\}")
 SECRETS = {
     "AWS access key": r"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b",
     "private key": r"-----BEGIN [A-Z ]*PRIVATE KEY-----",
@@ -101,7 +101,6 @@ class Catalog:
             )
             for name, schema in schemas.items()
         }
-        self.placeholders = {}
         self.opencre = json.loads((ROOT / "data/opencre.json").read_text("utf-8"))
         self.asvs = json.loads((ROOT / "data/asvs-5.0.json").read_text("utf-8"))
         self.wstg = json.loads((ROOT / "data/wstg-4.2.json").read_text("utf-8"))
@@ -163,7 +162,7 @@ class Catalog:
 
     # Prose
 
-    def check_prose(self, path, folder, body, required, optional):
+    def check_prose(self, path, folder, body, allowed, optional):
         tokens = self.markdown.parse(body)
         sections = {}
         order = []
@@ -185,7 +184,7 @@ class Catalog:
             current.append(token)
             index += 1
 
-        expected = required + ([optional] if optional in order else [])
+        expected = [title for title in allowed if title in order or title not in optional]
         if order != expected:
             self.error(
                 path,
@@ -195,14 +194,13 @@ class Catalog:
         for title, content in sections.items():
             if not content:
                 self.error(path, f"{title}: section is empty")
-            fill_in = folder == "findings" and title == "Technical Details"
-            self.check_tokens(path, folder, title, content, fill_in)
+            self.check_tokens(path, title, content)
         if folder == "findings":
             self.check_summary(path, sections.get("Summary", []))
             self.check_scope(path, sections.get("Scope", []))
+            self.check_template(path, sections.get("Technical Details", []))
 
-    def check_tokens(self, path, folder, title, tokens, fill_in):
-        found_placeholder = False
+    def check_tokens(self, path, title, tokens):
         for token in walk(tokens):
             kind = re.sub(r"_(open|close)$", "", token.type)
             if kind in ("html_inline", "html_block"):
@@ -215,21 +213,14 @@ class Catalog:
                 url = token.attrs.get("href", "")
                 if not re.match(r"https?://", url):
                     self.error(path, f"{title}: link {url!r} must be http or https")
-            if token.type in ("text", "code_inline", "code_block", "fence"):
-                placeholders = PLACEHOLDER.findall(token.content)
-                found_placeholder |= bool(placeholders)
-                if fill_in or folder == "examples":
-                    self.placeholders.setdefault(path, set()).update(placeholders)
-            if token.type == "text":
-                rest = PLACEHOLDER.sub("", token.content) if fill_in else token.content
-                if "{{" in rest or "}}" in rest:
-                    self.error(
-                        path,
-                        f"{title}: placeholders look like {{{{lower_case}}}} and "
-                        "belong only in a finding's Technical Details",
-                    )
-        if fill_in and not found_placeholder:
-            self.warn(path, f"{title}: no placeholders for the tester to fill in")
+            if token.type == "text" and ("{{" in token.content or "}}" in token.content):
+                self.error(path, f"{title}: placeholders are not allowed; put a payload in code")
+
+    def check_template(self, path, tokens):
+        """The tester writes this section, so a finding supplies a blank table or nothing."""
+        kinds = {token.type for token in tokens if token.level == 0}
+        if kinds - {"table_open", "table_close"}:
+            self.error(path, "Technical Details: only a blank table; leave the text to the tester")
 
     def check_summary(self, path, tokens):
         children = [t for t in walk(tokens) if t.type not in ("inline",)]
@@ -277,13 +268,13 @@ class Catalog:
         self.check_loops(by_id["findings"], "replaced_by")
         self.check_loops(by_id["behaviors"], "replaced_by")
         self.check_related_pairs(by_id["findings"])
-        placeholders = {
-            path.stem: (path, data)
+        drafts = {
+            path.stem: data
             for path, data in self.entries["findings"]
             if data["id"] == PLACEHOLDER_ID
         }
         for path, example in self.entries["examples"]:
-            self.check_example(path, example, by_id, placeholders)
+            self.check_example(path, example, by_id, drafts)
         return not self.errors
 
     def index(self, folder):
@@ -496,7 +487,7 @@ class Catalog:
                         path, f"{other} is in the same hierarchy, so do not list it as related"
                     )
 
-    def check_example(self, path, example, by_id, placeholders):
+    def check_example(self, path, example, by_id, drafts):
         identifier = example["finding"]
         if not re.fullmatch(identifier + r"(-[a-z0-9]+)+", path.stem):
             self.error(path, f"file name must be {identifier}-<slug>.md")
@@ -505,20 +496,14 @@ class Catalog:
             if not self.allow_placeholder_ids:
                 self.error(path, f"{PLACEHOLDER_ID} needs a permanent number")
                 return
-            finding_path, finding = placeholders.get(path.stem, (None, None))
+            finding = drafts.get(path.stem)
         else:
             self.check_known(path, "finding", [identifier], by_id["findings"])
             if identifier not in by_id["findings"]:
                 return
-            finding_path, finding = by_id["findings"][identifier]
+            finding = by_id["findings"][identifier][1]
 
         if finding is not None:
-            # Other text in double braces may be a template injection payload.
-            left_over = self.placeholders.get(path, set()) & self.placeholders.get(
-                finding_path, set()
-            )
-            for placeholder in sorted(left_over):
-                self.error(path, f"placeholder {placeholder} was not replaced")
             if example["finding_revision"] != finding["revision"]:
                 self.error(
                     path, f"finding_revision must be {finding['revision']}, the current one"

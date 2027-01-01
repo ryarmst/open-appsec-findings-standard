@@ -80,7 +80,9 @@ The payload `<script>{{7*7}}</script>` is safe in code.
 
 ## Technical Details
 
-The `{{parameter}}` parameter of {{affected_endpoint}} was not parameterized.
+| Parameter | Result |
+| --- | --- |
+|  |  |
 
 ## Recommendation
 
@@ -119,10 +121,6 @@ Stored input changes a query.
 ## Background
 
 Text.
-
-## Technical Details
-
-Seen in `{{file}}`.
 
 ## Recommendation
 
@@ -265,16 +263,9 @@ ERRORS = [
     (SQLI, "Untrusted input changes", "**Untrusted** input changes", "plain text"),
     (SQLI, "Untrusted input changes", "x" * 500, "limit is 400"),
     (SQLI, "**Excludes:**", "Excludes:", "**Excludes:**"),
-    (SQLI, "Use parameterized", "Use {{fix}} parameterized", "placeholders look"),
-    (SQLI, "{{affected_endpoint}}", "{{Affected Endpoint}}", "placeholders look"),
-    (EXAMPLE, "The `q`", "The {{parameter}}", "placeholders look"),
-    (EXAMPLE, "The `q`", "The `{{parameter}}`", "{{parameter}} was not replaced"),
-    (
-        EXAMPLE,
-        "The `q`",
-        "```http\n{{affected_endpoint}}\n```",
-        "{{affected_endpoint}} was not replaced",
-    ),
+    (SQLI, "Use parameterized", "Use {{fix}} parameterized", "placeholders are not"),
+    (SQLI, "| Parameter |", "Seen in a request.\n\n| Parameter |", "only a blank table"),
+    (EXAMPLE, "The `q`", "The {{parameter}}", "placeholders are not"),
     (SQLI, "NoSQL injection.", "AKIAABCDEFGHIJKLMNOP", "possible AWS access key"),
     # Links between files
     (CHILD, "title: Second-Order Injection", "title: sqli", "already used"),
@@ -499,7 +490,6 @@ WARNINGS = [
         "OpenCRE links no tests",
     ),
     (SQLI, "id: 89", "id: 564", "only automatically links CWE-564"),
-    (CHILD, "`{{file}}`", "a file", "no placeholders"),
     (SQLI, "status: draft", "status: deprecated", "parent OAFS-0001 is deprecated"),
     (BEHAVIOR, "status: draft", "status: deprecated", "error-detail=query is deprecated"),
     (BEHAVIOR, "id: query,", "id: query, deprecated: true,", "=query is deprecated"),

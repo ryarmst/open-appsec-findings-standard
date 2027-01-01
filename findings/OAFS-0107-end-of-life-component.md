@@ -77,23 +77,21 @@ The change to a supported version often takes long, because other parts depend o
 
 ## Technical Details
 
-The following components no longer received security fixes:
-
 | Component and version | End of support | Supported version |
 | --- | --- | --- |
-| `{{component_and_version}}` | `{{end_date_or_last_release}}` | `{{supported_version_or_replacement}}` |
-
-The version was determined from `{{source_of_version}}`. The end of support was confirmed with `{{source_of_support_status}}`.
+|  |  |  |
 
 ## Recommendation
 
-Change to a version that the publisher supports. If the project was abandoned, replace the component with a maintained one, or remove it if it is no longer needed.
+The component must be replaced with a version that the publisher supports. If the project was abandoned, replace the component with a maintained one, or remove it if it is no longer needed.
 
 If the change takes long, obtain security fixes from a provider that offers them for old versions. Limit access to the affected system until the change is complete.
 
 Record the end of support for each component, and plan the change before that date. For libraries, also check whether the project still publishes releases.
 
 ## Reporting Guidance
+
+**Evidence:** how each version was determined.
 
 State the date and the source for the end of support. For a project without a stated end, give the date of the last release and other signs, such as a note from its maintainers. A long time without a release alone does not prove that a small library is abandoned.
 

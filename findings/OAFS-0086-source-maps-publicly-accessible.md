@@ -62,25 +62,17 @@ Code for the browser is usually shortened and combined before it is published. A
 
 Users receive the shortened code in any case, and it can be analyzed without a source map. The original code makes this much easier. It can reveal functions that are not yet released, internal comments, and the names of internal systems.
 
-## Technical Details
-
-The following source maps could be downloaded and contained original source code:
-
-| URL | Content |
-| --- | --- |
-| `{{url}}` | `{{number_and_kind_of_files}}` |
-
-The files revealed `{{notable_content}}`.
-
 ## Recommendation
 
-Do not publish source maps in the live environment. If a monitoring service needs them, upload them directly to that service. If developers need them in the browser, limit access to the internal network.
+Source maps must not be published in the live environment. If a monitoring service needs them, upload them directly to that service. If developers need them in the browser, limit access to the internal network.
 
 Configure the build so that the published scripts do not refer to source maps. This alone is not enough if the files are still on the server, because their names are easy to guess.
 
 Do not rely on hidden code for security. The server must check every request, whether or not the interface shows the function.
 
 ## Reporting Guidance
+
+**Evidence:** the number and kind of files that the source map contained.
 
 State what the code revealed beyond the published script. If it revealed nothing of interest, the rating can be informational.
 

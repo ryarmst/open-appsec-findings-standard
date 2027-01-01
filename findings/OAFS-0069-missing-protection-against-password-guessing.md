@@ -68,21 +68,9 @@ Attackers try passwords automatically. They may try many passwords for one accou
 
 If the application does not slow or stop this, the only remaining protection is the strength of each password. The method that is tried decides which limit helps. A limit for each account does not stop an attacker who tries one password on every account, and a limit for each source address does not stop one who uses many addresses.
 
-## Technical Details
-
-The `{{affected_endpoint}}` function accepted `{{number_of_attempts}}` failed attempts within `{{period}}` from `{{number_of_sources}}` source addresses. The attempts were made against `{{number_of_accounts}}` accounts.
-
-After these attempts, the correct password was accepted without a delay or a further step:
-
-```http
-{{request_and_response}}
-```
-
-The following limits were found: `{{limits_found}}`.
-
 ## Recommendation
 
-Limit failed attempts for each account and for each source, and watch for a high number of failures across all accounts. Increase the delay with each failure, or require a further step. Apply the limits to every function that checks a password, including APIs and the change of a password.
+The application must limit failed attempts for each account and for each source. Log failures, and create an alert for a high number across all accounts. Increase the delay with each failure, or require a further step. Apply the limits to every function that checks a password, including APIs and the change of a password.
 
 Avoid locking accounts until someone unlocks them, because an attacker can then lock out users on purpose. Take the source address only from a component that the application trusts.
 
@@ -90,6 +78,8 @@ Require multi-factor authentication, and refuse passwords that are known from br
 
 ## Reporting Guidance
 
-State how many attempts were made and in what time. A limit may exist above that number.
+**Evidence:** the number of attempts, the period, the number of accounts and sources, any limits found, and proof that the correct password still worked.
+
+A limit may exist above the number of attempts that were made.
 
 Agree on test accounts and numbers with the client, because the test can lock accounts of real users. Use accounts created for the test.

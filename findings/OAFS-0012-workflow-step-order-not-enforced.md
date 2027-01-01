@@ -59,29 +59,15 @@ Many processes consist of steps that must happen in sequence, such as choosing g
 
 If the server does not track which steps are complete, a user can send requests out of order, repeat them, or leave some out. Payments, approvals, identity checks, and the acceptance of terms can then be avoided. The effect depends on what the skipped step was meant to protect.
 
-## Technical Details
-
-The `{{process_name}}` process requires these steps in order: `{{expected_steps}}`. The application allowed a user with the `{{role}}` role to `{{skip_repeat_or_reorder}}` the `{{affected_step}}` step.
-
-After completing `{{preceding_step}}`, the user sent the following request directly:
-
-```http
-{{request}}
-```
-
-The application accepted it, and the process reached the `{{final_state}}` state:
-
-```http
-{{response}}
-```
-
 ## Recommendation
 
-Record the progress of each process on the server. Before performing a step, confirm that every required earlier step is complete for the same instance of the process, and that a permitted user completed it. Refuse the request if not.
+The server must record the progress of each process. Before performing a step, it must confirm that every required earlier step is complete for the same instance of the process, and that a permitted user completed it. It must refuse the request if not, and log it.
 
 Do not rely on the order of pages, hidden fields, or status values sent by the client. Define the permitted transitions between states in one place, so that every route into the process follows them.
 
 ## Reporting Guidance
+
+**Evidence:** the intended steps in order, the request that broke the order, and the final state of the process.
 
 List every step as an affected item and mark the one where the control fails. Readers need the full sequence to understand the problem.
 

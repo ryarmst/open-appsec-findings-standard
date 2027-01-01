@@ -74,29 +74,15 @@ Organizations often host many systems under one domain, such as marketing sites,
 
 An attacker who can run script on any subdomain may be able to read a signed-in user's data. Script injection in a minor site can be enough, as can an abandoned DNS record that lets the attacker claim the name. If the application is under the same registrable domain, the `SameSite` cookie attribute does not prevent this, because the requests are same-site.
 
-## Technical Details
-
-The `{{affected_endpoint}}` endpoint accepted any subdomain of `{{trusted_domain}}`. The following request used the made-up name `{{made_up_subdomain}}`:
-
-```http
-{{request}}
-```
-
-```http
-{{response}}
-```
-
-Origins outside that domain were refused. The response `{{did_or_did_not}}` allow credentials.
-
-`{{known_subdomain_issue_or_none}}`
-
 ## Recommendation
 
-Replace the pattern with a list of the exact subdomains that need access. Compare the complete origin, including scheme, host, and port.
+The policy must list the exact subdomains that need access instead of using a pattern. Compare the complete origin, including scheme, host, and port.
 
 If subdomains are created automatically, check each origin against the record of active ones. Host customer content and other untrusted content on a separate domain.
 
 ## Reporting Guidance
+
+**Evidence:** a request with a made-up subdomain and its response, and whether credentials are allowed.
 
 Look for other findings on trusted subdomains. If script injection or a subdomain that can be claimed was found, refer to that finding and raise the risk.
 

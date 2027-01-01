@@ -52,27 +52,19 @@ Source control metadata could be downloaded from the application, which disclose
 
 Source control tools keep the history of a project in a hidden folder. If a project is copied to a server together with this folder, the web server may publish it.
 
-The files in the folder have known or predictable names. An attacker can therefore download them one by one, even if the server does not list the folder. From these files, the source code can often be rebuilt completely, together with earlier versions and the names of the developers. The code can reveal flaws. It can also contain secrets, including some that were deleted later.
-
-## Technical Details
-
-The folder `{{url}}` could be read without `{{required_access}}`. The following response shows valid metadata:
-
-```http
-{{request_and_response}}
-```
-
-It was possible to obtain `{{extent}}`. The files `{{did_or_did_not}}` contain secrets.
+The files in the folder have known or predictable names. An attacker may therefore be able to download them one by one, even if the server does not list the folder. From these files, the source code can often be rebuilt completely, together with earlier versions and the names of the developers. The code can reveal flaws. It can also contain secrets, including some that were deleted later.
 
 ## Recommendation
 
-Remove the folder from the server. Until then, configure the web server to refuse requests for it.
+The folder must be removed from the server. Until then, configure the web server to refuse requests for it.
 
 Deploy only the files that the application needs, from a build that creates a clean folder. Keep all other files outside the folder that the web server publishes. Refuse requests for all hidden files and folders in the web server, except those that are needed, such as `/.well-known/`.
 
 Treat the source code and its history as disclosed. Revoke every secret that they contain, even if it was deleted in a later version. Check the server logs for earlier downloads.
 
 ## Reporting Guidance
+
+**Evidence:** a response with valid metadata, how much of the code could be obtained, and whether it contained secrets.
 
 Agree with the client before rebuilding the complete code. A few files are usually enough to show the issue.
 

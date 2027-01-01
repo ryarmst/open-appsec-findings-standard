@@ -62,23 +62,15 @@ Cross-Origin Resource Sharing (CORS) lets an application choose which other orig
 
 The header separates reading public responses from reading a signed-in user's data. If it is set without need, any fault in the origin check becomes much more serious, as does the compromise of a trusted origin. Such faults can exist without being known.
 
-## Technical Details
-
-The `{{affected_endpoint}}` endpoint returned `Access-Control-Allow-Credentials: true`:
-
-```http
-{{request_and_response}}
-```
-
-The trusted origins were `{{trusted_origins}}`. None of them needed credentials because `{{reason}}`.
-
 ## Recommendation
 
-Remove `Access-Control-Allow-Credentials` from every response that a trusted origin does not need to read on behalf of a signed-in user.
+`Access-Control-Allow-Credentials` must be removed from every response that a trusted origin does not need to read on behalf of a signed-in user.
 
 Where credentials are needed, set the header only on those endpoints and only for the origins that use them. Do not set it as a default for the whole application.
 
 ## Reporting Guidance
+
+**Evidence:** the response header, the trusted origins, and why none of them needs credentials.
 
 Ask the client which origins depend on credentials. The header alone does not show whether it is needed.
 

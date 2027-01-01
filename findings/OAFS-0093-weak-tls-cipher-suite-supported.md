@@ -76,23 +76,21 @@ Current clients usually receive a strong suite, so the risk mainly concerns old 
 
 ## Technical Details
 
-The following services accepted weak cipher suites:
-
-| Host and port | Cipher suite | Weakness |
-| --- | --- | --- |
-| `{{host}}:{{port}}` | `{{cipher_suite}}` | `{{weakness}}` |
-
-A current client received the suite `{{suite_for_current_client}}`.
+| Cipher suite | Weakness |
+| --- | --- |
+|  |  |
 
 ## Recommendation
 
-Accept only suites with forward secrecy and authenticated encryption. For TLS 1.2, these are suites that begin with `ECDHE` and use AES-GCM or ChaCha20-Poly1305. The standard suites of TLS 1.3 meet both conditions.
+The service must accept only suites with forward secrecy and authenticated encryption. For TLS 1.2, these are suites that begin with `ECDHE` and use AES-GCM or ChaCha20-Poly1305. The standard suites of TLS 1.3 meet both conditions.
 
 Use a maintained configuration from the vendor or from a recognized guide, and do not write a list by hand. Check the result after each update of the server.
 
 If the private key may have been disclosed, create a new one and a new certificate.
 
 ## Reporting Guidance
+
+**Evidence:** the suite that a current client receives.
 
 Separate insecure suites from those that are only no longer recommended, for example in two groups. They differ in risk.
 

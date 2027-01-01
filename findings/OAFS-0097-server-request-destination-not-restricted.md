@@ -63,31 +63,21 @@ The server sent requests to destinations that a user could choose without restri
 
 Some functions make the server fetch content or send data to another system. The server often has a different position in the network than the user. It can reach internal systems, and these may trust requests that come from it.
 
-If a user can choose the destination, the server acts on their behalf. An attacker can make it contact internal services, such as administration pages, databases with a web interface, or the metadata service of a cloud platform. That service can hand out credentials. If the response is returned, the attacker can read it. If not, differences in time or error messages can still show which systems exist, and some requests cause an action without a response.
+If a user can choose the destination, the server acts on their behalf. An attacker may be able to make it contact internal services, such as administration pages, databases with a web interface, or the metadata service of a cloud platform. That service can hand out credentials. If the response is returned, the attacker can read it. If not, differences in time or error messages can still show which systems exist, and some requests cause an action without a response.
 
 This is commonly called server-side request forgery (SSRF).
 
-## Technical Details
-
-The `{{parameter}}` parameter of `{{affected_endpoint}}` controlled where the server connected. The following request made the server contact `{{destination}}`:
-
-```http
-{{request}}
-```
-
-This was confirmed by `{{evidence}}`. The response `{{was_or_was_not}}` returned to the user.
-
-The server was able to reach `{{reachable_systems}}`.
-
 ## Recommendation
 
-If the function needs only certain destinations, keep a list on the server and let the user choose an entry. Compare the scheme, host, and port with the list.
+The server must connect only to destinations that the function needs. If these are known in advance, keep a list on the server and let the user choose an entry. Compare the scheme, host, and port with the list.
 
 If users must be able to enter any public URL, resolve the host name once, and refuse the request if any resulting address is internal, local, or reserved. Connect to the address that was checked. Accept only `https` where possible, and do not follow redirects without the same check.
 
-Send such requests from a separate system that cannot reach internal services. Configure the metadata service so that a simple request does not return credentials. Do not return responses or detailed errors to the user.
+Send such requests from a separate system that cannot reach internal services. Configure the metadata service so that a simple request does not return credentials. Do not return responses or detailed errors to the user. Log refused destinations.
 
 ## Reporting Guidance
+
+**Evidence:** the request, the destination that the server contacted, proof of the connection, whether the response is returned, and the systems that the server can reach.
 
 Prove the issue with a server that you control. Before requesting internal systems, agree on this with the client, because a request can cause an action.
 

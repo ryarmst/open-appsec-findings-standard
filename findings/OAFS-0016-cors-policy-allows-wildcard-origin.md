@@ -66,27 +66,15 @@ Cross-Origin Resource Sharing (CORS) lets an application choose which origins ma
 
 Browsers refuse a wildcard when a request carries cookies or other credentials, so a wildcard does not expose responses that depend on those credentials. The risk lies in responses that need no credentials but are still not public. Examples are an internal service and a service that accepts requests only from certain IP addresses. A malicious origin may be able to read these through the browser of someone whose network location is permitted.
 
-## Technical Details
-
-The `{{affected_endpoint}}` endpoint returned `Access-Control-Allow-Origin: *` with information that was not meant to be public: `{{information}}`.
-
-```http
-{{request}}
-```
-
-```http
-{{response}}
-```
-
-Access to the endpoint was limited by `{{access_restriction}}`.
-
 ## Recommendation
 
-Remove the wildcard from every response that is not meant to be public. If another origin needs the data, name that exact origin.
+The wildcard must be removed from every response that is not meant to be public. If another origin needs the data, name that exact origin.
 
 Require authentication for internal services and do not rely on the network alone. Apply a wildcard only to the specific paths that serve public content, not to the whole application.
 
 ## Reporting Guidance
+
+**Evidence:** the information that was not meant to be public, and what limits access to the endpoint.
 
 Do not report a wildcard on public content. Do not claim that it exposes signed-in sessions, even if the response also has `Access-Control-Allow-Credentials: true`, because browsers refuse that combination.
 
